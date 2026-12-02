@@ -1369,7 +1369,7 @@ class Dashboard {
 
             <!-- Working Tagline Button -->
             <button class="interview-tagline-btn" id="btn-tagline-${q.id}" onclick="window.dash.toggleInterviewAnswer('${q.id}')">
-              <span>▼ Click to Reveal Verification Answer</span>
+              <span>▼ Answer</span>
             </button>
 
             <!-- Collapsible Answer Panel -->
@@ -1382,11 +1382,6 @@ class Dashboard {
       `).join('')}
     </div>
     `;
-    if (this.state.quizCategory === 'rapid') {
-      this._renderRapidRound();
-    } else if (this.state.quizCategory === 'triple') {
-      this._renderTripleRound();
-    }
   }
 
   filterInterview(topicId) {
@@ -1401,10 +1396,10 @@ class Dashboard {
 
     if (box.classList.contains('open')) {
       box.classList.remove('open');
-      btn.innerHTML = '<span>▼ Click to Reveal Verification Answer</span>';
+      btn.innerHTML = '<span>▼ Answer</span>';
     } else {
       box.classList.add('open');
-      btn.innerHTML = '<span>▲ Hide Verification Answer</span>';
+      btn.innerHTML = '<span>▲ Hide Answer</span>';
     }
   }
 
@@ -1490,8 +1485,48 @@ class Dashboard {
       return;
     }
 
+    const isSpecialCat = this.state.quizCategory === 'rapid' || this.state.quizCategory === 'triple';
+    if (isSpecialCat) {
+      container.innerHTML = `
+      <div class="quiz-arena-layout fade-in">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <button onclick="window.dash.goHome()" class="topbar-btn" style="padding:6px 14px;font-size:0.75rem">
+              ← Back to Dashboard
+            </button>
+            <span style="font-size:0.75rem;font-weight:800;color:#2563EB;text-transform:uppercase;letter-spacing:0.08em">
+              Verification Quiz Arena (1 Mark per Question)
+            </span>
+          </div>
+        </div>
+        <div class="quiz-category-tabs" style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+          <button class="topbar-btn" style="padding:9px 18px;font-weight:700;border-radius:10px"
+                  onclick="window.dash.switchQuizCategory('subject')">
+            Subject-Wise Quiz
+          </button>
+          <button class="topbar-btn ${this.state.quizCategory === 'rapid' ? 'active-cat' : ''}"
+                  style="padding:9px 18px;font-weight:700;border-radius:10px;${this.state.quizCategory === 'rapid' ? 'background:#7C3AED;color:white;border-color:#7C3AED' : ''}"
+                  onclick="window.dash.switchQuizCategory('rapid')">
+            ⚡ Rapid Round (15Q · 45s/Q)
+          </button>
+          <button class="topbar-btn ${this.state.quizCategory === 'triple' ? 'active-cat' : ''}"
+                  style="padding:9px 18px;font-weight:700;border-radius:10px;${this.state.quizCategory === 'triple' ? 'background:#059669;color:white;border-color:#059669' : ''}"
+                  onclick="window.dash.switchQuizCategory('triple')">
+            🏆 Triple-Round Challenge
+          </button>
+        </div>
+        <div id="quizSpecialContainer"></div>
+      </div>`;
+      if (this.state.quizCategory === 'rapid') this._renderRapidRound();
+      else this._renderTripleRound();
+      return;
+    }
+
     const currentQ = currentTopic.questions[this.state.quizQuestionIndex];
     const alreadyAnswered = this.state.quizAnswers[this.state.quizQuestionIndex];
+    const currentOpts = currentQ.opts || currentQ.options || [];
+    const correctAns = currentQ.ans !== undefined ? currentQ.ans : currentQ.answer;
+    const expText = currentQ.exp || currentQ.explanation || '';
 
     container.innerHTML = `
     <div class="quiz-arena-layout fade-in">
@@ -1516,24 +1551,22 @@ class Dashboard {
 
       <!-- 3-Category Quiz Arena Switcher -->
       <div class="quiz-category-tabs" style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
-        <button class="topbar-btn ${(!this.state.quizCategory || this.state.quizCategory === 'subject') ? 'active-cat' : ''}"
-                style="padding:9px 18px;font-weight:700;border-radius:10px;${(!this.state.quizCategory || this.state.quizCategory === 'subject') ? 'background:#2563EB;color:white;border-color:#2563EB' : ''}"
+        <button class="topbar-btn active-cat"
+                style="padding:9px 18px;font-weight:700;border-radius:10px;background:#2563EB;color:white;border-color:#2563EB"
                 onclick="window.dash.switchQuizCategory('subject')">
           Subject-Wise Quiz
         </button>
-        <button class="topbar-btn ${this.state.quizCategory === 'rapid' ? 'active-cat' : ''}"
-                style="padding:9px 18px;font-weight:700;border-radius:10px;${this.state.quizCategory === 'rapid' ? 'background:#7C3AED;color:white;border-color:#7C3AED' : ''}"
+        <button class="topbar-btn"
+                style="padding:9px 18px;font-weight:700;border-radius:10px"
                 onclick="window.dash.switchQuizCategory('rapid')">
           ⚡ Rapid Round (15Q · 45s/Q)
         </button>
-        <button class="topbar-btn ${this.state.quizCategory === 'triple' ? 'active-cat' : ''}"
-                style="padding:9px 18px;font-weight:700;border-radius:10px;${this.state.quizCategory === 'triple' ? 'background:#059669;color:white;border-color:#059669' : ''}"
+        <button class="topbar-btn"
+                style="padding:9px 18px;font-weight:700;border-radius:10px"
                 onclick="window.dash.switchQuizCategory('triple')">
           🏆 Triple-Round Challenge
         </button>
       </div>
-      <div id="quizSpecialContainer"></div>
-      ${(this.state.quizCategory === 'rapid' || this.state.quizCategory === 'triple') ? '<div style="display:none">' : ''}
 
       <!-- Subject & Topic Selectors -->
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;background:white;padding:14px 20px;border-radius:var(--r-xl);border:1px solid var(--border);align-items:center">
@@ -1572,28 +1605,28 @@ class Dashboard {
         <div class="quiz-instant-top">
           <div class="quiz-instant-brand">
             <span style="color:#2563EB;font-size:1.1rem">❓</span>
-            <span>${currentQ.tag || 'Concept Verification'}</span>
+            <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}</span>
           </div>
           <span class="quiz-instant-badge">1 MARK · Q${this.state.quizQuestionIndex + 1}</span>
         </div>
 
         <div class="quiz-instant-question">
-          ${currentQ.q}
+          ${this._formatQuestionHtml(currentQ.q)}
         </div>
 
         <div class="quiz-options-list">
-          ${currentQ.opts.map((opt, optIdx) => {
+          ${currentOpts.map((opt, optIdx) => {
             const letter = String.fromCharCode(65 + optIdx);
             let cls = '';
             if (alreadyAnswered !== undefined) {
-              if (optIdx === currentQ.ans) cls = 'correct';
+              if (optIdx === correctAns) cls = 'correct';
               else if (optIdx === alreadyAnswered) cls = 'wrong';
             }
             return `
             <div class="quiz-option-row ${cls}" 
                  onclick="${alreadyAnswered === undefined ? `window.dash.selectQuizOption(${optIdx})` : ''}">
               <span class="quiz-opt-letter">${letter})</span>
-              <span class="quiz-opt-text">${opt}</span>
+              <span class="quiz-opt-text">${this._esc(opt)}</span>
             </div>
             `;
           }).join('')}
@@ -1601,8 +1634,8 @@ class Dashboard {
 
         <!-- Explanation -->
         ${alreadyAnswered !== undefined ? `
-        <div style="margin-top:16px;margin-bottom:16px;padding:14px;background:${alreadyAnswered === currentQ.ans ? '#F0FDF4' : '#FEF2F2'};border:1px solid ${alreadyAnswered === currentQ.ans ? '#86EFAC' : '#FCA5A5'};border-radius:var(--r-md);font-size:0.84rem;color:${alreadyAnswered === currentQ.ans ? '#14532D' : '#7F1D1D'}">
-          <strong>${alreadyAnswered === currentQ.ans ? '✓ Correct (+1 Mark)' : '✕ Incorrect (0 Marks)'}:</strong> ${currentQ.exp}
+        <div style="margin-top:16px;margin-bottom:16px;padding:14px;background:${alreadyAnswered === correctAns ? '#F0FDF4' : '#FEF2F2'};border:1px solid ${alreadyAnswered === correctAns ? '#86EFAC' : '#FCA5A5'};border-radius:var(--r-md);font-size:0.84rem;color:${alreadyAnswered === correctAns ? '#14532D' : '#7F1D1D'}">
+          <strong>${alreadyAnswered === correctAns ? '✓ Correct (+1 Mark)' : '✕ Incorrect (0 Marks)'}:</strong> ${this._esc(expText)}
         </div>
         ` : ''}
 
@@ -1635,9 +1668,7 @@ class Dashboard {
     </div>
     `;
 
-    if (this.state.quizSubject === 'digital') {
-      this._renderMath(container);
-    }
+    this._renderMath(container);
   }
 
   switchQuizSubject(subjectKey) {
@@ -1800,6 +1831,25 @@ class Dashboard {
     }).join('');
   }
 
+  _esc(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  _formatQuestionHtml(qText) {
+    const raw = String(qText || '');
+    if (!raw.includes('\n\n')) return this._esc(raw);
+    const parts = raw.split('\n\n');
+    const head = parts[0];
+    const code = parts.slice(1).join('\n\n');
+    return `<div>${this._esc(head)}</div><pre class="de-code-block" style="margin-top:12px;margin-bottom:4px"><code>${this._esc(code)}</code></pre>`;
+  }
+
   handleTopSearch(val) {
     const q = (val || '').trim().toLowerCase();
     const dropdown = document.getElementById('topbar-search-dropdown');
@@ -1811,14 +1861,65 @@ class Dashboard {
     }
 
     const matches = [];
-    this.curriculum.tracks.forEach(track => {
-      track.topics.forEach(topic => {
-        topic.subtopics.forEach(sub => {
-          if (sub.title.toLowerCase().includes(q) || sub.summary.toLowerCase().includes(q) || topic.title.toLowerCase().includes(q)) {
-            matches.push({ track, topic, sub });
+    (this.curriculum.tracks || []).forEach(track => {
+      if ((track.title || '').toLowerCase().includes(q) || (track.subtitle || '').toLowerCase().includes(q)) {
+        matches.push({
+          title: track.title,
+          subtitle: 'Subject Syllabus · ' + (track.topics || []).length + ' Units/Topics',
+          color: track.color || '#2563EB',
+          action: `window.dash.openSyllabus('${track.id}')`
+        });
+      }
+      (track.topics || []).forEach(topic => {
+        if ((topic.title || '').toLowerCase().includes(q) || (topic.description || '').toLowerCase().includes(q)) {
+          const firstSub = (topic.subtopics || [])[0];
+          matches.push({
+            title: topic.title,
+            subtitle: `${track.title} · Unit/Topic`,
+            color: track.color || '#2563EB',
+            action: firstSub
+              ? `window.dash.openSubtopic('${track.id}', '${topic.id}', '${firstSub.id}')`
+              : `window.dash.openSyllabus('${track.id}')`
+          });
+        }
+        (topic.subtopics || []).forEach(sub => {
+          const plainTheory = (sub.theory || sub.content || '').replace(/<[^>]*>/g, ' ');
+          const haystack = `${sub.title || ''} ${sub.summary || ''} ${topic.title || ''} ${plainTheory}`.toLowerCase();
+          if (haystack.includes(q)) {
+            matches.push({
+              title: sub.title,
+              subtitle: `${track.title} · ${topic.title}`,
+              color: track.color || '#2563EB',
+              action: `window.dash.openSubtopic('${track.id}', '${topic.id}', '${sub.id}')`
+            });
           }
         });
       });
+    });
+
+    (this.interviewData || []).forEach(group => {
+      (group.questions || []).forEach(iq => {
+        const ih = `${iq.title || ''} ${iq.companies || ''} ${group.topicTitle || ''}`.toLowerCase();
+        if (ih.includes(q)) {
+          matches.push({
+            title: iq.title,
+            subtitle: `Interview Prep · ${group.topicTitle || 'DV'}`,
+            color: '#7C3AED',
+            action: `window.dash.openInterviewPrep()`
+          });
+        }
+      });
+    });
+
+    Object.entries(this.quizBank || {}).forEach(([sKey, sObj]) => {
+      if ((sObj.title || '').toLowerCase().includes(q)) {
+        matches.push({
+          title: `${sObj.title} Quiz`,
+          subtitle: 'Quiz Arena · Practice Bank',
+          color: '#059669',
+          action: `window.dash.switchQuizCategory('subject'); window.dash.switchQuizSubject('${sKey}'); window.dash.openQuizArena()`
+        });
+      }
     });
 
     if (matches.length === 0) {
@@ -1827,16 +1928,23 @@ class Dashboard {
       return;
     }
 
-    dropdown.innerHTML = matches.slice(0, 8).map(m => `
-      <div class="search-dropdown-item" onclick="window.dash.openSubtopic('${m.track.id}', '${m.topic.id}', '${m.sub.id}'); document.getElementById('topbar-search-dropdown').style.display='none'">
+    dropdown.innerHTML = matches.slice(0, 10).map(m => `
+      <div class="search-dropdown-item" onclick="${m.action}; document.getElementById('topbar-search-dropdown').style.display='none'">
         <div>
-          <div style="font-size:0.82rem;font-weight:700;color:var(--text-primary)">${m.sub.title}</div>
-          <div style="font-size:0.7rem;color:var(--text-muted)">${m.track.title} · ${m.topic.title}</div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text-primary)">${this._esc(m.title)}</div>
+          <div style="font-size:0.7rem;color:var(--text-muted)">${this._esc(m.subtitle)}</div>
         </div>
-        <span style="font-size:0.75rem;color:${m.track.color};font-weight:700">Open →</span>
+        <span style="font-size:0.75rem;color:${m.color};font-weight:700">Open →</span>
       </div>
     `).join('');
     dropdown.style.display = 'block';
+  }
+
+  submitTopSearch() {
+    const input = document.getElementById('topbar-search-input');
+    if (input) this.handleTopSearch(input.value);
+    const firstItem = document.querySelector('#topbar-search-dropdown .search-dropdown-item');
+    if (firstItem) firstItem.click();
   }
 
   showToast(msg, type = 'success') {
@@ -1884,13 +1992,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // ── Rapid Round & Triple-Round Challenge Extensions ──────────────────────────
 (function () {
-  if (typeof DashboardManager === 'undefined') return;
-  const P = DashboardManager.prototype;
+  if (typeof Dashboard === 'undefined') return;
+  const P = Dashboard.prototype;
 
   P.switchQuizCategory = function (cat) {
     if (this._quizTimer) { clearInterval(this._quizTimer); this._quizTimer = null; }
     this.state.quizCategory = cat;
-    this._renderQuizArena();
+    if (this.state.view !== 'quiz') {
+      this.openQuizArena();
+    } else {
+      this._renderQuizArena();
+    }
   };
 
   P._startTimer = function (seconds, onTick, onExpire) {
@@ -1964,15 +2076,16 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const q = rState.qs[rState.idx];
+    const rOpts = q.opts || q.options || [];
     box.innerHTML = `
       <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
           <span style="font-weight:700;font-size:0.85rem;color:var(--text-secondary)">Question ${rState.idx + 1} / ${rState.qs.length} · ${this._esc(q.topic || 'General')}</span>
           <span id="rapidTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">45s</span>
         </div>
-        <pre style="white-space:pre-wrap;font-family:inherit;font-size:0.96rem;font-weight:600;margin-bottom:16px">${this._esc(q.q)}</pre>
+        <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px">${this._formatQuestionHtml(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
-          ${q.options.map((opt, oi) => `
+          ${rOpts.map((opt, oi) => `
             <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer">
               <input type="radio" name="rapidOpt" value="${oi}">
               <span>${this._esc(opt)}</span>
@@ -1982,6 +2095,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 onclick="window.dash.submitRapidAnswer()">Submit &amp; Next →</button>
       </div>`;
 
+    this._renderMath(box);
     this._startTimer(45, (rem) => {
       const el = document.getElementById('rapidTimerBadge');
       if (el) el.textContent = rem + 's';
@@ -2002,10 +2116,11 @@ window.addEventListener('DOMContentLoaded', () => {
     const q = st.qs[st.idx];
     const sel = document.querySelector('input[name="rapidOpt"]:checked');
     const chosen = (!timedOut && sel) ? parseInt(sel.value, 10) : -1;
+    const rAns = q.ans !== undefined ? q.ans : q.answer;
     const topic = q.topic || 'General';
     if (!st.topicStats[topic]) st.topicStats[topic] = { total: 0, wrong: 0 };
     st.topicStats[topic].total += 1;
-    if (chosen === q.answer) {
+    if (chosen === rAns) {
       st.score += 1;
     } else {
       st.topicStats[topic].wrong += 1;
@@ -2073,15 +2188,16 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const cfg = TRIPLE_CFG[tState.roundIdx];
     const q = tState.qs[tState.qIdx];
+    const tOpts = q.opts || q.options || [];
     box.innerHTML = `
       <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
           <span style="font-weight:800;font-size:0.88rem;color:#059669">Round ${cfg.round} · Question ${tState.qIdx + 1} / ${cfg.count}</span>
           <span id="tripleTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${cfg.secs}s</span>
         </div>
-        <pre style="white-space:pre-wrap;font-family:inherit;font-size:0.96rem;font-weight:600;margin-bottom:16px">${this._esc(q.q)}</pre>
+        <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px">${this._formatQuestionHtml(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
-          ${q.options.map((opt, oi) => `
+          ${tOpts.map((opt, oi) => `
             <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer">
               <input type="radio" name="tripleOpt" value="${oi}">
               <span>${this._esc(opt)}</span>
@@ -2091,6 +2207,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 onclick="window.dash.submitTripleAnswer()">Submit &amp; Next →</button>
       </div>`;
 
+    this._renderMath(box);
     this._startTimer(cfg.secs, (rem) => {
       const el = document.getElementById('tripleTimerBadge');
       if (el) el.textContent = rem + 's';
@@ -2138,7 +2255,8 @@ window.addEventListener('DOMContentLoaded', () => {
     const q = st.qs[st.qIdx];
     const sel = document.querySelector('input[name="tripleOpt"]:checked');
     const chosen = (!timedOut && sel) ? parseInt(sel.value, 10) : -1;
-    if (chosen === q.answer) {
+    const tAns = q.ans !== undefined ? q.ans : q.answer;
+    if (chosen === tAns) {
       st.roundScore += 1;
       st.totalScore += 1;
     }

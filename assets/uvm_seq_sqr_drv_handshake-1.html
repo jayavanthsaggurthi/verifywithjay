@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UVM Sequence · Sequencer · Driver Handshake — Master Guide & Complete Task Registry</title>
+  <meta name="description" content="Comprehensive interactive animated guide to the UVM Sequence, Sequencer, and Driver pull-mode handshake featuring pre_do, mid_do, post_do, and all tasks & functions with exact definition files, line numbers, and blocking nature from UVM 1.2 source code."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05070f;--surface:#0c1020;--card:#111827;--border:#1e2d4a;--border2:#2a3f5f;
+  --sc:#22d3ee;--sg:rgba(34,211,238,.25);--sd:#0891b2;
+  --qc:#a78bfa;--qg:rgba(167,139,250,.25);--qd:#7c3aed;
+  --dc:#34d399;--dg:rgba(52,211,153,.25);--dd:#059669;
+  --ic:#f59e0b;--ig:rgba(245,158,11,.25);
+  --rc:#f87171;--rg:rgba(248,113,113,.25);
+  --tx:#e2e8f0;--tx2:#94a3b8;--tx3:#64748b;
+  --acc:#6366f1;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;
+  --rad:12px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:15px;line-height:1.65;min-height:100vh}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:70px 24px 60px;text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(99,102,241,.18) 0%,transparent 70%);
+  border-bottom:1px solid var(--border)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.15);
+  border:1px solid rgba(99,102,241,.4);border-radius:999px;padding:6px 16px;font-size:12px;
+  font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#a5b4fc;margin-bottom:24px}
+.hero-badge span{width:8px;height:8px;border-radius:50%;background:#6366f1;animation:pulse 2s ease-in-out infinite}
+h1.hero-title{font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1.15;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--sc) 0%,var(--qc) 45%,var(--dc) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+.hero-sub{font-size:16px;color:var(--tx2);max-width:840px;margin:0 auto 32px}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;border:1px solid}
+.ps{background:var(--sg);border-color:var(--sc);color:var(--sc)}
+.pq{background:var(--qg);border-color:var(--qc);color:var(--qc)}
+.pd{background:var(--dg);border-color:var(--dc);color:var(--dc)}
+.pt{background:var(--ig);border-color:var(--ic);color:var(--ic)}
+
+/* NAV */
+.snav{position:sticky;top:0;z-index:100;background:rgba(5,7,15,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.snav a{font-size:12px;font-weight:600;color:var(--tx2);text-decoration:none;padding:6px 14px;
+  border-radius:6px;border:1px solid transparent;transition:all .2s;letter-spacing:.04em}
+.snav a:hover{background:var(--surface);border-color:var(--border2);color:var(--tx)}
+.snav a.special{background:rgba(99,102,241,.18);border-color:#6366f1;color:#c7d2fe}
+
+/* LAYOUT */
+.ctr{max-width:1280px;margin:0 auto;padding:40px 24px}
+section{margin-bottom:72px}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sn{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;flex-shrink:0}
+.sn.s{background:var(--sg);color:var(--sc);border:1px solid var(--sc)}
+.sn.q{background:var(--qg);color:var(--qc);border:1px solid var(--qc)}
+.sn.d{background:var(--dg);color:var(--dc);border:1px solid var(--dc)}
+.sn.t{background:var(--ig);color:var(--ic);border:1px solid var(--ic)}
+.sn.f{background:rgba(99,102,241,.2);color:#a5b4fc;border:1px solid #6366f1}
+.sh h2{font-size:26px;font-weight:800}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:28px;margin-bottom:20px}
+.ct{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:960px){.g2,.g3{grid-template-columns:1fr}}
+
+/* CODE */
+pre,code{font-family:var(--mono)}
+.cb{background:#08101e;border:1px solid var(--border);border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.7;margin-bottom:20px}
+.cbh{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;
+  background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);font-size:11px;
+  font-weight:600;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase}
+.lb{background:rgba(99,102,241,.2);color:#a5b4fc;border:1px solid #4f46e5;border-radius:4px;padding:2px 8px;font-size:10px}
+.cb pre{padding:16px;margin:0}
+.kw{color:#c084fc;font-weight:600}.cl{color:var(--sc)}.fn{color:#60a5fa}.st{color:#86efac}
+.cm{color:#475569;font-style:italic}.mc{color:var(--ic)}.nu{color:#f9a8d4}.ty{color:var(--dc)}
+
+/* BADGES */
+.fbadge{display:inline-flex;align-items:center;gap:6px;background:#0d1527;border:1px solid #233554;
+  color:#38bdf8;padding:3px 9px;border-radius:6px;font-family:var(--mono);font-size:11px;font-weight:600}
+.fbadge.sqr{border-color:#6d28d9;color:#c084fc;background:#180d2e}
+.fbadge.drv{border-color:#065f46;color:#34d399;background:#062319}
+.fbadge.tlm{border-color:#b45309;color:#fbbf24;background:#241604}
+
+.tblk{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4);font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-family:var(--mono);font-size:10px}
+.tnbk{background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.4);font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-family:var(--mono);font-size:10px}
+
+/* ARCH DIAGRAM */
+.adiag{position:relative;background:#08101e;border:1px solid var(--border);border-radius:var(--rad);padding:40px 24px 32px;overflow:hidden}
+.crow{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:16px}
+.cbox{position:relative;border-radius:10px;padding:20px 28px;text-align:center;min-width:160px;border:2px solid;transition:transform .2s,box-shadow .2s;cursor:default}
+.cbox:hover{transform:translateY(-3px)}
+.cbox.s{background:var(--sg);border-color:var(--sc);box-shadow:0 0 20px var(--sg)}
+.cbox.q{background:var(--qg);border-color:var(--qc);box-shadow:0 0 20px var(--qg)}
+.cbox.d{background:var(--dg);border-color:var(--dc);box-shadow:0 0 20px var(--dg)}
+.cbox.x{background:rgba(255,255,255,.04);border-color:var(--border2)}
+.cbox .ctype{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-bottom:4px}
+.cbox .cname{font-size:14px;font-weight:700}
+.cbox .cbase{font-size:11px;color:var(--tx3);margin-top:4px}
+.arh{display:flex;flex-direction:column;align-items:center;padding:0 10px;min-width:120px;font-size:10px;color:var(--tx3);text-align:center}
+.arh .arl{width:100%;height:2px;position:relative;margin:4px 0}
+.arh .arl::after{content:'▶';position:absolute;right:-6px;top:-7px;font-size:12px}
+.arh.sa .arl{background:var(--sc)}.arh.sa .arl::after{color:var(--sc)}
+.arh.qa .arl{background:var(--qc)}.arh.qa .arl::after{color:var(--qc)}
+.arh.da .arl{background:var(--dc)}.arh.da .arl::after{color:var(--dc)}
+.arh.ra .arl{background:var(--rc)}.arh.ra .arl::after{color:var(--rc)}
+
+/* ANIMATION CONTAINER & CONTROLS */
+.anim-c{background:#07101d;border:1px solid var(--border);border-radius:var(--rad);overflow:hidden;margin-bottom:24px}
+.atb{display:flex;align-items:center;gap:12px;padding:14px 20px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.atb h3{font-size:15px;font-weight:700;flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;
+  border:1px solid var(--border2);background:var(--surface);color:var(--tx);font-size:12px;
+  font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.btn:hover{background:var(--card);border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{background:#4f46e5}
+.btn.e{background:rgba(239,68,68,.15);border-color:#ef4444;color:#ef4444}
+.sdi{font-size:12px;color:var(--tx2);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--tx3)}
+.dot.a{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.step-select{background:var(--surface);border:1px solid var(--border2);color:var(--tx);
+  padding:6px 12px;border-radius:8px;font-family:var(--mono);font-size:12px;cursor:pointer}
+
+/* HUD PANEL FOR ANIMATION */
+.hud-panel{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:16px;padding:16px 20px;background:rgba(15,23,42,.6);border-bottom:1px solid var(--border)}
+@media(max-width:850px){.hud-panel{grid-template-columns:1fr}}
+.hud-box{background:#08101e;border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.hud-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:4px}
+.hud-val{font-size:13px;font-weight:700;color:var(--sc);font-family:var(--mono)}
+.hud-file{font-size:11px;color:var(--tx2);font-family:var(--mono);margin-top:4px}
+
+.asvg{padding:24px 16px;display:flex;justify-content:center;background:#050a14}
+.hs{width:100%;max-width:980px;height:auto}
+.sdesc{padding:16px 20px;background:rgba(255,255,255,.02);border-top:1px solid var(--border);display:flex;align-items:flex-start;gap:16px}
+.sico{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:2px}
+.stx h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.stx p{font-size:12.5px;color:var(--tx2);line-height:1.6}
+
+/* FLOW */
+.fchart{background:#07101d;border:1px solid var(--border);border-radius:var(--rad);padding:32px 24px;margin-bottom:24px;overflow-x:auto}
+.fbox{border-radius:8px;padding:10px 14px;font-size:12px;font-family:var(--mono);text-align:center;font-weight:600;border:1px solid;width:100%;box-sizing:border-box}
+.fbox.s{border-color:var(--sc);color:var(--sc);background:rgba(34,211,238,.08)}
+.fbox.q{border-color:var(--qc);color:var(--qc);background:rgba(167,139,250,.08)}
+.fbox.d{border-color:var(--dc);color:var(--dc);background:rgba(52,211,153,.08)}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:rgba(255,255,255,.04);color:var(--tx3);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tg{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono)}
+.ts{background:var(--sg);color:var(--sc)}.tq{background:var(--qg);color:var(--qc)}.td{background:var(--dg);color:var(--dc)}
+.tok{background:rgba(34,197,94,.15);color:#4ade80}.twn{background:rgba(245,158,11,.15);color:#fbbf24}.ter{background:rgba(239,68,68,.15);color:#f87171}
+
+/* HIGHLIGHT */
+.hb{border-radius:10px;padding:20px 24px;border-left:4px solid;margin-bottom:20px}
+.hb.i{background:rgba(34,211,238,.07);border-color:var(--sc)}
+.hb.w{background:rgba(245,158,11,.07);border-color:var(--warn)}
+.hb.e{background:rgba(239,68,68,.07);border-color:var(--err)}
+.hb.o{background:rgba(34,197,94,.07);border-color:var(--ok)}
+.hb h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.hb p,.hb li{font-size:13px;color:var(--tx2)}
+.hb ul{padding-left:20px}.hb li{margin-bottom:4px}
+
+/* STATE MACHINE */
+.sm{padding:24px;background:#07101d;border:1px solid var(--border);border-radius:var(--rad);margin-bottom:20px}
+.srow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.snd{border:2px solid var(--qc);border-radius:8px;padding:10px 18px;font-family:var(--mono);
+  font-size:12px;font-weight:700;color:var(--qc);background:var(--qg);text-align:center;white-space:nowrap}
+.snd.a{border-color:var(--sc);color:var(--sc);background:var(--sg)}
+.snd.h{border-color:var(--ic);color:var(--ic);background:var(--ig)}
+.sar{font-size:18px;color:var(--tx3)}
+
+/* MACRO */
+.mex{background:#07101d;border:1px solid var(--border);border-radius:var(--rad);overflow:hidden;margin-bottom:20px}
+.mr{display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.mr:last-child{border-bottom:none}
+.ml{padding:14px 18px;background:rgba(245,158,11,.06);border-right:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;color:var(--ic);min-width:200px;display:flex;align-items:center}
+.mrhs{padding:14px 18px;font-size:12px;color:var(--tx2);flex:1}
+.mrhs strong{color:var(--tx)}
+
+/* ARB CARDS */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+.ac{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:border-color .2s,transform .2s;cursor:default}
+.ac:hover{border-color:var(--qc);transform:translateY(-2px)}
+.an{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--qc);margin-bottom:6px}
+.ae{font-size:12px;font-family:var(--mono);color:var(--ic);margin-bottom:8px}
+.ad{font-size:12px;color:var(--tx2)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--tx3);font-size:12px}
+footer a{color:var(--tx2);text-decoration:none}
+footer a:hover{color:var(--sc)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge"><span></span> UVM 1.2 / IEEE 1800.2-2020 Standard</div>
+  <h1 class="hero-title">Sequence &middot; Sequencer &middot; Driver<br>Handshake &amp; Task Definition Registry</h1>
+  <p class="hero-sub">Complete interactive animated guide to the pull-mode TLM handshake featuring 
+  <strong>pre_do(), mid_do(), post_do()</strong> and every task, function, and port interface with exact definition source file names, line numbers, and blocking nature from UVM 1.2 source code.</p>
+  <div class="hero-pills">
+    <span class="pill ps">&#x1F4CB; uvm_sequence_base.svh:806 (start)</span>
+    <span class="pill ps">&#x1F4CB; uvm_sequence_base.svh:436 (pre_do)</span>
+    <span class="pill ps">&#x1F4CB; uvm_sequence_base.svh:447 (mid_do)</span>
+    <span class="pill ps">&#x1F4CB; uvm_sequence_base.svh:470 (post_do)</span>
+    <span class="pill pq">&#x1F500; uvm_sequencer.svh:206 (get_next_item)</span>
+    <span class="pill pd">&#x1F697; uvm_driver.svh:44 (seq_item_port)</span>
+  </div>
+</header>
+
+<nav class="snav">
+  <a href="#overview">Overview</a>
+  <a href="#definitions" class="special">&#x1F4DA; All Task Definitions</a>
+  <a href="#animation">&#x1F3AC; Interactive Animation</a>
+  <a href="#flow">Handshake Flow</a>
+  <a href="#macros">&#x1F4DC; Macro Expansion &amp; Hooks</a>
+  <a href="#states">&#x1F504; State Machine &amp; Micro-Lifecycle</a>
+  <a href="#actors">Actors</a>
+  <a href="#source">Source Code</a>
+  <a href="#arb">Arbitration</a>
+  <a href="#connect">Connection</a>
+  <a href="#patterns">Patterns</a>
+  <a href="#pitfalls">Pitfalls</a>
+</nav>
+
+<main class="ctr">
+
+<!-- ============================== SECTION 1: ARCHITECTURE ============================== -->
+<section id="overview">
+  <div class="sh">
+    <div class="sn f">1</div>
+    <div><h2>Architecture Overview</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">The pull-mode stimulus generation model in UVM</p></div>
+  </div>
+
+  <div class="adiag">
+    <p style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:28px;text-align:center">UVM Agent Internal Architecture — Pull Mode</p>
+
+    <!-- Test → Env → Agent -->
+    <div class="crow" style="margin-bottom:32px">
+      <div class="cbox" style="background:rgba(99,102,241,.1);border-color:#6366f1;min-width:130px">
+        <div class="ctype" style="color:#a5b4fc">Test</div>
+        <div class="cname" style="color:#c7d2fe">my_test</div>
+        <div class="cbase">extends uvm_test</div>
+      </div>
+      <div class="arh" style="min-width:60px"><div class="arl" style="background:#6366f1"></div><span>contains</span></div>
+      <div class="cbox" style="background:rgba(99,102,241,.1);border-color:#6366f1;min-width:130px">
+        <div class="ctype" style="color:#a5b4fc">Env</div>
+        <div class="cname" style="color:#c7d2fe">my_env</div>
+        <div class="cbase">extends uvm_env</div>
+      </div>
+      <div class="arh" style="min-width:60px"><div class="arl" style="background:#6366f1"></div><span>contains</span></div>
+      <div class="cbox" style="background:rgba(99,102,241,.1);border-color:#818cf8;min-width:130px">
+        <div class="ctype" style="color:#a5b4fc">Agent</div>
+        <div class="cname" style="color:#c7d2fe">my_agent</div>
+        <div class="cbase">extends uvm_agent</div>
+      </div>
+    </div>
+
+    <!-- Sequence → Sequencer → Driver → DUT -->
+    <div class="crow">
+      <div class="cbox s">
+        <div class="ctype" style="color:var(--sc)">Sequence (Object)</div>
+        <div class="cname" style="color:var(--sc)">my_sequence</div>
+        <div class="cbase">start() : uvm_sequence_base.svh:806</div>
+      </div>
+      <div class="arh sa">
+        <span style="color:var(--sc)">start_item() &rarr; pre_do()</span>
+        <div class="arl"></div>
+        <span style="color:var(--sc);font-family:var(--mono);font-size:10px">finish_item() &rarr; mid_do() / post_do()</span>
+      </div>
+      <div class="cbox q">
+        <div class="ctype" style="color:var(--qc)">Sequencer (Component)</div>
+        <div class="cname" style="color:var(--qc)">my_sequencer</div>
+        <div class="cbase">uvm_sequencer.svh:206</div>
+      </div>
+      <div class="arh qa">
+        <span style="color:var(--qc)">get_next_item() / item_done()</span>
+        <div class="arl"></div>
+        <span style="color:var(--qc);font-family:var(--mono);font-size:10px">Lines 218 &amp; 315</span>
+      </div>
+      <div class="cbox d">
+        <div class="ctype" style="color:var(--dc)">Driver (Component)</div>
+        <div class="cname" style="color:var(--dc)">my_driver</div>
+        <div class="cbase">uvm_driver.svh:44</div>
+      </div>
+      <div class="arh da">
+        <span>Virtual IF</span>
+        <div class="arl"></div>
+        <span style="color:var(--dc);font-family:var(--mono);font-size:10px">pin-level drive</span>
+      </div>
+      <div class="cbox x">
+        <div class="ctype">DUT</div>
+        <div class="cname">design</div>
+        <div class="cbase">RTL Module</div>
+      </div>
+    </div>
+
+    <!-- Response -->
+    <div class="crow" style="margin-top:16px;justify-content:flex-end;margin-right:140px">
+      <div class="arh ra" style="transform:scaleX(-1);min-width:280px">
+        <span style="transform:scaleX(-1);color:var(--rc)">Optional RSP back: item_done(rsp) &rarr; get_response(rsp)</span>
+        <div class="arl"></div>
+        <span style="transform:scaleX(-1);color:var(--rc);font-family:var(--mono);font-size:10px">uvm_sequence.svh:118 &amp; uvm_sequencer_param_base.svh:310</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 2: ALL TASK DEFINITIONS ============================== -->
+<section id="definitions">
+  <div class="sh">
+    <div class="sn t">&#x1F4DA;</div>
+    <div>
+      <h2>Master Registry: All Handshake Tasks, Functions, Hooks &amp; Interfaces</h2>
+      <p style="color:var(--tx2);font-size:13px;margin-top:4px">
+        Verified against IEEE 1800.2-2020.3.2 Official Implementation (<code>1800.2-2020.3.2/src/</code>)
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="ct">Complete Index Table with Blocking / Non-Blocking Nature &amp; Exact File Lines</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Task / Function / Hook</th>
+          <th>Type</th>
+          <th>Execution Nature</th>
+          <th>Class Scope</th>
+          <th>Exact Definition File</th>
+          <th>Lines in IEEE 1800.2-2020</th>
+          <th>Handshake Mechanism Role</th>
+        </tr>
+      </thead>
+            <tbody>
+        <tr id="tbl-row-1" onclick="jumpToStep(1)" style="cursor:pointer" title="Click to inspect Step 1 in Animator">
+          <td><span class="tg ts">1</span></td>
+          <td><code class="fn" style="font-weight:700">start()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 301&ndash;469</td>
+          <td>Sequence kickoff task; executes pre_start &rarr; pre_body &rarr; body() thread on target sequencer.</td>
+        </tr>
+        <tr id="tbl-row-2" onclick="jumpToStep(2)" style="cursor:pointer" title="Click to inspect Step 2 in Animator">
+          <td><span class="tg ts">2</span></td>
+          <td><code class="fn" style="font-weight:700">start_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1077&ndash;1129</td>
+          <td>Initiates transaction generation; requests grant via <code>wait_for_grant()</code>, binds context, calls <code>pre_do(1)</code>.</td>
+        </tr>
+        <tr id="tbl-row-3" onclick="jumpToStep(3)" style="cursor:pointer" title="Click to inspect Step 3 in Animator">
+          <td><span class="tg ts">3</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_grant()</code> [Seq]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1179&ndash;1184</td>
+          <td>Sequence proxy forwarding grant request to <code>m_sequencer.wait_for_grant()</code>.</td>
+        </tr>
+        <tr id="tbl-row-4" onclick="jumpToStep(4)" style="cursor:pointer" title="Click to inspect Step 4 in Animator">
+          <td><span class="tg tq">4</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_grant()</code> [Sqr]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 997&ndash;1046</td>
+          <td>Arbitration engine: pushes sequence into <code>arb_sequence_q</code>; blocks until arbiter grants bus.</td>
+        </tr>
+        <tr id="tbl-row-5" onclick="jumpToStep(5)" style="cursor:pointer" title="Click to inspect Step 5 in Animator">
+          <td><span class="tg tq">5</span></td>
+          <td><code class="fn" style="font-weight:700">m_select_sequence()</code></td>
+          <td><span class="tg tok">func / internal</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 622&ndash;647</td>
+          <td>Evaluates arbitration mode; sets <code>arb_completed[request_id] = 1</code> to unblock waiting sequence.</td>
+        </tr>
+        <tr id="tbl-row-6" onclick="jumpToStep(6)" style="cursor:pointer" title="Click to inspect Step 6 in Animator">
+          <td><span class="tg ts">6</span></td>
+          <td><code class="fn" style="font-weight:700">set_item_context()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_item.svh</span></td>
+          <td>Lines 127&ndash;144</td>
+          <td>Assigns <code>m_sequence</code> and <code>m_sequencer</code> handles to transaction object in 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-7" onclick="jumpToStep(7)" style="background:rgba(34,211,238,.03);cursor:pointer" title="Click to inspect Step 7 in Animator">
+          <td><span class="tg ts">7</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--sc)">pre_do()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING (Task)</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 535&ndash;537</td>
+          <td><strong>User Hook 1:</strong> Called inside <code>start_item()</code> immediately after grant, before randomization. Defaults to 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-8" onclick="jumpToStep(8)" style="cursor:pointer" title="Click to inspect Step 8 in Animator">
+          <td><span class="tg ts">8</span></td>
+          <td><code class="fn" style="font-weight:700">item.randomize()</code></td>
+          <td><span class="tg tok">func (built-in)</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">IEEE 1800 SV LRM</span></td>
+          <td>Runtime solver</td>
+          <td><strong>Late Randomization:</strong> Generates constrained stimulus at the exact clock cycle bus access is granted.</td>
+        </tr>
+        <tr id="tbl-row-9" onclick="jumpToStep(9)" style="cursor:pointer" title="Click to inspect Step 9 in Animator">
+          <td><span class="tg ts">9</span></td>
+          <td><code class="fn" style="font-weight:700">finish_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1141&ndash;1162</td>
+          <td>Initiates item transfer; executes <code>mid_do()</code>, calls <code>send_request()</code>, blocks in <code>wait_for_item_done()</code>, executes <code>post_do()</code>.</td>
+        </tr>
+        <tr id="tbl-row-10" onclick="jumpToStep(10)" style="background:rgba(245,158,11,.03);cursor:pointer" title="Click to inspect Step 10 in Animator">
+          <td><span class="tg ts">10</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--ic)">mid_do()</code></td>
+          <td><span class="tg tok">virtual function void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 547&ndash;549</td>
+          <td><strong>User Hook 2:</strong> Called inside <code>finish_item()</code> (Line 1152) right after randomization, before <code>send_request()</code> to driver.</td>
+        </tr>
+        <tr id="tbl-row-11" onclick="jumpToStep(11)" style="cursor:pointer" title="Click to inspect Step 11 in Animator">
+          <td><span class="tg tq">11</span></td>
+          <td><code class="fn" style="font-weight:700">send_request()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer_param_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_param_base.svh</span></td>
+          <td>Lines 297&ndash;334</td>
+          <td>Deposits transaction item into sequencer's <code>m_req_fifo.write(t)</code> in 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-12" onclick="jumpToStep(12)" style="cursor:pointer" title="Click to inspect Step 12 in Animator">
+          <td><span class="tg ts">12</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_item_done()</code> [Seq]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1217&ndash;1222</td>
+          <td>Sequence proxy blocking caller by invoking <code>m_sequencer.wait_for_item_done()</code>.</td>
+        </tr>
+        <tr id="tbl-row-13" onclick="jumpToStep(13)" style="cursor:pointer" title="Click to inspect Step 13 in Animator">
+          <td><span class="tg tq">13</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_item_done()</code> [Sqr]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 1052&ndash;1071</td>
+          <td>Sequencer puts sequence thread to sleep until driver invokes <code>item_done()</code>.</td>
+        </tr>
+        <tr id="tbl-row-14" onclick="jumpToStep(14)" style="cursor:pointer" title="Click to inspect Step 14 in Animator">
+          <td><span class="tg td">14</span></td>
+          <td><code class="fn" style="font-weight:700">seq_item_port.connect()</code></td>
+          <td><span class="tg td">class / port</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_driver &amp; pull_port</code></td>
+          <td><span class="fbadge tlm">src/tlm1/uvm_sqr_connections.svh</span></td>
+          <td>Lines 56&ndash;63</td>
+          <td>Driver pull port connecting to sequencer's <code>seq_item_export</code> in <code>connect_phase()</code>.</td>
+        </tr>
+        <tr id="tbl-row-15" onclick="jumpToStep(15)" style="cursor:pointer" title="Click to inspect Step 15 in Animator">
+          <td><span class="tg tq">15</span></td>
+          <td><code class="fn" style="font-weight:700">get_next_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 218&ndash;232</td>
+          <td>Checks guard, runs sequence arbitration, and peeks into <code>m_req_fifo.peek(t)</code>. Blocks if FIFO empty!</td>
+        </tr>
+        <tr id="tbl-row-16" onclick="jumpToStep(16)" style="cursor:pointer" title="Click to inspect Step 16 in Animator">
+          <td><span class="tg tq">16</span></td>
+          <td><code class="fn" style="font-weight:700">try_next_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 238&ndash;309</td>
+          <td>Non-blocking pull method; returns <code>t = null</code> immediately if no sequence request is ready.</td>
+        </tr>
+        <tr id="tbl-row-17" onclick="jumpToStep(17)" style="cursor:pointer" title="Click to inspect Step 17 in Animator">
+          <td><span class="tg td">17</span></td>
+          <td><code class="fn" style="font-weight:700">drive_bus() &amp; Pin Drives</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td>User Driver (<code>uvm_driver</code>)</td>
+          <td><span class="fbadge drv">src/comps/uvm_driver.svh</span></td>
+          <td>Lines 58&ndash;104</td>
+          <td>Driver translates transaction into physical pin toggles across clock cycles via virtual interface (vif).</td>
+        </tr>
+        <tr id="tbl-row-18" onclick="jumpToStep(18)" style="cursor:pointer" title="Click to inspect Step 18 in Animator">
+          <td><span class="tg ts">18</span></td>
+          <td><code class="fn" style="font-weight:700">set_id_info()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_item.svh</span></td>
+          <td>Lines 178&ndash;184</td>
+          <td>Copies sequence ID and transaction ID from request into response item (0 time).</td>
+        </tr>
+        <tr id="tbl-row-19" onclick="jumpToStep(19)" style="cursor:pointer" title="Click to inspect Step 19 in Animator">
+          <td><span class="tg tq">19</span></td>
+          <td><code class="fn" style="font-weight:700">item_done()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 315&ndash;336</td>
+          <td>MANDATORY completion: pops item via <code>m_req_fifo.try_get(t)</code> and unblocks sequence thread in 0 time.</td>
+        </tr>
+        <tr id="tbl-row-20" onclick="jumpToStep(20)" style="background:rgba(52,211,153,.03);cursor:pointer" title="Click to inspect Step 20 in Animator">
+          <td><span class="tg ts">20</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--dc)">post_do()</code></td>
+          <td><span class="tg tok">virtual function void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 572&ndash;574</td>
+          <td><strong>User Hook 3:</strong> Called inside <code>finish_item()</code> (Line 1160) immediately after driver finishes driving and unblocks sequence.</td>
+        </tr>
+        <tr id="tbl-row-21" onclick="jumpToStep(21)" style="cursor:pointer" title="Click to inspect Step 21 in Animator">
+          <td><span class="tg tq">21</span></td>
+          <td><code class="fn" style="font-weight:700">put_response() &amp; get_response()</code></td>
+          <td><span class="tg twn">func / virt task</span></td>
+          <td><span class="tblk">&#x23F3; get: BLK<br><span class="tnbk" style="margin-top:2px">&#x26A1; put: NON-BLK</span></span></td>
+          <td><code>uvm_sequencer_param_base / uvm_sequence</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_param_base.svh &amp; uvm_sequence.svh</span></td>
+          <td>Lines 340&ndash;374 &amp; 138&ndash;142</td>
+          <td>Bidirectional response handshake: driver delivers via <code>put_response()</code>; sequence retrieves via <code>get_response()</code>.</td>
+        </tr>
+        <tr id="tbl-row-22" onclick="jumpToStep(22)" style="cursor:pointer" title="Click to inspect Step 22 in Animator">
+          <td><span class="tg tq">22</span></td>
+          <td><code class="fn" style="font-weight:700">get() / peek() / put()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; get/peek BLK<br><span class="tnbk" style="margin-top:2px">&#x26A1; put NON-BLK</span></span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 350&ndash;388</td>
+          <td>Classical TLM 1.0 item pull interface; <code>get()</code> automatically calls <code>item_done()</code> internally.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== SECTION 3: INTERACTIVE ANIMATION ============================== -->
+<section id="animation">
+  <div class="sh"><div class="sn f">3</div>
+    <div>
+      <h2>Interactive Handshake Animation (with pre_do, mid_do, post_do)</h2>
+      <p style="color:var(--tx2);font-size:13px;margin-top:4px">
+        Interactive visualization tracing every step, callback hook, and TLM exchange in order of simulation execution
+      </p>
+    </div>
+  </div>
+
+  <div class="anim-c">
+    <div class="atb">
+      <h3>&#x1F3AC; Handshake Protocol Animator</h3>
+      <div class="sdi">
+        <span class="dot" id="dot1"></span>
+        <select class="step-select" id="stepSelect" onchange="jumpToStep(parseInt(this.value))">
+          <option value="0">Step 0: Idle State</option>
+          <option value="1">Step 1: seq.start(seqr)</option>
+          <option value="2">Step 2: start_item(item)</option>
+          <option value="3">Step 3: wait_for_grant() [Seq Proxy]</option>
+          <option value="4">Step 4: wait_for_grant() [Sqr Engine]</option>
+          <option value="5">Step 5: Arbitration &amp; Bus Grant</option>
+          <option value="6">Step 6: set_item_context()</option>
+          <option value="7">Step 7: ⭐ pre_do(1) Hook</option>
+          <option value="8">Step 8: Late Randomization (randomize)</option>
+          <option value="9">Step 9: finish_item(item)</option>
+          <option value="10">Step 10: ⭐ mid_do(item) Hook</option>
+          <option value="11">Step 11: send_request(item)</option>
+          <option value="12">Step 12: wait_for_item_done() [Seq Proxy]</option>
+          <option value="13">Step 13: wait_for_item_done() [Sqr Engine]</option>
+          <option value="14">Step 14: TLM seq_item_port.connect()</option>
+          <option value="15">Step 15: get_next_item(req)</option>
+          <option value="16">Step 16: try_next_item(req)</option>
+          <option value="17">Step 17: drive_bus() Physical Pins</option>
+          <option value="18">Step 18: set_id_info(req &rarr; rsp)</option>
+          <option value="19">Step 19: seq_item_port.item_done()</option>
+          <option value="20">Step 20: ⭐ post_do(item) Hook</option>
+          <option value="21">Step 21: put_response() &amp; get_response()</option>
+          <option value="22">Step 22: get() / peek() / put() TLM</option>
+        </select>
+      </div>
+      <button class="btn" onclick="animStep(-1)">&#x25C4; Prev</button>
+      <button class="btn p" id="btn-play" onclick="togglePlay()">&#x25BA; Play</button>
+      <button class="btn" onclick="animStep(1)">Next &#x25BA;</button>
+      <button class="btn e" onclick="resetAnim()">&#x21BA; Reset</button>
+    </div>
+
+    <!-- Active Method Inspection HUD -->
+    <div class="hud-panel">
+      <div class="hud-box">
+        <div class="hud-label">Active Task / Function / Hook</div>
+        <div class="hud-val" id="hudName">Handshake Ready</div>
+        <div class="hud-file" id="hudScope">SystemVerilog UVM 1.2</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Execution Nature</div>
+        <div class="hud-val" id="hudNature" style="color:#86efac"><span class="tnbk">&#x26A1; READY</span></div>
+        <div class="hud-file" id="hudNatureDesc" style="color:var(--tx3)">Consumes Time / 0-Time</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Exact Source Definition File &amp; Lines</div>
+        <div class="hud-val" id="hudFile" style="color:var(--tx)">src/seq/uvm_sequence_base.svh</div>
+        <div class="hud-file" id="hudStatus" style="color:var(--ok)">STATUS: Simulation Time = 0 ns</div>
+      </div>
+    </div>
+
+    <!-- SVG Canvas -->
+    <div class="asvg">
+<svg class="hs" id="mainSvg" viewBox="0 0 960 460">
+<defs>
+  <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0891b2" stop-opacity=".9"/>
+    <stop offset="100%" stop-color="#22d3ee" stop-opacity=".6"/>
+  </linearGradient>
+  <linearGradient id="qg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#7c3aed" stop-opacity=".9"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity=".6"/>
+  </linearGradient>
+  <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#059669" stop-opacity=".9"/>
+    <stop offset="100%" stop-color="#34d399" stop-opacity=".6"/>
+  </linearGradient>
+  <filter id="fs"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="aR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/></marker>
+  <marker id="aL" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3 z" fill="#f87171"/></marker>
+  <marker id="aS" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#22d3ee"/></marker>
+  <marker id="aQ" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#a78bfa"/></marker>
+  <marker id="aD" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#34d399"/></marker>
+</defs>
+
+<!-- Lanes -->
+<rect x="10" y="0" width="230" height="460" fill="#22d3ee" fill-opacity=".03"/>
+<rect x="350" y="0" width="250" height="460" fill="#a78bfa" fill-opacity=".03"/>
+<rect x="710" y="0" width="230" height="460" fill="#34d399" fill-opacity=".03"/>
+
+<!-- Labels -->
+<text x="125" y="16" text-anchor="middle" fill="#22d3ee" font-size="10" font-family="Inter" font-weight="700" opacity=".7">SEQUENCE LANE</text>
+<text x="475" y="16" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="Inter" font-weight="700" opacity=".7">SEQUENCER LANE</text>
+<text x="825" y="16" text-anchor="middle" fill="#34d399" font-size="10" font-family="Inter" font-weight="700" opacity=".7">DRIVER LANE</text>
+
+<!-- Lifelines -->
+<line x1="125" y1="28" x2="125" y2="455" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35"/>
+<line x1="475" y1="28" x2="475" y2="455" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35"/>
+<line x1="825" y1="28" x2="825" y2="455" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35"/>
+
+<!-- Component Headers -->
+<rect id="sb" x="45" y="26" width="160" height="48" rx="8" fill="url(#sg)" stroke="#22d3ee" stroke-width="2" filter="url(#fs)" opacity=".9"/>
+<text x="125" y="46" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="800">my_sequence</text>
+<text x="125" y="62" text-anchor="middle" fill="#22d3ee" font-size="9" font-family="JetBrains Mono">uvm_sequence_base.svh</text>
+
+<rect id="qb" x="365" y="26" width="220" height="48" rx="8" fill="url(#qg)" stroke="#a78bfa" stroke-width="2" filter="url(#fs)" opacity=".9"/>
+<text x="475" y="46" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="800">my_sequencer</text>
+<text x="475" y="62" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono">uvm_sequencer.svh</text>
+
+<rect id="db" x="750" y="26" width="150" height="48" rx="8" fill="url(#dg)" stroke="#34d399" stroke-width="2" filter="url(#fs)" opacity=".9"/>
+<text x="825" y="46" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="800">my_driver</text>
+<text x="825" y="62" text-anchor="middle" fill="#34d399" font-size="9" font-family="JetBrains Mono">uvm_driver.svh</text>
+
+<!-- DYNAMIC SVG STEPS -->
+<!-- Step 1: seq.start() -->
+<g id="stepG1" opacity="0">
+  <rect x="45" y="85" width="160" height="26" rx="6" fill="#0891b2" fill-opacity=".3" stroke="#22d3ee" stroke-width="2"/>
+  <text x="125" y="102" text-anchor="middle" fill="#22d3ee" font-size="10.5" font-family="JetBrains Mono" font-weight="700">1. seq.start(seqr)</text>
+  <line x1="205" y1="98" x2="365" y2="98" stroke="#22d3ee" stroke-width="2" marker-end="url(#aS)"/>
+  <text x="285" y="93" text-anchor="middle" fill="#22d3ee" font-size="9" font-family="Inter">Attach to Sqr</text>
+</g>
+
+<!-- Step 2: start_item() -->
+<g id="stepG2" opacity="0">
+  <rect x="45" y="120" width="160" height="26" rx="6" fill="#0891b2" fill-opacity=".3" stroke="#22d3ee" stroke-width="2"/>
+  <text x="125" y="137" text-anchor="middle" fill="#22d3ee" font-size="10.5" font-family="JetBrains Mono" font-weight="700">2. start_item(item)</text>
+</g>
+
+<!-- Step 3: wait_for_grant() [Seq Proxy] -->
+<g id="stepG3" opacity="0">
+  <line x1="205" y1="133" x2="365" y2="133" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#aS)"/>
+  <text x="285" y="127" text-anchor="middle" fill="#22d3ee" font-size="9" font-family="Inter">3. wait_for_grant()</text>
+  <rect x="45" y="150" width="160" height="18" rx="4" fill="rgba(245,158,11,.15)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="125" y="163" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-family="JetBrains Mono">Sequence BLOCKS</text>
+</g>
+
+<!-- Step 4: wait_for_grant() [Sqr Engine] -->
+<g id="stepG4" opacity="0">
+  <rect x="380" y="120" width="190" height="28" rx="6" fill="#7c3aed" fill-opacity=".25" stroke="#a78bfa" stroke-width="2"/>
+  <text x="475" y="138" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="JetBrains Mono">4. arb_sequence_q.push()</text>
+</g>
+
+<!-- Step 5: Sequencer Arbitration & Grant -->
+<g id="stepG5" opacity="0">
+  <rect x="380" y="155" width="190" height="26" rx="6" fill="#7c3aed" fill-opacity=".3" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="475" y="172" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="JetBrains Mono">5. m_select_sequence()</text>
+  <line x1="365" y1="168" x2="205" y2="168" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#aL)"/>
+  <text x="285" y="163" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="Inter">GRANT ISSUED</text>
+</g>
+
+<!-- Step 6: set_item_context() -->
+<g id="stepG6" opacity="0">
+  <rect x="45" y="175" width="160" height="22" rx="5" fill="#0891b2" fill-opacity=".3" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="125" y="190" text-anchor="middle" fill="#22d3ee" font-size="9" font-family="JetBrains Mono">6. set_item_context()</text>
+</g>
+
+<!-- Step 7: pre_do(1) Hook -->
+<g id="stepG7" opacity="0">
+  <rect x="45" y="202" width="160" height="24" rx="5" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="125" y="218" text-anchor="middle" fill="#22d3ee" font-size="9.5" font-family="JetBrains Mono" font-weight="700">7. ⭐ pre_do(1)</text>
+</g>
+
+<!-- Step 8: Late Randomization -->
+<g id="stepG8" opacity="0">
+  <rect x="45" y="230" width="160" height="24" rx="5" fill="rgba(245,158,11,.2)" stroke="#f59e0b" stroke-width="2"/>
+  <text x="125" y="246" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-family="JetBrains Mono" font-weight="700">8. item.randomize()</text>
+</g>
+
+<!-- Step 9: finish_item() -->
+<g id="stepG9" opacity="0">
+  <rect x="45" y="260" width="160" height="24" rx="5" fill="#0891b2" fill-opacity=".3" stroke="#22d3ee" stroke-width="2"/>
+  <text x="125" y="276" text-anchor="middle" fill="#22d3ee" font-size="9.5" font-family="JetBrains Mono" font-weight="700">9. finish_item(item)</text>
+</g>
+
+<!-- Step 10: mid_do(item) Hook -->
+<g id="stepG10" opacity="0">
+  <rect x="45" y="288" width="160" height="24" rx="5" fill="rgba(245,158,11,.2)" stroke="#f59e0b" stroke-width="2"/>
+  <text x="125" y="304" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-family="JetBrains Mono" font-weight="700">10. ⭐ mid_do(item)</text>
+</g>
+
+<!-- Step 11: send_request() -->
+<g id="stepG11" opacity="0">
+  <line x1="205" y1="300" x2="365" y2="300" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#aR)"/>
+  <text x="285" y="295" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="Inter">11. send_request()</text>
+  <rect x="380" y="288" width="190" height="26" rx="6" fill="#7c3aed" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="475" y="305" text-anchor="middle" fill="#a78bfa" font-size="9.5" font-family="JetBrains Mono">m_req_fifo.write(item)</text>
+</g>
+
+<!-- Step 12 & 13: wait_for_item_done() [Seq & Sqr] -->
+<g id="stepG12" opacity="0">
+  <rect x="45" y="320" width="160" height="22" rx="4" fill="rgba(245,158,11,.15)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="125" y="335" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-family="JetBrains Mono">12. wait_for_item_done() [SLEEP]</text>
+  <text x="475" y="335" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono">13. Sqr holds completion wait</text>
+</g>
+
+<!-- Step 14: TLM Port Connection -->
+<g id="stepG14" opacity="0">
+  <line x1="585" y1="50" x2="750" y2="50" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4,4"/>
+  <text x="668" y="44" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="JetBrains Mono">14. seq_item_port.connect()</text>
+</g>
+
+<!-- Step 15: get_next_item() -->
+<g id="stepG15" opacity="0">
+  <rect x="750" y="288" width="150" height="28" rx="6" fill="#059669" fill-opacity=".25" stroke="#34d399" stroke-width="2"/>
+  <text x="825" y="306" text-anchor="middle" fill="#34d399" font-size="10" font-family="JetBrains Mono">15. get_next_item(req)</text>
+  <line x1="750" y1="302" x2="590" y2="302" stroke="#34d399" stroke-width="2" marker-end="url(#aQ)" transform="rotate(180,670,302)"/>
+  <text x="670" y="297" text-anchor="middle" fill="#34d399" font-size="9" font-family="Inter">m_req_fifo.peek(t)</text>
+</g>
+
+<!-- Moving Packet Token -->
+<g id="stepPkt" opacity="0">
+  <rect id="pktBox" x="605" y="290" width="90" height="22" rx="5" fill="#f59e0b" fill-opacity=".95"/>
+  <text x="650" y="305" text-anchor="middle" fill="#111827" font-size="9" font-family="JetBrains Mono" font-weight="800">REQ item</text>
+</g>
+
+<!-- Step 16: try_next_item() -->
+<g id="stepG16" opacity="0">
+  <rect x="750" y="325" width="150" height="22" rx="5" fill="rgba(52,211,153,.1)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="825" y="340" text-anchor="middle" fill="#34d399" font-size="9" font-family="JetBrains Mono">16. try_next_item(req)</text>
+</g>
+
+<!-- Step 17: drive_bus() Physical Pins -->
+<g id="stepG17" opacity="0">
+  <rect x="750" y="355" width="150" height="30" rx="6" fill="#059669" fill-opacity=".3" stroke="#34d399" stroke-width="2"/>
+  <text x="825" y="372" text-anchor="middle" fill="#34d399" font-size="10" font-family="JetBrains Mono" font-weight="700">17. drive_bus(req)</text>
+  <text x="825" y="382" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Pin Toggles @(posedge clk)</text>
+</g>
+
+<!-- Step 18: set_id_info() -->
+<g id="stepG18" opacity="0">
+  <rect x="750" y="392" width="150" height="20" rx="5" fill="rgba(248,113,113,.15)" stroke="#f87171" stroke-width="1.5"/>
+  <text x="825" y="406" text-anchor="middle" fill="#f87171" font-size="8.5" font-family="JetBrains Mono">18. rsp.set_id_info(req)</text>
+</g>
+
+<!-- Step 19: item_done() -->
+<g id="stepG19" opacity="0">
+  <line x1="750" y1="412" x2="590" y2="412" stroke="#f87171" stroke-width="2.5" marker-end="url(#aL)"/>
+  <text x="670" y="405" text-anchor="middle" fill="#f87171" font-size="9" font-family="JetBrains Mono" font-weight="700">19. item_done(rsp)</text>
+  <line x1="365" y1="335" x2="205" y2="335" stroke="#a78bfa" stroke-width="2" marker-end="url(#aL)"/>
+  <text x="285" y="330" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="Inter">Sequence UNBLOCKS!</text>
+</g>
+
+<!-- Step 20: post_do(item) Hook -->
+<g id="stepG20" opacity="0">
+  <rect x="45" y="355" width="160" height="24" rx="5" fill="rgba(52,211,153,.2)" stroke="#34d399" stroke-width="2"/>
+  <text x="125" y="371" text-anchor="middle" fill="#34d399" font-size="9.5" font-family="JetBrains Mono" font-weight="700">20. ⭐ post_do(item)</text>
+</g>
+
+<!-- Step 21: put_response & get_response -->
+<g id="stepG21" opacity="0">
+  <rect x="380" y="388" width="190" height="24" rx="5" fill="#7c3aed" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="475" y="404" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono">21. put_response(rsp)</text>
+  <rect x="45" y="388" width="160" height="24" rx="5" fill="#0891b2" fill-opacity=".25" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="125" y="404" text-anchor="middle" fill="#22d3ee" font-size="9" font-family="JetBrains Mono">21. get_response(rsp)</text>
+</g>
+
+<!-- Step 22: get() / peek() / put() TLM 1.0 -->
+<g id="stepG22" opacity="0">
+  <rect x="380" y="420" width="190" height="24" rx="5" fill="rgba(255,255,255,.05)" stroke="#64748b" stroke-width="1.5"/>
+  <text x="475" y="436" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="JetBrains Mono">22. get() / peek() / put()</text>
+  <text x="825" y="436" text-anchor="middle" fill="#64748b" font-size="9" font-family="Inter">Classical TLM Flow</text>
+</g>
+</svg>
+    </div>
+
+    <div class="sdesc" id="sdesc">
+      <div class="sico" style="background:rgba(99,102,241,.2);color:#a5b4fc">&#x25BA;</div>
+      <div class="stx">
+        <h4 id="descTitle">Step 0: Handshake Ready</h4>
+        <p id="descText">Click Play, Next, or pick any step (including pre_do, mid_do, post_do) from the dropdown to inspect its exact role, blocking nature, and source definition file.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 4: FLOW ============================== -->
+<section id="flow">
+  <div class="sh"><div class="sn t">4</div>
+    <div><h2>Complete Handshake Flow (with pre_do, mid_do, post_do)</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Parallel execution paths and source line numbers</p></div>
+  </div>
+
+  <div class="fchart">
+    <p style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;text-align:center">PARALLEL TIMELINE &amp; HANDSHAKE SIGNALS — OFFICIAL UVM 1.2 EXECUTION CHAIN</p>
+    <div style="display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:0;align-items:start">
+
+      <!-- SEQ col -->
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="fbox s" style="margin-bottom:0">SEQUENCE body()</div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox s">1. start()<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:806</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox s">2. start_item(item)<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:959</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox s" style="font-size:11px">&#x23F3; 3. wait_for_grant()<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:1052</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox s">6. set_item_context()<br><span style="font-size:10px;opacity:.8">uvm_sequence_item.svh:110</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox" style="border-color:var(--sc);color:var(--sc);background:rgba(34,211,238,.12)">7. ⭐ pre_do(1)<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:436</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox" style="border-color:var(--ic);color:var(--ic);background:rgba(245,158,11,.08)">8. item.randomize()</div>
+        <div style="width:2px;height:12px;background:var(--ic)"></div>
+        <div class="fbox s">9. finish_item(item)<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:1015</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox" style="border-color:var(--ic);color:var(--ic);background:rgba(245,158,11,.12)">10. ⭐ mid_do(item)<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:447</span></div>
+        <div style="width:2px;height:12px;background:var(--ic)"></div>
+        <div class="fbox s" style="font-size:11px">&#x23F3; 12. wait_for_item_done()<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:1088</span></div>
+        <div style="width:2px;height:12px;background:var(--sc)"></div>
+        <div class="fbox" style="border-color:var(--dc);color:var(--dc);background:rgba(52,211,153,.12)">20. ⭐ post_do(item)<br><span style="font-size:10px;opacity:.8">uvm_sequence_base.svh:470</span></div>
+      </div>
+
+      <!-- SEQ<->SQR arrows -->
+      <div style="display:flex;flex-direction:column;align-items:center;padding-top:48px">
+        <div style="height:60px;display:flex;align-items:center"><span style="color:var(--sc);font-size:16px">&rarr;</span></div>
+        <div style="height:48px"></div>
+        <div style="height:48px;display:flex;align-items:center"><span style="color:var(--qc);font-size:16px">&larr;</span></div>
+        <div style="height:48px"></div><div style="height:48px"></div>
+        <div style="height:48px;display:flex;align-items:center"><span style="color:var(--ic);font-size:16px">&rarr;</span></div>
+        <div style="height:48px"></div>
+        <div style="height:48px;display:flex;align-items:center"><span style="color:var(--qc);font-size:16px">&larr;</span></div>
+      </div>
+
+      <!-- SQR col -->
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="fbox q" style="margin-bottom:0">SEQUENCER</div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div class="fbox q" style="font-size:11px">4. wait_for_grant()<br><span style="font-size:10px;opacity:.8">uvm_sequencer_base.svh:1051</span></div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div class="fbox q" style="font-size:11px">5. Arbitration Grant<br>arb_completed[id]=1</div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div style="height:48px"></div>
+        <div class="fbox q" style="font-size:11px">11. send_request(item)<br><span style="font-size:10px;opacity:.8">uvm_sequencer_param_base.svh:267</span></div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div class="fbox q" style="font-size:11px">13. wait_for_item_done()<br><span style="font-size:10px;opacity:.8">uvm_sequencer_base.svh:1103</span></div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div class="fbox q" style="font-size:11px">14. seq_item_export<br><span style="font-size:10px;opacity:.8">uvm_sqr_connections.svh:42</span></div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div class="fbox q" style="font-size:11px">19. item_done()<br><span style="font-size:10px;opacity:.8">uvm_sequencer.svh:277</span></div>
+        <div style="width:2px;height:12px;background:var(--qc)"></div>
+        <div class="fbox q" style="font-size:11px">21. put_response(rsp)<br><span style="font-size:10px;opacity:.8">uvm_sequencer_param_base.svh:310</span></div>
+      </div>
+
+      <!-- SQR<->DRV arrows -->
+      <div style="display:flex;flex-direction:column;align-items:center;padding-top:96px">
+        <div style="height:112px;display:flex;align-items:center"><span style="color:var(--qc);font-size:16px">&rarr;</span></div>
+        <div style="height:48px"></div>
+        <div style="height:48px;display:flex;align-items:center"><span style="color:var(--dc);font-size:16px">&larr;</span></div>
+        <div style="height:48px;display:flex;align-items:center"><span style="color:var(--rc);font-size:16px">&larr;</span></div>
+      </div>
+
+      <!-- DRV col -->
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="fbox d" style="margin-bottom:0">DRIVER run_phase()</div>
+        <div style="width:2px;height:12px;background:var(--dc)"></div>
+        <div class="fbox d">14. seq_item_port.connect()<br><span style="font-size:10px;opacity:.8">uvm_driver.svh:44</span></div>
+        <div style="width:2px;height:12px;background:var(--dc)"></div>
+        <div class="fbox d" style="font-size:11px">&#x23F3; 15. get_next_item(req)<br><span style="font-size:10px;opacity:.8">uvm_sequencer.svh:206</span></div>
+        <div style="width:2px;height:12px;background:var(--dc)"></div>
+        <div class="fbox d" style="font-size:11px">16. try_next_item(req)<br><span style="font-size:10px;opacity:.8">uvm_sequencer.svh:230</span></div>
+        <div style="width:2px;height:12px;background:var(--dc)"></div>
+        <div class="fbox d" style="font-size:11px">17. drive_bus(req)<br>pin toggles</div>
+        <div style="width:2px;height:12px;background:var(--dc)"></div>
+        <div class="fbox d" style="font-size:11px">18. set_id_info(rsp)<br><span style="font-size:10px;opacity:.8">uvm_sequence_item.svh:149</span></div>
+        <div style="width:2px;height:12px;background:var(--dc)"></div>
+        <div class="fbox" style="border-color:var(--rc);color:var(--rc);background:rgba(248,113,113,.08)">19. item_done(rsp)<br><span style="font-size:10px;opacity:.8">uvm_sequencer.svh:277</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 5: MACRO EXPANSION & HOOKS ============================== -->
+<section id="macros">
+  <div class="sh"><div class="sn t">5</div>
+    <div><h2>Sequence Macro Expansion &amp; pre_do / mid_do / post_do Hooks</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Source verified from uvm_sequence_defines.svh &amp; uvm_sequence_base.svh lines 124&ndash;147</p></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="ct">The Official 7-Step Macro Item Execution Sequence (uvm_sequence_base.svh lines 124&ndash;147)</div>
+    <div class="cb" style="margin-bottom:0">
+<pre><span class="cm">// Official Accellera UVM source documentation comment (uvm_sequence_base.svh:122-128):
+//
+//   sequencer.wait_for_grant(prior) (task) \ start_item  \
+//   parent_seq.pre_do(1)            (task) /              \
+//                                                      `uvm_do* macros
+//   parent_seq.mid_do(item)         (func) \              /
+//   sequencer.send_request(item)    (func)  \finish_item /
+//   sequencer.wait_for_item_done()  (task)  /
+//   parent_seq.post_do(item)        (func) /</span></pre>
+    </div>
+  </div>
+
+  <div class="mex">
+    <div class="mr"><div class="ml"><code>`uvm_do(ITEM)</code></div>
+      <div class="mrhs"><strong>Expands to:</strong> <code>`uvm_do_on_pri_with(ITEM, m_sequencer, -1, {})</code><br>
+      Decomposes into: <code>`uvm_create</code> &rarr; <code>start_item</code> (which invokes <code>wait_for_grant</code> + <code>pre_do(1)</code>) &rarr; <code>randomize()</code> &rarr; <code>finish_item</code> (which invokes <code>mid_do</code> + <code>send_request</code> + <code>wait_for_item_done</code> + <code>post_do</code>).</div></div>
+    <div class="mr"><div class="ml"><code>`uvm_do_with(ITEM, {c})</code></div>
+      <div class="mrhs"><strong>Expands to:</strong> Same as <code>`uvm_do</code> but passes inline constraints into <code>randomize() with {c}</code> between <code>pre_do(1)</code> and <code>mid_do(item)</code>.</div></div>
+    <div class="mr"><div class="ml"><code>`uvm_create(ITEM)</code></div>
+      <div class="mrhs"><strong>Expands to:</strong> Factory <code>create_item()</code> only. Does NOT execute <code>pre_do</code>, <code>mid_do</code>, or <code>post_do</code>. Use when pre-populating item attributes before arbitration.</div></div>
+    <div class="mr"><div class="ml"><code>`uvm_send(ITEM)</code></div>
+      <div class="mrhs"><strong>Expands to:</strong> <code>start_item(ITEM) + finish_item(ITEM)</code> without calling factory create or randomize. Still faithfully triggers <code>pre_do(1)</code> &rarr; <code>mid_do(ITEM)</code> &rarr; <code>post_do(ITEM)</code>!</div></div>
+    <div class="mr"><div class="ml"><code>`uvm_rand_send(ITEM)</code></div>
+      <div class="mrhs"><strong>Expands to:</strong> <code>start_item</code> (triggers <code>pre_do(1)</code>) &rarr; <code>randomize()</code> &rarr; <code>finish_item</code> (triggers <code>mid_do</code> &amp; <code>post_do</code>).</div></div>
+  </div>
+
+  <!-- Deep Dive Comparison Table for the 3 Hooks -->
+  <div class="card" style="margin-top:20px">
+    <div class="ct">Comparative Analysis: pre_do() vs mid_do() vs post_do()</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Hook Method</th>
+          <th>Prototype &amp; Signature</th>
+          <th>Execution Nature</th>
+          <th>Definition in uvm_sequence_base.svh</th>
+          <th>Exact Invocation Point</th>
+          <th>Intended Verification Purpose</th>
+        </tr>
+      </thead>
+            <tbody>
+        <tr id="tbl-row-1" onclick="jumpToStep(1)" style="cursor:pointer" title="Click to inspect Step 1 in Animator">
+          <td><span class="tg ts">1</span></td>
+          <td><code class="fn" style="font-weight:700">start()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 301&ndash;469</td>
+          <td>Sequence kickoff task; executes pre_start &rarr; pre_body &rarr; body() thread on target sequencer.</td>
+        </tr>
+        <tr id="tbl-row-2" onclick="jumpToStep(2)" style="cursor:pointer" title="Click to inspect Step 2 in Animator">
+          <td><span class="tg ts">2</span></td>
+          <td><code class="fn" style="font-weight:700">start_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1077&ndash;1129</td>
+          <td>Initiates transaction generation; requests grant via <code>wait_for_grant()</code>, binds context, calls <code>pre_do(1)</code>.</td>
+        </tr>
+        <tr id="tbl-row-3" onclick="jumpToStep(3)" style="cursor:pointer" title="Click to inspect Step 3 in Animator">
+          <td><span class="tg ts">3</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_grant()</code> [Seq]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1179&ndash;1184</td>
+          <td>Sequence proxy forwarding grant request to <code>m_sequencer.wait_for_grant()</code>.</td>
+        </tr>
+        <tr id="tbl-row-4" onclick="jumpToStep(4)" style="cursor:pointer" title="Click to inspect Step 4 in Animator">
+          <td><span class="tg tq">4</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_grant()</code> [Sqr]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 997&ndash;1046</td>
+          <td>Arbitration engine: pushes sequence into <code>arb_sequence_q</code>; blocks until arbiter grants bus.</td>
+        </tr>
+        <tr id="tbl-row-5" onclick="jumpToStep(5)" style="cursor:pointer" title="Click to inspect Step 5 in Animator">
+          <td><span class="tg tq">5</span></td>
+          <td><code class="fn" style="font-weight:700">m_select_sequence()</code></td>
+          <td><span class="tg tok">func / internal</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 622&ndash;647</td>
+          <td>Evaluates arbitration mode; sets <code>arb_completed[request_id] = 1</code> to unblock waiting sequence.</td>
+        </tr>
+        <tr id="tbl-row-6" onclick="jumpToStep(6)" style="cursor:pointer" title="Click to inspect Step 6 in Animator">
+          <td><span class="tg ts">6</span></td>
+          <td><code class="fn" style="font-weight:700">set_item_context()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_item.svh</span></td>
+          <td>Lines 127&ndash;144</td>
+          <td>Assigns <code>m_sequence</code> and <code>m_sequencer</code> handles to transaction object in 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-7" onclick="jumpToStep(7)" style="background:rgba(34,211,238,.03);cursor:pointer" title="Click to inspect Step 7 in Animator">
+          <td><span class="tg ts">7</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--sc)">pre_do()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING (Task)</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 535&ndash;537</td>
+          <td><strong>User Hook 1:</strong> Called inside <code>start_item()</code> immediately after grant, before randomization. Defaults to 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-8" onclick="jumpToStep(8)" style="cursor:pointer" title="Click to inspect Step 8 in Animator">
+          <td><span class="tg ts">8</span></td>
+          <td><code class="fn" style="font-weight:700">item.randomize()</code></td>
+          <td><span class="tg tok">func (built-in)</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">IEEE 1800 SV LRM</span></td>
+          <td>Runtime solver</td>
+          <td><strong>Late Randomization:</strong> Generates constrained stimulus at the exact clock cycle bus access is granted.</td>
+        </tr>
+        <tr id="tbl-row-9" onclick="jumpToStep(9)" style="cursor:pointer" title="Click to inspect Step 9 in Animator">
+          <td><span class="tg ts">9</span></td>
+          <td><code class="fn" style="font-weight:700">finish_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1141&ndash;1162</td>
+          <td>Initiates item transfer; executes <code>mid_do()</code>, calls <code>send_request()</code>, blocks in <code>wait_for_item_done()</code>, executes <code>post_do()</code>.</td>
+        </tr>
+        <tr id="tbl-row-10" onclick="jumpToStep(10)" style="background:rgba(245,158,11,.03);cursor:pointer" title="Click to inspect Step 10 in Animator">
+          <td><span class="tg ts">10</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--ic)">mid_do()</code></td>
+          <td><span class="tg tok">virtual function void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 547&ndash;549</td>
+          <td><strong>User Hook 2:</strong> Called inside <code>finish_item()</code> (Line 1152) right after randomization, before <code>send_request()</code> to driver.</td>
+        </tr>
+        <tr id="tbl-row-11" onclick="jumpToStep(11)" style="cursor:pointer" title="Click to inspect Step 11 in Animator">
+          <td><span class="tg tq">11</span></td>
+          <td><code class="fn" style="font-weight:700">send_request()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer_param_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_param_base.svh</span></td>
+          <td>Lines 297&ndash;334</td>
+          <td>Deposits transaction item into sequencer's <code>m_req_fifo.write(t)</code> in 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-12" onclick="jumpToStep(12)" style="cursor:pointer" title="Click to inspect Step 12 in Animator">
+          <td><span class="tg ts">12</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_item_done()</code> [Seq]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1217&ndash;1222</td>
+          <td>Sequence proxy blocking caller by invoking <code>m_sequencer.wait_for_item_done()</code>.</td>
+        </tr>
+        <tr id="tbl-row-13" onclick="jumpToStep(13)" style="cursor:pointer" title="Click to inspect Step 13 in Animator">
+          <td><span class="tg tq">13</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_item_done()</code> [Sqr]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 1052&ndash;1071</td>
+          <td>Sequencer puts sequence thread to sleep until driver invokes <code>item_done()</code>.</td>
+        </tr>
+        <tr id="tbl-row-14" onclick="jumpToStep(14)" style="cursor:pointer" title="Click to inspect Step 14 in Animator">
+          <td><span class="tg td">14</span></td>
+          <td><code class="fn" style="font-weight:700">seq_item_port.connect()</code></td>
+          <td><span class="tg td">class / port</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_driver &amp; pull_port</code></td>
+          <td><span class="fbadge tlm">src/tlm1/uvm_sqr_connections.svh</span></td>
+          <td>Lines 56&ndash;63</td>
+          <td>Driver pull port connecting to sequencer's <code>seq_item_export</code> in <code>connect_phase()</code>.</td>
+        </tr>
+        <tr id="tbl-row-15" onclick="jumpToStep(15)" style="cursor:pointer" title="Click to inspect Step 15 in Animator">
+          <td><span class="tg tq">15</span></td>
+          <td><code class="fn" style="font-weight:700">get_next_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 218&ndash;232</td>
+          <td>Checks guard, runs sequence arbitration, and peeks into <code>m_req_fifo.peek(t)</code>. Blocks if FIFO empty!</td>
+        </tr>
+        <tr id="tbl-row-16" onclick="jumpToStep(16)" style="cursor:pointer" title="Click to inspect Step 16 in Animator">
+          <td><span class="tg tq">16</span></td>
+          <td><code class="fn" style="font-weight:700">try_next_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 238&ndash;309</td>
+          <td>Non-blocking pull method; returns <code>t = null</code> immediately if no sequence request is ready.</td>
+        </tr>
+        <tr id="tbl-row-17" onclick="jumpToStep(17)" style="cursor:pointer" title="Click to inspect Step 17 in Animator">
+          <td><span class="tg td">17</span></td>
+          <td><code class="fn" style="font-weight:700">drive_bus() &amp; Pin Drives</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td>User Driver (<code>uvm_driver</code>)</td>
+          <td><span class="fbadge drv">src/comps/uvm_driver.svh</span></td>
+          <td>Lines 58&ndash;104</td>
+          <td>Driver translates transaction into physical pin toggles across clock cycles via virtual interface (vif).</td>
+        </tr>
+        <tr id="tbl-row-18" onclick="jumpToStep(18)" style="cursor:pointer" title="Click to inspect Step 18 in Animator">
+          <td><span class="tg ts">18</span></td>
+          <td><code class="fn" style="font-weight:700">set_id_info()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_item.svh</span></td>
+          <td>Lines 178&ndash;184</td>
+          <td>Copies sequence ID and transaction ID from request into response item (0 time).</td>
+        </tr>
+        <tr id="tbl-row-19" onclick="jumpToStep(19)" style="cursor:pointer" title="Click to inspect Step 19 in Animator">
+          <td><span class="tg tq">19</span></td>
+          <td><code class="fn" style="font-weight:700">item_done()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 315&ndash;336</td>
+          <td>MANDATORY completion: pops item via <code>m_req_fifo.try_get(t)</code> and unblocks sequence thread in 0 time.</td>
+        </tr>
+        <tr id="tbl-row-20" onclick="jumpToStep(20)" style="background:rgba(52,211,153,.03);cursor:pointer" title="Click to inspect Step 20 in Animator">
+          <td><span class="tg ts">20</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--dc)">post_do()</code></td>
+          <td><span class="tg tok">virtual function void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 572&ndash;574</td>
+          <td><strong>User Hook 3:</strong> Called inside <code>finish_item()</code> (Line 1160) immediately after driver finishes driving and unblocks sequence.</td>
+        </tr>
+        <tr id="tbl-row-21" onclick="jumpToStep(21)" style="cursor:pointer" title="Click to inspect Step 21 in Animator">
+          <td><span class="tg tq">21</span></td>
+          <td><code class="fn" style="font-weight:700">put_response() &amp; get_response()</code></td>
+          <td><span class="tg twn">func / virt task</span></td>
+          <td><span class="tblk">&#x23F3; get: BLK<br><span class="tnbk" style="margin-top:2px">&#x26A1; put: NON-BLK</span></span></td>
+          <td><code>uvm_sequencer_param_base / uvm_sequence</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_param_base.svh &amp; uvm_sequence.svh</span></td>
+          <td>Lines 340&ndash;374 &amp; 138&ndash;142</td>
+          <td>Bidirectional response handshake: driver delivers via <code>put_response()</code>; sequence retrieves via <code>get_response()</code>.</td>
+        </tr>
+        <tr id="tbl-row-22" onclick="jumpToStep(22)" style="cursor:pointer" title="Click to inspect Step 22 in Animator">
+          <td><span class="tg tq">22</span></td>
+          <td><code class="fn" style="font-weight:700">get() / peek() / put()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; get/peek BLK<br><span class="tnbk" style="margin-top:2px">&#x26A1; put NON-BLK</span></span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 350&ndash;388</td>
+          <td>Classical TLM 1.0 item pull interface; <code>get()</code> automatically calls <code>item_done()</code> internally.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== SECTION 6: STATE MACHINE ============================== -->
+<section id="states">
+  <div class="sh"><div class="sn q">6</div>
+    <div><h2>Sequence State Machine &amp; Item-Level Micro-Lifecycle</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Macro-level uvm_sequence_state_enum vs item-level execution states</p></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="ct">1. Macro-Level Sequence Lifecycle (uvm_sequence_state_enum)</div>
+    <div class="sm" style="margin-bottom:0">
+      <div class="srow">
+        <div class="snd" style="border-color:var(--tx3);color:var(--tx3);background:transparent">UVM_CREATED</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd a">UVM_PRE_START</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd a">UVM_PRE_BODY</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd h">UVM_BODY (Active Stimulus)</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd a">UVM_POST_BODY</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd a">UVM_POST_START</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd" style="border-color:var(--dc);color:var(--dc);background:var(--dg)">UVM_FINISHED</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">2. Item-Level Micro-Lifecycle Inside UVM_BODY (Where pre_do, mid_do, post_do Execute)</div>
+    <div class="sm" style="margin-bottom:20px">
+      <div class="srow">
+        <div class="snd a">start_item()</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd" style="border-color:#ef4444;color:#fca5a5;background:rgba(239,68,68,.15)">&#x23F3; wait_for_grant()</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd h" style="border-color:var(--sc);color:var(--sc);background:rgba(34,211,238,.15)">⭐ pre_do(1)</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd h" style="border-color:var(--ic);color:var(--ic);background:rgba(245,158,11,.15)">randomize()</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd a">finish_item()</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd h" style="border-color:var(--ic);color:var(--ic);background:rgba(245,158,11,.15)">⭐ mid_do(item)</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd a">send_request()</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd" style="border-color:#ef4444;color:#fca5a5;background:rgba(239,68,68,.15)">&#x23F3; wait_for_item_done()</div>
+        <div class="sar">&rarr;</div>
+        <div class="snd" style="border-color:var(--dc);color:var(--dc);background:rgba(52,211,153,.15)">⭐ post_do(item)</div>
+      </div>
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th>Lifecycle Phase</th><th>Trigger Method</th><th>State Significance &amp; Action</th></tr></thead>
+            <tbody>
+        <tr id="tbl-row-1" onclick="jumpToStep(1)" style="cursor:pointer" title="Click to inspect Step 1 in Animator">
+          <td><span class="tg ts">1</span></td>
+          <td><code class="fn" style="font-weight:700">start()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 301&ndash;469</td>
+          <td>Sequence kickoff task; executes pre_start &rarr; pre_body &rarr; body() thread on target sequencer.</td>
+        </tr>
+        <tr id="tbl-row-2" onclick="jumpToStep(2)" style="cursor:pointer" title="Click to inspect Step 2 in Animator">
+          <td><span class="tg ts">2</span></td>
+          <td><code class="fn" style="font-weight:700">start_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1077&ndash;1129</td>
+          <td>Initiates transaction generation; requests grant via <code>wait_for_grant()</code>, binds context, calls <code>pre_do(1)</code>.</td>
+        </tr>
+        <tr id="tbl-row-3" onclick="jumpToStep(3)" style="cursor:pointer" title="Click to inspect Step 3 in Animator">
+          <td><span class="tg ts">3</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_grant()</code> [Seq]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1179&ndash;1184</td>
+          <td>Sequence proxy forwarding grant request to <code>m_sequencer.wait_for_grant()</code>.</td>
+        </tr>
+        <tr id="tbl-row-4" onclick="jumpToStep(4)" style="cursor:pointer" title="Click to inspect Step 4 in Animator">
+          <td><span class="tg tq">4</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_grant()</code> [Sqr]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 997&ndash;1046</td>
+          <td>Arbitration engine: pushes sequence into <code>arb_sequence_q</code>; blocks until arbiter grants bus.</td>
+        </tr>
+        <tr id="tbl-row-5" onclick="jumpToStep(5)" style="cursor:pointer" title="Click to inspect Step 5 in Animator">
+          <td><span class="tg tq">5</span></td>
+          <td><code class="fn" style="font-weight:700">m_select_sequence()</code></td>
+          <td><span class="tg tok">func / internal</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 622&ndash;647</td>
+          <td>Evaluates arbitration mode; sets <code>arb_completed[request_id] = 1</code> to unblock waiting sequence.</td>
+        </tr>
+        <tr id="tbl-row-6" onclick="jumpToStep(6)" style="cursor:pointer" title="Click to inspect Step 6 in Animator">
+          <td><span class="tg ts">6</span></td>
+          <td><code class="fn" style="font-weight:700">set_item_context()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_item.svh</span></td>
+          <td>Lines 127&ndash;144</td>
+          <td>Assigns <code>m_sequence</code> and <code>m_sequencer</code> handles to transaction object in 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-7" onclick="jumpToStep(7)" style="background:rgba(34,211,238,.03);cursor:pointer" title="Click to inspect Step 7 in Animator">
+          <td><span class="tg ts">7</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--sc)">pre_do()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING (Task)</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 535&ndash;537</td>
+          <td><strong>User Hook 1:</strong> Called inside <code>start_item()</code> immediately after grant, before randomization. Defaults to 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-8" onclick="jumpToStep(8)" style="cursor:pointer" title="Click to inspect Step 8 in Animator">
+          <td><span class="tg ts">8</span></td>
+          <td><code class="fn" style="font-weight:700">item.randomize()</code></td>
+          <td><span class="tg tok">func (built-in)</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">IEEE 1800 SV LRM</span></td>
+          <td>Runtime solver</td>
+          <td><strong>Late Randomization:</strong> Generates constrained stimulus at the exact clock cycle bus access is granted.</td>
+        </tr>
+        <tr id="tbl-row-9" onclick="jumpToStep(9)" style="cursor:pointer" title="Click to inspect Step 9 in Animator">
+          <td><span class="tg ts">9</span></td>
+          <td><code class="fn" style="font-weight:700">finish_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1141&ndash;1162</td>
+          <td>Initiates item transfer; executes <code>mid_do()</code>, calls <code>send_request()</code>, blocks in <code>wait_for_item_done()</code>, executes <code>post_do()</code>.</td>
+        </tr>
+        <tr id="tbl-row-10" onclick="jumpToStep(10)" style="background:rgba(245,158,11,.03);cursor:pointer" title="Click to inspect Step 10 in Animator">
+          <td><span class="tg ts">10</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--ic)">mid_do()</code></td>
+          <td><span class="tg tok">virtual function void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 547&ndash;549</td>
+          <td><strong>User Hook 2:</strong> Called inside <code>finish_item()</code> (Line 1152) right after randomization, before <code>send_request()</code> to driver.</td>
+        </tr>
+        <tr id="tbl-row-11" onclick="jumpToStep(11)" style="cursor:pointer" title="Click to inspect Step 11 in Animator">
+          <td><span class="tg tq">11</span></td>
+          <td><code class="fn" style="font-weight:700">send_request()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer_param_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_param_base.svh</span></td>
+          <td>Lines 297&ndash;334</td>
+          <td>Deposits transaction item into sequencer's <code>m_req_fifo.write(t)</code> in 0 simulation time.</td>
+        </tr>
+        <tr id="tbl-row-12" onclick="jumpToStep(12)" style="cursor:pointer" title="Click to inspect Step 12 in Animator">
+          <td><span class="tg ts">12</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_item_done()</code> [Seq]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 1217&ndash;1222</td>
+          <td>Sequence proxy blocking caller by invoking <code>m_sequencer.wait_for_item_done()</code>.</td>
+        </tr>
+        <tr id="tbl-row-13" onclick="jumpToStep(13)" style="cursor:pointer" title="Click to inspect Step 13 in Animator">
+          <td><span class="tg tq">13</span></td>
+          <td><code class="fn" style="font-weight:700">wait_for_item_done()</code> [Sqr]</td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer_base</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_base.svh</span></td>
+          <td>Lines 1052&ndash;1071</td>
+          <td>Sequencer puts sequence thread to sleep until driver invokes <code>item_done()</code>.</td>
+        </tr>
+        <tr id="tbl-row-14" onclick="jumpToStep(14)" style="cursor:pointer" title="Click to inspect Step 14 in Animator">
+          <td><span class="tg td">14</span></td>
+          <td><code class="fn" style="font-weight:700">seq_item_port.connect()</code></td>
+          <td><span class="tg td">class / port</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_driver &amp; pull_port</code></td>
+          <td><span class="fbadge tlm">src/tlm1/uvm_sqr_connections.svh</span></td>
+          <td>Lines 56&ndash;63</td>
+          <td>Driver pull port connecting to sequencer's <code>seq_item_export</code> in <code>connect_phase()</code>.</td>
+        </tr>
+        <tr id="tbl-row-15" onclick="jumpToStep(15)" style="cursor:pointer" title="Click to inspect Step 15 in Animator">
+          <td><span class="tg tq">15</span></td>
+          <td><code class="fn" style="font-weight:700">get_next_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 218&ndash;232</td>
+          <td>Checks guard, runs sequence arbitration, and peeks into <code>m_req_fifo.peek(t)</code>. Blocks if FIFO empty!</td>
+        </tr>
+        <tr id="tbl-row-16" onclick="jumpToStep(16)" style="cursor:pointer" title="Click to inspect Step 16 in Animator">
+          <td><span class="tg tq">16</span></td>
+          <td><code class="fn" style="font-weight:700">try_next_item()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 238&ndash;309</td>
+          <td>Non-blocking pull method; returns <code>t = null</code> immediately if no sequence request is ready.</td>
+        </tr>
+        <tr id="tbl-row-17" onclick="jumpToStep(17)" style="cursor:pointer" title="Click to inspect Step 17 in Animator">
+          <td><span class="tg td">17</span></td>
+          <td><code class="fn" style="font-weight:700">drive_bus() &amp; Pin Drives</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; BLOCKING</span></td>
+          <td>User Driver (<code>uvm_driver</code>)</td>
+          <td><span class="fbadge drv">src/comps/uvm_driver.svh</span></td>
+          <td>Lines 58&ndash;104</td>
+          <td>Driver translates transaction into physical pin toggles across clock cycles via virtual interface (vif).</td>
+        </tr>
+        <tr id="tbl-row-18" onclick="jumpToStep(18)" style="cursor:pointer" title="Click to inspect Step 18 in Animator">
+          <td><span class="tg ts">18</span></td>
+          <td><code class="fn" style="font-weight:700">set_id_info()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_item</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_item.svh</span></td>
+          <td>Lines 178&ndash;184</td>
+          <td>Copies sequence ID and transaction ID from request into response item (0 time).</td>
+        </tr>
+        <tr id="tbl-row-19" onclick="jumpToStep(19)" style="cursor:pointer" title="Click to inspect Step 19 in Animator">
+          <td><span class="tg tq">19</span></td>
+          <td><code class="fn" style="font-weight:700">item_done()</code></td>
+          <td><span class="tg tok">func void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 315&ndash;336</td>
+          <td>MANDATORY completion: pops item via <code>m_req_fifo.try_get(t)</code> and unblocks sequence thread in 0 time.</td>
+        </tr>
+        <tr id="tbl-row-20" onclick="jumpToStep(20)" style="background:rgba(52,211,153,.03);cursor:pointer" title="Click to inspect Step 20 in Animator">
+          <td><span class="tg ts">20</span></td>
+          <td><code class="fn" style="font-weight:700;color:var(--dc)">post_do()</code></td>
+          <td><span class="tg tok">virtual function void</span></td>
+          <td><span class="tnbk">&#x26A1; NON-BLOCKING</span></td>
+          <td><code>uvm_sequence_base</code></td>
+          <td><span class="fbadge">src/seq/uvm_sequence_base.svh</span></td>
+          <td>Lines 572&ndash;574</td>
+          <td><strong>User Hook 3:</strong> Called inside <code>finish_item()</code> (Line 1160) immediately after driver finishes driving and unblocks sequence.</td>
+        </tr>
+        <tr id="tbl-row-21" onclick="jumpToStep(21)" style="cursor:pointer" title="Click to inspect Step 21 in Animator">
+          <td><span class="tg tq">21</span></td>
+          <td><code class="fn" style="font-weight:700">put_response() &amp; get_response()</code></td>
+          <td><span class="tg twn">func / virt task</span></td>
+          <td><span class="tblk">&#x23F3; get: BLK<br><span class="tnbk" style="margin-top:2px">&#x26A1; put: NON-BLK</span></span></td>
+          <td><code>uvm_sequencer_param_base / uvm_sequence</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer_param_base.svh &amp; uvm_sequence.svh</span></td>
+          <td>Lines 340&ndash;374 &amp; 138&ndash;142</td>
+          <td>Bidirectional response handshake: driver delivers via <code>put_response()</code>; sequence retrieves via <code>get_response()</code>.</td>
+        </tr>
+        <tr id="tbl-row-22" onclick="jumpToStep(22)" style="cursor:pointer" title="Click to inspect Step 22 in Animator">
+          <td><span class="tg tq">22</span></td>
+          <td><code class="fn" style="font-weight:700">get() / peek() / put()</code></td>
+          <td><span class="tg twn">virtual task</span></td>
+          <td><span class="tblk">&#x23F3; get/peek BLK<br><span class="tnbk" style="margin-top:2px">&#x26A1; put NON-BLK</span></span></td>
+          <td><code>uvm_sequencer #(REQ,RSP)</code></td>
+          <td><span class="fbadge sqr">src/seq/uvm_sequencer.svh</span></td>
+          <td>Lines 350&ndash;388</td>
+          <td>Classical TLM 1.0 item pull interface; <code>get()</code> automatically calls <code>item_done()</code> internally.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== SECTION 7: ACTORS ============================== -->
+<section id="actors">
+  <div class="sh"><div class="sn s">7</div>
+    <div><h2>The Three Actors</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Key attributes, ports, and responsibilities</p></div>
+  </div>
+  <div class="g3">
+    <div class="card" style="border-color:var(--sc);box-shadow:0 0 16px var(--sg)">
+      <div class="ct" style="color:var(--sc)">&#x1F4CB; uvm_sequence #(REQ,RSP)</div>
+      <p style="font-size:12px;color:var(--tx2);margin-bottom:14px"><strong>uvm_object</strong>. Defined in <code>src/seq/uvm_sequence_base.svh</code>.</p>
+      <table class="tbl" style="font-size:11px">
+        <tr><th>Attribute</th><th>Detail</th></tr>
+        <tr><td>Kickoff task</td><td><code class="mc">start()</code> (uvm_sequence_base.svh:806)</td></tr>
+        <tr><td>Key task</td><td><code class="mc">body()</code> &mdash; user override</td></tr>
+        <tr><td>Hooks</td><td><code class="fn">pre_do()</code>, <code class="fn">mid_do()</code>, <code class="fn">post_do()</code></td></tr>
+        <tr><td>Handshake APIs</td><td><code class="fn">start_item()</code> + <code class="fn">finish_item()</code></td></tr>
+        <tr><td>Response API</td><td><code class="fn">get_response()</code> (uvm_sequence.svh:118)</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-color:var(--qc);box-shadow:0 0 16px var(--qg)">
+      <div class="ct" style="color:var(--qc)">&#x1F500; uvm_sequencer #(REQ,RSP)</div>
+      <p style="font-size:12px;color:var(--tx2);margin-bottom:14px"><strong>uvm_component</strong>. Defined in <code>src/seq/uvm_sequencer.svh</code>.</p>
+      <table class="tbl" style="font-size:11px">
+        <tr><th>Attribute</th><th>Detail</th></tr>
+        <tr><td>Definition File</td><td style="color:var(--qc)"><code>src/seq/uvm_sequencer.svh</code></td></tr>
+        <tr><td>Base Class File</td><td style="color:var(--qc)"><code>src/seq/uvm_sequencer_base.svh</code></td></tr>
+        <tr><td>Pull export</td><td><code>seq_item_export</code> (pull_imp)</td></tr>
+        <tr><td>Internal FIFO</td><td><code>m_req_fifo</code> (1-deep)</td></tr>
+        <tr><td>Arb queue</td><td><code>arb_sequence_q[$]</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-color:var(--dc);box-shadow:0 0 16px var(--dg)">
+      <div class="ct" style="color:var(--dc)">&#x1F697; uvm_driver #(REQ,RSP)</div>
+      <p style="font-size:12px;color:var(--tx2);margin-bottom:14px"><strong>uvm_component</strong>. Defined in <code>src/comps/uvm_driver.svh</code>.</p>
+      <table class="tbl" style="font-size:11px">
+        <tr><th>Attribute</th><th>Detail</th></tr>
+        <tr><td>Definition File</td><td style="color:var(--dc)"><code>src/comps/uvm_driver.svh:44</code></td></tr>
+        <tr><td>Pull Port File</td><td style="color:var(--dc)"><code>src/tlm1/uvm_sqr_connections.svh:42</code></td></tr>
+        <tr><td>Port Handle</td><td><code>seq_item_port</code> (pull_port)</td></tr>
+        <tr><td>Pull Methods</td><td><code class="fn">get_next_item()</code>, <code class="fn">try_next_item()</code></td></tr>
+        <tr><td>Ack Method</td><td><code class="fn">item_done()</code> [MANDATORY]</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 8: SOURCE CODE ============================== -->
+<section id="source">
+  <div class="sh"><div class="sn s">8</div>
+    <div><h2>Verified Source Code Implementation</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Real UVM library code from uvm-sources/uvm-1.2/src/</p></div>
+  </div>
+
+  <div class="cb">
+    <div class="cbh">
+      <span>File: src/seq/uvm_sequence_base.svh &mdash; pre_do(), mid_do(), post_do() Hook Implementations</span>
+      <span class="fbadge">uvm_sequence_base.svh</span>
+    </div>
+<pre><span class="cm">// Definition File: uvm-sources/uvm-1.2/src/seq/uvm_sequence_base.svh</span>
+
+<span class="cm">// Task: pre_do (Lines 535-537) &mdash; Called in start_item() (Line 1127) immediately after grant</span>
+<span class="kw">virtual task</span> <span class="cl">uvm_sequence_base</span>::<span class="fn">pre_do</span>(<span class="kw">bit</span> is_item);
+  <span class="kw">return</span>; <span class="cm">// User overrides in custom sequence; default is empty (0 simulation time)</span>
+<span class="kw">endtask</span>
+
+<span class="cm">// Function: mid_do (Lines 547-549) &mdash; Called in finish_item() (Line 1152) after randomize, before send_request</span>
+<span class="kw">virtual function void</span> <span class="cl">uvm_sequence_base</span>::<span class="fn">mid_do</span>(<span class="cl">uvm_sequence_item</span> this_item);
+  <span class="kw">return</span>; <span class="cm">// User overrides to inspect randomized fields or calculate checksums</span>
+<span class="kw">endfunction</span>
+
+<span class="cm">// Function: post_do (Lines 572-574) &mdash; Called in finish_item() (Line 1160) after wait_for_item_done unblocks</span>
+<span class="kw">virtual function void</span> <span class="cl">uvm_sequence_base</span>::<span class="fn">post_do</span>(<span class="cl">uvm_sequence_item</span> this_item);
+  <span class="kw">return</span>; <span class="cm">// User overrides for post-execution sampling and coverage</span>
+<span class="kw">endfunction</span></pre>
+  </div>
+
+  <div class="cb">
+    <div class="cbh">
+      <span>File: src/seq/uvm_sequence_base.svh &mdash; start_item() &amp; finish_item() Hook Binding</span>
+      <span class="fbadge">uvm_sequence_base.svh</span>
+    </div>
+<pre><span class="cm">// Definition File: 1800.2-2020.3.2/src/seq/uvm_sequence_base.svh (Lines 1077-1162)</span>
+<span class="kw">virtual task</span> <span class="cl">uvm_sequence_base</span>::<span class="fn">start_item</span> (<span class="cl">uvm_sequence_item</span> item,
+                                           <span class="kw">int</span> set_priority = -<span class="nu">1</span>,
+                                           <span class="cl">uvm_sequencer_base</span> sequencer = null);
+  <span class="kw">if</span> (sequencer == null) sequencer = m_sequencer;
+  sequencer.<span class="fn">wait_for_grant</span>(<span class="kw">this</span>, set_priority); <span class="cm">// 1. Wait for arbitration grant</span>
+  item.<span class="fn">set_item_context</span>(<span class="kw">this</span>, sequencer);        <span class="cm">// 2. Bind context</span>
+  <span class="fn">pre_do</span>(<span class="nu">1</span>);                                     <span class="cm">// 3. TRIGGER pre_do() HOOK!</span>
+<span class="kw">endtask</span>
+
+<span class="kw">virtual task</span> <span class="cl">uvm_sequence_base</span>::<span class="fn">finish_item</span> (<span class="cl">uvm_sequence_item</span> item,
+                                            <span class="kw">int</span> set_priority = -<span class="nu">1</span>);
+  <span class="fn">mid_do</span>(item);                                  <span class="cm">// 4. TRIGGER mid_do() HOOK!</span>
+  sequencer.<span class="fn">send_request</span>(<span class="kw">this</span>, item);            <span class="cm">// 5. Deposit item into m_req_fifo</span>
+  sequencer.<span class="fn">wait_for_item_done</span>(<span class="kw">this</span>, -<span class="nu">1</span>);         <span class="cm">// 6. BLOCK until driver item_done()</span>
+  <span class="fn">post_do</span>(item);                                 <span class="cm">// 7. TRIGGER post_do() HOOK!</span>
+<span class="kw">endtask</span></pre>
+  </div>
+</section>
+
+<!-- ============================== SECTION 9: ARBITRATION ============================== -->
+<section id="arb">
+  <div class="sh"><div class="sn q">9</div>
+    <div><h2>Sequencer Arbitration Modes</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Modes implemented in src/seq/uvm_sequencer_base.svh</p></div>
+  </div>
+
+  <div class="agrid">
+    <div class="ac"><div class="an">FIFO (Default)</div><div class="ae">UVM_SEQ_ARB_FIFO</div><div class="ad">First-in first-out. Grants in arrival order regardless of priority.</div></div>
+    <div class="ac"><div class="an">Weighted Random</div><div class="ae">UVM_SEQ_ARB_WEIGHTED</div><div class="ad">Random selection weighted proportionally by item/sequence priority.</div></div>
+    <div class="ac"><div class="an">Pure Random</div><div class="ae">UVM_SEQ_ARB_RANDOM</div><div class="ad">Random selection ignoring priority attributes entirely.</div></div>
+    <div class="ac"><div class="an">Strict FIFO</div><div class="ae">UVM_SEQ_ARB_STRICT_FIFO</div><div class="ad">Highest priority always goes first; FIFO order within same priority level.</div></div>
+    <div class="ac"><div class="an">Strict Random</div><div class="ae">UVM_SEQ_ARB_STRICT_RANDOM</div><div class="ad">Random selection strictly among highest priority waiting sequences.</div></div>
+    <div class="ac"><div class="an">User-Defined</div><div class="ae">UVM_SEQ_ARB_USER</div><div class="ad">Overridden <code>user_priority_arbitration()</code> method in custom sequencer.</div></div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 10: CONNECTION ============================== -->
+<section id="connect">
+  <div class="sh"><div class="sn d">10</div>
+    <div><h2>TLM Connection Setup</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Mandatory connect_phase wiring inside uvm_agent</p></div>
+  </div>
+
+  <div class="g2">
+    <div class="cb" style="margin-bottom:0">
+      <div class="cbh"><span>Agent connect_phase</span><span class="lb">SystemVerilog</span></div>
+<pre><span class="kw">class</span> <span class="cl">my_agent</span> <span class="kw">extends</span> <span class="cl">uvm_agent</span>;
+  <span class="cl">my_driver</span>    drv;
+  <span class="cl">my_sequencer</span> seqr;
+  <span class="cl">my_monitor</span>   mon;
+  <span class="mc">`uvm_component_utils</span>(<span class="cl">my_agent</span>)
+
+  <span class="kw">virtual function void</span> <span class="fn">build_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="kw">super</span>.<span class="fn">build_phase</span>(phase);
+    seqr = <span class="cl">my_sequencer</span>::<span class="fn">type_id::create</span>(<span class="st">"seqr"</span>, <span class="kw">this</span>);
+    drv  = <span class="cl">my_driver</span>::<span class="fn">type_id::create</span>(<span class="st">"drv"</span>,  <span class="kw">this</span>);
+    mon  = <span class="cl">my_monitor</span>::<span class="fn">type_id::create</span>(<span class="st">"mon"</span>,  <span class="kw">this</span>);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">virtual function void</span> <span class="fn">connect_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="cm">// THE critical TLM handshake connection:</span>
+    drv.seq_item_port.<span class="fn">connect</span>(seqr.seq_item_export);
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span></pre>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="ct">Port Type Hierarchy &amp; Files</div>
+        <table class="tbl" style="font-size:11px">
+          <tr><th>Object</th><th>Type</th><th>Definition File</th></tr>
+          <tr><td><code>drv.seq_item_port</code></td><td style="color:var(--dc)">uvm_seq_item_pull_port</td><td><code>src/tlm1/uvm_sqr_connections.svh:42</code></td></tr>
+          <tr><td><code>seqr.seq_item_export</code></td><td style="color:var(--qc)">uvm_seq_item_pull_imp</td><td><code>src/tlm1/uvm_sqr_connections.svh:77</code></td></tr>
+          <tr><td><code>drv.rsp_port</code></td><td style="color:var(--rc)">uvm_analysis_port</td><td><code>src/tlm1/uvm_analysis_port.svh</code></td></tr>
+        </table>
+      </div>
+      <div class="hb w" style="margin-top:16px">
+        <h4>&#x26A0; Methodology Rules</h4>
+        <ul>
+          <li>Connect ONLY in <code>connect_phase</code>.</li>
+          <li>Driver's <code>seq_item_port</code> connects <strong>to</strong> sequencer's <code>seq_item_export</code>.</li>
+          <li>Never call port connections in <code>build_phase</code> or <code>run_phase</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 11: PATTERNS ============================== -->
+<section id="patterns">
+  <div class="sh"><div class="sn f">11</div>
+    <div><h2>Common Sequence Patterns</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">Practical stimulus recipes with pre_do, mid_do, post_do</p></div>
+  </div>
+  <div class="g2">
+    <div class="cb" style="margin-bottom:0">
+      <div class="cbh"><span>Pattern 1: Customizing with pre_do &amp; mid_do</span><span class="lb">SystemVerilog</span></div>
+<pre><span class="kw">class</span> <span class="cl">custom_seq</span> <span class="kw">extends</span> <span class="cl">uvm_sequence</span> #(<span class="cl">my_item</span>);
+  <span class="mc">`uvm_object_utils</span>(<span class="cl">custom_seq</span>)
+
+  <span class="cm">// Hook 1: Called right after arbitration grant</span>
+  <span class="kw">virtual task</span> <span class="fn">pre_do</span>(<span class="kw">bit</span> is_item);
+    <span class="mc">`uvm_info</span>(<span class="st">"PRE_DO"</span>, <span class="st">"Bus granted! Preparing constraints..."</span>, UVM_HIGH)
+  <span class="kw">endtask</span>
+
+  <span class="cm">// Hook 2: Called right after randomization</span>
+  <span class="kw">virtual function void</span> <span class="fn">mid_do</span>(<span class="cl">uvm_sequence_item</span> this_item);
+    <span class="cl">my_item</span> it;
+    <span class="kw">if</span> ($cast(it, this_item))
+      it.crc = <span class="fn">calculate_crc</span>(it.data);
+  <span class="kw">endfunction</span>
+
+  <span class="cm">// Hook 3: Called after driver completion</span>
+  <span class="kw">virtual function void</span> <span class="fn">post_do</span>(<span class="cl">uvm_sequence_item</span> this_item);
+    <span class="mc">`uvm_info</span>(<span class="st">"POST_DO"</span>, <span class="st">"Item driven successfully!"</span>, UVM_HIGH)
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">body</span>();
+    <span class="cl">my_item</span> item = <span class="cl">my_item</span>::<span class="fn">type_id::create</span>(<span class="st">"item"</span>);
+    <span class="fn">start_item</span>(item);
+    <span class="kw">if</span> (!item.<span class="fn">randomize</span>()) <span class="mc">`uvm_fatal</span>(<span class="st">"RND"</span>, <span class="st">"Randomize fail"</span>)
+    <span class="fn">finish_item</span>(item);
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></pre>
+    </div>
+
+    <div class="cb" style="margin-bottom:0">
+      <div class="cbh"><span>Pattern 2: Bidirectional Response Pattern</span><span class="lb">SystemVerilog</span></div>
+<pre><span class="kw">class</span> <span class="cl">read_seq</span> <span class="kw">extends</span> <span class="cl">uvm_sequence</span> #(<span class="cl">my_item</span>);
+  <span class="mc">`uvm_object_utils</span>(<span class="cl">read_seq</span>)
+  <span class="kw">task</span> <span class="fn">body</span>();
+    <span class="cl">my_item</span> req, rsp;
+    req = <span class="cl">my_item</span>::<span class="fn">type_id::create</span>(<span class="st">"req"</span>);
+    <span class="fn">start_item</span>(req);
+    assert(req.<span class="fn">randomize</span>() <span class="kw">with</span> { is_read == <span class="nu">1</span>; });
+    <span class="fn">finish_item</span>(req);
+    <span class="fn">get_response</span>(rsp); <span class="cm">// BLOCKS for driver item_done(rsp)</span>
+    <span class="mc">`uvm_info</span>(<span class="st">"DATA"</span>, $sformatf(<span class="st">"Data: 0x%08h"</span>, rsp.rdata), UVM_LOW)
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SECTION 12: PITFALLS ============================== -->
+<section id="pitfalls">
+  <div class="sh"><div class="sn t">12</div>
+    <div><h2>Top Handshake Pitfalls &amp; Edge Cases</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px">DV interview essentials and run-time gotchas</p></div>
+  </div>
+
+  <div class="g2">
+    <div class="hb e">
+      <h4>&#x274C; Pitfall 1: Omitting item_done() in Driver</h4>
+      <p>If the driver calls <code>get_next_item(req)</code> but never invokes <code>item_done()</code>, the sequence thread remains blocked inside <code>finish_item()</code> forever, causing simulation deadlock.</p>
+    </div>
+    <div class="hb e">
+      <h4>&#x274C; Pitfall 2: Double item_done() or Double get_next_item()</h4>
+      <p>Calling <code>item_done()</code> twice causes an immediate <code>UVM_FATAL</code> at <code>uvm_sequencer.svh:285</code>. Calling <code>get_next_item()</code> twice without <code>item_done()</code> throws <code>UVM_ERROR</code> at line 214.</p>
+    </div>
+    <div class="hb w">
+      <h4>&#x26A0; Pitfall 3: Consuming Simulation Delays inside pre_do()</h4>
+      <p>Although <code>pre_do()</code> is declared as a <code>task</code>, inserting time delays (<code>@(posedge clk)</code> or <code>#10</code>) delays transaction dispatch after grant, stalling the sequencer arbiter and distorting protocol bus timing.</p>
+    </div>
+    <div class="hb w">
+      <h4>&#x26A0; Pitfall 4: Forgetting set_id_info(req) on Responses</h4>
+      <p>If the driver instantiates a new <code>rsp</code> object without <code>rsp.set_id_info(req)</code>, the sequencer throws fatal <code>SQRPUT: Driver put a response with null sequence_id</code> at <code>uvm_sequencer_param_base.svh:323</code>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 DV BATCH Training &mdash; Comprehensive UVM 1.2 Verification Architecture Guide.</p>
+  <p style="margin-top:8px">Source verified against IEEE 1800.2-2020.3.2 Release Implementation.</p>
+</footer>
+
+<script>
+const STEPS = [
+  {
+    name: "Ready / Idle",
+    file: "IEEE 1800.2-2020.3.2 Base Architecture",
+    lines: "Overview State",
+    scope: "uvm_sequence / uvm_sequencer / uvm_driver",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Simulation Time = 0 ns. Handshake ready.",
+    title: "Step 0 / 22 — Idle Verification Environment",
+    desc: "Verification environment is built and connected. Sequence, sequencer, and driver threads are prepared to initiate the pull-mode handshake.",
+    svgShow: []
+  },
+  {
+    name: "start()",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 301-469",
+    scope: "uvm_sequence_base",
+    nature: "BLOCKING",
+    status: "STATUS: Active task call",
+    title: "Step 1 / 22 — seq.start(seqr)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 301-469).<br/>The test kicks off the sequence by passing the target sequencer handle: <code>seq.start(m_sequencer)</code>. Executes lifecycle callbacks: <code>pre_start()</code> &rarr; <code>pre_body()</code> &rarr; forks <code>body()</code> thread.",
+    svgShow: ["stepG1"]
+  },
+  {
+    name: "start_item()",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 1077-1129",
+    scope: "uvm_sequence_base",
+    nature: "BLOCKING",
+    status: "STATUS: Blocking task initiating bus request",
+    title: "Step 2 / 22 — start_item(item)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 1077-1129).<br/>Inside <code>body()</code>, sequence calls <code>start_item(item)</code>. This initiates arbitration by calling <code>sequencer.wait_for_grant()</code> and binds the sequencer handle.",
+    svgShow: ["stepG1", "stepG2"]
+  },
+  {
+    name: "wait_for_grant() [Seq Proxy]",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 1179-1184",
+    scope: "uvm_sequence_base",
+    nature: "BLOCKING",
+    status: "STATUS: Sequence thread blocks",
+    title: "Step 3 / 22 — wait_for_grant() [Sequence Proxy]",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 1179-1184).<br/>Proxy task in <code>uvm_sequence_base</code> that forwards the call to <code>m_sequencer.wait_for_grant(this, item_priority, lock_request)</code>. The sequence thread sleeps here.",
+    svgShow: ["stepG1", "stepG2", "stepG3"]
+  },
+  {
+    name: "wait_for_grant() [Sqr Engine]",
+    file: "src/seq/uvm_sequencer_base.svh",
+    lines: "Lines 997-1046",
+    scope: "uvm_sequencer_base",
+    nature: "BLOCKING",
+    status: "STATUS: Sequencer enqueues request",
+    title: "Step 4 / 22 — wait_for_grant() [Sequencer Engine]",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer_base.svh</code> (Lines 997-1046, prototype Line 227).<br/>The sequencer places this sequence request into its internal arbitration queue: <code>arb_sequence_q.push_back()</code>. Holds the sequence thread in a wait condition until granted.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4"]
+  },
+  {
+    name: "Arbitration Grant",
+    file: "src/seq/uvm_sequencer_base.svh",
+    lines: "Lines 622-647",
+    scope: "uvm_sequencer_base",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Arbiter grants bus access",
+    title: "Step 5 / 22 — Sequencer Arbitration & Bus Grant",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer_base.svh</code>.<br/>The sequencer executes <code>m_select_sequence()</code> based on arbitration mode (FIFO, WEIGHTED, STRICT_FIFO, etc.). Marks <code>arb_completed[request_id] = 1</code>, granting bus ownership and unblocking the sequence.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5"]
+  },
+  {
+    name: "set_item_context()",
+    file: "src/seq/uvm_sequence_item.svh",
+    lines: "Lines 127-144",
+    scope: "uvm_sequence_item",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Function binding hierarchy",
+    title: "Step 6 / 22 — set_item_context()",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_item.svh</code> (Lines 127-144).<br/>Inside <code>start_item()</code>, the sequence assigns <code>item.set_item_context(this, sequencer)</code>. This links the transaction item to its parent sequence and target sequencer handles in 0 simulation time.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6"]
+  },
+  {
+    name: "pre_do(1) Hook",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 535-537",
+    scope: "uvm_sequence_base",
+    nature: "NON-BLOCKING",
+    status: "STATUS: User Hook 1 executing before randomize",
+    title: "Step 7 / 22 — ⭐ pre_do(1) User Callback Hook",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 535-537, called at Line 1127).<br/>Called inside <code>start_item()</code> immediately <em>after</em> arbitration grant, but <em>before</em> randomization! Allows user to enable/disable constraints or check design signals. Default takes 0 simulation time.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7"]
+  },
+  {
+    name: "item.randomize()",
+    file: "IEEE 1800 SystemVerilog LRM",
+    lines: "Constraint Solver",
+    scope: "uvm_sequence_item",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Late Randomization in progress",
+    title: "Step 8 / 22 — Late Randomization (item.randomize())",
+    desc: "<strong>CRITICAL TIMING:</strong> Randomization executes <em>after</em> grant and <em>after</em> <code>pre_do(1)</code>. This guarantees constraint expressions evaluate against the latest cycle-accurate DUT state.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8"]
+  },
+  {
+    name: "finish_item()",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 1141-1162",
+    scope: "uvm_sequence_base",
+    nature: "BLOCKING",
+    status: "STATUS: Sequence transfers item & blocks",
+    title: "Step 9 / 22 — finish_item(item)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 1141-1162).<br/>The sequence calls <code>finish_item(item)</code>. This method triggers <code>mid_do(item)</code>, deposits the item via <code>send_request()</code>, and waits on <code>wait_for_item_done()</code>.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9"]
+  },
+  {
+    name: "mid_do(item) Hook",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 547-549",
+    scope: "uvm_sequence_base",
+    nature: "NON-BLOCKING",
+    status: "STATUS: User Hook 2 executing after randomize",
+    title: "Step 10 / 22 — ⭐ mid_do(item) User Callback Hook",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 547-549, called at Line 1152).<br/>Called inside <code>finish_item()</code> right after randomization, before <code>send_request()</code>. Ideal for calculating checksums/CRCs or logging pre-drive data into scoreboards.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10"]
+  },
+  {
+    name: "send_request()",
+    file: "src/seq/uvm_sequencer_param_base.svh",
+    lines: "Lines 297-334",
+    scope: "uvm_sequencer_param_base",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Item deposited in m_req_fifo",
+    title: "Step 11 / 22 — send_request(item)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer_param_base.svh</code> (Lines 297-334, decl Line 84).<br/>Function executing inside sequencer. Writes the item into <code>m_req_fifo.write(param_t)</code> in 0 simulation time.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11"]
+  },
+  {
+    name: "wait_for_item_done() [Seq Proxy]",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 1217-1222",
+    scope: "uvm_sequence_base",
+    nature: "BLOCKING",
+    status: "STATUS: Sequence sleeping in finish_item",
+    title: "Step 12 / 22 — wait_for_item_done() [Sequence Proxy]",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 1217-1222).<br/>Sequence proxy call delegating to <code>m_sequencer.wait_for_item_done(this, transaction_id)</code>. Blocks the sequence execution thread.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12"]
+  },
+  {
+    name: "wait_for_item_done() [Sqr Engine]",
+    file: "src/seq/uvm_sequencer_base.svh",
+    lines: "Lines 1052-1071",
+    scope: "uvm_sequencer_base",
+    nature: "BLOCKING",
+    status: "STATUS: Sequencer holding completion condition",
+    title: "Step 13 / 22 — wait_for_item_done() [Sequencer Engine]",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer_base.svh</code> (Lines 1052-1071, decl Line 234).<br/>Inside sequencer: suspends execution using <code>wait(m_wait_for_item_sequence_id == sequence_ptr.get_sequence_id())</code> until driver acknowledges completion.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12"]
+  },
+  {
+    name: "seq_item_port.connect()",
+    file: "src/tlm1/uvm_sqr_connections.svh",
+    lines: "Lines 56-63",
+    scope: "uvm_driver & uvm_seq_item_pull_port",
+    nature: "NON-BLOCKING",
+    status: "STATUS: TLM 1.0 Port Connection Established",
+    title: "Step 14 / 22 — seq_item_port.connect()",
+    desc: "<strong>Definition Files:</strong> <code>src/tlm1/uvm_sqr_connections.svh</code> (Line 42) & <code>src/comps/uvm_driver.svh</code> (Line 44).<br/>In <code>agent::connect_phase()</code>: <code>drv.seq_item_port.connect(seqr.seq_item_export)</code> establishes the bidirectional pull connection.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14"]
+  },
+  {
+    name: "get_next_item()",
+    file: "src/seq/uvm_sequencer.svh",
+    lines: "Lines 218-232",
+    scope: "uvm_sequencer #(REQ,RSP)",
+    nature: "BLOCKING",
+    status: "STATUS: Driver unblocks, pulls item",
+    title: "Step 15 / 22 — get_next_item(req)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer.svh</code> (Lines 218-232, decl Line 99).<br/>Driver calls <code>seq_item_port.get_next_item(req)</code>. Sequencer peeks <code>m_req_fifo.peek(t)</code>. <strong>Key Rule:</strong> Item is NOT popped yet; remains in FIFO until <code>item_done()</code> is called.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepPkt"]
+  },
+  {
+    name: "try_next_item()",
+    file: "src/seq/uvm_sequencer.svh",
+    lines: "Lines 238-309",
+    scope: "uvm_sequencer #(REQ,RSP)",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Non-blocking pull variant",
+    title: "Step 16 / 22 — try_next_item(req) [Non-blocking]",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer.svh</code> (Lines 238-309, decl Line 105).<br/>Alternative non-blocking call: checks if a request is ready. If no sequence is active, sets <code>req = null</code> immediately so driver can drive IDLE bus cycles without locking simulation.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG16", "stepPkt"]
+  },
+  {
+    name: "drive_bus() Physical Pins",
+    file: "src/comps/uvm_driver.svh",
+    lines: "Lines 58-104",
+    scope: "User Driver (uvm_driver)",
+    nature: "BLOCKING",
+    status: "STATUS: Clock cycles consuming on vif",
+    title: "Step 17 / 22 — drive_bus(req) Pin Transfers",
+    desc: "<strong>Definition File:</strong> User Driver extending <code>uvm_driver</code>.<br/>Driver unrolls <code>req</code> into pin-level transitions: <code>vif.addr &lt;= req.addr; vif.valid &lt;= 1; @(posedge vif.clk);</code>. Consumes actual simulation clock cycles.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG17", "stepPkt"]
+  },
+  {
+    name: "set_id_info()",
+    file: "src/seq/uvm_sequence_item.svh",
+    lines: "Lines 178-184",
+    scope: "uvm_sequence_item",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Response ID tagging",
+    title: "Step 18 / 22 — rsp.set_id_info(req)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_item.svh</code> (Lines 178-184).<br/><strong>MANDATORY FOR RESPONSES:</strong> Copies <code>sequence_id</code> and <code>transaction_id</code> from request into response item so the sequencer router can route it back correctly.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG17", "stepG18", "stepPkt"]
+  },
+  {
+    name: "item_done()",
+    file: "src/seq/uvm_sequencer.svh",
+    lines: "Lines 315-336",
+    scope: "uvm_sequencer #(REQ,RSP)",
+    nature: "NON-BLOCKING",
+    status: "STATUS: Transaction acknowledged & popped",
+    title: "Step 19 / 22 — seq_item_port.item_done()",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer.svh</code> (Lines 315-336, decl Line 111).<br/>Driver completes transaction: calls <code>item_done(rsp)</code>. Sequencer pops item from FIFO via <code>m_req_fifo.try_get(t)</code> and wakes up sequence's <code>wait_for_item_done()</code>.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG17", "stepG18", "stepG19"]
+  },
+  {
+    name: "post_do(item) Hook",
+    file: "src/seq/uvm_sequence_base.svh",
+    lines: "Lines 572-574",
+    scope: "uvm_sequence_base",
+    nature: "NON-BLOCKING",
+    status: "STATUS: User Hook 3 executing after completion",
+    title: "Step 20 / 22 — ⭐ post_do(item) User Callback Hook",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequence_base.svh</code> (Lines 572-574, called at Line 1160).<br/>Called inside <code>finish_item()</code> immediately <em>after</em> driver completes driving and <code>wait_for_item_done()</code> unblocks. Allows post-transaction cleanup, response checks, and functional coverage sampling.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG17", "stepG18", "stepG19", "stepG20"]
+  },
+  {
+    name: "put_response() & get_response()",
+    file: "src/seq/uvm_sequencer_param_base.svh & uvm_sequence.svh",
+    lines: "Lines 340-374 & 138-142",
+    scope: "uvm_sequencer_param_base / uvm_sequence",
+    nature: "BLOCKING",
+    status: "STATUS: Response routed back to sequence",
+    title: "Step 21 / 22 — put_response() & get_response()",
+    desc: "<strong>Definition Files:</strong> <code>src/seq/uvm_sequencer_param_base.svh:310</code> & <code>src/seq/uvm_sequence.svh:118</code>.<br/>Sequencer matches sequence ID, deposits response into sequence's <code>response_queue</code>. Sequence unblocks from <code>get_response(rsp)</code> and samples read data.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG17", "stepG18", "stepG19", "stepG20", "stepG21"]
+  },
+  {
+    name: "get() / peek() / put()",
+    file: "src/seq/uvm_sequencer.svh",
+    lines: "Lines 350-388",
+    scope: "uvm_sequencer #(REQ,RSP)",
+    nature: "BLOCKING",
+    status: "STATUS: Classical TLM 1.0 Alternative Flow",
+    title: "Step 22 / 22 — Classical TLM 1.0 (get / peek / put)",
+    desc: "<strong>Definition File:</strong> <code>src/seq/uvm_sequencer.svh</code> (Lines 350-388).<br/>Alternative pull interface: driver calls <code>seq_item_port.get(req)</code>, which automatically executes <code>item_done()</code> internally in a single transaction without a separate ack call.",
+    svgShow: ["stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8", "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG17", "stepG18", "stepG19", "stepG20", "stepG21", "stepG22"]
+  }
+];
+
+let cur = 0;
+let playing = false;
+let timer = null;
+
+const allSvgGroups = [
+  "stepG1", "stepG2", "stepG3", "stepG4", "stepG5", "stepG6", "stepG7", "stepG8",
+  "stepG9", "stepG10", "stepG11", "stepG12", "stepG14", "stepG15", "stepG16", "stepG17",
+  "stepG18", "stepG19", "stepG20", "stepG21", "stepG22", "stepPkt"
+];
+
+function showStep(n) {
+  allSvgGroups.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("opacity", "0");
+  });
+
+  const step = STEPS[n];
+  if (step.svgShow) {
+    step.svgShow.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("opacity", "1");
+    });
+  }
+
+  document.getElementById("hudName").textContent = step.name;
+  document.getElementById("hudScope").textContent = step.scope;
+  document.getElementById("hudFile").textContent = step.file + " (" + step.lines + ")";
+  document.getElementById("hudStatus").textContent = step.status;
+
+  const isBlk = (step.nature === "BLOCKING");
+  document.getElementById("hudNature").innerHTML = isBlk ? '<span class="tblk">&#x23F3; BLOCKING</span>' : '<span class="tnbk">&#x26A1; NON-BLOCKING</span>';
+  document.getElementById("hudNatureDesc").textContent = isBlk ? 'Consumes simulation time / suspends thread' : 'Completes immediately in 0 simulation time';
+
+  document.getElementById("descTitle").innerHTML = step.title;
+  document.getElementById("descText").innerHTML = step.desc;
+
+  const sel = document.getElementById("stepSelect");
+  if (sel) sel.value = n;
+
+  const dot = document.getElementById("dot1");
+  if (dot) dot.className = n > 0 ? "dot a" : "dot";
+
+  cur = n;
+}
+
+function jumpToStep(n) {
+  if (playing) togglePlay();
+  showStep(n);
+}
+
+function animStep(d) {
+  let nx = cur + d;
+  nx = Math.max(0, Math.min(STEPS.length - 1, nx));
+  showStep(nx);
+}
+
+function togglePlay() {
+  if (playing) {
+    clearInterval(timer); playing = false;
+    const b = document.getElementById("btn-play"); b.textContent = "\u25BA Play"; b.className = "btn p";
+  } else {
+    playing = true;
+    const b = document.getElementById("btn-play"); b.textContent = "\u23F8 Pause"; b.className = "btn e";
+    if (cur >= STEPS.length - 1) showStep(0);
+    timer = setInterval(() => {
+      if (cur >= STEPS.length - 1) {
+        clearInterval(timer); playing = false;
+        const b = document.getElementById("btn-play"); b.textContent = "\u25BA Play"; b.className = "btn p";
+      } else {
+        animStep(1);
+      }
+    }, 2200);
+  }
+}
+
+function resetAnim() {
+  if (timer) clearInterval(timer);
+  playing = false;
+  const b = document.getElementById("btn-play"); b.textContent = "\u25BA Play"; b.className = "btn p";
+  showStep(0);
+}
+
+showStep(0);
+</script>
+</body>
+</html>

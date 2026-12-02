@@ -1,0 +1,2048 @@
+{
+  "verilog": [
+    {
+      "number": "Clause 1",
+      "title": "Overview",
+      "subtopics": [
+        {
+          "title": "Standard Scope & Purpose",
+          "summary": "Defines Verilog HDL for digital hardware modeling, simulation, and verification across abstraction levels."
+        },
+        {
+          "title": "Syntactic & Typographic Conventions",
+          "summary": "Establishes Backus-Naur Form (BNF) grammar notation and manual formatting rules."
+        },
+        {
+          "title": "Document Structure & Compliance",
+          "summary": "Outlines the organization of the standard and baseline tool conformance rules."
+        }
+      ]
+    },
+    {
+      "number": "Clause 2",
+      "title": "Lexical Conventions",
+      "subtopics": [
+        {
+          "title": "Whitespace, Comments & Operators",
+          "summary": "Defines token separators, single-line ( // ) and block ( /* ... */ ) comments, and operator symbols."
+        },
+        {
+          "title": "Number Literals & Bases",
+          "summary": "Specifies sized/unsized integers in binary, octal, decimal, and hexadecimal ( 'b , 'o , 'd , 'h ) plus real numbers."
+        },
+        {
+          "title": "String Literals & Escape Sequences",
+          "summary": "Defines double-quoted character strings and special ASCII formatting escape codes."
+        },
+        {
+          "title": "Identifiers, Keywords & Attributes",
+          "summary": "Establishes simple/escaped identifier rules, reserved keywords, and synthesis/tool attributes ( (* ... *) )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 3",
+      "title": "Data Types",
+      "subtopics": [
+        {
+          "title": "4-State Logic Value Set",
+          "summary": "Defines the four fundamental logic values ( 0 , 1 , unknown x , high- impedance z ) and signal strengths."
+        },
+        {
+          "title": "Net Data Types",
+          "summary": "Models structural wire connections ( wire , tri , wand , wor , triand , trior , tri0 , tri1 , trireg , supply0/1 )."
+        },
+        {
+          "title": "Variable Data Types",
+          "summary": "Stores procedural values across execution steps ( reg , integer , time , real , realtime )."
+        },
+        {
+          "title": "Vectors, Arrays & Memories",
+          "summary": "Governs bit-width ranges ( [msb:lsb] ), multi-dimensional arrays, and RAM/ROM memory modeling."
+        },
+        {
+          "title": "Parameters & Local Parameters",
+          "summary": "Defines module-level constants ( parameter , localparam ) and specify-block timing constants ( specparam )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 4",
+      "title": "Expressions",
+      "subtopics": [
+        {
+          "title": "Operators & Precedence Table",
+          "summary": "Defines arithmetic, logical, bitwise, reduction, shift, relational,"
+        },
+        {
+          "title": "equality ( == , === ), and ternary ( ?",
+          "summary": ") operators."
+        },
+        {
+          "title": "Concatenation & Replication",
+          "summary": "Combines bit vectors ( {a, b} ) and duplicates patterns ( {N{a}} ) into wider expressions."
+        },
+        {
+          "title": "Expression Bit-Length & Signedness Rules",
+          "summary": "Governs context-determined vs. self-determined bit widths and signed/unsigned arithmetic propagation."
+        },
+        {
+          "title": "Operands, Bit-Selects & Part-Selects",
+          "summary": "Accesses individual bits, static slices, and indexed"
+        },
+        {
+          "title": "variable part-selects ( +",
+          "summary": "and -: )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 5",
+      "title": "Scheduling Semantics",
+      "subtopics": [
+        {
+          "title": "Event-Driven Simulation Model",
+          "summary": "Governs how discrete events trigger updates and advance simulation time."
+        },
+        {
+          "title": "Stratified Event Queue",
+          "summary": "Orders events within a time step across Active, Inactive, Nonblocking Assign (NBA), Monitor, and Future regions."
+        },
+        {
+          "title": "Race Conditions & Nondeterminism",
+          "summary": "Explains execution interleaving among concurrent blocks and how nonblocking assignments prevent races."
+        }
+      ]
+    },
+    {
+      "number": "Clause 6",
+      "title": "Assignments",
+      "subtopics": [
+        {
+          "title": "Continuous Assignments",
+          "summary": "Drives values onto nets continuously via assign statements or implicit net declarations with optional delays."
+        },
+        {
+          "title": "Procedural Blocking & Nonblocking Assignments",
+          "summary": "Differentiates immediate sequential updates ( = ) from NBA-scheduled updates ( <= )."
+        },
+        {
+          "title": "Procedural Continuous Assignments",
+          "summary": "Temporarily overrides register or net values dynamically using assign/deassign and force/release . Structural Modeling, Behavioral Constructs & Hierarchy (Clauses 7 \u2013 12)"
+        }
+      ]
+    },
+    {
+      "number": "Clause 7",
+      "title": "Gate- and Switch-Level Modeling",
+      "subtopics": [
+        {
+          "title": "Built-In Logic & Tristate Gates",
+          "summary": "Instantiates primitive logic gates ( and , nand , or , nor , xor , xnor ) and buffers ( buf , not , bufif0/1 , notif0/1 )."
+        },
+        {
+          "title": "MOS, CMOS & Bidirectional Switches",
+          "summary": "Models transistor-level pass gates ( nmos , pmos , cmos , tran , tranif0/1 ) and resistive equivalents."
+        },
+        {
+          "title": "Pull Sources, Drive Strengths & Gate Delays",
+          "summary": "Configures pullup / pulldown , strength resolution ( supply to highz ), and rise/fall/turn-off delays."
+        }
+      ]
+    },
+    {
+      "number": "Clause 8",
+      "title": "User-Defined Primitives (UDPs)",
+      "subtopics": [
+        {
+          "title": "Combinational UDPs",
+          "summary": "Defines custom truth-table primitives mapping level-sensitive input combinations to a single scalar output."
+        },
+        {
+          "title": "Sequential UDPs",
+          "summary": "Models custom latches and edge-triggered flip-flops using level/edge state tables and initial output states."
+        },
+        {
+          "title": "UDP Instantiation & X-Transition Rules",
+          "summary": "Instantiates custom primitives in structural netlists and resolves unknown ( x ) input transitions."
+        }
+      ]
+    },
+    {
+      "number": "Clause 9",
+      "title": "Behavioral Modeling",
+      "subtopics": [
+        {
+          "title": "Structured Procedures ( initial & always )",
+          "summary": "Defines one-time initialization threads and cyclic hardware behavior blocks."
+        },
+        {
+          "title": "Procedural Timing & Event Controls",
+          "summary": "Suspends execution using delay controls ( # ), edge/level events ( @ , or , * ), and level-sensitive wait statements."
+        },
+        {
+          "title": "Conditional & Multi-Way Branching",
+          "summary": "Controls procedural flow using if-else and exact/don't- care case statements ( case , casez , casex )."
+        },
+        {
+          "title": "Looping & Block Constructs",
+          "summary": "Repeats operations via forever , repeat , while , and for loops inside begin...end or fork...join blocks."
+        },
+        {
+          "title": "Named Blocks & Procedural Disable",
+          "summary": "Enables early termination of named blocks or tasks using the disable statement."
+        }
+      ]
+    },
+    {
+      "number": "Clause 10",
+      "title": "Tasks and Functions",
+      "subtopics": [
+        {
+          "title": "Task Declarations & Enabling",
+          "summary": "Defines multi-cycle subroutines supporting timing controls, input / output / inout ports, and automatic reentrancy."
+        },
+        {
+          "title": "Function Declarations & Constant Functions",
+          "summary": "Defines zero-time return-value subroutines usable in expressions and elaboration-time constant calculations."
+        }
+      ]
+    },
+    {
+      "number": "Clause 11",
+      "title": "Disabling of Named Blocks and Tasks",
+      "subtopics": [
+        {
+          "title": "Execution Termination Semantics",
+          "summary": "Defines how disable aborts active procedural blocks/tasks and leaves outputs and scheduled events in known states."
+        }
+      ]
+    },
+    {
+      "number": "Clause 12",
+      "title": "Hierarchical Structures",
+      "subtopics": [
+        {
+          "title": "Module Declarations & Port Lists",
+          "summary": "Defines design boundaries using ANSI-C-style or traditional port declarations and direction qualifiers."
+        },
+        {
+          "title": "Module Instantiation & Port Connection Rules",
+          "summary": "Connects child instances by ordered position or explicit name ( .port(sig) ) with width-mismatch rules."
+        },
+        {
+          "title": "Generate Constructs",
+          "summary": "Creates parameterized hardware structures at elaboration time using genvar , for , if-else , and case generates."
+        },
+        {
+          "title": "Parameter Overriding",
+          "summary": "Customizes instance parameters using instantiation parameter lists ( # (...) ) or hierarchical defparam statements."
+        },
+        {
+          "title": "Hierarchical Name Referencing",
+          "summary": "Resolves downward and upward dotted path names across module, task, function, and generate scopes. Design Configuration, Timing, System Tasks & PLI/VPI (Clauses 13 \u2013 19)"
+        }
+      ]
+    },
+    {
+      "number": "Clause 13",
+      "title": "Configuring the Contents of a Design",
+      "subtopics": [
+        {
+          "title": "Configuration Blocks & Library Mapping",
+          "summary": "Binds logical module names to physical source libraries using config , design , and liblist clauses."
+        },
+        {
+          "title": "Default, Instance & Cell Binding Rules",
+          "summary": "Overrides specific instances or cells with alternate implementations via default , instance , and cell directives."
+        }
+      ]
+    },
+    {
+      "number": "Clause 14",
+      "title": "Specify Blocks",
+      "subtopics": [
+        {
+          "title": "Specify Blocks & Path Declarations",
+          "summary": "Models module pin-to-pin delays using parallel ( => ), full ( *> ), and state-dependent ( if ) paths."
+        },
+        {
+          "title": "Path Delays & Pulse Filtering",
+          "summary": "Assigns rise/fall/turn-off min/typ/max delays and configures inertial pulse rejection limits ( PATHPULSE$ )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 15",
+      "title": "Timing Checks",
+      "subtopics": [
+        {
+          "title": "Setup, Hold, Recovery & Removal Checks",
+          "summary": "Validates data and asynchronous control timing margins around clock edges ( $setup , $hold , $setuphold , $recrem )."
+        },
+        {
+          "title": "Skew, Width, Period & No-Change Checks",
+          "summary": "Verifies clock pulse widths, periods, signal-to-signal skews, and stability intervals ( $width , $period , $skew )."
+        },
+        {
+          "title": "Edge Descriptors, Conditions & Notifiers",
+          "summary": "Filters timing checks with edge/boolean conditions and toggles notifier registers on violations."
+        }
+      ]
+    },
+    {
+      "number": "Clause 16",
+      "title": "Backannotation Using the Standard Delay Format (SDF)",
+      "subtopics": [
+        {
+          "title": "SDF-to-Verilog Timing Annotation",
+          "summary": "Maps external SDF interconnect delays, cell path delays, and timing check limits onto Verilog designs."
+        }
+      ]
+    },
+    {
+      "number": "Clause 17",
+      "title": "System Tasks and Functions",
+      "subtopics": [
+        {
+          "title": "Display & File I/O Tasks",
+          "summary": "Outputs formatted text and reads/writes files ( $display , $write , $strobe , $monitor , $fopen , $fscanf )."
+        },
+        {
+          "title": "Timescale & Simulation Control Tasks",
+          "summary": "Queries simulation time ( $time , $realtime ), sets units ( $timeformat ), and stops simulation ( $finish , $stop )."
+        },
+        {
+          "title": "Conversion, Math & Probabilistic Functions",
+          "summary": "Converts real/bit representations, evaluates math functions, and generates random numbers ( $random , $dist_* )."
+        },
+        {
+          "title": "Memory Loading, VCD Dumping & Plusargs",
+          "summary": "Loads memory files ( $readmemb/h ), dumps waveforms ( $dumpvars ), and reads CLI flags ( $test$plusargs )."
+        },
+        {
+          "title": "SDF Annotation & PLA Modeling Tasks",
+          "summary": "Invokes delay backannotation ( $sdf_annotate ) and models programmable logic arrays ( $async$and$array )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 18",
+      "title": "Value Change Dump (VCD) Files",
+      "subtopics": [
+        {
+          "title": "4-State & Extended VCD File Formats",
+          "summary": "Defines standard ASCII waveform dump syntax, header definitions, variable codes, and timestamped value changes."
+        }
+      ]
+    },
+    {
+      "number": "Clause 19",
+      "title": "Compiler Directives",
+      "subtopics": [
+        {
+          "title": "Macros, Conditional Compilation & Includes",
+          "summary": "Controls preprocessing via `define , `undef , `ifdef , `ifndef , `elsif , `else , and `include ."
+        },
+        {
+          "title": "Timescale, Net Defaults & Cell Directives",
+          "summary": "Sets simulation precision ( `timescale ), implicit net types ( `default_nettype ), `resetall , and `celldefine . PLI / VPI Clauses & Annexes (Clauses 20 \u2013 27 & Annexes A \u2013 H)"
+        },
+        {
+          "title": "Clauses 20 \u2013 27 (PLI & VPI Specifications)",
+          "summary": "Define the Programming Language Interface architecture, TF/ACC legacy routines, VPI object model diagrams, VPI C routine definitions, and standard C headers ( veriuser.h , acc_user.h , vpi_user.h )."
+        },
+        {
+          "title": "Annexes A \u2013 H (Normative & Informative)",
+          "summary": "Provide the complete formal BNF syntax (Annex A), reserved keywords (Annex B), optional system tasks/directives, distribution algorithms, and VCD extensions."
+        }
+      ]
+    }
+  ],
+  "digital": [
+    {
+      "number": "Module 1",
+      "title": "Number Systems & Binary Codes",
+      "subtopics": [
+        {
+          "title": "Positional Number Systems & Conversions",
+          "summary": "Converts values across binary (base-2), octal (base-8), decimal (base-10), and hexadecimal (base-16)."
+        },
+        {
+          "title": "Signed Number Representations",
+          "summary": "Encodes negative integers using sign-magnitude, 1's complement, and 2's complement arithmetic."
+        },
+        {
+          "title": "Binary Arithmetic & Overflow Detection",
+          "summary": "Performs binary addition, subtraction, multiplication, division, and carry/overflow flag checks."
+        },
+        {
+          "title": "Fixed-Point & Floating-Point Formats",
+          "summary": "Represents fractional numbers via Q-format fixed-point"
+        },
+        {
+          "title": "Weighted, Non-Weighted & Error-Detecting Codes",
+          "summary": "Covers BCD, Excess-3, Gray code (unit- distance), ASCII, parity bits, and Hamming ECC codes."
+        }
+      ]
+    },
+    {
+      "number": "Module 2",
+      "title": "Boolean Algebra & Logic Simplification",
+      "subtopics": [
+        {
+          "title": "Boolean Postulates & Theorems",
+          "summary": "Applies identity, null, idempotent, involution, distributive, absorption, and De Morgan's laws."
+        },
+        {
+          "title": "Canonical & Standard Forms",
+          "summary": "Expresses logic functions as Sum of Products (SOP/minterms) and Product of Sums (POS/maxterms)."
+        },
+        {
+          "title": "Karnaugh Maps (K-Maps)",
+          "summary": "Simplifies 2- to 5-variable Boolean expressions visually using prime implicants and don't-care ( X ) conditions."
+        },
+        {
+          "title": "Quine-McCluskey Tabular Method",
+          "summary": "Minimizes multi-variable logic functions algorithmically for computer-aided synthesis tools."
+        }
+      ]
+    },
+    {
+      "number": "Module 3",
+      "title": "Logic Gates & Universal Implementations",
+      "subtopics": [
+        {
+          "title": "Basic & Derived Logic Gates",
+          "summary": "Defines truth tables, symbols, and timing behavior for AND, OR, NOT, NAND, NOR, XOR, and XNOR gates."
+        },
+        {
+          "title": "Universal Gate Realizations",
+          "summary": "Constructs any arbitrary Boolean circuit using exclusively NAND- only or NOR-only gate networks."
+        },
+        {
+          "title": "Multi-Level Logic & Bubble Pushing",
+          "summary": "Optimizes gate depth, fan-in, and active-high/active-low signal polarity using De Morgan equivalents."
+        },
+        {
+          "title": "Tristate Buffers & Open-Drain Outputs",
+          "summary": "Enables shared bidirectional bus architectures using high-impedance ( Hi-Z ) and wired-AND configurations."
+        }
+      ]
+    },
+    {
+      "number": "Module 4",
+      "title": "Combinational Logic Circuits",
+      "subtopics": [
+        {
+          "title": "Arithmetic Circuits",
+          "summary": "Builds half/full adders, ripple-carry adders, carry-lookahead adders (CLA), subtractors, and magnitude comparators."
+        },
+        {
+          "title": "Binary Multipliers & ALUs",
+          "summary": "Implements array/Booth multipliers, barrel shifters, and multi-function Arithmetic Logic Units (ALUs)."
+        },
+        {
+          "title": "Multiplexers & Demultiplexers",
+          "summary": "Routes multi-bit data paths using 2:1, 4:1, and N:1 MUX trees and implements universal logic via Shannon expansion."
+        },
+        {
+          "title": "Encoders, Decoders & Code Converters",
+          "summary": "Designs binary-to-one-hot decoders, priority encoders, BCD-to-7-segment drivers, and binary-to-Gray converters."
+        },
+        {
+          "title": "Combinational Hazards & Glitches",
+          "summary": "Identifies and eliminates static-1, static-0, and dynamic timing hazards using redundant consensus terms."
+        }
+      ]
+    },
+    {
+      "number": "Module 5",
+      "title": "Latches & Flip-Flops",
+      "subtopics": [
+        {
+          "title": "Bistable Elements & SR Latches",
+          "summary": "Stores a single bit of state using cross-coupled NOR/NAND feedback loops and gated enable controls."
+        },
+        {
+          "title": "D, JK & T Flip-Flops",
+          "summary": "Captures synchronous state transitions on positive or negative clock edges with characteristic and excitation tables."
+        },
+        {
+          "title": "Asynchronous Preset & Clear Controls",
+          "summary": "Forces flip-flop initialization independently of the clock edge via active-high/low set and reset pins."
+        },
+        {
+          "title": "Flip-Flop Conversions & Clock Gating",
+          "summary": "Transforms between D, JK, and T flip-flops and reduces dynamic power using glitch-free integrated clock gating (ICG)."
+        }
+      ]
+    },
+    {
+      "number": "Module 6",
+      "title": "Registers & Counters",
+      "subtopics": [
+        {
+          "title": "Shift Registers",
+          "summary": "Shifts data serially or in parallel across SISO, SIPO, PISO, PIPO, and universal bidirectional shift registers."
+        },
+        {
+          "title": "Asynchronous (Ripple) Counters",
+          "summary": "Chains flip-flop outputs as clocks to build binary up/down and truncated modulus counters."
+        },
+        {
+          "title": "Synchronous Counters",
+          "summary": "Clocks all stages simultaneously to eliminate ripple delay in binary, decade (BCD), and programmable up/down counters."
+        },
+        {
+          "title": "Ring, Johnson & LFSR Counters",
+          "summary": "Generates one-hot sequences, twisted-ring states, and pseudo-random binary sequences (PRBS) via Linear Feedback Shift Registers."
+        }
+      ]
+    },
+    {
+      "number": "Module 7",
+      "title": "Synchronous & Asynchronous Sequential Machines",
+      "subtopics": [
+        {
+          "title": "Finite State Machine (FSM) Models",
+          "summary": "Contrasts Moore machines (output depends only on state) with Mealy machines (output depends on state and inputs)."
+        },
+        {
+          "title": "State Diagrams, Reduction & Encoding",
+          "summary": "Minimizes equivalent states and selects binary, Gray, or one-hot state assignment encodings."
+        },
+        {
+          "title": "FSM Design & Sequence Detectors",
+          "summary": "Synthesizes overlapping and non-overlapping sequence detectors, protocol controllers, and traffic/vending controllers."
+        },
+        {
+          "title": "Asynchronous Sequential Circuits",
+          "summary": "Analyzes fundamental-mode flow tables, critical/non-critical race conditions, and essential hazards."
+        }
+      ]
+    },
+    {
+      "number": "Module 8",
+      "title": "Digital Timing Analysis & Clock Domain Crossing",
+      "subtopics": [
+        {
+          "title": "Flip-Flop & Path Timing Parameters",
+          "summary": "Defines setup time ( t_su ), hold time ( t_h ), clock-to-Q delay ( t_clk2q ), and propagation/contamination delays."
+        },
+        {
+          "title": "Static Timing Analysis (STA)",
+          "summary": "Computes maximum operating frequency ( f_max ), setup slack, hold slack, clock skew, and clock jitter."
+        },
+        {
+          "title": "Metastability & MTBF",
+          "summary": "Models unresolved flip-flop output states upon setup/hold violations and calculates Mean Time Between Failures."
+        },
+        {
+          "title": "Clock Domain Crossing (CDC) Synchronizers",
+          "summary": "Transfers single-bit and multi-bit signals safely across asynchronous clocks using 2-FF synchronizers, handshake protocols, and async FIFOs."
+        }
+      ]
+    },
+    {
+      "number": "Module 9",
+      "title": "Digital Logic Families & Electrical Characteristics",
+      "subtopics": [
+        {
+          "title": "Logic Family Electrical Metrics",
+          "summary": "Evaluates noise margins ( NM_H , NM_L ), fan-in, fan-out, propagation delay, static/dynamic power, and Power-Delay Product (PDP)."
+        },
+        {
+          "title": "CMOS Logic Technology",
+          "summary": "Designs complementary pull-up PMOS and pull-down NMOS networks, transmission gates, and Schmitt triggers."
+        },
+        {
+          "title": "TTL, ECL & BiCMOS Families",
+          "summary": "Compares Transistor-Transistor Logic (totem-pole/open- collector), high-speed Emitter-Coupled Logic, and hybrid BiCMOS."
+        },
+        {
+          "title": "Logic Level Interfacing & ESD Protection",
+          "summary": "Connects mixed-voltage domains (5V, 3.3V, 1.8V, 1.2V) using level shifters, pull-up resistors, and protection diodes."
+        }
+      ]
+    },
+    {
+      "number": "Module 10",
+      "title": "Data Converters (DAC & ADC)",
+      "subtopics": [
+        {
+          "title": "Data Converter Specifications",
+          "summary": "Defines resolution, quantization error, sampling theorem (Nyquist rate), INL, DNL, SNR, and ENOB."
+        },
+        {
+          "title": "Digital-to-Analog Converters (DAC)",
+          "summary": "Implements binary-weighted resistor, R-2R ladder, current- steering, and sigma-delta DAC architectures."
+        },
+        {
+          "title": "Analog-to-Digital Converters (ADC)",
+          "summary": "Implements Flash, Successive Approximation Register (SAR), Dual-Slope integrating, Pipeline, and Sigma-Delta ADCs."
+        }
+      ]
+    },
+    {
+      "number": "Module 11",
+      "title": "Multivibrators & Clock Generation",
+      "subtopics": [
+        {
+          "title": "Astable, Monostable & Bistable Multivibrators",
+          "summary": "Generates free-running square waves, precision one-shot pulses, and Schmitt-trigger oscillators (555 timer / CMOS)."
+        },
+        {
+          "title": "Crystal Oscillators & Phase-Locked Loops (PLLs)",
+          "summary": "Synthesizes low-jitter, high-frequency system clocks using quartz resonators, VCOs, and frequency dividers."
+        }
+      ]
+    },
+    {
+      "number": "Module 12",
+      "title": "Semiconductor Memories",
+      "subtopics": [
+        {
+          "title": "Memory Architecture & Organization",
+          "summary": "Structures address decoders, sense amplifiers, bitlines/wordlines, and memory capacity expansion."
+        },
+        {
+          "title": "Read-Only Memories (ROM)",
+          "summary": "Covers Mask ROM, PROM, UV-EPROM, EEPROM, and NOR/NAND Flash non-volatile memory technologies."
+        },
+        {
+          "title": "Volatile RAM Technologies (SRAM & DRAM)",
+          "summary": "Contrasts 6-transistor static RAM cells against high-density 1T-1C dynamic RAM cells requiring periodic refresh."
+        },
+        {
+          "title": "Content-Addressable & Dual-Port Memories",
+          "summary": "Implements hardware lookup tables (CAM/TCAM) and simultaneous multi-port register files and FIFOs."
+        }
+      ]
+    },
+    {
+      "number": "Module 13",
+      "title": "Programmable Logic Devices (PLDs & FPGAs)",
+      "subtopics": [
+        {
+          "title": "SPLDs & CPLDs",
+          "summary": "Implements programmable AND/OR arrays using PAL, PLA, GAL, and macrocell-based Complex Programmable Logic Devices."
+        },
+        {
+          "title": "FPGA Architecture",
+          "summary": "Configures Look-Up Tables (LUTs), Configurable Logic Blocks (CLBs), programmable routing switch matrices, and I/O blocks."
+        },
+        {
+          "title": "Embedded Hard IP Blocks",
+          "summary": "Leverages dedicated Block RAM (BRAM), DSP slices, PLL/MMCM clock managers, and high-speed transceivers."
+        }
+      ]
+    },
+    {
+      "number": "Module 14",
+      "title": "Register-Transfer Level (RTL) Datapath & Control Design",
+      "subtopics": [
+        {
+          "title": "Datapath & Control Unit Partitioning (FSMD)",
+          "summary": "Separates data storage/execution units (registers, MUXes, ALUs) from Finite State Machine controllers."
+        },
+        {
+          "title": "Algorithmic State Machine (ASM) Charts",
+          "summary": "Models hardware control flow using state boxes, decision diamonds, and conditional output boxes."
+        },
+        {
+          "title": "Pipelining, Retiming & Resource Sharing",
+          "summary": "Increases throughput via pipeline registers, balances path delays, and trades area against latency."
+        }
+      ]
+    },
+    {
+      "number": "Module 15",
+      "title": "Design for Testability (DFT)",
+      "subtopics": [
+        {
+          "title": "Fault Models & Test Coverage",
+          "summary": "Evaluates stuck-at-0/1, bridging, and transition delay faults alongside controllability and observability metrics."
+        },
+        {
+          "title": "Scan Chains & ATPG",
+          "summary": "Converts flip-flops into shiftable scan registers for Automated Test Pattern Generation (ATPG) of internal logic."
+        },
+        {
+          "title": "Built-In Self-Test (BIST) & Boundary Scan",
+          "summary": "Embeds on-chip LFSR pattern generators, MISR"
+        }
+      ]
+    },
+    {
+      "number": "Module 16",
+      "title": "Digital ASIC & FPGA Implementation Flow",
+      "subtopics": [
+        {
+          "title": "RTL Synthesis & Technology Mapping",
+          "summary": "Translates behavioral HDL code into optimized gate- level netlists constrained by SDC timing rules."
+        },
+        {
+          "title": "Low-Power Digital Design Techniques",
+          "summary": "Reduces dynamic and leakage power via clock gating, multi-Vth cells, voltage islands, and power gating."
+        },
+        {
+          "title": "Place-and-Route & Physical Verification",
+          "summary": "Executes floorplanning, clock tree synthesis (CTS), routing, DRC/LVS checks, and post-layout timing closure."
+        }
+      ]
+    }
+  ],
+  "systemverilog": [
+    {
+      "number": "Clause 1",
+      "title": "Overview",
+      "subtopics": [
+        {
+          "title": "Standard Scope & Purpose",
+          "summary": "Defines SystemVerilog as a unified hardware design, specification, and verification language."
+        },
+        {
+          "title": "Syntax & Typographical Conventions",
+          "summary": "Establishes Backus-Naur Form (BNF) grammar rules and document formatting standards."
+        },
+        {
+          "title": "Document Organization",
+          "summary": "Outlines the structure of the manual and core design/verification workflows."
+        }
+      ]
+    },
+    {
+      "number": "Clause 2",
+      "title": "Normative References",
+      "subtopics": []
+    },
+    {
+      "number": "Clause 3",
+      "title": "Design and Verification Building Blocks",
+      "subtopics": [
+        {
+          "title": "Modules",
+          "summary": "Serve as the primary structural and behavioral units for hardware design hierarchy."
+        },
+        {
+          "title": "Interfaces & Modports",
+          "summary": "Bundle interconnect signals and define directional access views between design blocks."
+        },
+        {
+          "title": "Program Blocks",
+          "summary": "Encapsulate testbench stimulus to prevent race conditions with design logic."
+        },
+        {
+          "title": "Checkers",
+          "summary": "Package reusable assertions and modeling logic for simulation and formal verification."
+        },
+        {
+          "title": "Packages & Compilation Scope",
+          "summary": "Share reusable types, parameters, and routines globally or via $unit ."
+        },
+        {
+          "title": "Primitives & Configurations",
+          "summary": "Model low-level gate behavior and control design binding rules."
+        }
+      ]
+    },
+    {
+      "number": "Clause 4",
+      "title": "Scheduling Semantics",
+      "subtopics": [
+        {
+          "title": "Event-Driven Execution Model",
+          "summary": "Governs how simulation time advances and concurrent processes execute."
+        },
+        {
+          "title": "Stratified Event Queue",
+          "summary": "Divides each simulation time step into ordered execution regions to ensure determinism."
+        },
+        {
+          "title": "Simulation Regions",
+          "summary": "Coordinates Preponed, Active, Inactive, NBA, Observed, Reactive, Re- Inactive, Re-NBA, and Postponed phases."
+        },
+        {
+          "title": "Determinism & API Synchronization",
+          "summary": "Prevents design-testbench race conditions and defines PLI/VPI callback synchronization points."
+        }
+      ]
+    },
+    {
+      "number": "Clause 5",
+      "title": "Lexical Conventions",
+      "subtopics": [
+        {
+          "title": "Tokens, Whitespace & Comments",
+          "summary": "Defines basic source-code building blocks, separators, and documentation comments."
+        },
+        {
+          "title": "Operators & Delimiters",
+          "summary": "Specifies symbolic characters used for expressions and syntactic grouping."
+        },
+        {
+          "title": "Identifiers & Keywords",
+          "summary": "Establishes naming rules, escaped identifiers, and reserved language keywords."
+        },
+        {
+          "title": "Numeric & Time Literals",
+          "summary": "Defines integer, real, and time literal formats along with unit scaling."
+        },
+        {
+          "title": "String Literals",
+          "summary": "Covers standard single-line strings and triple-quoted multiline string literals."
+        },
+        {
+          "title": "Composite Literals & Attributes",
+          "summary": "Specifies structure/array literal syntax, tool attributes ( (* ... *) ), and built-in methods."
+        }
+      ]
+    },
+    {
+      "number": "Clause 6",
+      "title": "Data Types",
+      "subtopics": [
+        {
+          "title": "Value Sets & Type Categories",
+          "summary": "Distinguishes 4-state ( 0,1,x,z ) vs. 2-state ( 0,1 ) logic and singular vs. aggregate types."
+        },
+        {
+          "title": "Nets vs. Variables",
+          "summary": "Defines physical interconnect nets ( wire , tri , custom nettype ) versus procedural storage variables."
+        },
+        {
+          "title": "Vector & Implicit Declarations",
+          "summary": "Governs bit-width slicing, packed dimensions, and default net creation rules."
+        },
+        {
+          "title": "Built-In Scalar Types",
+          "summary": "Covers integer types ( int , byte , logic ), real types, void , chandle , string , and event ."
+        },
+        {
+          "title": "User-Defined & Enumerated Types",
+          "summary": "Enables custom type aliases ( typedef ), named constants ( enum ), and class handles."
+        },
+        {
+          "title": "Parameters & Constants",
+          "summary": "Defines elaboration-time constants ( parameter , localparam , specparam , const , and $ )."
+        },
+        {
+          "title": "Lifetime, Casting & Compatibility",
+          "summary": "Controls static vs. automatic storage, type matching, and explicit/bit-stream casting."
+        }
+      ]
+    },
+    {
+      "number": "Clause 7",
+      "title": "Aggregate Data Types",
+      "subtopics": [
+        {
+          "title": "Structures",
+          "summary": "Groups heterogeneous fields into packed bit-vectors or unpacked composite records ( struct )."
+        },
+        {
+          "title": "Unions",
+          "summary": "Shares memory across multiple representations via packed, unpacked, tagged, and soft packed unions."
+        },
+        {
+          "title": "Fixed-Size Arrays",
+          "summary": "Stores statically sized multi-dimensional collections in packed or unpacked layouts."
+        },
+        {
+          "title": "Dynamic Arrays",
+          "summary": "Allocates and resizes one-dimensional unpacked arrays at runtime using new[] ."
+        },
+        {
+          "title": "Associative Arrays",
+          "summary": "Implements sparse key-value lookup tables indexed by arbitrary data types."
+        },
+        {
+          "title": "Queues",
+          "summary": "Provides variable-length FIFO/LIFO lists ( [$] ) with built-in push, pop, and insert operations."
+        },
+        {
+          "title": "Array Query & Manipulation Methods",
+          "summary": "Inspects dimensions ( $size , $bits ) and performs sorting, searching, reduction, and .map() transforms."
+        }
+      ]
+    },
+    {
+      "number": "Clause 8",
+      "title": "Classes",
+      "subtopics": [
+        {
+          "title": "OOP Basics & Instantiation",
+          "summary": "Defines object-oriented class blueprints, data properties, and member methods."
+        },
+        {
+          "title": "Constructors & Out-of-Block Methods",
+          "summary": "Manages object allocation via new() , base-class chaining ( super.new() ), and external definitions."
+        },
+        {
+          "title": "Static Members & Self-Reference",
+          "summary": "Shares class-wide variables/methods across instances and references the current object via this ."
+        },
+        {
+          "title": "Handles & Object Copying",
+          "summary": "Distinguishes object reference assignment from shallow copies ( .copy() ) and custom deep copies."
+        },
+        {
+          "title": "Inheritance & Downcasting",
+          "summary": "Extends base classes, overrides behavior via super , and safely casts handles with $cast ."
+        },
+        {
+          "title": "Access Control Encapsulation",
+          "summary": "Restricts member visibility using local and protected qualifiers."
+        },
+        {
+          "title": "Polymorphism & Abstract Classes",
+          "summary": "Enables dynamic method dispatch via virtual methods and enforces contracts via pure virtual prototypes."
+        },
+        {
+          "title": "Parameterized & Interface Classes",
+          "summary": "Supports generic class templates, multiple-inheritance interfaces ( implements ), and weak references."
+        }
+      ]
+    },
+    {
+      "number": "Clause 9",
+      "title": "Processes",
+      "subtopics": [
+        {
+          "title": "Sequential & Parallel Blocks",
+          "summary": "Groups statements serially ( begin...end ) or concurrently ( fork...join , join_any , join_none )."
+        },
+        {
+          "title": "Procedural Timing Controls",
+          "summary": "Suspends execution using time delays ( # ), event triggers ( @ ), and level-sensitive wait statements."
+        },
+        {
+          "title": "Execution Thread Constructs",
+          "summary": "Defines initial , always , always_comb , always_latch , always_ff , and final blocks."
+        },
+        {
+          "title": "Process Control & std",
+          "summary": ":process : Synchronizes or terminates threads via wait fork , disable fork , and fine-grained process handles."
+        }
+      ]
+    },
+    {
+      "number": "Clause 10",
+      "title": "Assignment Statements",
+      "subtopics": [
+        {
+          "title": "Continuous Assignments",
+          "summary": "Drives values onto nets continuously whenever right-hand-side operands change."
+        },
+        {
+          "title": "Blocking & Nonblocking Assignments",
+          "summary": "Differentiates immediate sequential updates ( = ) from NBA-scheduled updates ( <= )."
+        },
+        {
+          "title": "Variable Declaration Initialization",
+          "summary": "Assigns initial values to variables directly at their point of declaration."
+        },
+        {
+          "title": "Procedural Continuous Overrides",
+          "summary": "Temporarily overrides procedural or net values using assign/deassign and force/release ."
+        },
+        {
+          "title": "Assignment Patterns & Streaming",
+          "summary": "Populates aggregates via '{...} patterns and packs/unpacks bit streams via << and >> ."
+        }
+      ]
+    },
+    {
+      "number": "Clause 11",
+      "title": "Operators and Expressions",
+      "subtopics": [
+        {
+          "title": "Operator Precedence & Associativity",
+          "summary": "Defines evaluation order and grouping rules across all SystemVerilog operators."
+        },
+        {
+          "title": "Core Arithmetic & Logical Operators",
+          "summary": "Covers math, relational, 4-state/wildcard equality ( === ,"
+        },
+        {
+          "title": "==? ), bitwise, reduction, shift, and ternary ( ?",
+          "summary": ") operators."
+        },
+        {
+          "title": "Membership, Pattern & Bit-Stream Operators",
+          "summary": "Evaluates set inclusion ( inside ), tagged union matching ( matches ), concatenation, and replication."
+        },
+        {
+          "title": "Bit-Length, Signedness & let Macros",
+          "summary": "Governs expression width propagation, signed arithmetic, min/typ/max delays, and parameterized let expressions."
+        }
+      ]
+    },
+    {
+      "number": "Clause 12",
+      "title": "Procedural Programming Statements",
+      "subtopics": [
+        {
+          "title": "Conditional Branching ( if-else )",
+          "summary": "Controls execution flow with optional synthesis/simulation checks ( unique , unique0 , priority )."
+        },
+        {
+          "title": "Multi-Way Selection ( case )",
+          "summary": "Matches expressions via exact, wildcard ( casez / casex ), range ( case ... inside ), and pattern ( case ... matches ) variants."
+        },
+        {
+          "title": "Iteration Loops",
+          "summary": "Repeats procedural blocks using for , foreach , while , do-while , repeat , and forever constructs."
+        },
+        {
+          "title": "Jump Statements & Block Labels",
+          "summary": "Alters loop or subroutine execution immediately via break , continue , and return ."
+        }
+      ]
+    },
+    {
+      "number": "Clause 13",
+      "title": "Tasks and Functions (Subroutines)",
+      "subtopics": [
+        {
+          "title": "Task Declarations",
+          "summary": "Defines reusable routines capable of consuming simulation time and driving outputs."
+        },
+        {
+          "title": "Function Declarations",
+          "summary": "Defines zero-time computational routines that return a value or execute as void procedures."
+        },
+        {
+          "title": "Argument Passing & Directions",
+          "summary": "Controls parameter transfer using input , output , inout , ref , const ref , ref static , and defaults."
+        },
+        {
+          "title": "Subroutine Scope & Parameterization",
+          "summary": "Governs static vs. automatic call lifetimes, hierarchical visibility, and generic routines."
+        }
+      ]
+    },
+    {
+      "number": "Clause 14",
+      "title": "Clocking Blocks",
+      "subtopics": [
+        {
+          "title": "Clocking Block & Skew Declarations",
+          "summary": "Synchronizes testbench signals to a clock edge using explicit input and output timing skews."
+        },
+        {
+          "title": "Synchronous Drives & Cycle Delays",
+          "summary": "Samples inputs cleanly and schedules outputs via <= and cycle delays ( ## )."
+        },
+        {
+          "title": "Default & Global Clocking",
+          "summary": "Establishes implicit clock domains for cycle delays and global- clocked formal/assertion functions."
+        },
+        {
+          "title": "Race Avoidance & Assertion Integration",
+          "summary": "Eliminates setup/hold sampling races between testbenches, RTL designs, and assertions."
+        }
+      ]
+    },
+    {
+      "number": "Clause 15",
+      "title": "Interprocess Synchronization and Communication",
+      "subtopics": [
+        {
+          "title": "Semaphores",
+          "summary": "Regulates shared resource access across concurrent threads using counting keys ( get , put , try_get )."
+        },
+        {
+          "title": "Mailboxes",
+          "summary": "Passes typed or untyped messages safely between producer and consumer processes via bounded/unbounded FIFOs."
+        },
+        {
+          "title": "Named Events",
+          "summary": "Synchronizes parallel threads via blocking/nonblocking triggers ( -> , ->> ), .triggered state, and wait_order() ."
+        }
+      ]
+    },
+    {
+      "number": "Clause 16",
+      "title": "Assertions",
+      "subtopics": [
+        {
+          "title": "Immediate & Deferred Assertions",
+          "summary": "Checks procedural conditions instantaneously ( assert ) or glitch-free at region end ( assert #0 , assert final )."
+        },
+        {
+          "title": "Temporal Sequences",
+          "summary": "Models multi-cycle signal behavior using clock sampling and cycle delay"
+        },
+        {
+          "title": "ranges ( ##n , ##[m",
+          "summary": "n] )."
+        },
+        {
+          "title": "Sequence Repetition & Composition",
+          "summary": "Builds complex temporal patterns using repetition ( [*] , [=] , [->] ) and operators ( and , or , intersect , within )."
+        },
+        {
+          "title": "Sequence Local Variables & Match Subroutines",
+          "summary": "Captures dynamic data across clock cycles and invokes tasks/functions upon sequence matches."
+        },
+        {
+          "title": "Properties & Implication Operators",
+          "summary": "Combines sequences into temporal specifications using implications ( |-> , |=> ) and LTL operators ( always , eventually , until )."
+        },
+        {
+          "title": "Concurrent Verification Directives",
+          "summary": "Enforces specifications via assert , assume , cover , restrict , expect , and disable iff resets."
+        }
+      ]
+    },
+    {
+      "number": "Clause 17",
+      "title": "Checkers",
+      "subtopics": [
+        {
+          "title": "Checker Declarations & Instantiation",
+          "summary": "Encapsulates verification properties and modeling code into reusable, bindable verification units."
+        },
+        {
+          "title": "Free Variables & Internal Modeling",
+          "summary": "Uses unconstrained/constrained rand variables inside checkers to model nondeterministic behavior."
+        },
+        {
+          "title": "Simulation & Formal Semantics",
+          "summary": "Defines consistent checker execution across both dynamic simulators and formal verification engines."
+        }
+      ]
+    },
+    {
+      "number": "Clause 18",
+      "title": "Constrained Random Value Generation",
+      "subtopics": [
+        {
+          "title": "Randomization Architecture",
+          "summary": "Generates valid stimulus automatically via the built-in virtual randomize() method."
+        },
+        {
+          "title": "Random Variables & Modes",
+          "summary": "Declares uniform ( rand ) and cyclic-permutation ( randc ) fields controlled via rand_mode() ."
+        },
+        {
+          "title": "Constraint Blocks & Inheritance",
+          "summary": "Specifies declarative rules on random variables that can be overridden or toggled via constraint_mode() ."
+        },
+        {
+          "title": "Constraint Expressions & Distributions",
+          "summary": "Shapes value distributions using inside , weighted dist , solve...before , soft , unique , and foreach ."
+        },
+        {
+          "title": "Inline Constraints, Callbacks & randsequence",
+          "summary": "Adds call-site constraints ( with ), hooks ( pre/post_randomize ), RNG seeding, and grammar-based generation."
+        }
+      ]
+    },
+    {
+      "number": "Clause 19",
+      "title": "Functional Coverage",
+      "subtopics": [
+        {
+          "title": "Covergroup Definition & Sampling",
+          "summary": "Defines functional coverage models triggered by clocking events or explicit .sample() calls."
+        },
+        {
+          "title": "Embedded vs. Standalone Covergroups",
+          "summary": "Instantiates coverage groups inside verification classes or directly within modules/interfaces."
+        },
+        {
+          "title": "Coverpoints & State/Transition Bins",
+          "summary": "Tracks value ranges, legal/illegal states, and multi-cycle transitions ( => ) on variables or expressions."
+        },
+        {
+          "title": "Cross Coverage & Bin Filtering",
+          "summary": "Measures joint combinations across multiple coverpoints using cross , binsof() , and intersect ."
+        },
+        {
+          "title": "Coverage Options & Query API",
+          "summary": "Configures weights, goals, and per-instance tracking while querying metrics via get_coverage() ."
+        }
+      ]
+    },
+    {
+      "number": "Clause 20",
+      "title": "Utility System Tasks and System Functions",
+      "subtopics": [
+        {
+          "title": "Simulation Control Tasks",
+          "summary": "Terminates or suspends simulation runs using $finish , $stop , and $exit ."
+        },
+        {
+          "title": "Simulation Time & Timescale Utilities",
+          "summary": "Queries current simulation time ( $time , $realtime ) and formats time units ( $timeformat )."
+        },
+        {
+          "title": "Type & Bit-Representation Conversions",
+          "summary": "Converts between real, integer, signed/unsigned, and dynamic cast types ( $bitstoreal , $cast )."
+        },
+        {
+          "title": "Data Query & Bit-Vector Functions",
+          "summary": "Inspects bit widths, type names, one-hot encodings ( $onehot ), population counts ( $countones ), and $clog2 ."
+        },
+        {
+          "title": "Mathematical Functions",
+          "summary": "Provides logarithmic, exponential, power, rounding, trigonometric, and hyperbolic math functions."
+        },
+        {
+          "title": "Runtime & Elaboration Severity Tasks",
+          "summary": "Reports structured diagnostic messages via $info , $warning , $error , and $fatal ."
+        },
+        {
+          "title": "Assertion Control Tasks",
+          "summary": "Dynamically enables, disables, kills, or filters vacuous/pass/fail reporting on assertions."
+        },
+        {
+          "title": "Sampled Value & Global-Clock Functions",
+          "summary": "Detects edge transitions and historical/future values ( $rose , $fell , $stable , $past )."
+        },
+        {
+          "title": "Random Distributions & Legacy Modeling",
+          "summary": "Generates random variates ( $urandom , $dist_* ) and supports stochastic/PLA system routines."
+        }
+      ]
+    },
+    {
+      "number": "Clause 21",
+      "title": "Input/Output System Tasks and System Functions",
+      "subtopics": [
+        {
+          "title": "Console Display & Monitoring Tasks",
+          "summary": "Prints formatted output immediately ( $display , $write ), at region end ( $strobe ), or on change ( $monitor )."
+        },
+        {
+          "title": "File I/O & String Formatting",
+          "summary": "Opens, reads, writes, seeks, and parses files and strings ( $fopen , $fscanf , $sformatf )."
+        },
+        {
+          "title": "Memory Array Load & Dump Tasks",
+          "summary": "Initializes or saves memory arrays from/to binary and hex files ( $readmemb , $readmemh )."
+        },
+        {
+          "title": "Value Change Dump (VCD) Waveforms",
+          "summary": "Records signal transitions to VCD waveform files ( $dumpfile , $dumpvars )."
+        },
+        {
+          "title": "Command-Line Plusargs Parsing",
+          "summary": "Reads runtime flags and configuration values passed to the simulator ( $test$plusargs , $value$plusargs )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 22",
+      "title": "Compiler Directives",
+      "subtopics": [
+        {
+          "title": "Text Macro Preprocessing",
+          "summary": "Defines, substitutes, and undefines parameterized text macros ( `define , `undef )."
+        },
+        {
+          "title": "Conditional Compilation",
+          "summary": "Includes or excludes source code blocks based on macro definitions ( `ifdef , `elsif , `else )."
+        },
+        {
+          "title": "File Inclusion & Timescale Control",
+          "summary": "Inserts external source files ( `include ) and sets time units/precision ( `timescale )."
+        },
+        {
+          "title": "Net Defaults, Pragmas & Keyword Versions",
+          "summary": "Configures implicit net types ( `default_nettype ), resets directives, and locks keyword sets ( `begin_keywords )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 23",
+      "title": "Modules and Hierarchy",
+      "subtopics": [
+        {
+          "title": "Module & Port Declarations",
+          "summary": "Defines hardware module boundaries using ANSI-style or traditional non-ANSI port lists."
+        },
+        {
+          "title": "Module Instantiation & Port Connections",
+          "summary": "Connects sub-modules via positional, named ( .port ), wildcard ( .* ), and net/variable port rules."
+        },
+        {
+          "title": "Parameter Overriding",
+          "summary": "Customizes instance parameters during instantiation via #(...) or hierarchical defparam ."
+        },
+        {
+          "title": "Hierarchical Path Referencing",
+          "summary": "Accesses internal signals and scopes across the design tree via downward or upward paths."
+        },
+        {
+          "title": "Construct Binding ( bind )",
+          "summary": "Attaches verification modules, interfaces, or checkers onto design targets non-intrusively."
+        }
+      ]
+    },
+    {
+      "number": "Clause 24",
+      "title": "Programs",
+      "subtopics": [
+        {
+          "title": "Program Block Structure",
+          "summary": "Declares verification-only scopes with ports, variables, routines, and initial threads."
+        },
+        {
+          "title": "Reactive Execution & Implicit Exit",
+          "summary": "Executes testbench threads in the Reactive region and terminates simulation when all program threads finish."
+        },
+        {
+          "title": "Design-Testbench Interaction Rules",
+          "summary": "Enforces clean boundaries and clocking-block communication between programs and RTL modules."
+        }
+      ]
+    },
+    {
+      "number": "Clause 25",
+      "title": "Interfaces",
+      "subtopics": [
+        {
+          "title": "Interface Encapsulation",
+          "summary": "Groups bus signals, subprograms, clocking blocks, and protocol assertions into a single construct."
+        },
+        {
+          "title": "Modport Access Views",
+          "summary": "Defines directional port subsets and task/function import-export permissions for connected modules."
+        },
+        {
+          "title": "Virtual Interfaces",
+          "summary": "Provides dynamic handles allowing class-based testbenches to drive and sample static hardware interfaces."
+        }
+      ]
+    },
+    {
+      "number": "Clause 26",
+      "title": "Packages",
+      "subtopics": [
+        {
+          "title": "Package Declarations",
+          "summary": "Encapsulates shared types, constants, classes, tasks, and functions into reusable namespaces."
+        },
+        {
+          "title": "Explicit & Wildcard Imports",
+          "summary": "Brings package items into local scopes via import pkg::item or"
+        },
+        {
+          "title": "import pkg",
+          "summary": ":* ."
+        },
+        {
+          "title": "Package Re-Exporting & $unit Scope",
+          "summary": "Forwards imported symbols through intermediate packages ( export ) and manages compilation-unit declarations."
+        }
+      ]
+    },
+    {
+      "number": "Clause 27",
+      "title": "Generate Constructs",
+      "subtopics": [
+        {
+          "title": "Generate Blocks & genvar",
+          "summary": "Enables elaboration-time structural replication and conditional hardware instantiation."
+        },
+        {
+          "title": "Loop & Conditional Generates",
+          "summary": "Uses for , if-else , and case constructs to build parameterized architectures."
+        },
+        {
+          "title": "Elaboration & Naming Rules",
+          "summary": "Assigns deterministic hierarchical scope names to generated instances during elaboration."
+        }
+      ]
+    },
+    {
+      "number": "Clause 28",
+      "title": "Gate-Level and Switch-Level Modeling",
+      "subtopics": [
+        {
+          "title": "Built-In Logic & Tristate Gates",
+          "summary": "Models structural netlists using primitive gates ( and , or , xor , buf , bufif0 )."
+        },
+        {
+          "title": "MOS, CMOS & Bidirectional Switches",
+          "summary": "Simulates transistor-level pass gates ( nmos , pmos , cmos , tran )."
+        },
+        {
+          "title": "Pull Sources, Drive Strengths & Delays",
+          "summary": "Models resistive pullups/pulldowns, signal strength resolution, and gate propagation delays."
+        }
+      ]
+    },
+    {
+      "number": "Clause 29",
+      "title": "User-Defined Primitives (UDPs)",
+      "subtopics": [
+        {
+          "title": "Combinational UDPs",
+          "summary": "Defines custom truth-table logic primitives mapping input levels to a single output."
+        },
+        {
+          "title": "Sequential UDPs",
+          "summary": "Models custom level-sensitive latches and edge-triggered flip-flops with state tables and initial values."
+        },
+        {
+          "title": "UDP Instantiation & X-Handling",
+          "summary": "Instantiates custom primitives in netlists and defines pessimism/transition rules for unknown ( x ) inputs."
+        }
+      ]
+    },
+    {
+      "number": "Clause 30",
+      "title": "Specify Blocks",
+      "subtopics": [
+        {
+          "title": "Specify Blocks & specparam",
+          "summary": "Declares module-level timing parameter blocks for pin-to-pin delay modeling."
+        },
+        {
+          "title": "Module Path Declarations",
+          "summary": "Defines parallel ( => ), full ( *> ), and state-dependent ( if ) timing arcs between ports."
+        },
+        {
+          "title": "Path Delays & Pulse Filtering",
+          "summary": "Specifies rise/fall/turn-off delays and inertial pulse rejection limits ( PATHPULSE$ )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 31",
+      "title": "Timing Checks",
+      "subtopics": [
+        {
+          "title": "Setup & Hold Checks",
+          "summary": "Verifies data stability windows around active clock edges ( $setup , $hold , $setuphold )."
+        },
+        {
+          "title": "Recovery & Removal Checks",
+          "summary": "Validates asynchronous control release timing relative to clock edges ( $recovery , $removal , $recrem )."
+        },
+        {
+          "title": "Skew, Width, Period & No-Change Checks",
+          "summary": "Enforces minimum pulse widths, clock periods, inter-signal skews, and stability intervals."
+        },
+        {
+          "title": "Timing Conditions & Notifiers",
+          "summary": "Guards timing checks with boolean conditions and toggles notifier registers upon violations."
+        }
+      ]
+    },
+    {
+      "number": "Clause 32",
+      "title": "Backannotation Using the Standard Delay Format (SDF)",
+      "subtopics": [
+        {
+          "title": "SDF-to-SystemVerilog Delay Mapping",
+          "summary": "Maps external SDF interconnect, gate, and timing-check values onto design models."
+        },
+        {
+          "title": "$sdf_annotate Execution",
+          "summary": "Loads SDF files into simulation with configurable scope paths, scale factors, and min/typ/max selection."
+        }
+      ]
+    },
+    {
+      "number": "Clause 33",
+      "title": "Configuring the Contents of a Design",
+      "subtopics": [
+        {
+          "title": "Configuration & Library Mapping",
+          "summary": "Binds logical module names to physical source libraries using config blocks and liblist ."
+        },
+        {
+          "title": "Design, Instance & Cell Overrides",
+          "summary": "Selects top-level designs and overrides specific instances or cells with alternate implementations."
+        }
+      ]
+    },
+    {
+      "number": "Clause 34",
+      "title": "Protected Envelopes",
+      "subtopics": [
+        {
+          "title": "IP Encryption Pragmas",
+          "summary": "Protects proprietary HDL source code using standardized `pragma protect directives."
+        },
+        {
+          "title": "Key Exchange & Decryption Flow",
+          "summary": "Defines cryptographic key envelopes, encoding formats, and tool-independent decryption workflows."
+        }
+      ]
+    },
+    {
+      "number": "Clause 35",
+      "title": "Direct Programming Interface (DPI)",
+      "subtopics": [
+        {
+          "title": "DPI-C Foreign Language Linkage",
+          "summary": "Calls C functions from SystemVerilog ( import \"DPI-C\" ) and SystemVerilog routines from C ( export )."
+        },
+        {
+          "title": "pure , context & Open Arrays",
+          "summary": "Optimizes side-effect-free calls, enables simulation context access, and passes dynamic/open arrays."
+        },
+        {
+          "title": "SV-to-C Data Type Mapping",
+          "summary": "Defines binary layout compatibility and C-layer access routines for packed and unpacked data types."
+        }
+      ]
+    },
+    {
+      "number": "Clause 36",
+      "title": "Programming Language Interface (PLI/VPI) Overview",
+      "subtopics": [
+        {
+          "title": "VPI Architecture & Evolution",
+          "summary": "Describes the unified Verilog Procedural Interface replacing legacy TF and ACC libraries."
+        },
+        {
+          "title": "Task Registration & Simulation Callbacks",
+          "summary": "Integrates custom C system tasks/functions and event callbacks into the simulator lifecycle."
+        }
+      ]
+    },
+    {
+      "number": "Clause 37",
+      "title": "VPI Object Model Diagrams",
+      "subtopics": [
+        {
+          "title": "UML Object Relationship Diagrams",
+          "summary": "Maps every design, elaboration, assertion, coverage, and simulation entity to VPI handles."
+        },
+        {
+          "title": "Object Classes, Properties & Relations",
+          "summary": "Defines one-to-one and one-to-many navigation paths across the VPI object hierarchy."
+        }
+      ]
+    },
+    {
+      "number": "Clause 38",
+      "title": "VPI Routine Definitions",
+      "subtopics": [
+        {
+          "title": "Handle & Hierarchy Traversal Routines",
+          "summary": "Navigates design objects via vpi_handle , vpi_handle_by_name , vpi_iterate , and vpi_scan ."
+        },
+        {
+          "title": "Property, Value & Delay Access",
+          "summary": "Reads and modifies object attributes, logic values, simulation time, and delays via vpi_get* / vpi_put* ."
+        },
+        {
+          "title": "Callbacks, Control & Error Handling",
+          "summary": "Registers simulation callbacks ( vpi_register_cb ), controls execution, and checks API errors."
+        }
+      ]
+    },
+    {
+      "number": "Clause 39",
+      "title": "Assertion API",
+      "subtopics": [
+        {
+          "title": "Assertion Object Inspection",
+          "summary": "Traverses concurrent assertions, sequences, and properties from C via VPI handles."
+        },
+        {
+          "title": "Assertion Callbacks & Control",
+          "summary": "Monitors assertion attempts, successes, failures, and vacuity using vpi_register_assertion_cb ."
+        }
+      ]
+    },
+    {
+      "number": "Clause 40",
+      "title": "Code Coverage Control and API",
+      "subtopics": [
+        {
+          "title": "Structural Coverage Metrics",
+          "summary": "Exposes C API controls for line, toggle, condition/expression, and finite-state-machine (FSM) coverage."
+        },
+        {
+          "title": "Runtime Coverage Control & Queries",
+          "summary": "Starts, stops, resets, saves, and queries structural coverage data during simulation."
+        }
+      ]
+    },
+    {
+      "number": "Clause 41",
+      "title": "Data Read API",
+      "subtopics": [
+        {
+          "title": "Waveform & Database Traversal",
+          "summary": "Opens simulation databases and navigates recorded scopes, signals, and time-value histories from C."
+        }
+      ]
+    }
+  ],
+  "uvm": [
+    {
+      "number": "Clause 1",
+      "title": "Overview",
+      "subtopics": [
+        {
+          "title": "Standard Scope & Purpose",
+          "summary": "Defines an interoperable, class-based verification library and"
+        },
+        {
+          "title": "Conventions & API Categorization",
+          "summary": "Establishes typographic rules, package structure ( uvm_pkg ), and core vs. library-internal API visibility."
+        },
+        {
+          "title": "Compliance & Backward Compatibility",
+          "summary": "Specifies implementation conformance rules and"
+        }
+      ]
+    },
+    {
+      "number": "Clause 2",
+      "title": "Normative References",
+      "subtopics": []
+    },
+    {
+      "number": "Clause 3",
+      "title": "Definitions, Acronyms, and Abbreviations",
+      "subtopics": [
+        {
+          "title": "Verification Terminology",
+          "summary": "Defines formal terms such as agent, driver, monitor, scoreboard, sequencer, sequence item, TLM, and RAL."
+        },
+        {
+          "title": "Standard Acronyms",
+          "summary": "Expands abbreviations used across the library specification (DUT, TLM, VIP, RAL, HDL, HVL)."
+        }
+      ]
+    },
+    {
+      "number": "Clause 4",
+      "title": "UVM Architectural Overview",
+      "subtopics": [
+        {
+          "title": "Testbench Topology & Hierarchy",
+          "summary": "Illustrates how tests, environments, agents, drivers, monitors, and scoreboards compose a verification environment."
+        },
+        {
+          "title": "Transaction-Level Modeling Flow",
+          "summary": "Explains stimulus generation, pin-level protocol driving, bus monitoring, and functional checking."
+        },
+        {
+          "title": "Reuse & Configurability Mechanisms",
+          "summary": "Summarizes factory overrides, configuration databases, callbacks, and phasing synchronization."
+        }
+      ]
+    },
+    {
+      "number": "Clause 5",
+      "title": "Base Classes ( uvm_void & uvm_object )",
+      "subtopics": [
+        {
+          "title": "Root Class Hierarchy ( uvm_void )",
+          "summary": "Provides the abstract base ancestor enabling polymorphic container storage across UVM utilities."
+        },
+        {
+          "title": "Core Object Services ( uvm_object )",
+          "summary": "Defines identity ( get_name , get_full_name , get_inst_id ) and factory type metadata for all data and components."
+        },
+        {
+          "title": "Creation & Cloning Operations",
+          "summary": "Standardizes dynamic instantiation ( create ) and deep duplication ( clone , copy , do_copy )."
+        },
+        {
+          "title": "Comparison & Printing Utilities",
+          "summary": "Implements deep structural equivalence ( compare , do_compare ) and formatted inspection ( print , sprint , do_print )."
+        },
+        {
+          "title": "Bit-Stream Packing & Unpacking",
+          "summary": "Serializes and deserializes object fields into bit, byte, or int arrays ( pack , unpack , do_pack , do_unpack )."
+        },
+        {
+          "title": "Transaction Recording & Seeding",
+          "summary": "Captures transaction attributes into waveform databases ( record , do_record ) and manages deterministic RNG seeding ( reseed )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 6",
+      "title": "Reporting Classes",
+      "subtopics": [
+        {
+          "title": "Severity & Verbosity Levels",
+          "summary": "Categorizes messages by severity ( UVM_INFO , UVM_WARNING , UVM_ERROR , UVM_FATAL ) and verbosity thresholds."
+        },
+        {
+          "title": "Report Messaging Interface ( uvm_report_object )",
+          "summary": "Provides uvm_report_info/warning/error/fatal methods inherited by all components and global contexts."
+        },
+        {
+          "title": "Report Handler & Action Routing ( uvm_report_handler )",
+          "summary": "Maps message IDs and severities to actions ( UVM_DISPLAY , UVM_LOG , UVM_COUNT , UVM_EXIT , UVM_CALL_HOOK )."
+        },
+        {
+          "title": "Report Server & Quit Counters ( uvm_report_server )",
+          "summary": "Centralizes message formatting, log file management, severity tallying, and max-quit-count termination."
+        },
+        {
+          "title": "Report Catchers ( uvm_report_catcher )",
+          "summary": "Intercepts, demotes, promotes, or suppresses specific messages dynamically via callback hooks. Component Hierarchy, Phasing & Synchronization (Clauses 7 \u2013 11)"
+        }
+      ]
+    },
+    {
+      "number": "Clause 7",
+      "title": "Recording Classes",
+      "subtopics": [
+        {
+          "title": "Transaction Recorder Abstraction ( uvm_recorder )",
+          "summary": "Defines a tool-independent interface for logging transaction attributes and timing to simulation databases."
+        },
+        {
+          "title": "Transaction Streams & Database Backends ( uvm_tr_stream , uvm_tr_database )",
+          "summary": "Organizes recorded transactions into hierarchical streams backed by text or vendor-specific databases."
+        },
+        {
+          "title": "Attribute Serialization",
+          "summary": "Records scalar fields, strings, objects, and time markers onto open transaction handles."
+        }
+      ]
+    },
+    {
+      "number": "Clause 8",
+      "title": "Factory Classes",
+      "subtopics": [
+        {
+          "title": "Centralized Object & Component Factory ( uvm_factory )",
+          "summary": "Decouples testbench instantiation from concrete class types to enable non-intrusive test customization."
+        },
+        {
+          "title": "Object Wrapper Registration ( uvm_object_wrapper )",
+          "summary": "Registers lightweight proxy wrappers for parameterized and non-parameterized classes with the factory."
+        },
+        {
+          "title": "Type & Instance Overrides",
+          "summary": "Substitutes requested classes globally ( set_type_override ) or by hierarchical path ( set_inst_override )."
+        },
+        {
+          "title": "Factory Inspection & Debugging",
+          "summary": "Prints registered types, active overrides, and creation resolution traces ( print , find_override )."
+        }
+      ]
+    },
+    {
+      "number": "Clause 9",
+      "title": "Phasing",
+      "subtopics": [
+        {
+          "title": "Phase Execution Graph ( uvm_phase )",
+          "summary": "Models testbench lifecycle stages as a directed acyclic graph of top-down, bottom-up, and task-based phases."
+        },
+        {
+          "title": "Common Simulation Phases",
+          "summary": "Executes build , connect , end_of_elaboration , start_of_simulation , run , extract , check , report , and final in order."
+        },
+        {
+          "title": "UVM Run-Time Sub-Phases",
+          "summary": "Partitions the run phase into pre_reset , reset , post_reset , pre_configure , configure , post_configure , pre_main , main , post_main , pre_shutdown , shutdown , and post_shutdown ."
+        },
+        {
+          "title": "Domains & Phase Jumping ( uvm_domain )",
+          "summary": "Synchronizes independent clock/reset regions and supports backward/forward phase jumps ( jump ) on reset events."
+        },
+        {
+          "title": "Phase State & Objection Transitions",
+          "summary": "Coordinates phase readiness, timeout watchdogs ( set_global_timeout ), and phase-end drain times."
+        }
+      ]
+    },
+    {
+      "number": "Clause 10",
+      "title": "Synchronization Classes",
+      "subtopics": [
+        {
+          "title": "Objection Mechanism ( uvm_objection )",
+          "summary": "Coordinates distributed testbench consensus on when a phase has completed using raise_objection and drop_objection ."
+        },
+        {
+          "title": "Drain Time & Objection Callbacks",
+          "summary": "Delays phase termination after all objections drop ( set_drain_time ) and notifies components on objection changes."
+        },
+        {
+          "title": "Heartbeat Monitor ( uvm_heartbeat )",
+          "summary": "Detects testbench hangs by verifying periodic objection activity from registered components within a clock/event window."
+        },
+        {
+          "title": "Events & Barriers ( uvm_event , uvm_barrier )",
+          "summary": "Provides object-oriented event wrappers with data payloads and multi-process barrier synchronization."
+        },
+        {
+          "title": "Event & Barrier Pools ( uvm_event_pool , uvm_barrier_pool )",
+          "summary": "Shares named events and barriers globally or across hierarchical scopes via string keys."
+        }
+      ]
+    },
+    {
+      "number": "Clause 11",
+      "title": "Container Classes",
+      "subtopics": [
+        {
+          "title": "Typed Pools ( uvm_pool , uvm_object_string_pool )",
+          "summary": "Implements associative key-value storage containers for sharing objects, events, and barriers by name."
+        },
+        {
+          "title": "Doubly-Linked Queues ( uvm_queue )",
+          "summary": "Provides class-based dynamic queue wrappers passable by handle across components and configurations. TLM Communication, Configuration & Component Library (Clauses 12 \u2013 15)"
+        }
+      ]
+    },
+    {
+      "number": "Clause 12",
+      "title": "UVM TLM Interfaces",
+      "subtopics": [
+        {
+          "title": "TLM-1 Core Interfaces",
+          "summary": "Standardizes blocking, nonblocking, and combined put , get , and peek transaction-passing method signatures."
+        },
+        {
+          "title": "Analysis Interface ( uvm_analysis_imp )",
+          "summary": "Enables zero-time one-to-many broadcast of observed transactions via the nonblocking write() method."
+        },
+        {
+          "title": "Ports, Exports & Imps",
+          "summary": "Connects initiator uvm_port_base ports through hierarchical exports to concrete imp implementations."
+        },
+        {
+          "title": "TLM FIFOs & Analysis FIFOs ( uvm_tlm_fifo , uvm_tlm_analysis_fifo )",
+          "summary": "Decouples producer and consumer timing using bounded or unbounded transaction queues."
+        },
+        {
+          "title": "TLM-2.0 Generic Payload & Sockets",
+          "summary": "Supports standard memory-mapped bus modeling with uvm_tlm_generic_payload , blocking/nonblocking transport sockets, and timing annotations."
+        }
+      ]
+    },
+    {
+      "number": "Clause 13",
+      "title": "Configuration and Resource Classes",
+      "subtopics": [
+        {
+          "title": "Low-Level Resource Database ( uvm_resource_db )",
+          "summary": "Stores arbitrary typed configuration objects indexed by scope regex, field name, and precedence."
+        },
+        {
+          "title": "Hierarchical Configuration Database ( uvm_config_db )",
+          "summary": "Provides component-hierarchy-aware set() and get() APIs for virtual interfaces, config objects, and parameters."
+        },
+        {
+          "title": "Precedence, Wildcards & Auditing",
+          "summary": "Resolves conflicting settings by hierarchy depth and traces configuration lookups via check_config_usage and debug flags."
+        }
+      ]
+    },
+    {
+      "number": "Clause 14",
+      "title": "Component Classes",
+      "subtopics": [
+        {
+          "title": "Base Component Node ( uvm_component )",
+          "summary": "Establishes parent-child hierarchy, phase callbacks, factory creation wrappers, and config/recording integration."
+        },
+        {
+          "title": "Test & Environment Containers ( uvm_test , uvm_env )",
+          "summary": "Defines top-level testbench entry points and reusable subsystem verification environments."
+        },
+        {
+          "title": "Agent, Driver & Monitor ( uvm_agent , uvm_driver , uvm_monitor )",
+          "summary": "Structures active/passive protocol VIPs with sequence-item pull drivers and passive bus monitors."
+        },
+        {
+          "title": "Scoreboard, Subscriber & Push/Pull Components",
+          "summary": "Provides base classes for functional coverage/checking subscribers ( uvm_subscriber ) and dataflow blocks."
+        }
+      ]
+    },
+    {
+      "number": "Clause 15",
+      "title": "Sequence Classes",
+      "subtopics": [
+        {
+          "title": "Sequence Items & Sequences ( uvm_sequence_item , uvm_sequence )",
+          "summary": "Models transactions and procedural stimulus generators executed via body() and start() ."
+        },
+        {
+          "title": "Sequencers & Driver Handshake ( uvm_sequencer )",
+          "summary": "Arbitrates concurrent sequences and delivers items to drivers via get_next_item / item_done or get / put ."
+        },
+        {
+          "title": "Sequence Execution Macros & APIs",
+          "summary": "Coordinates item randomization and execution via start_item / finish_item and `uvm_do macro families."
+        },
+        {
+          "title": "Arbitration, Locking & Priority",
+          "summary": "Controls multi-sequence access using FIFO, weighted, random, or user arbitration alongside lock() and grab() ."
+        },
+        {
+          "title": "Virtual Sequences & Sequence Libraries ( uvm_sequence_library )",
+          "summary": "Coordinates stimulus across multiple protocol sequencers and groups sequences for randomized selection."
+        },
+        {
+          "title": "Layered & Translating Sequences",
+          "summary": "Maps high-level protocol transactions onto lower-level bus sequences for multi-layer protocol stacks. Policy Classes, Register Abstraction Layer & Utilities (Clauses 16 \u2013 22)"
+        }
+      ]
+    },
+    {
+      "number": "Clause 16",
+      "title": "Policy Classes",
+      "subtopics": [
+        {
+          "title": "uvm_line_printer )",
+          "summary": "Customizes object formatting layouts, indentation, radix, and field filtering."
+        },
+        {
+          "title": "Comparer Policy ( uvm_comparer )",
+          "summary": "Controls comparison depth, miscompare limits, severity, and field-level matching rules."
+        },
+        {
+          "title": "Packer Policy ( uvm_packer )",
+          "summary": "Governs big-endian vs. little-endian bit ordering and metadata inclusion during pack/unpack operations."
+        },
+        {
+          "title": "Copier Policy ( uvm_copier )",
+          "summary": "Manages recursion depth and reference handling during deep object copies."
+        }
+      ]
+    },
+    {
+      "number": "Clause 17",
+      "title": "Register Layer Overview & Architecture",
+      "subtopics": [
+        {
+          "title": "Register Abstraction Layer (RAL) Concepts",
+          "summary": "Mirrors DUT memory-mapped registers and memories in an object-oriented, bus-independent model."
+        },
+        {
+          "title": "Frontdoor vs. Backdoor Access",
+          "summary": "Contrasts bus-transaction-based frontdoor accesses against zero-time HDL path backdoor accesses."
+        },
+        {
+          "title": "Prediction & Mirroring Modes",
+          "summary": "Synchronizes shadow register values with DUT state via implicit, explicit, or passive bus-monitor prediction."
+        }
+      ]
+    },
+    {
+      "number": "Clause 18",
+      "title": "Register Layer Classes",
+      "subtopics": [
+        {
+          "title": "Register Hierarchy ( uvm_reg_block , uvm_reg , uvm_reg_field )",
+          "summary": "Models nested address blocks, individual registers, and bit-level access policies (RW, RO, W1C, RC, etc.)."
+        },
+        {
+          "title": "Memories & Virtual Registers ( uvm_mem , uvm_vreg )",
+          "summary": "Represents RAM/ROM arrays and multi- word logical fields mapped across memory regions."
+        },
+        {
+          "title": "Address Maps & Bus Adapters ( uvm_reg_map , uvm_reg_adapter )",
+          "summary": "Translates abstract read/write operations into concrete bus sequence items and tracks offsets/endianness."
+        },
+        {
+          "title": "Register Predictors & Backdoor Engines ( uvm_reg_predictor , uvm_reg_backdoor )",
+          "summary": "Updates mirrored register values from observed bus traffic and executes custom HDL backdoor routines."
+        },
+        {
+          "title": "Register Field Callbacks ( uvm_reg_cbs )",
+          "summary": "Hooks custom pre/post read, write, and predict behaviors onto registers and fields."
+        }
+      ]
+    },
+    {
+      "number": "Clause 19",
+      "title": "Predefined Register Sequences",
+      "subtopics": [
+        {
+          "title": "Hardware Reset & Bit-Bash Sequences",
+          "summary": "Verifies power-on reset values ( uvm_reg_hw_reset_seq ) and read/write bit behavior ( uvm_reg_bit_bash_seq )."
+        },
+        {
+          "title": "Register & Memory Access Sequences",
+          "summary": "Exercises frontdoor/backdoor consistency ( uvm_reg_access_seq ) and memory walking-ones/zeros tests ( uvm_mem_walk_seq )."
+        },
+        {
+          "title": "Shared Access & Built-In Test Suites",
+          "summary": "Validates multi-map register access ( uvm_reg_shared_access_seq ) and runs full automated register verification suites."
+        }
+      ]
+    },
+    {
+      "number": "Clause 20",
+      "title": "Utility Classes & Global Functions",
+      "subtopics": [
+        {
+          "title": "Command-Line Processor ( uvm_cmdline_processor )",
+          "summary": "Parses simulator plusargs ( +UVM_TESTNAME , +UVM_VERBOSITY , +uvm_set_config_int/string , +uvm_set_inst_override )."
+        },
+        {
+          "title": "Global Root & Simulation Control ( uvm_root , run_test )",
+          "summary": "Manages the singleton testbench top node, phase execution startup, and global timeouts."
+        },
+        {
+          "title": "String, Wildcard & Enum Utilities",
+          "summary": "Provides string splitting, glob/regex matching ( uvm_is_match ), and enum name/value conversion helpers."
+        }
+      ]
+    },
+    {
+      "number": "Clause 21",
+      "title": "Callbacks",
+      "subtopics": [
+        {
+          "title": "Callback Base & Typed Pools ( uvm_callback , uvm_callbacks )",
+          "summary": "Enables non-intrusive behavioral injection into drivers, monitors, and components without subclassing."
+        },
+        {
+          "title": "Callback Execution Macros & Iterators",
+          "summary": "Invokes registered pre/post hooks cleanly using `uvm_do_callbacks and uvm_callback_iter ."
+        }
+      ]
+    },
+    {
+      "number": "Clause 22",
+      "title": "Macros",
+      "subtopics": [
+        {
+          "title": "Factory Registration Macros",
+          "summary": "Registers objects and components with the factory via `uvm_object_utils , `uvm_component_utils , and _param_utils variants."
+        },
+        {
+          "title": "Field Automation Macros",
+          "summary": "Auto-generates copy, compare, print, pack, unpack, and record implementations via `uvm_field_int/object/string/array_* ."
+        },
+        {
+          "title": "Reporting & Sequence Execution Macros",
+          "summary": "Provides file/line-stamped messaging ( `uvm_info , `uvm_error ) and sequence creation/execution macros ( `uvm_do , `uvm_create , `uvm_send )."
+        },
+        {
+          "title": "Register & Callback Registration Macros",
+          "summary": "Simplifies register model construction, callback hook binding ( `uvm_register_cb ), and TLM imp declarations. Normative & Informative Annexes (Annex A \u2013 Annex C)"
+        },
+        {
+          "title": "Annex A \u2014 Core vs. Library-Internal API Index (Normative)",
+          "summary": "Lists every standardized public class, method, property, and macro guaranteed for strict compliance."
+        },
+        {
+          "title": "Annex B \u2014 UVM Package Source Structure (Informative)",
+          "summary": "Summarizes file organization, include hierarchy, and compilation-unit packaging conventions."
+        },
+        {
+          "title": "Annex C \u2014 Glossary & Migration Notes (Informative)",
+          "summary": "Details deprecated Accellera UVM"
+        }
+      ]
+    }
+  ]
+}

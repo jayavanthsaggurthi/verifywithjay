@@ -2,15 +2,19 @@ backend:
   name: github
   repo: jayavanthsaggurthi/verifywithjay
   branch: main
+  base_url: https://verifywithjay-oauth.jayavanthsaggurthi045.workers.dev
+  auth_endpoint: auth
 
 media_folder: "assets"
 public_folder: "/assets"
 
 collections:
-  - name: "content"
-    label: "Site Content"
-    folder: "js"
+  - name: "lessons"
+    label: "Lessons & Content"
+    folder: "data"
     create: true
+    format: "json"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Subject", name: "subject", widget: "select", options: ["Digital Electronics", "Verilog", "SystemVerilog", "UVM"] }
+      - { label: "Content", name: "body", widget: "markdown" }

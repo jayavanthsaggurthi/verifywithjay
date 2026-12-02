@@ -1,0 +1,16 @@
+backend:
+  name: github
+  repo: jayavanthsaggurthi/verifywithjay
+  branch: main
+
+media_folder: "assets"
+public_folder: "/assets"
+
+collections:
+  - name: "content"
+    label: "Site Content"
+    folder: "js"
+    create: true
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }

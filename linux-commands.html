@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Commands Reference — verifywithjay</title>
+  <link rel="icon" href="assets/logo.png" />
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind for class-based dark mode and clean sans/mono typography
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-weight: 400;
+    }
+    h1, h2, h3, h4, h5, h6, th {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-weight: 700 !important;
+    }
+    code.cmd {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+    }
+    .vwj-brand {
+      text-transform: lowercase !important;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .vwj-brand-blue { color: #2563EB; }
+    .vwj-brand-black { color: #000000; }
+    html.dark .vwj-brand-blue { color: #60A5FA; }
+    html.dark .vwj-brand-black { color: #F8FAFC; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-200 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/50 dark:selection:text-blue-200">
+
+    <!-- Sticky Top Navigation Bar -->
+  <nav class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <a
+          href="index.html"
+          aria-label="verifywithjay Home"
+          class="inline-flex items-center gap-2.5 text-lg sm:text-xl rounded-lg py-1 px-1.5 -ml-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
+        >
+          <img src="assets/logo.png" alt="verifywithjay" class="h-8 w-8 rounded-lg object-contain shrink-0" />
+          <span class="vwj-brand"><span class="vwj-brand-blue">verifywith</span><span class="vwj-brand-black">jay</span></span>
+        </a>
+
+        <span class="hidden md:inline text-slate-300 dark:text-slate-700">|</span>
+
+        <div class="hidden md:flex items-center gap-1 lg:gap-2 text-sm">
+          <a href="index.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Dashboard</a>
+          <a href="gvim-commands.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">GVim</a>
+          <a href="linux-commands.html" class="text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/60 rounded-lg py-1.5 px-2.5">Linux</a>
+          <a href="git-commands.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Git</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <span id="visible-count" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800/90 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+          117 Entries
+        </span>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700/80 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+    <!-- Page Header -->
+    <header class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60 mb-4">
+        UNIX / Linux &amp; EDA Environment Cheatsheet
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+        Linux Commands Reference
+      </h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+        A comprehensive, searchable guide to essential Linux and Bash commands—tailored for VLSI/EDA regression servers, WSL environments, and daily terminal productivity. Click any command badge to copy it instantly.
+      </p>
+    </header>
+
+    <!-- Live Search & Quick Jump Controls -->
+    <section class="mb-10 space-y-4">
+      <!-- Search Bar -->
+      <div class="relative">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+        <input
+          id="command-search"
+          type="text"
+          placeholder="Filter Linux commands or descriptions (e.g., grep, awk, find, chmod, tmux, rsync, tar, $PATH)..."
+          class="w-full pl-11 pr-20 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
+        />
+        <button
+          id="clear-search"
+          type="button"
+          class="hidden absolute inset-y-2 right-2 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+        >
+          Clear
+        </button>
+      </div>
+
+      <!-- Topic Quick-Jump Pills -->
+      <div class="flex flex-wrap gap-2" id="topic-pills">
+        <a href="#sec-nav" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">1. Navigation &amp; Dirs</a>
+        <a href="#sec-files" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">2. File Management</a>
+        <a href="#sec-view" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">3. Viewing &amp; Diffing</a>
+        <a href="#sec-text" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">4. Text &amp; Regex</a>
+        <a href="#sec-find" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">5. Find &amp; Disk Usage</a>
+        <a href="#sec-perms" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">6. Permissions &amp; Users</a>
+        <a href="#sec-proc" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">7. Processes &amp; System</a>
+        <a href="#sec-net" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">8. Archives &amp; Network</a>
+        <a href="#sec-env" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">9. Env &amp; Redirection</a>
+      </div>
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center my-8">
+      <p class="text-base font-semibold text-slate-900 dark:text-white mb-1">No matches</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400">No Linux commands matched your filter. Try searching for <code class="cmd">grep</code>, <code class="cmd">chmod</code>, <code class="cmd">tar</code>, or <code class="cmd">tmux</code>.</p>
+    </div>
+
+    <!-- Command Sections Container -->
+    <div id="sections-container" class="space-y-10">
+
+      <!-- SECTION 1: Navigation & Directory Operations -->
+      <section id="sec-nav" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">1. Navigation &amp; Directory Operations</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">12 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">pwd</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print the full absolute path of the current working directory (use <code class="cmd text-xs">pwd -P</code> to resolve symlinks).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cd &lt;dir&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change the current working directory to <code class="cmd text-xs">&lt;dir&gt;</code> (use <code class="cmd text-xs">cd ..</code> to move up one level).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cd -</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Toggle immediately back to the previous working directory (<code class="cmd text-xs">$OLDPWD</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cd ~</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Return directly to your user home directory (<code class="cmd text-xs">$HOME</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ls</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List visible files and subdirectories in the current directory.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ls -la</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all entries including hidden dotfiles (<code class="cmd text-xs">.bashrc</code>, <code class="cmd text-xs">.vimrc</code>) in detailed long format with permissions and owners.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ls -lh</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List files in long format with human-readable file sizes (<code class="cmd text-xs">KB</code>, <code class="cmd text-xs">MB</code>, <code class="cmd text-xs">GB</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ls -lt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Sort directory contents by modification timestamp, showing newest files (such as latest simulation logs) first.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tree -L 2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Render a visual ASCII tree of the directory hierarchy limited to 2 levels deep.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">pushd &lt;dir&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save the current directory onto the shell directory stack and switch into <code class="cmd text-xs">&lt;dir&gt;</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">popd</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Remove the top directory from the stack and jump back to it.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">dirs -v</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display the indexed list of directories currently stored on the directory stack.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: File & Directory Management -->
+      <section id="sec-files" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">2. File &amp; Directory Management</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">12 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">touch &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create a new empty file if it does not exist, or update its access and modification timestamps.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">mkdir -p a/b/c</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create nested parent directories recursively without throwing an error if they already exist.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cp &lt;src&gt; &lt;dst&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Copy a source file to a destination path or directory (add <code class="cmd text-xs">-p</code> to preserve timestamps and permissions).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cp -r &lt;src_dir&gt; &lt;dst_dir&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Recursively copy an entire directory and all of its files and subdirectories.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">mv &lt;src&gt; &lt;dst&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move or rename files and directories (use <code class="cmd text-xs">mv -i</code> to prompt before overwriting).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">rm &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete one or more files permanently (add <code class="cmd text-xs">-i</code> for interactive confirmation).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">rm -rf &lt;dir&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Forcefully remove a directory and all its contents recursively without confirmation prompts.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ln -s &lt;target&gt; &lt;link_name&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create a symbolic (soft) link pointing to <code class="cmd text-xs">&lt;target&gt;</code> (commonly used for EDA tool versions and PDKs).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">stat &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display detailed file metadata including inode number, exact byte size, permissions, and timestamps.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">file &lt;filename&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Inspect magic bytes to identify the true file type (ASCII text, ELF binary, gzip archive, script, etc.).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">basename /path/to/rtl.sv</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Strip leading directory components and return just the filename (<code class="cmd text-xs">rtl.sv</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">dirname /path/to/rtl.sv</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Strip the trailing filename and return the parent directory path (<code class="cmd text-xs">/path/to</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Viewing, Paging & Comparing Files -->
+      <section id="sec-view" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">3. Viewing, Paging &amp; Comparing Files</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">13 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cat &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Concatenate and print the entire contents of a file to standard output (use <code class="cmd text-xs">cat -n</code> for line numbers).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tac &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print a file in reverse line order, starting from the last line up to the first.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">less &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open a large log or RTL file in an interactive pager with forward/backward scrolling (<code class="cmd text-xs">/</code> to search, <code class="cmd text-xs">q</code> to quit).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">more &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">View file output one terminal screen at a time (<code class="cmd text-xs">Space</code> for next page, <code class="cmd text-xs">Enter</code> for next line).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">head -n 20 &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display the first 20 lines of a file (defaults to 10 lines if <code class="cmd text-xs">-n</code> is omitted).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tail -n 50 &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display the last 50 lines of a file—ideal for checking the summary at the end of a simulation log.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tail -f sim.log</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Stream newly appended lines to the terminal in real time as a simulation or build runs (<code class="cmd text-xs">Ctrl+c</code> to stop).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">wc -l &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Count total lines in a file (use <code class="cmd text-xs">wc -w</code> for words and <code class="cmd text-xs">wc -c</code> for bytes).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">diff file1 file2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compare two files line by line and print the differences (add <code class="cmd text-xs">-w</code> to ignore whitespace).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">diff -u file1 file2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Generate a unified diff with surrounding context lines (standard patch format).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">vimdiff file1 file2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open two or more files side by side in Vim/GVim with color-highlighted differences.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">md5sum &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compute the 128-bit MD5 checksum of a file to verify download or copy integrity.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">sha256sum &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compute the cryptographic SHA-256 hash of a file (use <code class="cmd text-xs">-c checksums.txt</code> to verify).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Text Processing, Search & Regex -->
+      <section id="sec-text" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">4. Text Processing, Search &amp; Regex</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">12 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">grep "UVM_ERROR" sim.log</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Search <code class="cmd text-xs">sim.log</code> for lines matching <code class="cmd text-xs">"UVM_ERROR"</code> (add <code class="cmd text-xs">-v</code> to invert match and exclude lines).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">grep -rn "module_name" src/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Recursively search all files under <code class="cmd text-xs">src/</code> and print matching filenames with line numbers.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">grep -iE "error|fatal|warning" sim.log</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Case-insensitive (<code class="cmd text-xs">-i</code>) extended regex (<code class="cmd text-xs">-E</code>) search matching multiple patterns simultaneously.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">sed 's/old/new/g' file.txt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Stream editor: replace every occurrence of <code class="cmd text-xs">old</code> with <code class="cmd text-xs">new</code> and print the transformed output.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">sed -i 's/old/new/g' file.txt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Perform search-and-replace directly in-place inside <code class="cmd text-xs">file.txt</code> (use <code class="cmd text-xs">-i.bak</code> to save a backup).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">awk '{print $1, $NF}' file.txt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Extract and print the first (<code class="cmd text-xs">$1</code>) and last (<code class="cmd text-xs">$NF</code>) whitespace-separated fields from every line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cut -d':' -f1,3 /etc/passwd</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Split each line by delimiter <code class="cmd text-xs">:</code> and extract columns 1 and 3.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">sort -u file.txt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Sort lines alphabetically and remove duplicate entries (<code class="cmd text-xs">-n</code> for numeric sort, <code class="cmd text-xs">-r</code> for reverse).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">sort file.txt | uniq -c</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Group identical adjacent lines and prefix each unique line with its occurrence count.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tr 'a-z' 'A-Z'</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Translate lowercase characters to uppercase from standard input (use <code class="cmd text-xs">tr -d '\r'</code> to strip Windows CRLF).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">paste -d',' file1 file2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Merge corresponding lines from multiple files side by side separated by a comma delimiter.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">xargs -n 1 -P 4</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Convert piped standard input items into command arguments and execute up to 4 jobs in parallel.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Finding Files & Disk Usage -->
+      <section id="sec-find" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">5. Finding Files &amp; Disk Usage</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">10 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">find . -name "*.sv"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Recursively find all SystemVerilog (<code class="cmd text-xs">.sv</code>) files starting from the current directory (use <code class="cmd text-xs">-iname</code> for case-insensitive).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">find . -type f -mtime -1</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Find all regular files (<code class="cmd text-xs">-type f</code>) modified within the last 24 hours (use <code class="cmd text-xs">+7</code> for older than 7 days).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">locate &lt;filename&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Instantly look up file paths across the entire filesystem using a pre-built index database.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">which python3</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print the exact executable path in <code class="cmd text-xs">$PATH</code> that runs when you invoke a command.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">whereis gvim</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Locate the binary, source files, and manual pages for an installed program.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">type ll</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Reveal whether a command is an alias, shell built-in, function, or external disk binary.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">du -sh *</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Summarize human-readable disk usage (<code class="cmd text-xs">-sh</code>) for every file and folder in the current directory.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">df -h</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Report total, used, and available disk space across all mounted filesystems in human-readable units.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">lsblk</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all block storage devices, partitions, sizes, and mount points in a tree layout.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">mount | column -t</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display all currently mounted local and NFS network drives formatted in clean columns.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Permissions, Ownership & Users -->
+      <section id="sec-perms" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">6. Permissions, Ownership &amp; Users</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">11 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">chmod 755 run_sim.sh</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set octal permissions (<code class="cmd text-xs">rwxr-xr-x</code>): full read/write/execute for owner, read/execute for group and others.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">chmod +x run_sim.sh</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Grant executable permission to a shell or Python script so it can be run via <code class="cmd text-xs">./run_sim.sh</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">chmod -R 644 docs/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Recursively apply permission mode <code class="cmd text-xs">644</code> (<code class="cmd text-xs">rw-r--r--</code>) across all files inside <code class="cmd text-xs">docs/</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">chown user:group &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change the owning user and group of a file or directory (add <code class="cmd text-xs">-R</code> for recursive).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">chgrp &lt;group&gt; &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change only the group ownership of a file or shared project directory.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">umask 022</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">View or set the default permission mask subtracted when creating new files (<code class="cmd text-xs">644</code>) and directories (<code class="cmd text-xs">755</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">id</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print your numeric user ID (<code class="cmd text-xs">uid</code>), primary group ID (<code class="cmd text-xs">gid</code>), and supplementary groups.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">groups</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all Unix groups to which the current user belongs.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">whoami</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print the effective username of the currently logged-in shell session.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">sudo &lt;command&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Execute a single command with superuser (<code class="cmd text-xs">root</code>) privileges.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">su - &lt;username&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch user accounts and load a clean login shell environment for that user.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Processes, Jobs & System Monitoring -->
+      <section id="sec-proc" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">7. Processes, Jobs &amp; System Monitoring</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">18 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ps aux</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display a snapshot of all running processes across all users with CPU and memory percentages.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ps -ef | grep vsim</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Filter active system processes to find the PID and arguments of a running simulator or tool.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">top</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Real-time interactive monitor of CPU load, RAM usage, and active tasks (<code class="cmd text-xs">P</code> sorts by CPU, <code class="cmd text-xs">M</code> by memory, <code class="cmd text-xs">q</code> quits).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">htop</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enhanced color interactive process viewer with per-core CPU bars, tree view, and mouse/arrow navigation.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">kill -9 &lt;PID&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Send <code class="cmd text-xs">SIGKILL</code> to forcefully terminate a hung process by its PID (use <code class="cmd text-xs">kill -15</code> for graceful termination).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">pkill -f &lt;pattern&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Terminate all processes whose full command line matches <code class="cmd text-xs">&lt;pattern&gt;</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">pgrep -fa &lt;pattern&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List PIDs and full command lines matching <code class="cmd text-xs">&lt;pattern&gt;</code> safely before killing.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">Ctrl+z</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Suspend (pause) the currently running foreground process and return control to the shell prompt.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">bg</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Resume the most recently suspended job in the background so you can keep using the terminal.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">fg %1</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Bring background job <code class="cmd text-xs">%1</code> back to the active foreground.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">jobs -l</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all background and stopped jobs started in the current shell along with their PIDs.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">nohup ./regress.sh &gt; reg.log 2&gt;&amp;1 &amp;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Run a long regression script in the background immune to terminal hangup (<code class="cmd text-xs">SIGHUP</code>) when SSH disconnects.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">screen -S sim_session</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Start a named detachable GNU Screen session (<code class="cmd text-xs">Ctrl+a d</code> to detach, <code class="cmd text-xs">screen -r sim_session</code> to reattach).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tmux new -s work</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Start a persistent terminal multiplexer session (<code class="cmd text-xs">Ctrl+b d</code> to detach, <code class="cmd text-xs">tmux attach -t work</code> to reattach).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">uname -a</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print Linux kernel version, machine hostname, and CPU architecture (<code class="cmd text-xs">x86_64</code>, <code class="cmd text-xs">aarch64</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">lscpu</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display detailed CPU architecture info including core/thread counts, sockets, and cache sizes.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">free -h</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Show total, used, available RAM, and swap memory in human-readable units.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">uptime</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display how long the server has been running along with 1-, 5-, and 15-minute load averages.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 8: Archives, Compression & Networking -->
+      <section id="sec-net" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">8. Archives, Compression &amp; Networking</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">16 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tar -czvf archive.tar.gz dir/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create (<code class="cmd text-xs">-c</code>) a gzip-compressed (<code class="cmd text-xs">-z</code>) tarball archive from <code class="cmd text-xs">dir/</code> with verbose output (<code class="cmd text-xs">-v</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tar -xzvf archive.tar.gz</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Extract (<code class="cmd text-xs">-x</code>) a <code class="cmd text-xs">.tar.gz</code> archive into the current directory (add <code class="cmd text-xs">-C /target/dir</code> to extract elsewhere).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">tar -tjvf archive.tar.bz2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List (<code class="cmd text-xs">-t</code>) the contents of a bzip2-compressed (<code class="cmd text-xs">-j</code>) archive without extracting it.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">zip -r project.zip src/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compress a directory and all its contents recursively into a standard <code class="cmd text-xs">.zip</code> archive.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">unzip project.zip -d out/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Extract a <code class="cmd text-xs">.zip</code> file into the <code class="cmd text-xs">out/</code> directory (use <code class="cmd text-xs">unzip -l</code> to preview contents).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">gzip dump.vcd</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compress a large file (such as a VCD waveform) in-place into <code class="cmd text-xs">dump.vcd.gz</code> (add <code class="cmd text-xs">-k</code> to keep original).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">gunzip dump.vcd.gz</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Decompress a <code class="cmd text-xs">.gz</code> file back to its original uncompressed form.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ssh -X user@server</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Connect securely to a remote Linux server with X11 forwarding enabled for GUI tools like GVim or waveform viewers.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">scp -r local_dir/ user@server:/path/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Securely copy files or directories over SSH between local and remote machines.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">rsync -avz --progress src/ user@server:/dst/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Incrementally synchronize directories with compression and archive permissions, transferring only changed blocks.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">curl -LO https://example.com/file.tar.gz</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Download a file from a URL following redirects (<code class="cmd text-xs">-L</code>) and saving with its remote filename (<code class="cmd text-xs">-O</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">wget -c https://example.com/package.tgz</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Download files via HTTP/HTTPS/FTP with automatic resume support (<code class="cmd text-xs">-c</code>) if interrupted.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ping -c 4 verifywithjay.in</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Send 4 ICMP echo packets to test network reachability and round-trip latency.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ss -tulnp</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all active listening TCP/UDP network ports and the processes bound to them.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">ip addr</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display all network interfaces along with their assigned IPv4 and IPv6 addresses.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">dig +short verifywithjay.in</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Query DNS records for a domain name and print concise IP resolution results.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 9: Environment Variables, Shell & Redirection -->
+      <section id="sec-env" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">9. Environment Variables, Shell &amp; Redirection</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">13 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command / Operator</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">export PATH="$HOME/bin:$PATH"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set or prepend an environment variable and export it to all child processes spawned by the shell.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">env</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">printenv</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print all exported environment variables and their current values (e.g., <code class="cmd text-xs">printenv LM_LICENSE_FILE</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">echo $PATH | tr ':' '\n'</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print the executable search <code class="cmd text-xs">$PATH</code> formatted one directory per line for easy inspection.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">source ~/.bashrc</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Reload shell configuration, aliases, and tool setup scripts into the current session without logging out.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">alias ll='ls -alF'</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Define a custom command shortcut in the shell (run <code class="cmd text-xs">alias</code> with no arguments to list all active aliases).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">history | grep git</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Search previously executed terminal commands (press <code class="cmd text-xs">Ctrl+r</code> for interactive reverse history search).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">!$</code> and <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">!!</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Expand the last argument of the previous command (<code class="cmd text-xs">!$</code>) or re-run the entire previous command (<code class="cmd text-xs">!!</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cmd &gt; out.txt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Redirect standard output (<code class="cmd text-xs">stdout</code>) to <code class="cmd text-xs">out.txt</code>, overwriting any existing file contents.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cmd &gt;&gt; out.txt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Append standard output (<code class="cmd text-xs">stdout</code>) to the end of <code class="cmd text-xs">out.txt</code> without overwriting existing lines.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cmd &gt; build.log 2&gt;&amp;1</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Redirect both standard output (<code class="cmd text-xs">1</code>) and standard error (<code class="cmd text-xs">2</code>) into a single log file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">cmd1 | cmd2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Pipe the standard output of <code class="cmd text-xs">cmd1</code> directly into the standard input of <code class="cmd text-xs">cmd2</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">./run_sim.sh | tee sim.log</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Print live command output to the terminal screen while simultaneously saving a copy to <code class="cmd text-xs">sim.log</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 px-2 py-0.5 rounded">watch -n 2 "ls -lh run_dir/"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Re-run a command every 2 seconds and highlight output changes live in full-screen mode.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+      <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="vwj-brand"><span class="vwj-brand-blue">verifywith</span><span class="vwj-brand-black">jay</span></span>
+        <span>&middot; Workflow &amp; Tools Reference</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-blue-600 dark:hover:text-blue-400">Dashboard</a>
+        <a href="gvim-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">GVim</a>
+        <a href="linux-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">Linux</a>
+        <a href="git-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">Git</a>
+        <a href="privacy-policy.html" class="hover:text-blue-600 dark:hover:text-blue-400">Privacy</a>
+        <a href="terms-and-conditions.html" class="hover:text-blue-600 dark:hover:text-blue-400">Terms</a>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+  <!-- Toast Notification for Copy-to-Clipboard -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-white dark:bg-blue-600 dark:text-white shadow-lg"
+  >
+    Copied!
+  </div>
+
+  <!-- Theme Toggle, Live Filter & Copy-to-Clipboard Script -->
+  <script>
+    (function () {
+      // 1. Theme Handling (Dark / Light Mode)
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeLabel.textContent = 'Light';
+        } else {
+          htmlEl.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeLabel.textContent = 'Dark';
+        }
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('vwj_theme');
+      } catch (e) {}
+
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+      toggleBtn.addEventListener('click', function () {
+        const nextIsDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextIsDark);
+        try {
+          localStorage.setItem('vwj_theme', nextIsDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // 2. Live Command Search & Section Counter
+      const searchInput = document.getElementById('command-search');
+      const clearBtn = document.getElementById('clear-search');
+      const sections = document.querySelectorAll('.command-section');
+      const emptyState = document.getElementById('empty-state');
+      const visibleCountEl = document.getElementById('visible-count');
+
+      function updateFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', query.length === 0);
+
+        let totalVisibleRows = 0;
+
+        sections.forEach(function (section) {
+          const rows = section.querySelectorAll('.command-row');
+          const badge = section.querySelector('.section-badge');
+          let sectionVisible = 0;
+
+          rows.forEach(function (row) {
+            const text = row.textContent.toLowerCase();
+            const match = text.includes(query);
+            row.classList.toggle('hidden', !match);
+            if (match) {
+              sectionVisible++;
+              totalVisibleRows++;
+            }
+          });
+
+          section.classList.toggle('hidden', sectionVisible === 0);
+          if (badge) {
+            badge.textContent = sectionVisible + (sectionVisible === 1 ? ' entry' : ' entries');
+          }
+        });
+
+        emptyState.classList.toggle('hidden', totalVisibleRows > 0);
+        if (visibleCountEl) {
+          visibleCountEl.textContent = totalVisibleRows + (totalVisibleRows === 1 ? ' Entry' : ' Entries');
+        }
+      }
+
+      searchInput.addEventListener('input', updateFilter);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        updateFilter();
+        searchInput.focus();
+      });
+
+      // Initialize accurate row counts on load
+      updateFilter();
+
+      // 3. Click-to-Copy on Command Badges (using document.execCommand for iframe/browser compatibility)
+      const toastEl = document.getElementById('copy-toast');
+      let toastTimer = null;
+
+      function showToast(copiedText) {
+        if (!toastEl) return;
+        const label = copiedText.length > 42 ? copiedText.slice(0, 39) + '...' : copiedText;
+        toastEl.textContent = 'Copied! ' + label;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 1800);
+      }
+
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(text);
+        } catch (err) {
+          // Fallback ignored if copy is blocked
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.querySelectorAll('.command-row td:first-child code.cmd').forEach(function (codeEl) {
+        codeEl.setAttribute('title', 'Click to copy command');
+        codeEl.classList.add('cursor-pointer', 'hover:ring-2', 'hover:ring-blue-400/60', 'transition-shadow', 'inline-block');
+        codeEl.addEventListener('click', function () {
+          copyTextToClipboard(codeEl.textContent.trim());
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

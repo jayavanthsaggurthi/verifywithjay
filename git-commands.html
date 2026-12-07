@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Complete Command Reference — verifywithjay</title>
+  <link rel="icon" href="assets/logo.png" />
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind for class-based dark mode and modern font stacks
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-weight: 400;
+    }
+    h1, h2, h3, h4, h5, h6, th {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-weight: 700 !important;
+    }
+    code.cmd {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+    }
+    .vwj-brand {
+      text-transform: lowercase !important;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .vwj-brand-blue { color: #2563EB; }
+    .vwj-brand-black { color: #000000; }
+    html.dark .vwj-brand-blue { color: #60A5FA; }
+    html.dark .vwj-brand-black { color: #F8FAFC; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-200 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/50 dark:selection:text-blue-200">
+
+    <!-- Sticky Top Navigation Bar -->
+  <nav class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <a
+          href="index.html"
+          aria-label="verifywithjay Home"
+          class="inline-flex items-center gap-2.5 text-lg sm:text-xl rounded-lg py-1 px-1.5 -ml-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
+        >
+          <img src="assets/logo.png" alt="verifywithjay" class="h-8 w-8 rounded-lg object-contain shrink-0" />
+          <span class="vwj-brand"><span class="vwj-brand-blue">verifywith</span><span class="vwj-brand-black">jay</span></span>
+        </a>
+
+        <span class="hidden md:inline text-slate-300 dark:text-slate-700">|</span>
+
+        <div class="hidden md:flex items-center gap-1 lg:gap-2 text-sm">
+          <a href="index.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Dashboard</a>
+          <a href="gvim-commands.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">GVim</a>
+          <a href="linux-commands.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Linux</a>
+          <a href="git-commands.html" class="text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/60 rounded-lg py-1.5 px-2.5">Git</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <span id="visible-count" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800/90 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+          84 Entries
+        </span>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700/80 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+    <!-- Page Header -->
+    <header class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60 mb-4">
+        Version Control &amp; RTL Workflow Cheatsheet
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+        Git Complete Command Reference
+      </h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+        A structured, searchable reference covering essential and advanced Git workflows—from initial repository setup, interactive staging, and branching to rebasing, stashing, submodules, and bisect debugging. Click any command badge to copy it instantly.
+      </p>
+    </header>
+
+    <!-- Live Search & Quick Jump Controls -->
+    <section class="mb-10 space-y-4">
+      <!-- Search Bar -->
+      <div class="relative">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+        <input
+          id="command-search"
+          type="text"
+          placeholder="Filter Git commands or descriptions (e.g., rebase, stash, --amend, cherry-pick, bisect, submodule)..."
+          class="w-full pl-11 pr-20 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
+        />
+        <button
+          id="clear-search"
+          type="button"
+          class="hidden absolute inset-y-2 right-2 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+        >
+          Clear
+        </button>
+      </div>
+
+      <!-- Topic Quick-Jump Pills -->
+      <div class="flex flex-wrap gap-2" id="topic-pills">
+        <a href="#sec-setup" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">1. Setup &amp; Config</a>
+        <a href="#sec-init" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">2. Init &amp; Cloning</a>
+        <a href="#sec-stage" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">3. Staging &amp; Commits</a>
+        <a href="#sec-history" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">4. History, Diffs &amp; Blame</a>
+        <a href="#sec-branch" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">5. Branching &amp; Merging</a>
+        <a href="#sec-rebase" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">6. Rebase, Cherry-Pick &amp; Tags</a>
+        <a href="#sec-remote" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">7. Remotes &amp; Syncing</a>
+        <a href="#sec-undo" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">8. Undo, Reset &amp; Stash</a>
+        <a href="#sec-advanced" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">9. Debugging &amp; Submodules</a>
+      </div>
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center my-8">
+      <p class="text-base font-semibold text-slate-900 dark:text-white mb-1">No matching Git commands found</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Try searching for another keyword like <code class="cmd">merge</code>, <code class="cmd">reset</code>, <code class="cmd">stash</code>, or <code class="cmd">reflog</code>.</p>
+    </div>
+
+    <!-- Command Sections Container -->
+    <div id="sections-container" class="space-y-10">
+
+      <!-- SECTION 1: Setup & Configuration -->
+      <section id="sec-setup" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">1. Setup &amp; Configuration</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">9 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git config --global user.name "Your Name"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set the global author name attached to all your commits across repositories.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git config --global user.email "you@example.com"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set the global author email address associated with your commits.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git config --global core.editor "gvim -f"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Configure your default text editor (e.g., <code class="cmd text-xs">gvim -f</code>, <code class="cmd text-xs">vim</code>, or <code class="cmd text-xs">code --wait</code>) for commit messages and interactive rebases.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git config --global init.defaultBranch main</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set <code class="cmd text-xs">main</code> as the default initial branch name whenever running <code class="cmd text-xs">git init</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git config --global credential.helper store</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save HTTPS authentication credentials locally (or use <code class="cmd text-xs">cache</code> for temporary in-memory caching).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git config --list --show-origin</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display all active Git settings along with the config file path where each setting is defined.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">ssh-keygen -t ed25519 -C "you@example.com"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Generate a modern Ed25519 SSH key pair for passwordless authentication with GitHub/GitLab.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">eval "$(ssh-agent -s)" &amp;&amp; ssh-add ~/.ssh/id_ed25519</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Start the background SSH agent and register your private SSH key for the active session.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">ssh -T git@github.com</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Verify that your SSH key authentication with the remote Git host is working properly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Repository Initialization & Cloning -->
+      <section id="sec-init" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">2. Repository Initialization &amp; Cloning</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">5 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git init</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Initialize a new local Git repository by creating a hidden <code class="cmd text-xs">.git</code> directory in the current folder.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git clone &lt;repo-url&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Download a complete copy of a remote repository, including its full commit history and branches.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git clone --depth 1 &lt;repo-url&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Perform a fast shallow clone containing only the latest commit snapshot (ideal for large repositories or CI runs).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git clone -b &lt;branch&gt; &lt;repo-url&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Clone a repository and immediately check out a specific branch instead of the default branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git clone --recurse-submodules &lt;repo-url&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Clone the main repository and automatically initialize and clone all nested submodules.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Staging, Snapshots & Committing -->
+      <section id="sec-stage" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">3. Staging, Snapshots &amp; Committing</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">12 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command / Pattern</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git status</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Show modified, staged, and untracked files along with the current branch state.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git status -s</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display a compact, two-column short summary (<code class="cmd text-xs">M</code> modified, <code class="cmd text-xs">A</code> added, <code class="cmd text-xs">??</code> untracked).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git add &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Stage changes in a specific file into the index for the next commit.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git add .</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Stage all new, modified, and deleted files in the current directory and subdirectories.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git add -p</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Interactively review and stage individual diff hunks (<code class="cmd text-xs">y</code>/<code class="cmd text-xs">n</code>/<code class="cmd text-xs">s</code>/<code class="cmd text-xs">e</code>) instead of the whole file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git commit -m "Commit message"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Record staged changes permanently in repository history with a descriptive message.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git commit -am "Commit message"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Automatically stage all already-tracked modified/deleted files and commit them in one step.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git commit --amend</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Update the most recent commit by adding newly staged changes or editing its commit message (use <code class="cmd text-xs">--no-edit</code> to keep message).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git rm &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete <code class="cmd text-xs">&lt;file&gt;</code> from both the working directory and the Git staging index.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git rm --cached &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Untrack <code class="cmd text-xs">&lt;file&gt;</code> from Git while keeping the actual file intact on your local disk.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git mv &lt;old&gt; &lt;new&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move or rename a tracked file and automatically stage the rename operation.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">.gitignore patterns</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Exclude build/sim outputs via rules like <code class="cmd text-xs">*.log</code> (glob), <code class="cmd text-xs">sim_build/</code> (directory), <code class="cmd text-xs">!important.log</code> (negate), or <code class="cmd text-xs">**/temp</code> (recursive).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Inspecting History, Diffs & Blame -->
+      <section id="sec-history" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">4. Inspecting History, Diffs &amp; Blame</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">10 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git log</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display the full commit history of the current branch in reverse chronological order.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git log --oneline --graph --decorate --all</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Render a compact ASCII branch/merge graph across all branches and tags.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git log -p -n 3</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Show the line-by-line patch diff introduced in each of the last 3 commits.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git show &lt;commit-hash&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Inspect metadata, commit message, and full diff for a specific commit or tag.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git diff</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compare unstaged changes in your working directory against the staging area.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git diff --staged</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compare staged changes (ready to be committed) against the latest commit (<code class="cmd text-xs">HEAD</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git diff branch1..branch2</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Compare the tips of two branches (use <code class="cmd text-xs">...</code> triple-dot to compare since their common ancestor).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git blame &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Annotate every line of <code class="cmd text-xs">&lt;file&gt;</code> with the commit hash, author, and timestamp that last modified it.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git shortlog -sn</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Summarize commit counts grouped by contributor, sorted from highest to lowest.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git log -S "signal_name"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Pickaxe search: find commits that added or removed occurrences of <code class="cmd text-xs">"signal_name"</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Branching & Merging -->
+      <section id="sec-branch" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">5. Branching &amp; Merging</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">12 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command / Step</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git branch</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all local branches (the active branch is marked with an asterisk <code class="cmd text-xs">*</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git branch -a</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List both local branches and remote-tracking branches (e.g., <code class="cmd text-xs">remotes/origin/main</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git branch -d &lt;branch&gt;</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">-D</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Safely delete a merged branch (<code class="cmd text-xs">-d</code>) or force-delete an unmerged branch (<code class="cmd text-xs">-D</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git branch -m &lt;new-name&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Rename the currently checked-out branch to <code class="cmd text-xs">&lt;new-name&gt;</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git switch &lt;branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch cleanly to an existing branch (modern dedicated alternative to <code class="cmd text-xs">git checkout</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git switch -c &lt;new-branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create a new branch from <code class="cmd text-xs">HEAD</code> and switch to it immediately.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git checkout &lt;branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch to an existing branch or inspect a specific commit in detached <code class="cmd text-xs">HEAD</code> state.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git checkout -b &lt;new-branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create and switch to <code class="cmd text-xs">&lt;new-branch&gt;</code> in a single classic command.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git merge &lt;branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Merge changes from <code class="cmd text-xs">&lt;branch&gt;</code> into your currently active branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git merge --no-ff &lt;branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Always create an explicit merge commit even when a fast-forward merge is possible.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git merge --abort</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Cancel an in-progress merge with conflicts and restore the pre-merge state cleanly.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">Resolving merge conflicts</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Edit conflict markers (<code class="cmd text-xs">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code class="cmd text-xs">=======</code>, <code class="cmd text-xs">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) in affected files, run <code class="cmd text-xs">git add &lt;file&gt;</code>, and finalize with <code class="cmd text-xs">git commit</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Rebasing, Cherry-Picking & Tags -->
+      <section id="sec-rebase" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">6. Rebasing, Cherry-Picking &amp; Tags</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">9 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git rebase &lt;base-branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Re-apply commits from your current branch on top of the latest tip of <code class="cmd text-xs">&lt;base-branch&gt;</code> for linear history.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git rebase -i HEAD~n</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Interactively rewrite the last <code class="cmd text-xs">n</code> commits: <code class="cmd text-xs">squash</code> (combine &amp; edit msg), <code class="cmd text-xs">fixup</code> (combine &amp; discard msg), <code class="cmd text-xs">reword</code> (edit msg), or <code class="cmd text-xs">drop</code> (remove commit).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git rebase --continue</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Resume an interactive or conflict-paused rebase after staging resolved files with <code class="cmd text-xs">git add</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git rebase --abort</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Cancel an in-progress rebase and return the branch to its exact original commit.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git cherry-pick &lt;commit-hash&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Apply the changes introduced by a single existing commit onto your current branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git tag</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all existing release tags in the repository.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git tag -a v1.0.0 -m "Release v1.0.0"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create an annotated release tag at <code class="cmd text-xs">HEAD</code> storing tagger metadata and a release note.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git push --tags</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Push all local tags to the remote repository (or push one with <code class="cmd text-xs">git push origin v1.0.0</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git tag -d v1.0.0</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete a tag from your local repository.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Remote Repositories & Syncing -->
+      <section id="sec-remote" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">7. Remote Repositories &amp; Syncing</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">10 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git remote -v</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all configured remote connections along with their fetch and push URLs.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git remote add origin &lt;url&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Link your local repository to a remote server under the alias <code class="cmd text-xs">origin</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git remote set-url origin &lt;new-url&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Update the URL of an existing remote (e.g., switching from HTTPS to SSH).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git fetch</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Download new commits, branches, and tags from the remote without modifying your working files.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git fetch --prune</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Fetch remote updates and remove stale remote-tracking branches that were deleted on the server.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git pull</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Fetch changes from the tracked remote branch and merge them into your current branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git pull --rebase</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Fetch remote changes and replay your local commits on top, avoiding unnecessary merge commits.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git push</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Upload your committed local changes to the configured upstream remote branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git push -u origin &lt;branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Push a new local branch to <code class="cmd text-xs">origin</code> and set it as the default upstream tracking branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git push --force-with-lease</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Safely force-push rewritten history (after rebase/amend) only if no one else pushed newer commits.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 8: Undoing Changes, Resetting & Stashing -->
+      <section id="sec-undo" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">8. Undoing Changes, Resetting &amp; Stashing</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">12 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git restore &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Discard unstaged local modifications in <code class="cmd text-xs">&lt;file&gt;</code> and restore it to the last staged/committed version.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git restore --staged &lt;file&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Unstage <code class="cmd text-xs">&lt;file&gt;</code> from the index while preserving your edits in the working directory.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git reset --soft HEAD~1</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Undo the last commit while keeping all its changes staged in the index.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git reset --mixed HEAD~1</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Undo the last commit and unstage its changes, leaving them intact as unstaged edits (default <code class="cmd text-xs">git reset</code> mode).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git reset --hard HEAD~1</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Permanently discard the last commit, staged index, and working directory modifications.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git revert &lt;commit-hash&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Create a brand-new commit that safely reverses the changes of an earlier commit without rewriting history.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git clean -fd</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Remove all untracked files (<code class="cmd text-xs">-f</code>) and untracked directories (<code class="cmd text-xs">-d</code>) from the working tree (preview first with <code class="cmd text-xs">-nd</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git stash</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git stash push -m "WIP msg"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Temporarily shelve uncommitted tracked changes (with an optional descriptive label) to clean the working tree.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git stash list</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display all saved stash entries along with their stack indices (<code class="cmd text-xs">stash@{0}</code>, <code class="cmd text-xs">stash@{1}</code>, ...).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git stash pop</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Re-apply the most recent stashed changes and remove that entry from the stash stack.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git stash apply</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Re-apply stashed changes while keeping the entry saved in the stash list for reuse.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git stash drop stash@{0}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete a specific stash entry (or clear all stashes using <code class="cmd text-xs">git stash clear</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 9: Advanced Debugging, Worktrees & Submodules -->
+      <section id="sec-advanced" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">9. Advanced Debugging, Worktrees &amp; Submodules</h2>
+          <span class="section-badge shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">8 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git bisect start</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">bad</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">good &lt;hash&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Start binary search across commit history to pinpoint the exact commit that introduced a regression or test failure.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git bisect reset</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Exit bisect mode after finding the offending commit and return <code class="cmd text-xs">HEAD</code> to your original branch.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git reflog</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">View the local log of every <code class="cmd text-xs">HEAD</code> movement—essential for recovering commits lost after a hard reset or rebase.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git submodule add &lt;repo-url&gt; &lt;path&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Embed an external Git repository (such as shared Verification IP or UVM libraries) inside a subdirectory.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git submodule update --init --recursive</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Initialize and check out all registered submodules (including nested ones) at their recorded commits.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git worktree add ../&lt;dir&gt; &lt;branch&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Check out a second branch simultaneously in a separate folder so you can run regressions in parallel without stashing.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git worktree list</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">remove &lt;dir&gt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all active linked working trees or cleanly remove a finished worktree directory.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/70 px-2 py-0.5 rounded">git archive --format=zip HEAD -o release.zip</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Export a clean source archive of <code class="cmd text-xs">HEAD</code> without the hidden <code class="cmd text-xs">.git</code> metadata folder.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+      <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="vwj-brand"><span class="vwj-brand-blue">verifywith</span><span class="vwj-brand-black">jay</span></span>
+        <span>&middot; Workflow &amp; Tools Reference</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-blue-600 dark:hover:text-blue-400">Dashboard</a>
+        <a href="gvim-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">GVim</a>
+        <a href="linux-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">Linux</a>
+        <a href="git-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">Git</a>
+        <a href="privacy-policy.html" class="hover:text-blue-600 dark:hover:text-blue-400">Privacy</a>
+        <a href="terms-and-conditions.html" class="hover:text-blue-600 dark:hover:text-blue-400">Terms</a>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+  <!-- Toast Notification for Copy-to-Clipboard -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-white dark:bg-blue-600 dark:text-white shadow-lg border border-slate-700/60 dark:border-blue-400/40"
+  >
+    Copied command to clipboard
+  </div>
+
+  <!-- Theme Toggle, Live Filter & Copy-to-Clipboard Script -->
+  <script>
+    (function () {
+      // 1. Theme Handling (Dark / Light Mode)
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeLabel.textContent = 'Light';
+        } else {
+          htmlEl.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeLabel.textContent = 'Dark';
+        }
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('vwj_theme');
+      } catch (e) {}
+
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+      toggleBtn.addEventListener('click', function () {
+        const nextIsDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextIsDark);
+        try {
+          localStorage.setItem('vwj_theme', nextIsDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // 2. Live Command Search & Section Counter
+      const searchInput = document.getElementById('command-search');
+      const clearBtn = document.getElementById('clear-search');
+      const sections = document.querySelectorAll('.command-section');
+      const emptyState = document.getElementById('empty-state');
+      const visibleCountEl = document.getElementById('visible-count');
+
+      function updateFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', query.length === 0);
+
+        let totalVisibleRows = 0;
+
+        sections.forEach(function (section) {
+          const rows = section.querySelectorAll('.command-row');
+          const badge = section.querySelector('.section-badge');
+          let sectionVisible = 0;
+
+          rows.forEach(function (row) {
+            const text = row.textContent.toLowerCase();
+            const match = text.includes(query);
+            row.classList.toggle('hidden', !match);
+            if (match) {
+              sectionVisible++;
+              totalVisibleRows++;
+            }
+          });
+
+          section.classList.toggle('hidden', sectionVisible === 0);
+          if (badge) {
+            badge.textContent = sectionVisible + (sectionVisible === 1 ? ' entry' : ' entries');
+          }
+        });
+
+        emptyState.classList.toggle('hidden', totalVisibleRows > 0);
+        if (visibleCountEl) {
+          visibleCountEl.textContent = totalVisibleRows + (totalVisibleRows === 1 ? ' Entry' : ' Entries');
+        }
+      }
+
+      searchInput.addEventListener('input', updateFilter);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        updateFilter();
+        searchInput.focus();
+      });
+
+      // Initialize accurate row counts on load
+      updateFilter();
+
+      // 3. Click-to-Copy on Command Badges (using document.execCommand for broad compatibility)
+      const toastEl = document.getElementById('copy-toast');
+      let toastTimer = null;
+
+      function showToast(copiedText) {
+        if (!toastEl) return;
+        const label = copiedText.length > 42 ? copiedText.slice(0, 39) + '...' : copiedText;
+        toastEl.textContent = 'Copied: ' + label;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 1800);
+      }
+
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(text);
+        } catch (err) {
+          // Fallback ignored if copy is blocked
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.querySelectorAll('.command-row td:first-child code.cmd').forEach(function (codeEl) {
+        codeEl.setAttribute('title', 'Click to copy command');
+        codeEl.classList.add('cursor-pointer', 'hover:ring-2', 'hover:ring-blue-400/60', 'transition-shadow', 'inline-block');
+        codeEl.addEventListener('click', function () {
+          copyTextToClipboard(codeEl.textContent.trim());
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

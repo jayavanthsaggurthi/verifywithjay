@@ -189,7 +189,7 @@ class App {
               <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
               Verification Architecture Snippet
             </h4>
-            <div class="bg-slate-950 rounded-xl p-4 border border-white/10 font-mono text-xs overflow-x-auto flex-1 shadow-inner text-slate-300">
+            <div class="vwj-code-block rounded-xl p-4 font-mono text-xs overflow-x-auto flex-1">
               <pre id="roadmap-code"><code>${this.escapeHtml(stage.codeSnippet)}</code></pre>
             </div>
           </div>
@@ -283,21 +283,21 @@ class App {
 
         <!-- Copyable Production Code Card -->
         ${article.codeToCopy ? `
-          <div class="mt-8 p-5 rounded-xl bg-slate-950 border border-white/10">
+          <div class="mt-8 p-5 rounded-xl vwj-code-block">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-mono font-semibold text-amber-400 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-mono font-semibold text-blue-600 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
                 Ready-to-Use SystemVerilog Snippet
               </span>
               <button onclick="window.app.copyText('${this.escapeQuotes(article.codeToCopy)}', this)"
-                      class="px-3 py-1 text-xs font-mono rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition-colors flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      class="topbar-btn px-3 py-1 text-xs font-mono rounded transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                 </svg>
                 <span>Copy Code</span>
               </button>
             </div>
-            <pre class="font-mono text-xs text-slate-200 overflow-x-auto p-3 rounded bg-slate-900 border border-white/5"><code>${this.escapeHtml(article.codeToCopy)}</code></pre>
+            <pre class="font-mono text-xs overflow-x-auto p-3 rounded"><code>${this.escapeHtml(article.codeToCopy)}</code></pre>
           </div>
         ` : ''}
 
@@ -354,26 +354,18 @@ class App {
   }
 
   showToast(message) {
-    let toast = document.getElementById('global-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'global-toast';
-      toast.className = 'fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-200 text-xs font-mono shadow-2xl flex items-center gap-2 transition-all transform duration-300 translate-y-12 opacity-0 pointer-events-none';
-      document.body.appendChild(toast);
+    if (window.dash && typeof window.dash.showToast === 'function') {
+      window.dash.showToast(message, 'success');
+      return;
     }
-    toast.innerHTML = `
-      <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-      </svg>
-      <span>${message}</span>
-    `;
-    toast.classList.remove('translate-y-12', 'opacity-0');
-    toast.classList.add('translate-y-0', 'opacity-100');
-
-    setTimeout(() => {
-      toast.classList.add('translate-y-12', 'opacity-0');
-      toast.classList.remove('translate-y-0', 'opacity-100');
-    }, 2800);
+    const toast = document.getElementById('global-toast');
+    if (!toast) return;
+    const textEl = document.getElementById('toast-text');
+    if (textEl) textEl.innerText = message;
+    toast.classList.remove('toast-error');
+    toast.classList.add('toast-success', 'visible');
+    clearTimeout(this._toastTimeout);
+    this._toastTimeout = setTimeout(() => toast.classList.remove('visible'), 2800);
   }
 
   setupAudioButton() {
@@ -437,9 +429,9 @@ class App {
       .replace(/^## (.*$)/gim, '<h3 class="text-lg font-bold text-white font-sans mt-6 mb-3">$1</h3>')
       .replace(/^# (.*$)/gim, '<h2 class="text-xl font-bold text-white font-sans mt-8 mb-4">$1</h2>');
 
-    // Format code blocks
+    // Format code blocks (calm eye-friendly palette)
     html = html.replace(/```(systemverilog|verilog)?([\s\S]*?)```/g, (match, lang, code) => {
-      return `<pre class="bg-slate-950 p-4 rounded-xl border border-white/10 font-mono text-xs overflow-x-auto text-slate-200 my-4"><code>${this.escapeHtml(code.trim())}</code></pre>`;
+      return `<pre class="de-code-block"><code>${this.escapeHtml(code.trim())}</code></pre>`;
     });
 
     // Format inline code

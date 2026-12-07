@@ -274,7 +274,7 @@ window.INTERVIEW_PREP_DATA = [
       {
         id: "v_q12",
         companies: "Microchip, AMD",
-        title: "What is \`timescale 1ns/1ps in Verilog?",
+        title: "What is `timescale 1ns/1ps in Verilog?",
         answer: `<p>Defines time units and precision. <code>1ns</code> is the reference unit for delays (e.g. <code>#5</code> = 5ns). <code>1ps</code> is the precision limit to which delays are rounded by the simulation engine.</p>`
       },
       {

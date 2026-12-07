@@ -200,16 +200,16 @@ class BugHunterWidget {
           <strong class="text-amber-400 font-mono">Instruction:</strong> Inspect the SystemVerilog / UVM snippet below and click directly on the buggy line that causes a simulation race, deadlock, or protocol violation.
         </p>
 
-        <!-- Code Block with Clickable Lines -->
-        <div class="bg-slate-950 rounded-lg p-3 sm:p-4 border border-white/5 font-mono text-xs overflow-x-auto select-none shadow-inner">
+        <!-- Code Block with Clickable Lines (Calm Eye-Friendly Palette) -->
+        <div class="vwj-code-block rounded-lg p-3 sm:p-4 font-mono text-xs overflow-x-auto select-none">
           <div class="space-y-1">
             ${c.snippet.map(item => `
               <div id="bug-line-${item.line}" 
                    onclick="window.bugHunter.checkLine(${item.line})"
-                   class="group flex items-center gap-3 px-2 py-1 rounded transition-colors cursor-pointer hover:bg-slate-800/60 border border-transparent">
-                <span class="text-slate-600 w-6 text-right select-none group-hover:text-amber-400 font-mono text-[11px]">${item.line}</span>
-                <span class="text-slate-200 group-hover:text-amber-200 transition-colors whitespace-pre font-mono">${this.escapeHtml(item.text)}</span>
-                <span class="ml-auto opacity-0 group-hover:opacity-100 text-[10px] text-amber-400 font-sans tracking-wide transition-opacity">
+                   class="group flex items-center gap-3 px-2 py-1 rounded transition-colors cursor-pointer hover:bg-blue-500/10 border border-transparent">
+                <span class="opacity-55 w-6 text-right select-none font-mono text-[11px]">${item.line}</span>
+                <span class="whitespace-pre font-mono">${this.escapeHtml(item.text)}</span>
+                <span class="ml-auto opacity-0 group-hover:opacity-100 text-[10px] text-blue-600 font-sans tracking-wide transition-opacity">
                   [Click to debug]
                 </span>
               </div>

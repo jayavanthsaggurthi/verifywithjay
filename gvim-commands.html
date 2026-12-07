@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GVim Complete Command Reference — verifywithjay</title>
+  <link rel="icon" href="assets/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-weight: 400;
+    }
+    h1, h2, h3, h4, h5, h6, th {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-weight: 700 !important;
+    }
+    code.cmd {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+    }
+    .vwj-brand {
+      text-transform: lowercase !important;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .vwj-brand-blue { color: #2563EB; }
+    .vwj-brand-black { color: #000000; }
+    html.dark .vwj-brand-blue { color: #60A5FA; }
+    html.dark .vwj-brand-black { color: #F8FAFC; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-200 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/50 dark:selection:text-blue-200">
+
+    <!-- Sticky Top Navigation Bar -->
+  <nav class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <a
+          href="index.html"
+          aria-label="verifywithjay Home"
+          class="inline-flex items-center gap-2.5 text-lg sm:text-xl rounded-lg py-1 px-1.5 -ml-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
+        >
+          <img src="assets/logo.png" alt="verifywithjay" class="h-8 w-8 rounded-lg object-contain shrink-0" />
+          <span class="vwj-brand"><span class="vwj-brand-blue">verifywith</span><span class="vwj-brand-black">jay</span></span>
+        </a>
+
+        <span class="hidden md:inline text-slate-300 dark:text-slate-700">|</span>
+
+        <div class="hidden md:flex items-center gap-1 lg:gap-2 text-sm">
+          <a href="index.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Dashboard</a>
+          <a href="gvim-commands.html" class="text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/60 rounded-lg py-1.5 px-2.5">GVim</a>
+          <a href="linux-commands.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Linux</a>
+          <a href="git-commands.html" class="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors rounded-lg py-1.5 px-2.5">Git</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <span id="visible-count" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          135 Commands
+        </span>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700/80 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+    <!-- Page Header -->
+    <header class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70 mb-4">
+        VLSI &amp; RTL Editor Cheatsheet
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+        GVim Complete Command Reference
+      </h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+        A unified, topic-wise guide covering essential GVim commands, <code class="cmd text-sm px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200">.vimrc</code> / <code class="cmd text-sm px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200">.gvimrc</code> configuration, navigation, text objects, split windows, tabs, registers, and macros.
+      </p>
+    </header>
+
+    <!-- Live Search & Quick Jump Controls -->
+    <section class="mb-10 space-y-4">
+      <!-- Search Bar -->
+      <div class="relative">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+        <input
+          id="command-search"
+          type="text"
+          placeholder="Filter commands or descriptions (e.g., :vsp, visual block, clipboard, macro, %s)..."
+          class="w-full pl-11 pr-20 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
+        />
+        <button
+          id="clear-search"
+          type="button"
+          class="hidden absolute inset-y-2 right-2 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+        >
+          Clear
+        </button>
+      </div>
+
+      <!-- Topic Jump Pills -->
+      <div class="flex flex-wrap gap-2" id="topic-pills">
+        <a href="#sec-config" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">1. Config &amp; GUI</a>
+        <a href="#sec-files" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">2. Files &amp; Quitting</a>
+        <a href="#sec-nav" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">3. Navigation &amp; Scrolling</a>
+        <a href="#sec-edit" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">4. Insert, Change &amp; Indent</a>
+        <a href="#sec-yank" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">5. Copy, Delete &amp; Clipboard</a>
+        <a href="#sec-visual" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">6. Visual Mode</a>
+        <a href="#sec-search" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">7. Search &amp; Replace</a>
+        <a href="#sec-windows" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">8. Windows, Tabs &amp; Buffers</a>
+        <a href="#sec-macros" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">9. Macros, Marks &amp; Registers</a>
+      </div>
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center my-8">
+      <p class="text-base font-semibold text-slate-900 dark:text-white mb-1">No matching commands found</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Try searching for another keyword like <code class="cmd">split</code>, <code class="cmd">yank</code>, <code class="cmd">macro</code>, or <code class="cmd">Ctrl+v</code>.</p>
+    </div>
+
+    <!-- Command Sections Container -->
+    <div id="sections-container" class="space-y-10">
+
+      <!-- SECTION 1: Configuration, .vimrc & GVim GUI Settings -->
+      <section id="sec-config" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">1. Configuration, .vimrc &amp; GVim GUI Settings</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">18 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command / Option</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">gvim [options] [files...]</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Launch the graphical Vim editor from a terminal or shell.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:sp ~/.vimrc</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open your hidden <code class="cmd text-xs">.vimrc</code> config file in a horizontal split (press <code class="cmd text-xs">i</code> to edit).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:e $HOME/.gvimrc</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Edit the GUI-specific configuration file (<code class="cmd text-xs">_gvimrc</code> on Windows), loaded after <code class="cmd text-xs">.vimrc</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set nocompatible</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch from legacy Vi-compatible mode to full Vim-enhanced mode.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">syntax on</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set syntax=ON</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enable color-coded syntax highlighting for source code.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set number</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Display line numbers along the left margin.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set showmode</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Always display the active editor mode (<code class="cmd text-xs">-- INSERT --</code>, <code class="cmd text-xs">-- VISUAL --</code>) on the bottom line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set hlsearch</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Highlight all search term matches in the file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set incsearch</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump to and highlight search matches incrementally as you type.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set autoindent</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Copy indentation from the current line when starting a new line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set tabstop=4</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set the display width of a <code class="cmd text-xs">Tab</code> character to 4 spaces.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set backspace=indent,eol,start</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Allow Backspace in insert mode to delete auto-indents, line breaks, and text before insert start.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set guifont=consolas:h17</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Set the GUI font family and font size (e.g., Consolas at size 17).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">set clipboard=unnamedplus</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Automatically sync yank, delete, and paste operations with the OS system clipboard.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:highlight Normal guibg=... guifg=...</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Customize GVim GUI background (<code class="cmd text-xs">guibg</code>) and foreground (<code class="cmd text-xs">guifg</code>) colors.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:menu</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:unmenu</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:emenu</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Add, remove, or trigger custom GVim graphical menu bar and toolbar entries.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:version</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Show compiled features (<code class="cmd text-xs">+clipboard</code>, <code class="cmd text-xs">+gui</code>) and paths for <code class="cmd text-xs">$VIM</code> and <code class="cmd text-xs">$MYGVIMRC</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:help {topic}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open GVim's built-in documentation for any command or option.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Opening, Saving & Quitting Files -->
+      <section id="sec-files" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">2. Opening, Saving &amp; Quitting Files</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">13 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:e filename</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open <code class="cmd text-xs">filename</code> for editing in the current window.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:w</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save (write) changes to the current file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:w filename</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Write a copy of the current buffer to <code class="cmd text-xs">filename</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:sav[eas] filename</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save the current file under <code class="cmd text-xs">filename</code> and switch the active buffer to it.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:wa</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save all open modified files.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:w !sudo tee %</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Force-save a read-only or root-owned file using <code class="cmd text-xs">sudo</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:wq</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save the current file and quit GVim.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:wq!</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Force-save the current file and quit.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:wqa</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save all modified files and quit GVim.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:x</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">ZZ</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Save changes (only if modified) and quit.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:q</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Quit GVim (fails with a warning if there are unsaved changes).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:q!</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">ZQ</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Quit immediately without saving any changes.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:qa!</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Force-quit all open windows and buffers without saving.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Cursor Navigation & Screen Scrolling -->
+      <section id="sec-nav" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">3. Cursor Navigation &amp; Screen Scrolling</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">22 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">h</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">j</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">k</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">l</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move left, down, up, or right by 1 character/line (prefix with a count, e.g., <code class="cmd text-xs">10j</code> moves 10 lines down).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">w</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">W</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump forward to the start of the next word (<code class="cmd text-xs">w</code>) or whitespace-delimited WORD (<code class="cmd text-xs">W</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">b</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">B</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump backward to the start of the previous word (<code class="cmd text-xs">b</code>) or WORD (<code class="cmd text-xs">B</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">e</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">E</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump forward to the end of the current/next word (<code class="cmd text-xs">e</code>) or WORD (<code class="cmd text-xs">E</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">0</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move to column 0 (the very beginning of the line).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">^</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move to the first non-whitespace character on the current line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">$</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">g_</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move to the end of the line (<code class="cmd text-xs">$</code>) or the last non-blank character (<code class="cmd text-xs">g_</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">fx</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Fx</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump forward (<code class="cmd text-xs">fx</code>) or backward (<code class="cmd text-xs">Fx</code>) directly onto character <code class="cmd text-xs">x</code> on the current line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">tx</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Tx</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump just before <code class="cmd text-xs">x</code> forward (<code class="cmd text-xs">tx</code>) or just after <code class="cmd text-xs">x</code> backward (<code class="cmd text-xs">Tx</code>) on the current line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">%</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump to the matching bracket, brace, or parenthesis (<code class="cmd text-xs">()</code>, <code class="cmd text-xs">{}</code>, <code class="cmd text-xs">[]</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">{</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump to the previous (<code class="cmd text-xs">{</code>) or next (<code class="cmd text-xs">}</code>) blank line / paragraph block.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">gg</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump to the very first line of the file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">G</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump to the very last line of the file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">{line}gg</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">{line}G</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump directly to line number <code class="cmd text-xs">{line}</code> (e.g., <code class="cmd text-xs">42gg</code> or <code class="cmd text-xs">:42</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">H</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">M</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">L</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move cursor to the High (top), Middle, or Low (bottom) line of the visible screen.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+o</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+i</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump backward (<code class="cmd text-xs">Ctrl+o</code>) or forward (<code class="cmd text-xs">Ctrl+i</code>) through your cursor jump history.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+d</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+u</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Scroll down (<code class="cmd text-xs">Ctrl+d</code>) or up (<code class="cmd text-xs">Ctrl+u</code>) by half a screen.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+f</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+b</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Scroll forward/down (<code class="cmd text-xs">Ctrl+f</code>) or backward/up (<code class="cmd text-xs">Ctrl+b</code>) by a full page.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+e</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+y</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Scroll the screen down or up by one line without moving the cursor.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Insert Mode, Text Modification & Indentation -->
+      <section id="sec-edit" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">4. Insert Mode, Text Modification &amp; Indentation</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">21 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">i</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">I</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enter insert mode before the cursor (<code class="cmd text-xs">i</code>) or at the start of the line (<code class="cmd text-xs">I</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">a</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">A</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enter insert mode after the cursor (<code class="cmd text-xs">a</code>) or at the end of the line (<code class="cmd text-xs">A</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">o</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">O</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open a new line below (<code class="cmd text-xs">o</code>) or above (<code class="cmd text-xs">O</code>) the current line and enter insert mode.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+p</code> <span class="text-xs text-slate-400">(Insert mode)</span></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Autocomplete / cycle through matching words from the current file's word pool.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">r</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">R</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace a single character (<code class="cmd text-xs">r</code>) or enter continuous overwrite mode (<code class="cmd text-xs">R</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">cw</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change (delete from cursor to end of word and enter insert mode).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">cc</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change (replace) the entire current line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">C</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">c$</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete from cursor to the end of the line and enter insert mode.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">ciw</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">caw</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change inner word (<code class="cmd text-xs">ciw</code>) or a word including trailing space (<code class="cmd text-xs">caw</code>) from anywhere inside it.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">ci"</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">ca"</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change inside (<code class="cmd text-xs">ci"</code>) or around (<code class="cmd text-xs">ca"</code>) double quotes (also works with <code class="cmd text-xs">'</code>, <code class="cmd text-xs">(</code>, <code class="cmd text-xs">[</code>, <code class="cmd text-xs">{</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">cib</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">ciB</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change inside a <code class="cmd text-xs">()</code> parenthesis block (<code class="cmd text-xs">cib</code>) or <code class="cmd text-xs">{}</code> curly-brace block (<code class="cmd text-xs">ciB</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">J</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">gJ</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Join the next line onto the current line with a space (<code class="cmd text-xs">J</code>) or without a space (<code class="cmd text-xs">gJ</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">~</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Toggle uppercase/lowercase of the character under the cursor (or visual selection).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">&gt;&gt;</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">&lt;&lt;</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Indent (<code class="cmd text-xs">&gt;&gt;</code>) or unindent (<code class="cmd text-xs">&lt;&lt;</code>) the current line by one shiftwidth.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">=%</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Auto-indent an entire bracketed or braced code block when cursor is on a delimiter.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">.</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Repeat the last editing change command.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">u</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Undo the last change.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+r</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Redo the last undone change.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Copy (Yank), Paste, Delete & Clipboard -->
+      <section id="sec-yank" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">5. Copy (Yank), Paste, Delete &amp; Clipboard</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">19 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">yy</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">nyy</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Yank (copy) the current line (<code class="cmd text-xs">yy</code>) or <code class="cmd text-xs">n</code> lines (<code class="cmd text-xs">nyy</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">yw</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">nyw</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Yank from cursor to end of word (<code class="cmd text-xs">yw</code>) or <code class="cmd text-xs">n</code> words (<code class="cmd text-xs">nyw</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">y$</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">y0</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Yank from cursor to the end of the line (<code class="cmd text-xs">y$</code>) or start of the line (<code class="cmd text-xs">y0</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">p</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">np</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Paste after the cursor (or below current line) once (<code class="cmd text-xs">p</code>) or <code class="cmd text-xs">n</code> times (<code class="cmd text-xs">np</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">P</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Paste before the cursor (or above the current line).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">"+y</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">"+p</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Copy to or paste from the OS system clipboard (<code class="cmd text-xs">+</code> register).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">"*y</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">"*p</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Copy to or paste from the X11/primary selection clipboard (<code class="cmd text-xs">*</code> register).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">x</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete the single character under the cursor.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">dw</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">diw</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete from cursor to end of word (<code class="cmd text-xs">dw</code>) or delete the entire inner word (<code class="cmd text-xs">diw</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">dd</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete (cut) the entire current line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">d$</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">D</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete from the cursor to the end of the line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">d0</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete from the cursor back to the beginning of the line.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">dgg</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">dG</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Delete from the cursor to the start of the file (<code class="cmd text-xs">dgg</code>) or end of the file (<code class="cmd text-xs">dG</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Visual Mode & Column Block Editing -->
+      <section id="sec-visual" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">6. Visual Mode &amp; Column Block Editing</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">9 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">v</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enter character-wise Visual mode to highlight text character by character.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">V</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enter line-wise Visual mode to highlight entire lines.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+v</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Enter Visual Block mode to select rectangular columns of text (great for RTL signal declarations).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">I</code> <span class="text-xs text-slate-400">(in Visual Block)</span></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Insert text on the left side of every selected line in the block (applied on pressing <code class="cmd text-xs">Esc</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">A</code> <span class="text-xs text-slate-400">(in Visual Block)</span></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Append text on the right side of every selected line in the block (applied on pressing <code class="cmd text-xs">Esc</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">c</code> <span class="text-xs text-slate-400">(in Visual / Block)</span></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Change (replace) the selected text or visual block across all selected rows.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">y</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">d</code> <span class="text-xs text-slate-400">(in Visual)</span></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Yank (<code class="cmd text-xs">y</code>) or delete (<code class="cmd text-xs">d</code>) the currently highlighted visual selection.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Searching & Find-and-Replace -->
+      <section id="sec-search" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">7. Searching &amp; Find-and-Replace</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">13 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">/pattern</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Search forward from the cursor for <code class="cmd text-xs">pattern</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">?pattern</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Search backward from the cursor for <code class="cmd text-xs">pattern</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">n</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">N</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump to the next search match in the same direction (<code class="cmd text-xs">n</code>) or opposite direction (<code class="cmd text-xs">N</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">*</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">#</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Search forward (<code class="cmd text-xs">*</code>) or backward (<code class="cmd text-xs">#</code>) for the exact word under the cursor.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:noh</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:nohlsearch</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Temporarily clear search highlight colors until the next search.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:s/old/new/g</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace all occurrences of <code class="cmd text-xs">old</code> with <code class="cmd text-xs">new</code> on the current line only.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:%s/old/new/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace only the first occurrence of <code class="cmd text-xs">old</code> with <code class="cmd text-xs">new</code> on every line in the file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:%s/old/new/g</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace all occurrences of <code class="cmd text-xs">old</code> with <code class="cmd text-xs">new</code> across the entire file.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:%s/old/new/gc</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace across the entire file with interactive confirmation (<code class="cmd text-xs">y</code>/<code class="cmd text-xs">n</code>/<code class="cmd text-xs">a</code>/<code class="cmd text-xs">q</code>) for each match.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:{line}s/old/new/</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace <code class="cmd text-xs">old</code> with <code class="cmd text-xs">new</code> on a specific line number (e.g., <code class="cmd text-xs">:15s/old/new/</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:{start},{end}s/old/new/g</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Replace all occurrences within a specific line range (e.g., <code class="cmd text-xs">:10,25s/old/new/g</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:vimgrep /pattern/ {files}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Search for <code class="cmd text-xs">pattern</code> across multiple files (e.g., <code class="cmd text-xs">:vimgrep /clk/ *.sv</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:copen</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:cn</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:cp</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open the quickfix results window, or jump to the next (<code class="cmd text-xs">:cn</code>) / previous (<code class="cmd text-xs">:cp</code>) match.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 8: Split Windows, Tabs & Buffers -->
+      <section id="sec-windows" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">8. Split Windows, Tabs &amp; Buffers</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">18 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:split</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:sp</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w s</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Split the current window horizontally (optionally pass a filename: <code class="cmd text-xs">:sp file.sv</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:vsplit</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:vsp</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w v</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Split the current window vertically side-by-side (optionally pass a filename: <code class="cmd text-xs">:vsp tb.sv</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w w</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Cycle cursor focus to the next split window.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w h/j/k/l</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Move focus to the split window on the left (<code class="cmd text-xs">h</code>), below (<code class="cmd text-xs">j</code>), above (<code class="cmd text-xs">k</code>), or right (<code class="cmd text-xs">l</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w =</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Resize all split windows to equal width and height.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w T</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Promote the active split window into its own new tab page.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">Ctrl+w q</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Close/quit the currently active split window.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabnew</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabe filename</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Open a new tab (optionally loading <code class="cmd text-xs">filename</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabclose</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Close the current tab page.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabnext</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabn</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">gt</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch to the next tab (use <code class="cmd text-xs">{n}gt</code> to jump directly to tab <code class="cmd text-xs">{n}</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabprevious</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabp</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">gT</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch to the previous tab.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabfirst</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tablast</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Jump directly to the first or last open tab.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:tabmove {n}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Reorder the current tab to tab position <code class="cmd text-xs">{n}</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:ls</code> or <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:buffers</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all active file buffers along with their buffer numbers.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:bn</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:bp</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:b{n}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Switch to the next buffer (<code class="cmd text-xs">:bn</code>), previous buffer (<code class="cmd text-xs">:bp</code>), or buffer number <code class="cmd text-xs">{n}</code>.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:bd[elete]</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Unload and close the current buffer.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 9: Macros, Marks & Registers -->
+      <section id="sec-macros" class="command-section scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">9. Macros, Marks &amp; Registers</h2>
+          <span class="section-badge text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">9 commands</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-6 w-2/5">Command</th>
+                <th class="py-3 px-6">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">q{register}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">In Normal mode, start recording keystrokes into <code class="cmd text-xs">{register}</code> (a letter <code class="cmd text-xs">a–z</code> or digit <code class="cmd text-xs">0–9</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">q</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Stop recording the currently active macro.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">@{register}</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">{n}@{register}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Play back the macro stored in <code class="cmd text-xs">{register}</code> once or <code class="cmd text-xs">{n}</code> times (e.g., <code class="cmd text-xs">20@a</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">@@</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Repeat the most recently executed macro.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">m{a-z}</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">`{a-z}</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Bookmark the exact cursor position as mark <code class="cmd text-xs">a–z</code> (<code class="cmd text-xs">ma</code>) and jump back to it (<code class="cmd text-xs">`a</code>).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:marks</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">List all active local and global file marks.</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">"{reg}y</code> / <code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">"{reg}p</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Yank into or paste from a specific named register <code class="cmd text-xs">{reg}</code> (<code class="cmd text-xs">a–z</code>, <code class="cmd text-xs">0–9</code>, or <code class="cmd text-xs">_</code> black-hole register).</td>
+              </tr>
+              <tr class="command-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-6 font-medium"><code class="cmd text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/60 px-2 py-0.5 rounded">:reg[isters]</code></td>
+                <td class="py-3 px-6 text-slate-700 dark:text-slate-300">Inspect the stored contents of all registers and macros.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+      <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="vwj-brand"><span class="vwj-brand-blue">verifywith</span><span class="vwj-brand-black">jay</span></span>
+        <span>&middot; Workflow &amp; Tools Reference</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-blue-600 dark:hover:text-blue-400">Dashboard</a>
+        <a href="gvim-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">GVim</a>
+        <a href="linux-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">Linux</a>
+        <a href="git-commands.html" class="hover:text-blue-600 dark:hover:text-blue-400">Git</a>
+        <a href="privacy-policy.html" class="hover:text-blue-600 dark:hover:text-blue-400">Privacy</a>
+        <a href="terms-and-conditions.html" class="hover:text-blue-600 dark:hover:text-blue-400">Terms</a>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+  <!-- Theme Toggle & Live Command Filter Script -->
+  <script>
+    (function () {
+      // 1. Theme Handling
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeLabel.textContent = 'Light';
+        } else {
+          htmlEl.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeLabel.textContent = 'Dark';
+        }
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('vwj_theme');
+      } catch (e) {}
+
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+      toggleBtn.addEventListener('click', function () {
+        const nextIsDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextIsDark);
+        try {
+          localStorage.setItem('vwj_theme', nextIsDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // 2. Live Command Search & Section Counter
+      const searchInput = document.getElementById('command-search');
+      const clearBtn = document.getElementById('clear-search');
+      const sections = document.querySelectorAll('.command-section');
+      const emptyState = document.getElementById('empty-state');
+      const visibleCountEl = document.getElementById('visible-count');
+
+      function updateFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', query.length === 0);
+
+        let totalVisibleRows = 0;
+
+        sections.forEach(function (section) {
+          const rows = section.querySelectorAll('.command-row');
+          const badge = section.querySelector('.section-badge');
+          let sectionVisible = 0;
+
+          rows.forEach(function (row) {
+            const text = row.textContent.toLowerCase();
+            const match = text.includes(query);
+            row.classList.toggle('hidden', !match);
+            if (match) {
+              sectionVisible++;
+              totalVisibleRows++;
+            }
+          });
+
+          section.classList.toggle('hidden', sectionVisible === 0);
+          if (badge) {
+            badge.textContent = sectionVisible + (sectionVisible === 1 ? ' entry' : ' entries');
+          }
+        });
+
+        emptyState.classList.toggle('hidden', totalVisibleRows > 0);
+        if (visibleCountEl) {
+          visibleCountEl.textContent = totalVisibleRows + (totalVisibleRows === 1 ? ' Entry' : ' Entries');
+        }
+      }
+
+      searchInput.addEventListener('input', updateFilter);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        updateFilter();
+        searchInput.focus();
+      });
+
+      // Initialize accurate row counts on page load
+      updateFilter();
+    })();
+  </script>
+</body>
+</html>

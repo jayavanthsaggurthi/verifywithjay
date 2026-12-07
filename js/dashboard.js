@@ -33,9 +33,16 @@ class Dashboard {
       loginMode: 'password'
     };
 
-    this.curriculum = window.CURRICULUM;
+    this.curriculum = window.CURRICULUM || window.DEFAULT_CURRICULUM || { tracks: [] };
     this.interviewData = window.INTERVIEW_PREP_DATA || [];
     this.quizBank = window.QUIZ_BANK || {};
+    this.SUPABASE_URL = 'https://hipzqnhjkztvtmqpzqya.supabase.co';
+    this.SUPABASE_ANON_KEY = 'sb_publishable_KbqOPt3okmoQ_kjiMIZVCw_uqzdA6vh';
+    this._supabaseClient = null;
+    this._usedQuestionKeys = new Set();
+    this._pendingExitAction = null;
+    this._bypassExitGuard = false;
+    this._timerPaused = false;
     this.pendingOtp = null;
     this.pendingContact = null;
     this.loginOtp = null;
@@ -48,6 +55,7 @@ class Dashboard {
 
   _init() {
     this._checkAuth();
+    this._initSupabaseAuth();
     this._loadProgress();
     this._initTheme();
     this._bindGlobalEvents();
@@ -298,6 +306,7 @@ class Dashboard {
   }
 
   switchAuthTab(tab) {
+    this.clearAuthAlert();
     const tabLogin = document.getElementById('tab-login');
     const tabReg = document.getElementById('tab-register');
     const formLogin = document.getElementById('form-login');
@@ -317,6 +326,7 @@ class Dashboard {
   }
 
   toggleLoginMode(mode) {
+    this.clearAuthAlert();
     this.state.loginMode = mode;
     const passGroup = document.getElementById('login-pass-group');
     const otpGroup = document.getElementById('login-otp-group');
@@ -329,7 +339,7 @@ class Dashboard {
     } else {
       if (passGroup) passGroup.style.display = 'block';
       if (otpGroup) otpGroup.style.display = 'none';
-      if (btnSubmit) btnSubmit.innerText = 'Sign In to Dashboard';
+      if (btnSubmit) btnSubmit.innerText = 'Sign In';
     }
   }
 
@@ -354,84 +364,282 @@ class Dashboard {
       : 'http://localhost:3000';
   }
 
-  requestLoginOTP() {
-    const username = document.getElementById('login-username').value.trim();
-    if (!username) {
-      alert('Please enter your Email or Mobile Number first.');
+  validatePasswordStrength(pass) {
+    const p = String(pass || '');
+    return (
+      p.length >= 8 &&
+      /[a-z]/.test(p) &&
+      /[A-Z]/.test(p) &&
+      /[0-9]/.test(p) &&
+      /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(p)
+    );
+  }
+
+  updatePasswordChecklist(val) {
+    const v = String(val || '');
+    const setItem = (id, ok, label) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = (ok ? '✓ ' : '• ') + label;
+      el.style.color = ok ? '#16A34A' : 'var(--text-muted)';
+      el.style.fontWeight = ok ? '700' : '400';
+    };
+    setItem('pw-chk-lower', /[a-z]/.test(v), 'Lowercase (a–z)');
+    setItem('pw-chk-upper', /[A-Z]/.test(v), 'Uppercase (A–Z)');
+    setItem('pw-chk-digit', /[0-9]/.test(v), 'Number (0–9)');
+    setItem('pw-chk-spec', /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(v), 'Special (!@#$...)');
+  }
+
+  showAuthAlert(msg, type = 'error') {
+    const box = document.getElementById('auth-inline-alert');
+    if (box) {
+      box.className = `auth-inline-alert ${type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'error'}`;
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+    this.showToast(msg, type === 'success' ? 'success' : 'error');
+  }
+
+  clearAuthAlert() {
+    const box = document.getElementById('auth-inline-alert');
+    if (box) {
+      box.style.display = 'none';
+      box.textContent = '';
+    }
+  }
+
+  _getSupabase() {
+    if (this._supabaseClient) return this._supabaseClient;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      try {
+        this._supabaseClient = window.supabase.createClient(this.SUPABASE_URL, this.SUPABASE_ANON_KEY);
+      } catch (e) {
+        console.warn('Supabase init failed:', e);
+      }
+    }
+    return this._supabaseClient;
+  }
+
+  _normalizeEmail(raw) {
+    const trimmed = String(raw || '').trim().toLowerCase();
+    if (!trimmed) return null;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRe.test(trimmed) ? trimmed : null;
+  }
+
+  _getOAuthRedirectUrl() {
+    const host = (window.location && window.location.hostname) || '';
+    return (host === 'localhost' || host === '127.0.0.1')
+      ? (window.location.origin + '/')
+      : 'https://verifywithjay.in/';
+  }
+
+  _hydrateSupabaseUser(sbUser, authMethod = 'Supabase') {
+    if (!sbUser) return;
+    const meta = sbUser.user_metadata || {};
+    const email = sbUser.email || meta.email || '';
+    const name = meta.full_name || meta.name || meta.user_name || meta.preferred_username || (email ? email.split('@')[0] : 'Engineer');
+    const isAdmin = email.toLowerCase() === 'verifywithjay@gmail.com';
+    const userObj = {
+      id: sbUser.id,
+      name,
+      email,
+      role: isAdmin ? 'admin' : 'user',
+      provider: (sbUser.app_metadata && sbUser.app_metadata.provider) || authMethod
+    };
+    const savedPhoto = this._getSavedPhoto(userObj);
+    userObj.photo = savedPhoto || meta.avatar_url || meta.picture || undefined;
+    this.state.user = userObj;
+    localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
+    this._recordLoginAudit(this.state.user, authMethod);
+    this.clearAuthAlert();
+    this._checkAuth();
+  }
+
+  async _initSupabaseAuth() {
+    const sb = this._getSupabase();
+    if (!sb) return;
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session && data.session.user && !this.state.user) {
+        const prov = (data.session.user.app_metadata && data.session.user.app_metadata.provider) || 'Supabase';
+        this._hydrateSupabaseUser(data.session.user, `Supabase (${prov})`);
+        this.showToast(`Signed in as ${this.state.user.name}!`, 'success');
+      }
+      sb.auth.onAuthStateChange((event, session) => {
+        if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session && session.user) {
+          const prov = (session.user.app_metadata && session.user.app_metadata.provider) || 'Supabase';
+          const wasLoggedOut = !this.state.user;
+          this._hydrateSupabaseUser(session.user, `Supabase (${prov})`);
+          if (wasLoggedOut) {
+            this.showToast(`Welcome, ${this.state.user.name}!`, 'success');
+          }
+        }
+      });
+    } catch (err) {
+      console.warn('Supabase session check note:', err);
+    }
+  }
+
+  async signInWithOAuth(provider) {
+    this.clearAuthAlert();
+    const sb = this._getSupabase();
+    if (!sb) {
+      this.showAuthAlert('Supabase SDK is not loaded. Check your internet connection and reload.', 'error');
+      return;
+    }
+    const gBtn = document.getElementById('btn-oauth-google');
+    const ghBtn = document.getElementById('btn-oauth-github');
+    if (gBtn) gBtn.disabled = true;
+    if (ghBtn) ghBtn.disabled = true;
+    try {
+      const redirectTo = this._getOAuthRedirectUrl();
+      const { data, error } = await sb.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo }
+      });
+      if (error) throw error;
+      if (data && data.url) {
+        window.location.href = data.url;
+      }
+    } catch (err) {
+      this.showAuthAlert(`${provider.toUpperCase()} Login Error: ${err.message || 'Verify provider configuration in Supabase.'}`, 'error');
+      if (gBtn) gBtn.disabled = false;
+      if (ghBtn) ghBtn.disabled = false;
+    }
+  }
+
+  async requestLoginOTP() {
+    this.clearAuthAlert();
+    const email = this._normalizeEmail(document.getElementById('login-username').value);
+    if (!email) {
+      this.showAuthAlert('Please enter a valid email address.', 'error');
       return;
     }
 
     const btn = document.getElementById('btn-login-get-otp');
     if (btn) {
       btn.disabled = true;
-      btn.innerText = 'Dispatching OTP...';
+      btn.innerText = 'Sending...';
     }
 
-    fetch(`${this._apiBase()}/api/send-otp`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: username })
-    })
-    .then(res => res.json())
-    .then(data => {
-      this._handleOTPDispatched(username, 'login', data);
-    })
-    .catch(async () => {
-      const rawCode = String(Math.floor(100000 + Math.random() * 900000));
-      const hash = await this._sha256(rawCode);
-      this._localOtpStore = this._localOtpStore || {};
-      this._localOtpStore[username.toLowerCase()] = {
-        hash,
-        expiresAt: Date.now() + 5 * 60 * 1000,
-        attempts: 0,
-        rawCode
-      };
-      this._handleOTPDispatched(username, 'login', { smtpConfigured: false, devCode: rawCode });
-    });
+    const sb = this._getSupabase();
+    let sbError = null;
+    if (sb) {
+      try {
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: true }
+        });
+        if (!error) {
+          this._handleOTPDispatched(email, 'login', { smtpConfigured: true, viaSupabase: true });
+          this.showAuthAlert(`6-digit OTP sent to ${email}. Check your inbox/spam.`, 'success');
+          return;
+        }
+        sbError = error;
+      } catch (err) {
+        sbError = err;
+      }
+    }
+
+    if (window.location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch(`${this._apiBase()}/api/send-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          this._handleOTPDispatched(email, 'login', data);
+          return;
+        }
+      } catch {}
+    }
+
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = 'Send OTP to Email';
+    }
+    this.showAuthAlert(
+      sbError && sbError.message
+        ? `Supabase OTP Error: ${sbError.message}`
+        : 'Unable to send Email OTP. Check your connection or sign in with Google / GitHub.',
+      'error'
+    );
   }
 
-  requestOTP() {
-    const contact = document.getElementById('reg-contact').value.trim();
+  async requestOTP() {
+    this.clearAuthAlert();
+    const email = this._normalizeEmail(document.getElementById('reg-contact').value);
     const name = document.getElementById('reg-name').value.trim();
-    const pass = document.getElementById('reg-password').value.trim();
+    const pass = document.getElementById('reg-password').value;
 
-    if (!name || !contact || !pass) {
-      alert('Please fill out Name, Contact (Email or Mobile), and Password before requesting OTP.');
+    if (!name) {
+      this.showAuthAlert('Please enter your Full Name.', 'error');
+      return;
+    }
+    if (!email) {
+      this.showAuthAlert('Please enter a valid email address.', 'error');
+      return;
+    }
+    if (!this.validatePasswordStrength(pass)) {
+      this.showAuthAlert('Password must be 8+ chars with uppercase, lowercase, number, and symbol.', 'error');
       return;
     }
 
     const otpSection = document.getElementById('otp-section');
-    const completeBtn = document.getElementById('btn-complete-reg');
     const reqBtn = document.getElementById('btn-request-otp');
-
     if (otpSection) otpSection.style.display = 'block';
-    if (completeBtn) completeBtn.style.display = 'block';
     if (reqBtn) {
       reqBtn.disabled = true;
-      reqBtn.innerText = 'Dispatching OTP...';
+      reqBtn.innerText = 'Sending...';
     }
 
-    fetch(`${this._apiBase()}/api/send-otp`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: contact })
-    })
-    .then(res => res.json())
-    .then(data => {
-      this._handleOTPDispatched(contact, 'register', data);
-    })
-    .catch(async () => {
-      const rawCode = String(Math.floor(100000 + Math.random() * 900000));
-      const hash = await this._sha256(rawCode);
-      this._localOtpStore = this._localOtpStore || {};
-      this._localOtpStore[contact.toLowerCase()] = {
-        hash,
-        expiresAt: Date.now() + 5 * 60 * 1000,
-        attempts: 0,
-        rawCode
-      };
-      this._handleOTPDispatched(contact, 'register', { smtpConfigured: false, devCode: rawCode });
-    });
+    const sb = this._getSupabase();
+    let sbError = null;
+    if (sb) {
+      try {
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: true, data: { full_name: name } }
+        });
+        if (!error) {
+          this._handleOTPDispatched(email, 'register', { smtpConfigured: true, viaSupabase: true });
+          this.showAuthAlert(`6-digit OTP sent to ${email}. Check your inbox/spam.`, 'success');
+          return;
+        }
+        sbError = error;
+      } catch (err) {
+        sbError = err;
+      }
+    }
+
+    if (window.location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch(`${this._apiBase()}/api/send-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          this._handleOTPDispatched(email, 'register', data);
+          return;
+        }
+      } catch {}
+    }
+
+    if (reqBtn) {
+      reqBtn.disabled = false;
+      reqBtn.innerText = 'Send OTP to Email';
+    }
+    this.showAuthAlert(
+      sbError && sbError.message
+        ? `Supabase OTP Error: ${sbError.message}`
+        : 'Unable to send Email OTP. Check your connection or sign in with Google / GitHub.',
+      'error'
+    );
   }
 
   _handleOTPDispatched(contact, mode, data) {
@@ -441,40 +649,29 @@ class Dashboard {
     const timerId = mode === 'login' ? null : 'reg-otp-timer';
 
     const isSmtpDelivered = data && data.smtpConfigured;
-    const devCode = data && data.devCode;
 
     const banner = document.getElementById(bannerId);
     if (banner) {
       banner.style.display = 'block';
-      if (isSmtpDelivered) {
-        banner.innerHTML = `
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:1.4rem">✅</span>
-            <div style="line-height:1.4">
-              <strong style="color:#15803D">Verification Code Sent!</strong><br>
-              <span style="font-size:0.75rem;color:var(--text-secondary)">
-                A 6-digit OTP has been dispatched to <strong>${contact}</strong>. Please check your inbox (and Spam folder). Valid for 5 minutes.
-              </span>
-            </div>
-          </div>`;
-      } else {
-        banner.innerHTML = `
-          <div style="display:flex;align-items:flex-start;gap:10px">
-            <span style="font-size:1.4rem">📩</span>
-            <div style="line-height:1.4;flex:1">
-              <strong style="color:#2563EB">Verification Code Dispatched to ${contact}</strong><br>
-              <span style="font-size:0.74rem;color:var(--text-secondary)">
-                Please check your personal inbox for the 6-digit code. Valid for 5 minutes.
-              </span>
-              ${devCode ? `
-              <div style="margin-top:8px">
-                <button type="button" onclick="document.getElementById('${inputId}').value='${devCode}';window.dash.showToast('Code filled','success')" style="background:#2563EB;color:white;border:none;padding:5px 12px;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer">
-                  Auto-fill Local Test Code (${devCode})
-                </button>
-              </div>` : ''}
-            </div>
-          </div>`;
-      }
+      banner.innerHTML = isSmtpDelivered
+        ? `<div style="display:flex;align-items:center;gap:10px">
+             <span style="font-size:1.35rem">✅</span>
+             <div style="line-height:1.45">
+               <strong style="color:#15803D">Verification Code Sent!</strong><br>
+               <span style="font-size:0.75rem;color:var(--text-secondary)">
+                 A 6-digit OTP has been sent to <strong>${this._esc(contact)}</strong>. Enter the code from your inbox/spam below (valid 5 minutes).
+               </span>
+             </div>
+           </div>`
+        : `<div style="display:flex;align-items:flex-start;gap:10px">
+             <span style="font-size:1.35rem">📩</span>
+             <div style="line-height:1.45;flex:1">
+               <strong style="color:#2563EB">OTP Dispatched for ${this._esc(contact)}</strong><br>
+               <span style="font-size:0.74rem;color:var(--text-secondary)">
+                 Check your email inbox/spam folder (or server SMTP configuration if testing locally). Enter the 6-digit verification code below.
+               </span>
+             </div>
+           </div>`;
     }
 
     const input = document.getElementById(inputId);
@@ -506,84 +703,93 @@ class Dashboard {
       }
     }, 1000);
 
-    this.showToast(`Verification code sent to ${contact}!`, 'success');
+    this.showToast(`Verification code requested for ${contact}.`, 'success');
   }
 
   async handleLogin(e) {
     e.preventDefault();
-    const username = document.getElementById('login-username').value.trim();
-    const normUser = username.toLowerCase();
+    this.clearAuthAlert();
+    const rawEmail = document.getElementById('login-username').value.trim();
+    const email = this._normalizeEmail(rawEmail);
 
-    // Mode 1: Mobile/Email OTP Login
+    if (!email) {
+      this.showAuthAlert('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    // Mode 1: Email OTP Login via Supabase
     if (this.state.loginMode === 'otp') {
       const enteredOtp = document.getElementById('login-otp-input').value.trim();
       if (!enteredOtp || enteredOtp.length !== 6) {
-        alert('Please enter the 6-digit verification code sent to your email or phone.');
+        this.showAuthAlert('Enter the 6-digit OTP sent to your email.', 'error');
         return;
       }
 
-      let verified = false;
-      try {
-        const res = await fetch(`${this._apiBase()}/api/verify-otp`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: username, code: enteredOtp })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          verified = true;
-        } else {
-          alert(data.error || 'Invalid verification code.');
-          return;
-        }
-      } catch (err) {
-        const record = this._localOtpStore && this._localOtpStore[normUser];
-        if (!record) {
-          alert('No pending verification code found. Please request a new code.');
-          return;
-        }
-        if (Date.now() > record.expiresAt) {
-          alert('Verification code expired. Please request a new code.');
-          return;
-        }
-        if (record.attempts >= 5) {
-          alert('Too many incorrect attempts. Please request a new code.');
-          delete this._localOtpStore[normUser];
-          return;
-        }
-        record.attempts += 1;
-        const submittedHash = await this._sha256(enteredOtp);
-        if (submittedHash === record.hash || enteredOtp === record.rawCode) {
-          verified = true;
-          delete this._localOtpStore[normUser];
-        } else {
-          alert(`Incorrect code. ${5 - record.attempts} attempts remaining.`);
-          return;
+      const btn = document.getElementById('btn-login-submit');
+      if (btn) { btn.disabled = true; btn.innerText = 'Verifying...'; }
+
+      let verifiedUser = null;
+      let sbErrMsg = '';
+      const sb = this._getSupabase();
+      if (sb) {
+        try {
+          const { data, error } = await sb.auth.verifyOtp({
+            email,
+            token: enteredOtp,
+            type: 'email'
+          });
+          if (!error && data && data.user) {
+            verifiedUser = data.user;
+          } else if (error) {
+            sbErrMsg = error.message || 'Invalid verification code.';
+          }
+        } catch (err) {
+          sbErrMsg = err.message || 'Verification failed.';
         }
       }
 
-      if (!verified) return;
+      if (!verifiedUser && window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`${this._apiBase()}/api/verify-otp`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, code: enteredOtp })
+          });
+          const data = await res.json();
+          if (data && data.ok) verifiedUser = { local: true };
+        } catch {}
+      }
 
-      if (normUser === 'verifywithjay@gmail.com' || username === '9014744696' || username === '+919014744696') {
+      if (btn) { btn.disabled = false; btn.innerText = 'Verify OTP & Sign In'; }
+
+      if (!verifiedUser) {
+        this.showAuthAlert(sbErrMsg ? `OTP Verification Failed: ${sbErrMsg}` : 'Invalid or expired 6-digit OTP.', 'error');
+        return;
+      }
+
+      if (!verifiedUser.local) {
+        this._hydrateSupabaseUser(verifiedUser, 'Supabase Email OTP');
+        this.showToast(`Verified & Signed in! Welcome, ${this.state.user.name}.`, 'success');
+        return;
+      }
+
+      if (email === 'verifywithjay@gmail.com') {
         this.state.user = {
           name: 'Saggurthi Jayavanth',
           email: 'verifywithjay@gmail.com',
-          phone: '+91 9014744696',
           role: 'admin'
         };
       } else {
         const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-        const found = registered.find(u => (u.email && u.email.toLowerCase() === normUser) || u.phone === username);
+        const found = registered.find(u => u.email && u.email.toLowerCase() === email);
         this.state.user = found ? {
           name: found.name,
           email: found.email,
-          phone: found.phone,
           photo: found.photo,
           role: 'user'
         } : {
-          name: username.includes('@') ? username.split('@')[0] : 'Engineer',
-          email: username.includes('@') ? username : '',
-          phone: !username.includes('@') ? username : '',
+          name: email.split('@')[0],
+          email,
           role: 'user'
         };
       }
@@ -591,47 +797,75 @@ class Dashboard {
       const savedPhoto = this._getSavedPhoto(this.state.user);
       if (savedPhoto) this.state.user.photo = savedPhoto;
 
-      this._recordLoginAudit(this.state.user, 'Mobile/Email OTP');
+      this._recordLoginAudit(this.state.user, 'Email OTP');
       localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
       this._checkAuth();
       this.showToast(`Verified & Signed in! Welcome, ${this.state.user.name}.`, 'success');
       return;
     }
 
-    // Mode 2: Password Login
-    const pass = document.getElementById('login-password') ? document.getElementById('login-password').value.trim() : '';
+    // Mode 2: Email + Password Login
+    const pass = document.getElementById('login-password') ? document.getElementById('login-password').value : '';
     if (!pass) {
-      alert('Please enter your password.');
+      this.showAuthAlert('Enter both email and password.', 'error');
       return;
     }
 
-    // Check platform admin account
-    if ((normUser === 'verifywithjay@gmail.com' || username === '9014744696' || username === '+919014744696') && pass === 'admin123') {
-      this.state.user = {
-        name: 'Saggurthi Jayavanth',
-        email: 'verifywithjay@gmail.com',
-        phone: '+91 9014744696',
-        role: 'admin'
-      };
-      const savedPhoto = this._getSavedPhoto(this.state.user);
-      if (savedPhoto) this.state.user.photo = savedPhoto;
+    const btn = document.getElementById('btn-login-submit');
+    if (btn) { btn.disabled = true; btn.innerText = 'Signing in...'; }
 
-      this._recordLoginAudit(this.state.user, 'Password');
-      localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
-      this._checkAuth();
-      this.showToast('Welcome back, Saggurthi Jayavanth!', 'success');
-      return;
+    const sb = this._getSupabase();
+    let sbLoginErr = '';
+    if (sb) {
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (!error && data && data.user) {
+          if (btn) { btn.disabled = false; btn.innerText = 'Sign In'; }
+          this._hydrateSupabaseUser(data.user, 'Supabase Email Password');
+          this.showToast(`Welcome back, ${this.state.user.name}!`, 'success');
+          return;
+        }
+        if (error) sbLoginErr = error.message;
+      } catch {}
     }
 
-    // Check registered accounts
+    if (window.location.protocol.startsWith('http')) {
+      try {
+        const authRes = await fetch(`${this._apiBase()}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier: email, password: pass })
+        });
+        if (authRes.ok) {
+          const authData = await authRes.json();
+          if (authData && authData.ok && authData.user) {
+            if (btn) { btn.disabled = false; btn.innerText = 'Sign In'; }
+            this.state.user = authData.user;
+            const savedPhoto = this._getSavedPhoto(this.state.user);
+            if (savedPhoto) this.state.user.photo = savedPhoto;
+            this._recordLoginAudit(this.state.user, 'Password');
+            localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
+            this._checkAuth();
+            this.showToast(`Welcome back, ${this.state.user.name}!`, 'success');
+            return;
+          }
+        }
+      } catch {}
+    }
+
+    const passHash = await this._sha256(pass);
     const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-    const found = registered.find(u => ((u.email && u.email.toLowerCase() === normUser) || u.phone === username) && u.password === pass);
+    const found = registered.find(u =>
+      u.email && u.email.toLowerCase() === email &&
+      (u.passwordHash === passHash || u.password === pass)
+    );
+
+    if (btn) { btn.disabled = false; btn.innerText = 'Sign In'; }
 
     if (found) {
       this.state.user = {
         name: found.name,
         email: found.email,
-        phone: found.phone,
         photo: found.photo,
         role: 'user'
       };
@@ -643,84 +877,94 @@ class Dashboard {
       this._checkAuth();
       this.showToast(`Welcome back, ${found.name}!`, 'success');
     } else {
-      alert('Invalid credentials. Please check your Email/Mobile and Password, or sign in via OTP.');
-      this.showToast('Invalid login credentials.', 'error');
+      this.showAuthAlert(sbLoginErr ? `Sign In Failed: ${sbLoginErr}` : 'Sign In Failed: Invalid email or password.', 'error');
     }
   }
 
   async handleRegisterSubmit(e) {
     e.preventDefault();
-    const enteredOtp = document.getElementById('reg-otp').value.trim();
-    if (!enteredOtp || enteredOtp.length !== 6) {
-      alert('Please enter the 6-digit verification code sent to your phone or email.');
-      return;
-    }
-
+    this.clearAuthAlert();
     const name = document.getElementById('reg-name').value.trim();
-    const contact = document.getElementById('reg-contact').value.trim();
-    const pass = document.getElementById('reg-password').value.trim();
+    const email = this._normalizeEmail(document.getElementById('reg-contact').value);
+    const pass = document.getElementById('reg-password').value;
+    const enteredOtp = document.getElementById('reg-otp').value.trim();
 
-    if (!name || !contact || !pass) {
-      alert('Please fill out Name, Contact, and Password.');
+    if (!name) {
+      this.showAuthAlert('Please enter your Full Name.', 'error');
+      return;
+    }
+    if (!email) {
+      this.showAuthAlert('Please enter a valid email address.', 'error');
+      return;
+    }
+    if (!this.validatePasswordStrength(pass)) {
+      this.showAuthAlert('Password must be 8+ chars with uppercase, lowercase, number, and symbol.', 'error');
+      return;
+    }
+    if (!enteredOtp || enteredOtp.length !== 6) {
+      this.showAuthAlert('Enter the 6-digit OTP sent to your email.', 'error');
       return;
     }
 
-    let verified = false;
-    try {
-      const res = await fetch(`${this._apiBase()}/api/verify-otp`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: contact, code: enteredOtp })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        verified = true;
-      } else {
-        alert(data.error || 'Invalid verification code.');
-        return;
-      }
-    } catch (err) {
-      const record = this._localOtpStore && this._localOtpStore[contact.toLowerCase()];
-      if (!record) {
-        alert('No pending verification code found. Please click Send OTP first.');
-        return;
-      }
-      if (Date.now() > record.expiresAt) {
-        alert('Verification code expired. Please request a new code.');
-        return;
-      }
-      if (record.attempts >= 5) {
-        alert('Too many incorrect attempts. Please request a new code.');
-        delete this._localOtpStore[contact.toLowerCase()];
-        return;
-      }
-      record.attempts += 1;
-      const submittedHash = await this._sha256(enteredOtp);
-      if (submittedHash === record.hash || enteredOtp === record.rawCode) {
-        verified = true;
-        delete this._localOtpStore[contact.toLowerCase()];
-      } else {
-        alert(`Incorrect code. ${5 - record.attempts} attempts remaining.`);
-        return;
+    const btn = document.getElementById('btn-complete-reg');
+    if (btn) { btn.disabled = true; btn.innerText = 'Verifying...'; }
+
+    let verifiedUser = null;
+    let sbErrMsg = '';
+    const sb = this._getSupabase();
+    if (sb) {
+      try {
+        const { data, error } = await sb.auth.verifyOtp({
+          email,
+          token: enteredOtp,
+          type: 'email'
+        });
+        if (!error && data && data.user) {
+          const { error: updateErr } = await sb.auth.updateUser({
+            password: pass,
+            data: { full_name: name }
+          });
+          if (updateErr) {
+            this.showAuthAlert(`Account created, but password update failed: ${updateErr.message}`, 'warning');
+          }
+          verifiedUser = data.user;
+        } else if (error) {
+          sbErrMsg = error.message || 'Invalid verification code.';
+        }
+      } catch (err) {
+        sbErrMsg = err.message || 'OTP verification failed.';
       }
     }
 
-    if (!verified) return;
+    if (!verifiedUser && window.location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch(`${this._apiBase()}/api/verify-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, code: enteredOtp })
+        });
+        const data = await res.json();
+        if (data && data.ok) verifiedUser = { local: true };
+      } catch {}
+    }
 
-    const isEmail = contact.includes('@');
+    if (btn) { btn.disabled = false; btn.innerText = 'Verify OTP & Register'; }
+
+    if (!verifiedUser) {
+      this.showAuthAlert(sbErrMsg ? `OTP Verification Failed: ${sbErrMsg}` : 'Invalid or expired 6-digit OTP.', 'error');
+      return;
+    }
+
+    const passwordHash = await this._sha256(pass);
     const newUser = {
       name,
-      email: isEmail ? contact : '',
-      phone: !isEmail ? contact : '',
-      password: pass,
+      email,
+      passwordHash,
       registeredAt: new Date().toLocaleDateString()
     };
 
     const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-    const existingIdx = registered.findIndex(u =>
-      (newUser.email && u.email && u.email.toLowerCase() === newUser.email.toLowerCase()) ||
-      (newUser.phone && u.phone === newUser.phone)
-    );
+    const existingIdx = registered.findIndex(u => u.email && u.email.toLowerCase() === email);
     if (existingIdx !== -1) {
       newUser.photo = registered[existingIdx].photo;
       registered[existingIdx] = newUser;
@@ -732,15 +976,81 @@ class Dashboard {
     this.state.user = {
       name: newUser.name,
       email: newUser.email,
-      phone: newUser.phone,
       photo: newUser.photo || this._getSavedPhoto(newUser),
       role: 'user'
     };
-    this._recordLoginAudit(this.state.user, 'OTP Registration');
+    this._recordLoginAudit(this.state.user, 'Supabase Email OTP Registration');
     localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
 
     this._checkAuth();
-    this.showToast(`Account successfully verified & created! Welcome, ${name}.`, 'success');
+    this.showToast(`Account verified & created! Welcome, ${name}.`, 'success');
+  }
+
+  openFeedbackModal() {
+    const m = document.getElementById('feedback-modal');
+    if (m) m.style.display = 'flex';
+  }
+
+  closeFeedbackModal() {
+    const m = document.getElementById('feedback-modal');
+    if (m) m.style.display = 'none';
+  }
+
+  async submitFeedback(e) {
+    e.preventDefault();
+    const category = document.getElementById('fb-category')?.value || 'Topic Request';
+    const subject = document.getElementById('fb-subject')?.value.trim() || '';
+    const message = document.getElementById('fb-message')?.value.trim() || '';
+    if (!subject || !message) {
+      this.showToast('Please fill in subject and feedback details.', 'error');
+      return;
+    }
+
+    const user = this.state.user || {};
+    const payload = {
+      name: user.name || 'Guest Learner',
+      contact: user.email || user.phone || 'Not logged in',
+      category,
+      subject,
+      message
+    };
+
+    const btn = document.getElementById('btn-submit-feedback');
+    if (btn) { btn.disabled = true; btn.innerText = 'Sending...'; }
+
+    try {
+      const res = await fetch(`${this._apiBase()}/api/feedback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        const log = JSON.parse(localStorage.getItem('vwj_feedback_log') || '[]');
+        log.unshift({ ...payload, date: new Date().toISOString(), emailed: !!data.emailed });
+        localStorage.setItem('vwj_feedback_log', JSON.stringify(log.slice(0, 50)));
+        document.getElementById('form-feedback')?.reset();
+        this.closeFeedbackModal();
+        this.showToast(
+          data.emailed
+            ? 'Feedback emailed directly to verifywithjay@gmail.com!'
+            : 'Feedback saved! (Configure SMTP for direct email delivery to verifywithjay@gmail.com)',
+          'success'
+        );
+      } else {
+        throw new Error(data?.error || 'Could not submit feedback');
+      }
+    } catch (err) {
+      const log = JSON.parse(localStorage.getItem('vwj_feedback_log') || '[]');
+      log.unshift({ ...payload, date: new Date().toISOString(), emailed: false });
+      localStorage.setItem('vwj_feedback_log', JSON.stringify(log.slice(0, 50)));
+      const mailto = `mailto:verifywithjay@gmail.com?subject=${encodeURIComponent('[' + category + '] ' + subject)}&body=${encodeURIComponent(message)}`;
+      this.closeFeedbackModal();
+      this.showToast('Saved locally. Opening mail app or ensure server.js is running.', 'success');
+      window.open(mailto, '_blank');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerText = 'Send Feedback to verifywithjay'; }
+    }
   }
 
   _recordLoginAudit(user, method) {
@@ -848,7 +1158,92 @@ class Dashboard {
     this.showToast('Contact settings successfully updated!');
   }
 
+  _clearQuizTimer() {
+    if (this._quizTimer) {
+      clearInterval(this._quizTimer);
+      this._quizTimer = null;
+    }
+    this._timerPaused = false;
+  }
+
+  _pauseQuizTimer() {
+    if (this._quizTimer) {
+      clearInterval(this._quizTimer);
+      this._quizTimer = null;
+      this._timerPaused = true;
+    }
+  }
+
+  _resumeQuizTimer() {
+    if (!this._timerPaused || !this._activeTimerCfg) return;
+    this._timerPaused = false;
+    const { getRem, onTick, onExpire } = this._activeTimerCfg;
+    const remNow = getRem();
+    if (remNow <= 0) {
+      onExpire();
+      return;
+    }
+    this._startTimer(remNow, onTick, onExpire);
+  }
+
+  _isQuizSessionActive() {
+    if (this.state.view !== 'quiz') return false;
+    if (this.state.quizCategory === 'rapid') {
+      return !!(this.state.rapidState && !this.state.rapidState.done);
+    }
+    if (this.state.quizCategory === 'triple') {
+      const ts = this.state.tripleState;
+      if (!ts) return false;
+      const cfg = [
+        { round: 1, cutoff: 10 },
+        { round: 2, cutoff: 10 },
+        { round: 3, cutoff: 8 }
+      ][ts.roundIdx] || { cutoff: 10 };
+      const fullyEnded = ts.roundDone && (ts.roundScore < cfg.cutoff || ts.roundIdx >= 2);
+      return !fullyEnded;
+    }
+    return !this.state.quizFinished;
+  }
+
+  _requestQuizExit(actionFn, message) {
+    if (this._bypassExitGuard || !this._isQuizSessionActive()) {
+      actionFn();
+      return;
+    }
+    this._pauseQuizTimer();
+    this._pendingExitAction = actionFn;
+    const msgEl = document.getElementById('quiz-exit-msg');
+    if (msgEl && message) msgEl.textContent = message;
+    const modal = document.getElementById('quiz-exit-modal');
+    if (modal) modal.style.display = 'flex';
+  }
+
+  cancelQuizExit() {
+    const modal = document.getElementById('quiz-exit-modal');
+    if (modal) modal.style.display = 'none';
+    this._pendingExitAction = null;
+    this._resumeQuizTimer();
+  }
+
+  confirmQuizExit() {
+    const modal = document.getElementById('quiz-exit-modal');
+    if (modal) modal.style.display = 'none';
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
+    const fn = this._pendingExitAction;
+    this._pendingExitAction = null;
+    this._bypassExitGuard = true;
+    try {
+      if (typeof fn === 'function') fn();
+    } finally {
+      this._bypassExitGuard = false;
+    }
+  }
+
   logout() {
+    this._clearQuizTimer();
+    const sb = this._getSupabase();
+    if (sb) sb.auth.signOut().catch(() => {});
     localStorage.removeItem('vwj_user');
     this.state.user = null;
     this.closeProfileDrawer();
@@ -884,21 +1279,27 @@ class Dashboard {
 
   /* ═══════════════ NAVIGATION & SIDEBAR (3-TIER ACCORDION) ═══════════════ */
   goHome() {
-    this.state.view = 'overview';
-    this.state.trackId = null;
-    this.state.topicId = null;
-    this.state.subtopicId = null;
-    window.location.hash = '';
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      this.state.rapidState = null;
+      this.state.tripleState = null;
+      this.state.view = 'overview';
+      this.state.trackId = null;
+      this.state.topicId = null;
+      this.state.subtopicId = null;
+      window.location.hash = '';
 
-    document.getElementById('view-overview').style.display = 'block';
-    document.getElementById('view-syllabus').style.display = 'none';
-    document.getElementById('view-learn').style.display = 'none';
-    document.getElementById('view-interview').style.display = 'none';
-    document.getElementById('view-quiz').style.display = 'none';
+      document.getElementById('view-overview').style.display = 'block';
+      document.getElementById('view-syllabus').style.display = 'none';
+      document.getElementById('view-learn').style.display = 'none';
+      document.getElementById('view-interview').style.display = 'none';
+      document.getElementById('view-quiz').style.display = 'none';
 
-    this._renderSidebarNav();
-    this._renderOverviewTracks();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      this._renderSidebarNav();
+      this._renderOverviewTracks();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 'Are you sure you want to leave the quiz and return to Dashboard?');
   }
 
   _bindGlobalEvents() {
@@ -912,7 +1313,33 @@ class Dashboard {
       if (dropdown && searchBox && !searchBox.contains(e.target)) {
         dropdown.style.display = 'none';
       }
+      const compactBox = document.getElementById('topbar-search-compact');
+      const searchInput = document.getElementById('topbar-search-input');
+      if (compactBox && compactBox.classList.contains('expanded') && !compactBox.contains(e.target)) {
+        if (!searchInput || !searchInput.value.trim()) {
+          compactBox.classList.remove('expanded');
+        }
+      }
     });
+    // Keep desktop sidebar open by default; auto-collapse only on compact mobile viewports
+    if (window.innerWidth <= 900) {
+      const layout = document.getElementById('dashboard-layout') || document.querySelector('.dashboard-layout');
+      if (layout) layout.classList.add('sidebar-collapsed');
+    }
+  }
+
+  toggleCompactSearch(forceState) {
+    const compactBox = document.getElementById('topbar-search-compact');
+    const input = document.getElementById('topbar-search-input');
+    const dropdown = document.getElementById('topbar-search-dropdown');
+    if (!compactBox) return;
+    const willExpand = typeof forceState === 'boolean' ? forceState : !compactBox.classList.contains('expanded');
+    compactBox.classList.toggle('expanded', willExpand);
+    if (willExpand && input) {
+      setTimeout(() => input.focus(), 40);
+    } else if (!willExpand) {
+      if (dropdown) dropdown.style.display = 'none';
+    }
   }
 
   toggleSidebar() {
@@ -1017,89 +1444,63 @@ class Dashboard {
 
   /* ═══════════════ SYLLABUS VIEW: VERTICAL INDIVIDUAL DIALOG BOXES ═══════════════ */
   openSyllabus(trackId) {
-    const track = this.curriculum.tracks.find(t => t.id === trackId);
-    if (!track) return;
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      const track = this.curriculum.tracks.find(t => t.id === trackId);
+      if (!track) return;
 
-    this.state.view = 'syllabus';
-    this.state.trackId = trackId;
-    this.state.expandedSubject = trackId;
-    window.location.hash = `#syllabus/${trackId}`;
+      this.state.view = 'syllabus';
+      this.state.trackId = trackId;
+      this.state.expandedSubject = trackId;
+      window.location.hash = `#syllabus/${trackId}`;
 
-    document.getElementById('view-overview').style.display = 'none';
-    document.getElementById('view-learn').style.display = 'none';
-    document.getElementById('view-interview').style.display = 'none';
-    document.getElementById('view-quiz').style.display = 'none';
+      document.getElementById('view-overview').style.display = 'none';
+      document.getElementById('view-learn').style.display = 'none';
+      document.getElementById('view-interview').style.display = 'none';
+      document.getElementById('view-quiz').style.display = 'none';
 
-    const sylEl = document.getElementById('view-syllabus');
-    sylEl.style.display = 'block';
+      const sylEl = document.getElementById('view-syllabus');
+      sylEl.style.display = 'block';
 
     const prog = this._getTrackProgress(track.id);
 
     sylEl.innerHTML = `
-    <div class="syllabus-header-card fade-in" style="background:${track.colorLight};border:1px solid ${track.colorBorder};border-radius:var(--r-2xl);padding:30px 36px;margin-bottom:28px">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        <button onclick="window.dash.goHome()" class="topbar-btn" style="padding:6px 14px;font-size:0.75rem">
-          ← Back to Dashboard
+    <div class="syllabus-header-card fade-in" style="background:${track.colorLight};border:1px solid ${track.colorBorder};border-radius:var(--r-2xl);padding:22px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <button onclick="window.dash.goHome()" class="topbar-btn" style="padding:7px 14px;font-size:0.78rem;font-weight:700" title="Back to Dashboard">
+          ← Back
         </button>
-        <span style="font-size:0.75rem;font-weight:800;color:${track.color};text-transform:uppercase;letter-spacing:0.08em">
-          Complete Standard Syllabus (${track.topics.length} ${['digital', 'verilog', 'systemverilog'].includes(track.id) ? 'Units' : 'Topics'} · ${prog.total} Sub-topics)
-        </span>
-      </div>
-      <h1 style="font-size:1.85rem;font-weight:800;color:var(--text-primary);margin-bottom:6px">
-        ${track.title}
-      </h1>
-      <p style="font-size:0.92rem;color:var(--text-secondary);max-width:760px;margin-bottom:18px">
-        ${track.subtitle}
-      </p>
-      <div style="display:flex;align-items:center;gap:18px">
-        <span style="font-size:0.8rem;font-weight:700;color:var(--text-secondary)">
-          Subject Completion: ${prog.completed} of ${prog.total} sub-topics verified (${prog.pct}%)
-        </span>
-        <div style="flex:1;max-width:240px;height:8px;background:rgba(0,0,0,0.08);border-radius:99px;overflow:hidden">
-          <div style="width:${prog.pct}%;height:100%;background:${track.color};border-radius:99px;transition:width 0.4s ease"></div>
-        </div>
+        <h1 style="font-size:1.65rem;font-weight:700;color:var(--text-primary);margin:0">
+          ${track.title}
+        </h1>
       </div>
     </div>
 
-    <!-- Vertical List of Individual Topic Dialog Boxes (No Time Duration) -->
+    <!-- Vertical List of Units & Modules (Clean: Unit Name & Module Name only) -->
     <div class="syllabus-topics-vertical-list fade-in">
       ${track.topics.map((top, tIdx) => `
       <div class="vertical-topic-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;border-bottom:1px solid #F1F5F9;padding-bottom:10px">
-          <div>
-            <span style="font-size:0.7rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:${track.color};letter-spacing:0.06em">
-              ${top.number || `TOPIC 0${tIdx+1}`}
-            </span>
-            <h2 style="font-size:1.18rem;font-weight:800;color:var(--text-primary);margin-top:2px">
-              ${top.title}
-            </h2>
-          </div>
-          <span style="font-size:0.72rem;font-weight:800;padding:4px 12px;border-radius:99px;background:#F1F5F9;color:var(--text-secondary)">
-            ${top.subtopics.length} Sub-topics
-          </span>
+        <div style="display:flex;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:10px">
+          <h2 style="font-size:1.12rem;font-weight:700;color:var(--text-primary);margin:0">
+            <span style="color:${track.color};margin-right:6px">${top.number || `Unit ${tIdx+1}`}:</span>${top.title}
+          </h2>
         </div>
-        <p style="font-size:0.84rem;color:var(--text-secondary);line-height:1.55;margin-bottom:14px">
-          ${top.summary}
-        </p>
 
-        <!-- Vertical List of Sub-topics -->
         <div class="subtopics-vertical-list">
           ${top.subtopics.map((sub, sIdx) => {
             const isDone = this._isComplete(track.id, sub.id);
             return `
             <div class="subtopic-vertical-item" onclick="window.dash.openSubtopic('${track.id}', '${top.id}', '${sub.id}')">
               <div style="display:flex;align-items:center;gap:12px">
-                <span style="font-size:0.7rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:${isDone ? '#10B981' : 'var(--text-muted)'}">
+                <span style="font-size:0.74rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:${isDone ? '#10B981' : 'var(--text-muted)'}">
                   ${sIdx+1 < 10 ? '0' + (sIdx+1) : sIdx+1}
                 </span>
-                <div>
-                  <div style="font-size:0.86rem;font-weight:700;color:var(--text-primary)">${sub.title}</div>
-                  <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px">${(sub.summary || top.description || '').slice(0, 110)}${(sub.summary || top.description || '').length > 110 ? '...' : ''}</div>
-                </div>
+                <div style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">${sub.title}</div>
               </div>
               <div style="flex-shrink:0;margin-left:14px">
-                <span style="font-size:0.78rem;font-weight:800;color:${isDone ? '#10B981' : track.color}">
-                  ${isDone ? '✓ Completed' : '→ Read'}
+                <span style="font-size:0.82rem;font-weight:700;color:${isDone ? '#10B981' : track.color}">
+                  ${isDone ? '✓ Completed' : '→'}
                 </span>
               </div>
             </div>
@@ -1113,45 +1514,68 @@ class Dashboard {
 
     this._renderSidebarNav();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 'Are you sure you want to leave the active quiz and open the syllabus?');
   }
 
   /* ═══════════════ SUB-TOPIC LESSON VIEW (CLEAN FULL-WIDTH, NO CHAPTERS BOX) ═══════════════ */
   openSubtopic(trackId, topicId, subtopicId) {
-    const track = this.curriculum.tracks.find(t => t.id === trackId);
-    if (!track) return;
-    const topic = track.topics.find(top => top.id === topicId) || track.topics[0];
-    const subtopic = topic.subtopics.find(s => s.id === subtopicId) || topic.subtopics[0];
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      const track = this.curriculum.tracks.find(t => t.id === trackId);
+      if (!track) return;
+      const topic = track.topics.find(top => top.id === topicId) || track.topics[0];
+      const subtopic = topic.subtopics.find(s => s.id === subtopicId) || topic.subtopics[0];
 
-    this.state.view = 'learn';
-    this.state.trackId = trackId;
-    this.state.topicId = topic.id;
-    this.state.subtopicId = subtopic.id;
-    this.state.expandedSubject = trackId;
-    this.state.expandedTopic = topic.id;
+      this.state.view = 'learn';
+      this.state.trackId = trackId;
+      this.state.topicId = topic.id;
+      this.state.subtopicId = subtopic.id;
+      this.state.expandedSubject = trackId;
+      this.state.expandedTopic = topic.id;
 
-    window.location.hash = `#learn/${trackId}/${topic.id}/${subtopic.id}`;
+      window.location.hash = `#learn/${trackId}/${topic.id}/${subtopic.id}`;
 
-    document.getElementById('view-overview').style.display = 'none';
-    document.getElementById('view-syllabus').style.display = 'none';
-    document.getElementById('view-interview').style.display = 'none';
-    document.getElementById('view-quiz').style.display = 'none';
+      document.getElementById('view-overview').style.display = 'none';
+      document.getElementById('view-syllabus').style.display = 'none';
+      document.getElementById('view-interview').style.display = 'none';
+      document.getElementById('view-quiz').style.display = 'none';
 
-    const learnEl = document.getElementById('view-learn');
-    learnEl.style.display = 'block';
+      const learnEl = document.getElementById('view-learn');
+      learnEl.style.display = 'block';
 
-    this._renderLearnView(track, topic, subtopic);
-    this._renderSidebarNav();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      this._renderLearnView(track, topic, subtopic);
+      this._renderSidebarNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 'Are you sure you want to leave the active quiz and open this lesson?');
+  }
+
+  goBackFromLesson(trackId, prevTopicId, prevSubId) {
+    if (prevTopicId && prevSubId) {
+      this.openSubtopic(trackId, prevTopicId, prevSubId);
+      return;
+    }
+    if (window.history && window.history.length > 1 && document.referrer === '') {
+      this.openSyllabus(trackId);
+      return;
+    }
+    this.openSyllabus(trackId);
   }
 
   _renderLearnView(track, topic, subtopic) {
     const readerEl = document.getElementById('content-reader');
     if (!readerEl) return;
 
-    // Determine Prev / Next subtopic
-    const currentSubIdx = topic.subtopics.findIndex(s => s.id === subtopic.id);
-    const prevSub = currentSubIdx > 0 ? topic.subtopics[currentSubIdx - 1] : null;
-    const nextSub = currentSubIdx < topic.subtopics.length - 1 ? topic.subtopics[currentSubIdx + 1] : null;
+    // Flatten all subtopics across all units in this subject so Prev/Next work seamlessly across chapters/units!
+    const allLessons = [];
+    (track.topics || []).forEach(t => {
+      (t.subtopics || []).forEach(s => {
+        allLessons.push({ topic: t, subtopic: s });
+      });
+    });
+    const flatIdx = allLessons.findIndex(item => item.topic.id === topic.id && item.subtopic.id === subtopic.id);
+    const prevItem = flatIdx > 0 ? allLessons[flatIdx - 1] : null;
+    const nextItem = flatIdx >= 0 && flatIdx < allLessons.length - 1 ? allLessons[flatIdx + 1] : null;
 
     // Code section rendering
     let codeSectionHtml = '';
@@ -1185,56 +1609,64 @@ class Dashboard {
       `;
     } else if (subtopic.codeExample) {
       codeSectionHtml = `
-      <div style="margin:24px 0;background:#0B0F19;border-radius:var(--r-xl);overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:var(--shadow-md)">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:#131B2E;border-bottom:1px solid rgba(255,255,255,0.06)">
-          <span style="font-size:0.72rem;font-weight:700;color:#94A3B8;font-family:'JetBrains Mono',monospace">
+      <div class="verilog-selector-card" style="margin:24px 0">
+        <div class="verilog-selector-header">
+          <span class="verilog-selector-label">
             ${track.id === 'systemverilog' ? 'SYSTEMVERILOG (IEEE 1800)' : track.id === 'uvm' ? 'UVM (IEEE 1800.2)' : 'TERMINAL SCRIPT'} SNIPPET
           </span>
-          <button style="background:none;border:none;cursor:pointer;color:#38BDF8;font-size:0.72rem;font-family:'JetBrains Mono',monospace"
+          <button class="topbar-btn" style="padding:4px 10px;font-size:0.72rem"
                   onclick="navigator.clipboard.writeText(document.getElementById('code-sample-block').innerText); window.dash.showToast('Code copied to clipboard!')">
             Copy Code
           </button>
         </div>
-        <pre id="code-sample-block" style="padding:18px;margin:0;font-family:'JetBrains Mono',monospace;font-size:0.8rem;line-height:1.6;color:#E2E8F0;overflow-x:auto"><code>${this._highlightCode(subtopic.codeExample)}</code></pre>
+        <pre id="code-sample-block" class="verilog-code-display"><code>${this._highlightCode(subtopic.codeExample)}</code></pre>
       </div>
       `;
     }
 
     readerEl.innerHTML = `
     <div class="fade-in">
-      <!-- Breadcrumb Bar -->
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-        <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;font-family:'JetBrains Mono',monospace;color:${track.color}">
-          <a href="#" onclick="window.dash.openSyllabus('${track.id}'); return false;" style="color:inherit;text-decoration:none;font-weight:700">
-            ${track.title.toUpperCase()}
-          </a>
-          <span>/</span>
-          <span style="color:var(--text-secondary)">${topic.number || topic.title}</span>
+      <!-- Top Back Navigation & Breadcrumb Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button type="button" class="topbar-btn"
+                  onclick="${prevItem ? `window.dash.openSubtopic('${track.id}', '${prevItem.topic.id}', '${prevItem.subtopic.id}')` : `window.dash.openSyllabus('${track.id}')`}"
+                  style="padding:6px 13px;font-size:0.78rem;font-weight:700"
+                  title="${prevItem ? `Go back to ${prevItem.subtopic.title}` : `Back to ${track.title} Syllabus`}">
+            ← ${prevItem ? 'Back / Previous' : 'Back'}
+          </button>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;font-family:'JetBrains Mono',monospace;color:${track.color}">
+            <a href="#" onclick="window.dash.openSyllabus('${track.id}'); return false;" style="color:inherit;text-decoration:none;font-weight:700">
+              ${track.title.toUpperCase()}
+            </a>
+            <span>/</span>
+            <span style="color:var(--text-secondary)">${topic.number || topic.title}</span>
+          </div>
         </div>
-        <button class="topbar-btn" onclick="window.dash.openSyllabus('${track.id}')" style="padding:4px 12px;font-size:0.74rem">
-          ← Full Syllabus
+        <button class="topbar-btn" onclick="window.dash.openSyllabus('${track.id}')" style="padding:6px 12px;font-size:0.75rem;font-weight:600">
+          ← All Units
         </button>
       </div>
 
-      <h1 style="font-size:1.85rem;font-weight:800;color:var(--text-primary);line-height:1.3;margin-bottom:8px">
+      <h1 style="font-size:1.75rem;font-weight:700;color:var(--text-primary);line-height:1.3;margin-bottom:8px">
         ${subtopic.title || topic.title || 'Lesson'}
       </h1>
-      <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.6;margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:16px">
+      <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.55;margin-bottom:22px;border-bottom:1px solid var(--border);padding-bottom:14px">
         ${subtopic.summary || topic.description || ''}
       </p>
 
-      <div class="theory-body" style="font-size:0.93rem;line-height:1.85;color:var(--text-secondary)">
+      <div class="theory-body" style="font-size:0.94rem;line-height:1.8;color:var(--text-secondary)">
         ${subtopic.theory || subtopic.content || '<p>No lesson details available for this topic yet.</p>'}
       </div>
 
       ${codeSectionHtml}
 
-      <!-- Bottom Navigation Controls -->
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px">
+      <!-- Bottom Navigation Controls (Across All Units & Chapters) -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px">
         <div>
-          ${prevSub ? `
-          <button class="topbar-btn" onclick="window.dash.openSubtopic('${track.id}', '${topic.id}', '${prevSub.id}')">
-            ← Previous: ${prevSub.title.slice(0, 26)}...
+          ${prevItem ? `
+          <button class="topbar-btn" onclick="window.dash.openSubtopic('${track.id}', '${prevItem.topic.id}', '${prevItem.subtopic.id}')">
+            ← Previous: ${prevItem.subtopic.title}
           </button>
           ` : `
           <button class="topbar-btn" onclick="window.dash.openSyllabus('${track.id}')">
@@ -1243,13 +1675,13 @@ class Dashboard {
           `}
         </div>
 
-        <div style="display:flex;gap:10px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="topbar-btn primary" onclick="window.dash.markAndNext('${track.id}', '${topic.id}', '${subtopic.id}')">
             <span>Mark Lesson Completed ✓</span>
           </button>
-          ${nextSub ? `
-          <button class="topbar-btn" onclick="window.dash.openSubtopic('${track.id}', '${topic.id}', '${nextSub.id}')">
-            Next: ${nextSub.title.slice(0, 26)}... →
+          ${nextItem ? `
+          <button class="topbar-btn" onclick="window.dash.openSubtopic('${track.id}', '${nextItem.topic.id}', '${nextItem.subtopic.id}')">
+            Next: ${nextItem.subtopic.title} →
           </button>
           ` : ''}
         </div>
@@ -1257,7 +1689,93 @@ class Dashboard {
     </div>
     `;
 
+    this._bindInteractiveLessonControls(readerEl);
     this._renderMath(readerEl);
+  }
+
+  _bindInteractiveLessonControls(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+      const btns = wrap.querySelectorAll('.style-tab-btn');
+      const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+      btns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+          btns.forEach(b => {
+            b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+          if (targetTab) {
+            panels.forEach(p => {
+              const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+              const isMatch = pKey === targetTab;
+              p.classList.toggle('hidden', !isMatch);
+              p.classList.toggle('active', isMatch);
+            });
+          } else {
+            panels.forEach((p, pi) => {
+              p.classList.toggle('hidden', pi !== i);
+              p.classList.toggle('active', pi === i);
+            });
+          }
+        });
+      });
+    });
+
+    rootEl.querySelectorAll('.reveal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextAns = btn.nextElementSibling;
+        if (nextAns && nextAns.classList.contains('answer-body')) {
+          const wasHidden = nextAns.classList.contains('hidden');
+          nextAns.classList.toggle('hidden');
+          btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          return;
+        }
+        const box = btn.closest('.kc-box');
+        const ans = box ? box.querySelector('.kc-answer') : nextAns;
+        if (ans) {
+          const shown = ans.classList.toggle('show');
+          btn.textContent = shown ? 'Hide Explanation' : 'Reveal Answer & Explanation';
+        }
+      });
+    });
+
+    rootEl.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sidebar = btn.closest('.knowledge-check-sidebar');
+        if (!sidebar) return;
+        const bodies = sidebar.querySelectorAll('.answer-body');
+        const rBtns = sidebar.querySelectorAll('.reveal-btn');
+        const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+        bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+        rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+        btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+      });
+    });
+
+    rootEl.querySelectorAll('.copy-active-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wrapper = btn.closest('.code-tabs-wrapper');
+        const activePre = wrapper && (wrapper.querySelector('.tab-panel:not(.hidden)') || wrapper.querySelector('.code-tab-panel.active pre') || wrapper.querySelector('pre'));
+        if (activePre && navigator.clipboard) {
+          navigator.clipboard.writeText(activePre.innerText);
+          this.showToast('Code copied to clipboard!', 'success');
+        }
+      });
+    });
+
+    rootEl.querySelectorAll('.copy-code-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const hdr = btn.parentElement;
+        const pre = (hdr && hdr.nextElementSibling) || btn.closest('.code-tabs-wrapper')?.querySelector('pre');
+        if (pre && navigator.clipboard) {
+          navigator.clipboard.writeText(pre.innerText);
+          this.showToast('Code copied to clipboard!', 'success');
+        }
+      });
+    });
   }
 
   _renderMath(el) {
@@ -1294,20 +1812,24 @@ class Dashboard {
 
   /* ═══════════════ INTERVIEW PREPARATION VIEW ═══════════════ */
   openInterviewPrep() {
-    this.state.view = 'interview';
-    window.location.hash = '#interview';
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      this.state.view = 'interview';
+      window.location.hash = '#interview';
 
-    document.getElementById('view-overview').style.display = 'none';
-    document.getElementById('view-syllabus').style.display = 'none';
-    document.getElementById('view-learn').style.display = 'none';
-    document.getElementById('view-quiz').style.display = 'none';
+      document.getElementById('view-overview').style.display = 'none';
+      document.getElementById('view-syllabus').style.display = 'none';
+      document.getElementById('view-learn').style.display = 'none';
+      document.getElementById('view-quiz').style.display = 'none';
 
-    const intEl = document.getElementById('view-interview');
-    intEl.style.display = 'block';
+      const intEl = document.getElementById('view-interview');
+      intEl.style.display = 'block';
 
-    this._renderInterviewView();
-    this._renderSidebarNav();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      this._renderInterviewView();
+      this._renderSidebarNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 'Are you sure you want to leave the active quiz and open Interview Preparation?');
   }
 
   _renderInterviewView() {
@@ -1361,7 +1883,7 @@ class Dashboard {
           </div>
 
           ${group.questions.map((q) => `
-          <div class="interview-card" style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:20px;margin-bottom:14px;box-shadow:var(--shadow-xs)">
+          <div class="interview-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px;margin-bottom:14px;box-shadow:var(--shadow-xs)">
             <!-- Question Title with Company in Brackets -->
             <div style="font-size:0.96rem;font-weight:700;color:var(--text-primary);line-height:1.5">
               ${q.title} <span style="font-size:0.82rem;font-weight:800;color:#2563EB;margin-left:4px">(${q.companies})</span>
@@ -1403,8 +1925,91 @@ class Dashboard {
     }
   }
 
-  /* ═══════════════ QUIZ ARENA (1 MARK PER QUESTION & JUMBLED OPTIONS) ═══════════════ */
+  /* ═══════════════ QUIZ ARENA (1 MARK PER QUESTION & JUMBLED NON-REPEATING SETS) ═══════════════ */
+  _shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  _normQuestionKey(q) {
+    return String((q && q.q) || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  _jumbleQuestionOptions(q) {
+    const opts = (q.opts || q.options || []).slice();
+    const correctIdx = q.ans !== undefined ? q.ans : q.answer;
+    if (!opts.length || correctIdx === undefined || correctIdx < 0 || correctIdx >= opts.length) {
+      return Object.assign({}, q);
+    }
+    const tagged = opts.map((text, idx) => ({ text, isCorrect: idx === correctIdx }));
+    const shuffled = this._shuffleArray(tagged);
+    const newAns = shuffled.findIndex(item => item.isCorrect);
+    return Object.assign({}, q, {
+      opts: shuffled.map(item => item.text),
+      options: undefined,
+      ans: newAns >= 0 ? newAns : 0
+    });
+  }
+
+  _pickNonRepeatingDeck(pool, maxCount = null) {
+    if (!this._usedQuestionKeys) this._usedQuestionKeys = new Set();
+    const uniqueMap = new Map();
+    (pool || []).forEach(q => {
+      const key = this._normQuestionKey(q);
+      if (key && !uniqueMap.has(key)) uniqueMap.set(key, q);
+    });
+    const deduped = Array.from(uniqueMap.values());
+    if (!deduped.length) return [];
+
+    let unseen = this._shuffleArray(deduped.filter(q => !this._usedQuestionKeys.has(this._normQuestionKey(q))));
+    if (!maxCount) {
+      if (unseen.length === 0) {
+        deduped.forEach(q => this._usedQuestionKeys.delete(this._normQuestionKey(q)));
+        unseen = this._shuffleArray(deduped);
+      }
+      unseen.forEach(q => this._usedQuestionKeys.add(this._normQuestionKey(q)));
+      return unseen.map(q => this._jumbleQuestionOptions(q));
+    }
+
+    const need = Math.min(maxCount, deduped.length);
+    const picked = unseen.slice(0, need);
+    if (picked.length < need) {
+      deduped.forEach(q => this._usedQuestionKeys.delete(this._normQuestionKey(q)));
+      const pickedKeys = new Set(picked.map(q => this._normQuestionKey(q)));
+      const refill = this._shuffleArray(deduped.filter(q => !pickedKeys.has(this._normQuestionKey(q))));
+      picked.push(...refill.slice(0, need - picked.length));
+    }
+    picked.forEach(q => this._usedQuestionKeys.add(this._normQuestionKey(q)));
+    return this._shuffleArray(picked).map(q => this._jumbleQuestionOptions(q));
+  }
+
+  _progressiveShuffle(arr) {
+    return this._pickNonRepeatingDeck(arr);
+  }
+
+  _getActiveSubjectQuestions(forceReshuffle = false) {
+    const currentSubjData = this.quizBank[this.state.quizSubject] || this.quizBank.digital;
+    const topicsList = currentSubjData.topics || [];
+    const currentTopic = topicsList[this.state.quizTopicIndex] || topicsList[0] || { title: 'Questions', questions: [] };
+    const key = `${this.state.quizSubject}::${this.state.quizTopicIndex}`;
+    if (forceReshuffle || !this._subjectDeck || this._subjectDeckKey !== key) {
+      this._subjectDeckKey = key;
+      this._subjectDeck = this._pickNonRepeatingDeck(currentTopic.questions || []);
+    }
+    return { currentSubjData, topicsList, currentTopic, questions: this._subjectDeck };
+  }
+
   openQuizArena() {
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
     this.state.view = 'quiz';
     window.location.hash = '#quiz';
 
@@ -1417,9 +2022,11 @@ class Dashboard {
     qEl.style.display = 'block';
 
     this.state.quizFinished = false;
+    this.state.quizReviewMode = false;
     this.state.quizAnswers = {};
     this.state.quizScore = 0;
     this.state.quizQuestionIndex = 0;
+    this._getActiveSubjectQuestions(true);
 
     this._renderQuizArena();
     this._renderSidebarNav();
@@ -1435,10 +2042,8 @@ class Dashboard {
       title: this.quizBank[key].title
     }));
 
-    const currentSubjData = this.quizBank[this.state.quizSubject] || this.quizBank.digital;
-    const topicsList = currentSubjData.topics || [];
-    const currentTopic = topicsList[this.state.quizTopicIndex] || topicsList[0];
-    const totalQuestions = currentTopic.questions.length;
+    const { currentSubjData, topicsList, currentTopic, questions } = this._getActiveSubjectQuestions(false);
+    const totalQuestions = questions.length;
 
     // Deterministically compute exact marks & attempt counts
     let earnedMarks = 0;
@@ -1448,42 +2053,12 @@ class Dashboard {
       const chosen = this.state.quizAnswers[i];
       if (chosen !== undefined) {
         attemptedCount++;
-        if (chosen === currentTopic.questions[i].ans) earnedMarks++;
+        const ansIdx = questions[i].ans !== undefined ? questions[i].ans : questions[i].answer;
+        if (chosen === ansIdx) earnedMarks++;
         else wrongCount++;
       }
     }
     this.state.quizScore = earnedMarks;
-
-    // Check if finished
-    if (this.state.quizFinished) {
-      const pct = totalQuestions > 0 ? Math.round((earnedMarks / totalQuestions) * 100) : 0;
-      const attemptAcc = attemptedCount > 0 ? Math.round((earnedMarks / attemptedCount) * 100) : 0;
-      container.innerHTML = `
-      <div class="fade-in" style="max-width:640px;margin:40px auto;text-align:center;background:white;border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-md)">
-        <div style="font-size:3rem;margin-bottom:12px">🏆</div>
-        <h2 style="font-size:1.6rem;font-weight:800;color:var(--text-primary);margin-bottom:6px">Quiz Assessment Completed!</h2>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:24px">${currentSubjData.title} · ${currentTopic.title}</p>
-        
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:var(--r-xl);padding:24px;margin-bottom:24px">
-          <div style="font-size:2.4rem;font-weight:800;color:#2563EB">${earnedMarks} / ${totalQuestions}</div>
-          <div style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);margin-top:4px">Total Marks Earned (${pct}% overall · ${attemptAcc}% of attempted)</div>
-          <div style="display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:0.8rem;font-weight:700">
-            <span style="color:#15803D">✓ Correct: ${earnedMarks}</span>
-            <span style="color:#B91C1C">✕ Wrong: ${wrongCount}</span>
-            <span style="color:#64748B">• Unanswered: ${totalQuestions - attemptedCount}</span>
-          </div>
-          <div style="font-size:0.76rem;color:var(--text-muted);margin-top:8px">Each correct answer awards 1 Mark.</div>
-        </div>
-
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-          <button class="topbar-btn primary" onclick="window.dash.openQuizArena()">Restart Quiz</button>
-          <button class="topbar-btn" onclick="window.dash.state.quizFinished=false;window.dash._renderQuizArena()">Review Questions</button>
-          <button class="topbar-btn" onclick="window.dash.goHome()">Back to Dashboard</button>
-        </div>
-      </div>
-      `;
-      return;
-    }
 
     const isSpecialCat = this.state.quizCategory === 'rapid' || this.state.quizCategory === 'triple';
     if (isSpecialCat) {
@@ -1522,11 +2097,66 @@ class Dashboard {
       return;
     }
 
-    const currentQ = currentTopic.questions[this.state.quizQuestionIndex];
-    const alreadyAnswered = this.state.quizAnswers[this.state.quizQuestionIndex];
+    // Check if completed (display full score & review ONLY after completion)
+    if (this.state.quizFinished) {
+      const pct = totalQuestions > 0 ? Math.round((earnedMarks / totalQuestions) * 100) : 0;
+      const attemptAcc = attemptedCount > 0 ? Math.round((earnedMarks / attemptedCount) * 100) : 0;
+      const reviewRows = questions.map((qItem, idx) => {
+        const chosen = this.state.quizAnswers[idx];
+        const correctIdx = qItem.ans !== undefined ? qItem.ans : qItem.answer;
+        const opts = qItem.opts || qItem.options || [];
+        const isCorrect = chosen === correctIdx;
+        const isSkipped = chosen === undefined;
+        return `
+        <div style="text-align:left;padding:16px 18px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:var(--bg-card)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted)">Q${idx + 1} · ${this._esc(qItem.topic || 'Concept')}</span>
+            <span style="font-size:0.76rem;font-weight:700;padding:3px 10px;border-radius:99px;background:${isSkipped ? '#F1F5F9' : isCorrect ? '#DCFCE7' : '#FEE2E2'};color:${isSkipped ? '#475569' : isCorrect ? '#15803D' : '#B91C1C'}">
+              ${isSkipped ? 'Unanswered (0/1)' : isCorrect ? '✓ Correct (+1 Mark)' : '✕ Incorrect (0/1)'}
+            </span>
+          </div>
+          <div style="font-size:0.92rem;font-weight:600;color:var(--text-primary);margin-bottom:8px">${this._formatQuestionHtml(qItem.q)}</div>
+          <div style="font-size:0.84rem;color:#15803D;font-weight:600">Correct Answer: ${opts[correctIdx] !== undefined ? this._formatInlineText(opts[correctIdx]) : 'N/A'}</div>
+          ${!isSkipped && !isCorrect ? `<div style="font-size:0.84rem;color:#B91C1C;margin-top:2px">Your Answer: ${opts[chosen] !== undefined ? this._formatInlineText(opts[chosen]) : ''}</div>` : ''}
+          ${qItem.exp || qItem.explanation ? `<div style="font-size:0.82rem;color:var(--text-secondary);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)"><strong>Explanation:</strong> ${this._formatInlineText(qItem.exp || qItem.explanation)}</div>` : ''}
+        </div>`;
+      }).join('');
+
+      container.innerHTML = `
+      <div class="fade-in quiz-special-card" style="max-width:820px;margin:24px auto;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:34px;box-shadow:var(--shadow-md)">
+        <div style="font-size:2.6rem;margin-bottom:10px">🏆</div>
+        <h2 style="font-size:1.55rem;font-weight:700;color:var(--text-primary);margin-bottom:6px">Quiz Assessment Completed!</h2>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px">${currentSubjData.title} · ${currentTopic.title}</p>
+        
+        <div style="background:var(--bg-page);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;margin-bottom:22px">
+          <div style="font-size:2.3rem;font-weight:800;color:#2563EB">${earnedMarks} / ${totalQuestions}</div>
+          <div style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);margin-top:4px">Total Marks Earned (${pct}% overall · ${attemptAcc}% of attempted)</div>
+          <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:0.8rem;font-weight:700;flex-wrap:wrap">
+            <span style="color:#15803D">✓ Correct: ${earnedMarks}</span>
+            <span style="color:#B91C1C">✕ Wrong: ${wrongCount}</span>
+            <span style="color:var(--text-muted)">• Unanswered: ${totalQuestions - attemptedCount}</span>
+          </div>
+          <div style="font-size:0.76rem;color:var(--text-muted);margin-top:8px">Each correct answer awards 1 Mark.</div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+          <button class="topbar-btn primary" onclick="window.dash.openQuizArena()">Start New Jumbled Set</button>
+          <button class="topbar-btn" onclick="window.dash.goHome()">Back to Dashboard</button>
+        </div>
+
+        <div style="text-align:left;border-top:1px solid var(--border);padding-top:20px">
+          <h3 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:14px">Answer Key &amp; Detailed Explanations</h3>
+          <div style="max-height:540px;overflow-y:auto;padding-right:4px">${reviewRows}</div>
+        </div>
+      </div>
+      `;
+      this._renderMath(container);
+      return;
+    }
+
+    const currentQ = questions[this.state.quizQuestionIndex] || { q: 'No questions found in this set.', opts: [], ans: 0, exp: '' };
+    const selectedOpt = this.state.quizAnswers[this.state.quizQuestionIndex];
     const currentOpts = currentQ.opts || currentQ.options || [];
-    const correctAns = currentQ.ans !== undefined ? currentQ.ans : currentQ.answer;
-    const expText = currentQ.exp || currentQ.explanation || '';
 
     container.innerHTML = `
     <div class="quiz-arena-layout fade-in">
@@ -1535,16 +2165,16 @@ class Dashboard {
           <button onclick="window.dash.goHome()" class="topbar-btn" style="padding:6px 14px;font-size:0.75rem">
             ← Back to Dashboard
           </button>
-          <span style="font-size:0.75rem;font-weight:800;color:#2563EB;text-transform:uppercase;letter-spacing:0.08em">
+          <span style="font-size:0.75rem;font-weight:700;color:#2563EB;text-transform:uppercase;letter-spacing:0.08em">
             Verification Quiz Arena (1 Mark per Question)
           </span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);background:#F8FAFC;border:1px solid var(--border);padding:4px 12px;border-radius:99px">
-            Attempted: ${attemptedCount}/${totalQuestions}
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border);padding:5px 14px;border-radius:99px">
+            Attempted: ${attemptedCount} / ${totalQuestions}
           </div>
-          <div style="font-size:0.86rem;font-weight:800;color:#2563EB;background:#EFF6FF;border:1px solid #BFDBFE;padding:4px 14px;border-radius:99px">
-            Score: ${earnedMarks} / ${totalQuestions} Marks
+          <div style="font-size:0.78rem;font-weight:600;color:var(--text-muted);background:var(--bg-card);border:1px solid var(--border);padding:5px 12px;border-radius:99px">
+            Score revealed after completion
           </div>
         </div>
       </div>
@@ -1567,13 +2197,14 @@ class Dashboard {
           🏆 Triple-Round Challenge
         </button>
       </div>
+      <div id="quizSpecialContainer" style="display:none"></div>
 
       <!-- Subject & Topic Selectors -->
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;background:white;padding:14px 20px;border-radius:var(--r-xl);border:1px solid var(--border);align-items:center">
+      <div class="quiz-special-card" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;background:var(--bg-card);padding:14px 20px;border-radius:var(--r-xl);border:1px solid var(--border);align-items:center">
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted)">Subject:</span>
-          <select style="padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-family:inherit;font-size:0.8rem;font-weight:600"
-                  onchange="window.dash.switchQuizSubject(this.value)">
+          <select id="quiz-subj-select" style="padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-family:inherit;font-size:0.8rem;font-weight:600"
+                  onchange="window.dash.switchQuizSubject(this.value, this)">
             ${subjects.map(s => `
               <option value="${s.key}" ${this.state.quizSubject === s.key ? 'selected' : ''}>${s.title}</option>
             `).join('')}
@@ -1582,88 +2213,83 @@ class Dashboard {
         ${topicsList.length > 1 ? `
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-size:0.75rem;font-weight:700;color:var(--text-muted)">Set:</span>
-          <select style="padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-family:inherit;font-size:0.8rem;font-weight:600"
-                  onchange="window.dash.switchQuizTopic(parseInt(this.value, 10))">
+          <select id="quiz-topic-select" style="padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-family:inherit;font-size:0.8rem;font-weight:600"
+                  onchange="window.dash.switchQuizTopic(parseInt(this.value, 10), this)">
             ${topicsList.map((top, idx) => `
               <option value="${idx}" ${this.state.quizTopicIndex === idx ? 'selected' : ''}>${top.title} (${top.questions.length})</option>
             `).join('')}
           </select>
         </div>
         ` : ''}
-        <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+        <div style="margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <span style="font-size:0.78rem;font-weight:700;color:var(--text-secondary)">
             Question ${this.state.quizQuestionIndex + 1} of ${totalQuestions}
           </span>
-          <button class="topbar-btn" style="padding:5px 12px;font-size:0.74rem" onclick="window.dash.finishQuizNow()">
+          <button class="topbar-btn primary" style="padding:6px 14px;font-size:0.76rem;font-weight:700" onclick="window.dash.finishQuizNow()">
             Submit &amp; View Score
           </button>
         </div>
       </div>
 
-      <!-- Instant Check Card -->
-      <div class="quiz-instant-card" id="quiz-active-card">
-        <div class="quiz-instant-top">
-          <div class="quiz-instant-brand">
-            <span style="color:#2563EB;font-size:1.1rem">❓</span>
-            <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}</span>
-          </div>
-          <span class="quiz-instant-badge">1 MARK · Q${this.state.quizQuestionIndex + 1}</span>
-        </div>
-
-        <div class="quiz-instant-question">
-          ${this._formatQuestionHtml(currentQ.q)}
-        </div>
-
-        <div class="quiz-options-list">
-          ${currentOpts.map((opt, optIdx) => {
-            const letter = String.fromCharCode(65 + optIdx);
-            let cls = '';
-            if (alreadyAnswered !== undefined) {
-              if (optIdx === correctAns) cls = 'correct';
-              else if (optIdx === alreadyAnswered) cls = 'wrong';
-            }
-            return `
-            <div class="quiz-option-row ${cls}" 
-                 onclick="${alreadyAnswered === undefined ? `window.dash.selectQuizOption(${optIdx})` : ''}">
-              <span class="quiz-opt-letter">${letter})</span>
-              <span class="quiz-opt-text">${this._esc(opt)}</span>
+      <!-- Side-by-Side Question Card + Navigator -->
+      <div class="quiz-arena-split">
+        <div class="quiz-instant-card" id="quiz-active-card">
+          <div class="quiz-instant-top">
+            <div class="quiz-instant-brand">
+              <span style="color:#2563EB;font-size:1.1rem">❓</span>
+              <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}${currentQ.diff ? ' · ' + this._esc(currentQ.diff) : ''}</span>
             </div>
-            `;
-          }).join('')}
+            <span class="quiz-instant-badge">1 MARK · Q${this.state.quizQuestionIndex + 1}</span>
+          </div>
+
+          <div class="quiz-instant-question">
+            ${this._formatQuestionHtml(currentQ.q)}
+          </div>
+
+          <div class="quiz-options-list">
+            ${currentOpts.map((opt, optIdx) => {
+              const letter = String.fromCharCode(65 + optIdx);
+              const isSel = selectedOpt === optIdx;
+              return `
+              <div class="quiz-option-row ${isSel ? 'selected' : ''}"
+                   onclick="window.dash.selectQuizOption(${optIdx})">
+                <span class="quiz-opt-letter">${letter})</span>
+                <span class="quiz-opt-text">${this._formatInlineText(opt)}</span>
+              </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px">
+            <button class="topbar-btn" onclick="window.dash.prevQuizQuestion()" ${this.state.quizQuestionIndex === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed"' : ''}>
+              ← Previous Question
+            </button>
+            <button class="topbar-btn primary" onclick="window.dash.nextQuizQuestion()">
+              ${this.state.quizQuestionIndex + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score 🏆'}
+            </button>
+          </div>
         </div>
 
-        <!-- Explanation -->
-        ${alreadyAnswered !== undefined ? `
-        <div style="margin-top:16px;margin-bottom:16px;padding:14px;background:${alreadyAnswered === correctAns ? '#F0FDF4' : '#FEF2F2'};border:1px solid ${alreadyAnswered === correctAns ? '#86EFAC' : '#FCA5A5'};border-radius:var(--r-md);font-size:0.84rem;color:${alreadyAnswered === correctAns ? '#14532D' : '#7F1D1D'}">
-          <strong>${alreadyAnswered === correctAns ? '✓ Correct (+1 Mark)' : '✕ Incorrect (0 Marks)'}:</strong> ${this._esc(expText)}
-        </div>
-        ` : ''}
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px">
-          <button class="topbar-btn" onclick="window.dash.prevQuizQuestion()" ${this.state.quizQuestionIndex === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed"' : ''}>
-            ← Previous Question
+        <!-- Right-Side Question Navigator -->
+        <aside class="quiz-nav-sidebar" aria-label="Question Navigator">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em">
+              Navigator (${totalQuestions} Qs)
+            </span>
+            <span style="font-size:0.72rem;font-weight:700;color:#2563EB">${attemptedCount}/${totalQuestions}</span>
+          </div>
+          <div class="quiz-nav-grid">
+            ${questions.map((qItem, idx) => {
+              const ans = this.state.quizAnswers[idx];
+              let statusCls = idx === this.state.quizQuestionIndex ? 'current' : '';
+              if (ans !== undefined) statusCls += ' attempted';
+              return `<button class="quiz-qnav-pill ${statusCls}" onclick="window.dash.jumpQuizQuestion(${idx})">${idx + 1}</button>`;
+            }).join('')}
+          </div>
+          <button class="topbar-btn primary" style="width:100%;margin-top:14px;justify-content:center;font-weight:700" onclick="window.dash.finishQuizNow()">
+            Submit &amp; View Score 🏆
           </button>
-          <button class="topbar-btn primary" onclick="window.dash.nextQuizQuestion()">
-            ${this.state.quizQuestionIndex + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score 🏆'}
-          </button>
-        </div>
-      </div>
-
-      <!-- Compact Question Navigator -->
-      <div style="max-width:760px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:16px 20px">
-        <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px">
-          Question Navigator (${totalQuestions} Questions)
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:140px;overflow-y:auto;padding-right:4px">
-          ${currentTopic.questions.map((qItem, idx) => {
-            const ans = this.state.quizAnswers[idx];
-            let statusCls = idx === this.state.quizQuestionIndex ? 'current' : '';
-            if (ans !== undefined) {
-              statusCls += (ans === qItem.ans ? ' answered-right' : ' answered-wrong');
-            }
-            return `<button class="quiz-qnav-pill ${statusCls}" onclick="window.dash.jumpQuizQuestion(${idx})">${idx + 1}</button>`;
-          }).join('')}
-        </div>
+        </aside>
       </div>
     </div>
     `;
@@ -1671,23 +2297,37 @@ class Dashboard {
     this._renderMath(container);
   }
 
-  switchQuizSubject(subjectKey) {
-    this.state.quizSubject = subjectKey;
-    this.state.quizTopicIndex = 0;
-    this.state.quizQuestionIndex = 0;
-    this.state.quizScore = 0;
-    this.state.quizAnswers = {};
-    this.state.quizFinished = false;
-    this._renderQuizArena();
+  switchQuizSubject(subjectKey, selectEl) {
+    const prevKey = this.state.quizSubject;
+    if (selectEl && this._isQuizSessionActive()) {
+      selectEl.value = prevKey;
+    }
+    this._requestQuizExit(() => {
+      this.state.quizSubject = subjectKey;
+      this.state.quizTopicIndex = 0;
+      this.state.quizQuestionIndex = 0;
+      this.state.quizScore = 0;
+      this.state.quizAnswers = {};
+      this.state.quizFinished = false;
+      this._getActiveSubjectQuestions(true);
+      this._renderQuizArena();
+    }, 'Switching subjects will end your current quiz session. Are you sure you want to leave this quiz?');
   }
 
-  switchQuizTopic(topicIdx) {
-    this.state.quizTopicIndex = topicIdx || 0;
-    this.state.quizQuestionIndex = 0;
-    this.state.quizScore = 0;
-    this.state.quizAnswers = {};
-    this.state.quizFinished = false;
-    this._renderQuizArena();
+  switchQuizTopic(topicIdx, selectEl) {
+    const prevIdx = this.state.quizTopicIndex;
+    if (selectEl && this._isQuizSessionActive()) {
+      selectEl.value = String(prevIdx);
+    }
+    this._requestQuizExit(() => {
+      this.state.quizTopicIndex = topicIdx || 0;
+      this.state.quizQuestionIndex = 0;
+      this.state.quizScore = 0;
+      this.state.quizAnswers = {};
+      this.state.quizFinished = false;
+      this._getActiveSubjectQuestions(true);
+      this._renderQuizArena();
+    }, 'Switching question sets will end your current quiz session. Are you sure you want to leave?');
   }
 
   jumpQuizQuestion(qIdx) {
@@ -1709,33 +2349,21 @@ class Dashboard {
   }
 
   selectQuizOption(optIndex) {
-    if (this.state.quizAnswers[this.state.quizQuestionIndex] !== undefined) return;
-    const currentSubjData = this.quizBank[this.state.quizSubject] || this.quizBank.digital;
-    const currentTopic = currentSubjData.topics[this.state.quizTopicIndex] || currentSubjData.topics[0];
-    const currentQ = currentTopic.questions[this.state.quizQuestionIndex];
-
+    const { questions } = this._getActiveSubjectQuestions(false);
     this.state.quizAnswers[this.state.quizQuestionIndex] = optIndex;
 
-    // Recompute total score accurately
     let score = 0;
-    for (let i = 0; i < currentTopic.questions.length; i++) {
-      if (this.state.quizAnswers[i] === currentTopic.questions[i].ans) score++;
+    for (let i = 0; i < questions.length; i++) {
+      const ansIdx = questions[i].ans !== undefined ? questions[i].ans : questions[i].answer;
+      if (this.state.quizAnswers[i] === ansIdx) score++;
     }
     this.state.quizScore = score;
-
-    if (optIndex === currentQ.ans) {
-      this.showToast('+1 Mark! Correct verification answer.', 'success');
-    } else {
-      this.showToast('Incorrect option selected. Review the explanation below.', 'error');
-    }
-
     this._renderQuizArena();
   }
 
   nextQuizQuestion() {
-    const currentSubjData = this.quizBank[this.state.quizSubject] || this.quizBank.digital;
-    const currentTopic = currentSubjData.topics[this.state.quizTopicIndex] || currentSubjData.topics[0];
-    const totalQuestions = currentTopic.questions.length;
+    const { questions } = this._getActiveSubjectQuestions(false);
+    const totalQuestions = questions.length;
 
     if (this.state.quizQuestionIndex + 1 < totalQuestions) {
       this.state.quizQuestionIndex++;
@@ -1805,15 +2433,15 @@ class Dashboard {
       const prog = this._getTrackProgress(track.id);
       return `
       <div class="track-card" onclick="window.dash.openSyllabus('${track.id}')"
-           style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)"
+           style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)"
            onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'"
            onmouseout="this.style.transform='none';this.style.boxShadow='var(--shadow-sm)'">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
           <div style="width:44px;height:44px;border-radius:var(--r-md);background:${track.colorLight};border:1.5px solid ${track.colorBorder};display:flex;align-items:center;justify-content:center">
             <span style="width:14px;height:14px;border-radius:50%;background:${track.color}"></span>
           </div>
-          <span style="font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#F1F5F9;color:var(--text-secondary)">
-            ${track.topics.length} ${['digital', 'verilog', 'systemverilog'].includes(track.id) ? 'Units' : 'Topics'}
+          <span style="font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg-page);color:var(--text-secondary)">
+            ${track.topics.length} ${['digital', 'verilog', 'systemverilog', 'uvm'].includes(track.id) ? 'Units' : 'Topics'}
           </span>
         </div>
         <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-bottom:4px">
@@ -1841,13 +2469,25 @@ class Dashboard {
       .replace(/'/g, '&#39;');
   }
 
+  _formatInlineText(text) {
+    const raw = String(text || '');
+    const parts = raw.split(/(<code(?:\s+class="de-code-chip")?>[\s\S]*?<\/code>)/gi);
+    return parts.map(part => {
+      const m = part.match(/^<code(?:\s+class="de-code-chip")?>([\s\S]*?)<\/code>$/i);
+      if (m) {
+        return `<code class="de-code-chip">${this._esc(m[1])}</code>`;
+      }
+      return this._esc(part);
+    }).join('');
+  }
+
   _formatQuestionHtml(qText) {
     const raw = String(qText || '');
-    if (!raw.includes('\n\n')) return this._esc(raw);
+    if (!raw.includes('\n\n')) return this._formatInlineText(raw);
     const parts = raw.split('\n\n');
     const head = parts[0];
     const code = parts.slice(1).join('\n\n');
-    return `<div>${this._esc(head)}</div><pre class="de-code-block" style="margin-top:12px;margin-bottom:4px"><code>${this._esc(code)}</code></pre>`;
+    return `<div>${this._formatInlineText(head)}</div><pre class="de-code-block" style="margin-top:12px;margin-bottom:4px"><code>${this._esc(code)}</code></pre>`;
   }
 
   handleTopSearch(val) {
@@ -1947,6 +2587,139 @@ class Dashboard {
     if (firstItem) firstItem.click();
   }
 
+  openPortalModal(section) {
+    const modal = document.getElementById('portal-info-modal');
+    const titleEl = document.getElementById('portal-modal-title');
+    const subEl = document.getElementById('portal-modal-subtitle');
+    const bodyEl = document.getElementById('portal-modal-body');
+    if (!modal || !titleEl || !subEl || !bodyEl) return;
+
+    const CONTENT = {
+      about: {
+        title: 'About verifywithjay',
+        sub: 'ASIC Design Verification Learning Platform built around IEEE standards',
+        html: `
+          <h3>Mission &amp; Standard Alignment</h3>
+          <p><strong>verifywithjay</strong> is an interactive ASIC Design Verification academy created to bridge university RTL theory and tapeout-grade semiconductor verification workflows.</p>
+          <ul>
+            <li><strong>Digital Electronics:</strong> Combinational &amp; sequential logic, number systems, timing hazards, FSM design, and Verilog-ready hardware fundamentals.</li>
+            <li><strong>Verilog HDL (IEEE 1364):</strong> Gate, dataflow, and behavioral modeling, blocking vs non-blocking scheduling, tasks/functions, and reusable testbench patterns.</li>
+            <li><strong>SystemVerilog (IEEE 1800):</strong> Interfaces, OOP polymorphism, IPC (mailboxes/semaphores/events), constrained random stimulus, functional coverage, and SVA assertions.</li>
+            <li><strong>UVM 1.2 &amp; IEEE 1800.2:</strong> Full testbench hierarchy, TLM-1/TLM-2.0, factory overrides, objections, phasing domains, virtual sequences, Register Abstraction Layer (RAL), and UBus VIP case study.</li>
+            <li><strong>Workflow and Tools:</strong> Practical reference handbooks for <strong>GVim</strong>, <strong>Linux CLI</strong>, and <strong>Git</strong> used daily in verification teams.</li>
+          </ul>
+          <div style="margin-top:20px;padding:18px 20px;border-radius:14px;background:var(--bg-page);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+            <div>
+              <div class="portal-creator-eyebrow" style="margin-bottom:4px">Platform Creator &amp; Direct Contact</div>
+              <div style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:6px">Saggurthi Jayavanth — Design Verification Engineer</div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.86rem;color:var(--text-secondary)">
+                <span>📞 <a href="tel:+919014744696" class="portal-contact-link">+91 9014744696</a></span>
+                <span>•</span>
+                <span>✉️ <a href="mailto:verifywithjay@gmail.com" class="portal-email-link">verifywithjay@gmail.com</a></span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <a href="https://www.linkedin.com/in/jayavanth-saggurthi-846558218/" target="_blank" rel="noopener noreferrer"
+                 class="topbar-btn" style="padding:9px 14px;border-radius:10px;background:#0A66C2;color:white;border-color:#0A66C2;font-weight:600">
+                LinkedIn
+              </a>
+              <a href="https://github.com/jayavanthsaggurthi" target="_blank" rel="noopener noreferrer"
+                 class="topbar-btn" style="padding:9px 14px;border-radius:10px;background:#24292F;color:white;border-color:#24292F;font-weight:600">
+                GitHub
+              </a>
+            </div>
+          </div>
+        `
+      },
+      roadmap: {
+        title: 'Semiconductor & VLSI Career Roadmap',
+        sub: 'Semiconductor & VLSI Industry Taxonomy, Specializations & Step-by-Step Verification Path',
+        html: `
+          <h3>Semiconductor &amp; VLSI Industry Overview</h3>
+          <p>A <em>semiconductor</em> (such as silicon) has electrical conductivity between a conductor and an insulator, enabling microscopic switches (transistors) to turn on and off billions of times per second. <strong>VLSI (Very-Large-Scale Integration)</strong> integrates billions of transistors onto a single tiny silicon die—powering smartphones, laptops, automobiles, medical devices, and AI data centers.</p>
+          <img src="assets/vlsi_taxonomy.png" alt="Figure 1: VLSI Industry Domains Taxonomy" class="portal-diagram" loading="lazy">
+          <h3>Core VLSI Industry Domains</h3>
+          <ul>
+            <li><strong>1. Front-End Design (Digital Logic &amp; Functional Verification):</strong> Translating product requirements into Architecture &amp; Spec, coding <strong>RTL Design</strong> in Verilog/SystemVerilog, building <strong>Design Verification (UVM/SVA)</strong> testbenches to catch bugs pre-silicon, and running <strong>FPGA &amp; Emulation</strong> prototypes.</li>
+            <li><strong>2. Back-End Design (Physical Implementation &amp; Sign-Off):</strong> Logic <strong>Synthesis &amp; STA</strong> (Static Timing Analysis), <strong>Physical Design</strong> (Floorplan, CTS, Place &amp; Route), <strong>Design for Test (DFT)</strong> scan insertion/ATPG, and <strong>Sign-Off</strong> (DRC/LVS/IR-EM) producing final <strong>GDSII</strong> masks.</li>
+            <li><strong>3. Analog &amp; Mixed-Signal Design:</strong> Analog &amp; RF design (amplifiers, power management), mixed-signal bridges (ADC, DAC, PLL, SerDes), and custom hand-crafted analog layout.</li>
+            <li><strong>4. Manufacturing, Test &amp; Post-Silicon:</strong> Cleanroom wafer fabrication at foundries (TSMC, Samsung, Intel), advanced 2.5D/3D packaging &amp; OSAT, and Automated Test Equipment (ATE) + post-silicon validation.</li>
+          </ul>
+          <h3>Step-by-Step Verification Learning Roadmap</h3>
+          <ol style="padding-left:20px;margin:8px 0 12px;">
+            <li><strong>Step 1 — Digital Electronics:</strong> Master K-Maps, FSMs (Mealy/Moore), setup/hold timing, and FIFO depth math.</li>
+            <li><strong>Step 2 — Verilog HDL:</strong> Write synthesizable RTL and non-blocking testbenches using IEEE 1364 semantics.</li>
+            <li><strong>Step 3 — Linux, GVim &amp; Git:</strong> Build terminal speed with <code>grep</code>/<code>awk</code>/<code>sed</code>, modal editing, and clean branching.</li>
+            <li><strong>Step 4 — SystemVerilog (OOP, CRV, Coverage &amp; SVA):</strong> Implement layered self-checking testbenches with assertions and functional coverage.</li>
+            <li><strong>Step 5 — UVM 1.2 &amp; Bus Protocols:</strong> Architect complete UVM environments with TLM, RAL, APB/AXI/AHB scoreboards, and debug failing regressions under Quiz Arena &amp; Interview Prep.</li>
+          </ol>
+        `
+      },
+      careers: {
+        title: 'Semiconductor & Design Verification Careers',
+        sub: 'Key Industry Roles, Target Employers, and Core Evaluation Skills',
+        html: `
+          <h3>Target VLSI Career Tracks</h3>
+          <ul>
+            <li><strong>ASIC Design Verification (DV) Engineer:</strong> Owns block-level and SoC testplans, SystemVerilog/UVM environments, constrained-random stimulus, SVA checkers, functional/code coverage closure, and regression debug.</li>
+            <li><strong>RTL Design Engineer:</strong> Micro-architecture specification, pipelining, low-power clock/power gating, CDC checks, and lint-clean synthesizable Verilog/SystemVerilog.</li>
+            <li><strong>Formal &amp; Emulation Verification Engineer:</strong> Property-based formal proofs (SVA model checking) and hardware-accelerated SoC bring-up on FPGA/emulators.</li>
+            <li><strong>Physical Design / STA / DFT Engineer:</strong> Timing closure, floorplanning, clock-tree synthesis, scan chains, and tapeout sign-off checks.</li>
+          </ul>
+          <h3>Major Semiconductor Employers &amp; EDA Leaders</h3>
+          <p><strong>Product &amp; Fabless Leaders:</strong> NVIDIA, Apple, AMD, Qualcomm, Intel, Broadcom, Texas Instruments, MediaTek, Samsung.<br>
+          <strong>EDA &amp; IP Leaders:</strong> Synopsys, Cadence Design Systems, Siemens EDA, Arm.<br>
+          <strong>Engineering Services &amp; Foundries:</strong> HCLTech, Wipro VLSI, TCS, Infosys, L&amp;T Technology Services, TSMC.</p>
+          <h3>How verifywithjay Prepares You for Technical Interviews</h3>
+          <p>Practice across <strong>Interview Preparation</strong> scenarios and all three <strong>Quiz Arena</strong> modes (Subject-Wise, Rapid Round, and Triple-Round Challenge) to build speed in trace output analysis, protocol edge cases, and LRM fundamentals.</p>
+        `
+      },
+      faq: {
+        title: 'Frequently Asked Questions',
+        sub: 'Answers about accounts, progress saving, curriculum sources, and Quiz Arena',
+        html: `
+          <h3>1. How are lessons structured across subjects?</h3>
+          <p>Each verification subject is organized into Units and sub-topics aligned with Digital Electronics fundamentals and official IEEE standards (IEEE 1364 Verilog, IEEE 1800 SystemVerilog, and IEEE 1800.2 / UVM 1.2 User's Guide), preserving code blocks, tables, and diagrams.</p>
+          <h3>2. How do the three Quiz Arena modes work?</h3>
+          <p><strong>Subject-Wise Quiz</strong> gives full explanations with topic filtering and navigation. <strong>Rapid Round</strong> gives 15 progressive questions per subject with a 45-second forward-only timer and weak-topic diagnostics. <strong>Triple-Round Challenge</strong> tests cross-subject speed across Rounds 1, 2, and 3.</p>
+          <h3>3. Where are Workflow &amp; Tools handbooks located?</h3>
+          <p>GVim, Linux CLI, and Git Complete Command References open directly as fast, searchable, theme-synced handbooks from both the sidebar and the Workflow &amp; Tools cards on the Dashboard.</p>
+          <h3>4. Does verifywithjay remember my theme and progress?</h3>
+          <p>Yes—completed lessons, quiz progress, uploaded profile avatar, and Light/Dark theme selection persist locally in your browser.</p>
+        `
+      },
+      contact: {
+        title: 'Contact & Topic Requests',
+        sub: 'Reach out directly or submit platform feedback',
+        html: `
+          <h3>Direct Email &amp; Feedback</h3>
+          <p>Have a verification topic request (e.g., AXI5, CHI, UVM RAL backdoor, or formal SVA patterns) or bug report? Reach us anytime:</p>
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:verifywithjay@gmail.com" style="color:#2563EB;font-weight:700;">verifywithjay@gmail.com</a></li>
+            <li><strong>Creator Details:</strong> Direct phone, LinkedIn, and GitHub details are available inside the <strong>About</strong> modal.</li>
+          </ul>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="topbar-btn primary" onclick="window.dash.closePortalModal(); window.dash.openFeedbackModal();">Open Feedback Form</button>
+            <a href="privacy-policy.html" class="topbar-btn">Privacy Policy</a>
+            <a href="terms-and-conditions.html" class="topbar-btn">Terms &amp; Conditions</a>
+          </div>
+        `
+      }
+    };
+
+    const data = CONTENT[section];
+    if (!data) return;
+    titleEl.textContent = data.title;
+    subEl.textContent = data.sub;
+    bodyEl.innerHTML = data.html;
+    modal.style.display = 'flex';
+  }
+
+  closePortalModal() {
+    const modal = document.getElementById('portal-info-modal');
+    if (modal) modal.style.display = 'none';
+  }
+
   showToast(msg, type = 'success') {
     const toast = document.getElementById('global-toast');
     if (!toast) return;
@@ -1996,28 +2769,66 @@ window.addEventListener('DOMContentLoaded', () => {
   const P = Dashboard.prototype;
 
   P.switchQuizCategory = function (cat) {
-    if (this._quizTimer) { clearInterval(this._quizTimer); this._quizTimer = null; }
-    this.state.quizCategory = cat;
-    if (this.state.view !== 'quiz') {
-      this.openQuizArena();
-    } else {
-      this._renderQuizArena();
-    }
+    if (this.state.view === 'quiz' && this.state.quizCategory === cat) return;
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      this.state.rapidState = null;
+      this.state.tripleState = null;
+      this.state.quizCategory = cat;
+      if (this.state.view !== 'quiz') {
+        this.openQuizArena();
+      } else {
+        if (cat === 'subject') {
+          this.state.quizQuestionIndex = 0;
+          this.state.quizAnswers = {};
+          this.state.quizScore = 0;
+          this.state.quizFinished = false;
+          this._getActiveSubjectQuestions(true);
+        }
+        this._renderQuizArena();
+      }
+    }, 'Switching quiz modes will end your current quiz session. Are you sure you want to leave?');
   };
 
-  P._startTimer = function (seconds, onTick, onExpire) {
-    if (this._quizTimer) clearInterval(this._quizTimer);
+  P._startTimer = function (seconds, onTick, onExpire, getRem) {
+    this._clearQuizTimer();
     let rem = seconds;
+    this._activeTimerCfg = {
+      getRem: getRem || (() => rem),
+      onTick,
+      onExpire
+    };
     onTick(rem);
     this._quizTimer = setInterval(() => {
       rem -= 1;
       onTick(rem);
       if (rem <= 0) {
-        clearInterval(this._quizTimer);
-        this._quizTimer = null;
+        this._clearQuizTimer();
+        this._activeTimerCfg = null;
         onExpire();
       }
     }, 1000);
+  };
+
+  P._sampleRapidProgressive = function (pool, count) {
+    const basic = pool.filter(q => (q.diff || '').toLowerCase() === 'basic');
+    const inter = pool.filter(q => (q.diff || '').toLowerCase() === 'intermediate');
+    const adv = pool.filter(q => (q.diff || '').toLowerCase() === 'advanced');
+    if (basic.length + inter.length + adv.length > 0) {
+      const bPick = this._pickNonRepeatingDeck(basic, 5);
+      const iPick = this._pickNonRepeatingDeck(inter, 5);
+      const aPick = this._pickNonRepeatingDeck(adv, 5);
+      const combined = [...bPick, ...iPick, ...aPick];
+      if (combined.length < count) {
+        const extra = this._pickNonRepeatingDeck(pool, count - combined.length);
+        extra.forEach(q => {
+          if (combined.length < count) combined.push(q);
+        });
+      }
+      return this._shuffleArray(combined).slice(0, count);
+    }
+    return this._pickNonRepeatingDeck(pool, count);
   };
 
   P._renderRapidRound = function () {
@@ -2027,12 +2838,14 @@ window.addEventListener('DOMContentLoaded', () => {
     const rState = this.state.rapidState;
 
     if (!rState) {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
       box.innerHTML = `
-        <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
-          <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">⚡ Rapid Round — 45s Per Question</h2>
-          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:18px">
-            15 questions per subject covering basic to advanced concepts (with code-output focus in Verilog, SystemVerilog &amp; UVM).
-            Each question has a <strong>45-second</strong> timer. Submit your option to stop the timer and jump to the next question.
+        <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
+          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">⚡ Rapid Round — 45s Per Question</h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:18px;line-height:1.6">
+            15 dynamically sampled, non-repeating jumbled questions per subject (Basic &rarr; Advanced, focusing on code output in Verilog, SystemVerilog &amp; UVM).
+            Each question has a <strong>45-second</strong> timer. Score is revealed upon completion.
           </p>
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
             <select id="rapidSubjSel" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);font-weight:600">
@@ -2040,7 +2853,7 @@ window.addEventListener('DOMContentLoaded', () => {
               <option value="verilog" ${subj==='verilog'?'selected':''}>Verilog HDL</option>
               <option value="systemverilog" ${subj==='systemverilog'?'selected':''}>SystemVerilog</option>
               <option value="uvm" ${subj==='uvm'?'selected':''}>UVM Architecture</option>
-              <option value="git-gvim" ${subj==='git-gvim'?'selected':''}>Git &amp; GVim</option>
+              <option value="git-gvim" ${subj==='git-gvim'?'selected':''}>Workflow &amp; Tools (GVim, Linux, Git)</option>
             </select>
             <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#7C3AED;color:white;border:none;cursor:pointer"
                     onclick="window.dash.startRapidRound(document.getElementById('rapidSubjSel').value)">
@@ -2052,78 +2865,131 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     if (rState.done) {
-      if (this._quizTimer) { clearInterval(this._quizTimer); this._quizTimer = null; }
-      const weak = Object.entries(rState.topicStats)
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      let score = 0;
+      const topicStats = {};
+      rState.qs.forEach((q, i) => {
+        const chosen = rState.answers[i] !== undefined ? rState.answers[i] : -1;
+        const rAns = q.ans !== undefined ? q.ans : q.answer;
+        const topic = q.topic || 'General';
+        if (!topicStats[topic]) topicStats[topic] = { total: 0, wrong: 0 };
+        topicStats[topic].total += 1;
+        if (chosen === rAns) score += 1;
+        else topicStats[topic].wrong += 1;
+      });
+      const weak = Object.entries(topicStats)
         .filter(([, st]) => st.wrong > 0)
         .sort((a, b) => b[1].wrong - a[1].wrong);
       box.innerHTML = `
-        <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
-          <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px">⚡ Rapid Round Results (${subj.toUpperCase()})</h2>
-          <p style="font-size:1.1rem;font-weight:700;color:#7C3AED;margin-bottom:16px">Score: ${rState.score} / ${rState.qs.length}</p>
-          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:18px">
-            <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:8px">📊 Topic-Wise Analysis &amp; Improvement Suggestions</h3>
+        <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:6px;color:var(--text-primary)">⚡ Rapid Round Results (${this._esc(subj.toUpperCase())})</h2>
+          <p style="font-size:1.25rem;font-weight:800;color:#7C3AED;margin-bottom:16px">Final Score: ${score} / ${rState.qs.length}</p>
+          <div style="background:var(--bg-page);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:18px">
+            <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">📊 Topic-Wise Analysis &amp; Improvement Suggestions</h3>
             ${weak.length === 0
-              ? '<p style="color:#059669;font-weight:700">Excellent! You scored 100% across all topics in this subject.</p>'
+              ? '<p style="color:#16A34A;font-weight:700">Excellent! You scored 100% across all topics in this subject.</p>'
               : weak.map(([topic, st]) => `
-                <div style="margin-bottom:8px;font-size:0.86rem">
-                  <strong>${this._esc(topic)}</strong>: ${st.wrong} missed out of ${st.total} —
-                  <span style="color:#B45309">Review ${this._esc(topic)} in the ${subj.toUpperCase()} syllabus and practice code-tracing exercises.</span>
+                <div style="margin-bottom:8px;font-size:0.86rem;color:var(--text-secondary)">
+                  <strong style="color:var(--text-primary)">${this._esc(topic)}</strong>: ${st.wrong} missed out of ${st.total} —
+                  <span style="color:#D97706">Review ${this._esc(topic)} in the ${this._esc(subj.toUpperCase())} syllabus and practice code-tracing exercises.</span>
                 </div>`).join('')}
           </div>
-          <button class="topbar-btn" onclick="window.dash.state.rapidState=null;window.dash._renderRapidRound()">Try Another Subject</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button style="padding:9px 18px;border-radius:8px;font-weight:700;background:#7C3AED;color:white;border:none;cursor:pointer"
+                    onclick="window.dash.startRapidRound('${this._esc(subj)}')">New Jumbled Rapid Round</button>
+            <button class="topbar-btn" onclick="window.dash.state.rapidState=null;window.dash._renderRapidRound()">Change Subject</button>
+          </div>
         </div>`;
       return;
     }
 
+    if (rState._timerQIdx !== rState.idx) {
+      rState._timerQIdx = rState.idx;
+      rState.remSecs = 45;
+    }
+    const startSecs = typeof rState.remSecs === 'number' ? rState.remSecs : 45;
+
     const q = rState.qs[rState.idx];
     const rOpts = q.opts || q.options || [];
+    const savedSel = rState.answers[rState.idx];
     box.innerHTML = `
-      <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <span style="font-weight:700;font-size:0.85rem;color:var(--text-secondary)">Question ${rState.idx + 1} / ${rState.qs.length} · ${this._esc(q.topic || 'General')}</span>
-          <span id="rapidTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">45s</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="rapidTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${startSecs}s</span>
+            <button type="button" class="topbar-btn" style="padding:4px 10px;font-size:0.74rem;color:#DC2626"
+                    onclick="window.dash.exitRapidRound()">
+              Quit Quiz
+            </button>
+          </div>
         </div>
-        <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px">${this._formatQuestionHtml(q.q)}</div>
+        <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px;color:var(--text-primary)">${this._formatQuestionHtml(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
           ${rOpts.map((opt, oi) => `
-            <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer">
-              <input type="radio" name="rapidOpt" value="${oi}">
-              <span>${this._esc(opt)}</span>
+            <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--bg-page);color:var(--text-primary)">
+              <input type="radio" name="rapidOpt" value="${oi}" ${savedSel === oi ? 'checked' : ''} onchange="window.dash.saveRapidSelection(${oi})">
+              <span>${this._formatInlineText(opt)}</span>
             </label>`).join('')}
         </div>
-        <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#7C3AED;color:white;border:none;cursor:pointer"
-                onclick="window.dash.submitRapidAnswer()">Submit &amp; Next →</button>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap">
+          <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#7C3AED;color:white;border:none;cursor:pointer"
+                  onclick="window.dash.submitRapidAnswer(false)">
+            ${rState.idx + 1 < rState.qs.length ? 'Submit & Next →' : 'Submit & View Analysis'}
+          </button>
+        </div>
       </div>`;
 
     this._renderMath(box);
-    this._startTimer(45, (rem) => {
-      const el = document.getElementById('rapidTimerBadge');
-      if (el) el.textContent = rem + 's';
-    }, () => this.submitRapidAnswer(true));
+    if (!this._timerPaused) {
+      this._startTimer(startSecs, (rem) => {
+        rState.remSecs = rem;
+        const el = document.getElementById('rapidTimerBadge');
+        if (el) el.textContent = rem + 's';
+      }, () => this.submitRapidAnswer(true), () => rState.remSecs);
+    }
+  };
+
+  P.exitRapidRound = function () {
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      this.state.rapidState = null;
+      this._renderRapidRound();
+    }, 'Are you sure you want to quit Rapid Round? Your progress will be discarded.');
   };
 
   P.startRapidRound = function (subj) {
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
     this.state.rapidSubject = subj;
-    const bank = ((window.RAPID_ROUND_BANK && window.RAPID_ROUND_BANK[subj]) || []).slice(0, 15);
-    this.state.rapidState = { qs: bank, idx: 0, score: 0, topicStats: {}, done: bank.length === 0 };
+    const pool = (window.RAPID_ROUND_BANK && window.RAPID_ROUND_BANK[subj]) || [];
+    const picked = this._sampleRapidProgressive(pool, 15);
+    this.state.rapidState = { qs: picked, idx: 0, answers: {}, done: picked.length === 0, _timerQIdx: -1, remSecs: 45 };
     this._renderRapidRound();
   };
 
+  P.saveRapidSelection = function (oi) {
+    if (this.state.rapidState) {
+      this.state.rapidState.answers[this.state.rapidState.idx] = oi;
+    }
+  };
+
+  P.prevRapidQuestion = function () {
+    return; // Rapid Round is strictly forward-only per design rules
+  };
+
   P.submitRapidAnswer = function (timedOut) {
-    if (this._quizTimer) { clearInterval(this._quizTimer); this._quizTimer = null; }
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
     const st = this.state.rapidState;
     if (!st || st.done) return;
-    const q = st.qs[st.idx];
     const sel = document.querySelector('input[name="rapidOpt"]:checked');
-    const chosen = (!timedOut && sel) ? parseInt(sel.value, 10) : -1;
-    const rAns = q.ans !== undefined ? q.ans : q.answer;
-    const topic = q.topic || 'General';
-    if (!st.topicStats[topic]) st.topicStats[topic] = { total: 0, wrong: 0 };
-    st.topicStats[topic].total += 1;
-    if (chosen === rAns) {
-      st.score += 1;
-    } else {
-      st.topicStats[topic].wrong += 1;
+    if (sel) {
+      st.answers[st.idx] = parseInt(sel.value, 10);
+    } else if (timedOut && st.answers[st.idx] === undefined) {
+      st.answers[st.idx] = -1;
     }
     st.idx += 1;
     if (st.idx >= st.qs.length) st.done = true;
@@ -2143,24 +3009,26 @@ window.addEventListener('DOMContentLoaded', () => {
     const lb = JSON.parse(localStorage.getItem('vwj_triple_leaderboard') || '[]');
 
     if (!tState) {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
       box.innerHTML = `
-        <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-bottom:20px">
-          <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">🏆 Triple-Round Challenge (All Subjects Combined)</h2>
+        <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-bottom:20px">
+          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">🏆 Triple-Round Challenge (All Subjects Combined)</h2>
           <ul style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:18px;padding-left:20px;line-height:1.7">
-            <li><strong>Round 1:</strong> 15 Questions · 60s/Q · Cut-off: <strong>10 marks</strong></li>
-            <li><strong>Round 2:</strong> 12 Questions · 45s/Q · Cut-off: <strong>10 marks</strong></li>
-            <li><strong>Round 3:</strong> 10 Questions · 30s/Q · Cut-off: <strong>8 marks</strong></li>
+            <li><strong>Round 1:</strong> 15 Jumbled Questions · 60s/Q · Cut-off: <strong>10 marks</strong></li>
+            <li><strong>Round 2:</strong> 12 Jumbled Questions · 45s/Q · Cut-off: <strong>10 marks</strong></li>
+            <li><strong>Round 3:</strong> 10 Jumbled Questions · 30s/Q · Cut-off: <strong>8 marks</strong></li>
           </ul>
           <button style="padding:10px 24px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer"
                   onclick="window.dash.startTripleRound()">Start Round 1</button>
         </div>
-        <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:24px">
-          <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:12px">🏅 Challenge Leaderboard (Name &amp; Marks)</h3>
+        <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px">
+          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:12px;color:var(--text-primary)">🏅 Challenge Leaderboard (Name &amp; Marks)</h3>
           ${lb.length === 0 ? '<p style="color:var(--text-muted);font-size:0.86rem">No attempts recorded yet.</p>' : `
             <table style="width:100%;border-collapse:collapse;font-size:0.88rem">
               <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px">Rank</th><th style="padding:8px">Name</th><th style="padding:8px">Total Marks</th></tr></thead>
               <tbody>
-                ${lb.slice(0, 15).map((r, i) => `<tr style="border-bottom:1px solid #F1F5F9"><td style="padding:8px">#${i+1}</td><td style="padding:8px;font-weight:700">${this._esc(r.name)}</td><td style="padding:8px;font-weight:800;color:#059669">${r.marks}</td></tr>`).join('')}
+                ${lb.slice(0, 15).map((r, i) => `<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">#${i+1}</td><td style="padding:8px;font-weight:700">${this._esc(r.name)}</td><td style="padding:8px;font-weight:800;color:#059669">${r.marks}</td></tr>`).join('')}
               </tbody>
             </table>`}
         </div>`;
@@ -2168,110 +3036,188 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     if (tState.roundDone) {
-      if (this._quizTimer) { clearInterval(this._quizTimer); this._quizTimer = null; }
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
       const cfg = TRIPLE_CFG[tState.roundIdx];
       const passed = tState.roundScore >= cfg.cutoff;
       const hasNext = passed && tState.roundIdx < 2;
       box.innerHTML = `
-        <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
-          <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">Round ${cfg.round} Complete</h2>
-          <p style="font-size:1.05rem;font-weight:700;margin-bottom:10px">Round Score: ${tState.roundScore} / ${cfg.count} (Cut-off: ${cfg.cutoff})</p>
-          <p style="font-weight:700;color:${passed ? '#059669' : '#DC2626'};margin-bottom:18px">
-            ${passed ? (hasNext ? '🎉 Qualified for Round ' + (cfg.round + 1) + '!' : '🏆 Congratulations! You cleared all 3 rounds!') : '❌ Did not meet the cut-off. Better luck next time!'}
+        <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
+          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">Round ${cfg.round} Complete</h2>
+          <p style="font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">Round Score: ${tState.roundScore} / ${cfg.count} (Cut-off: ${cfg.cutoff})</p>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px">Cumulative Challenge Score: <strong>${tState.totalScore}</strong></p>
+          <p style="font-weight:700;color:${passed ? '#16A34A' : '#DC2626'};margin-bottom:18px">
+            ${passed ? (hasNext ? '🎉 Qualified for Round ' + (cfg.round + 1) + '!' : '🏆 Congratulations! You cleared all 3 rounds!') : '❌ Did not meet the cut-off. Your progress has been recorded!'}
           </p>
-          ${hasNext
-            ? `<button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer" onclick="window.dash.nextTripleRound()">Proceed to Round ${cfg.round + 1} →</button>`
-            : `<button class="topbar-btn" onclick="window.dash.state.tripleState=null;window.dash._renderTripleRound()">View Leaderboard</button>`}
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            ${hasNext
+              ? `<button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer" onclick="window.dash.nextTripleRound()">Proceed to Round ${cfg.round + 1} →</button>
+                 <button class="topbar-btn" onclick="window.dash.exitTripleRound()">Quit Challenge</button>`
+              : `<button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer" onclick="window.dash.startTripleRound()">Play Again</button>
+                 <button class="topbar-btn" onclick="window.dash.state.tripleState=null;window.dash._renderTripleRound()">View Leaderboard</button>`}
+          </div>
         </div>`;
       return;
     }
 
     const cfg = TRIPLE_CFG[tState.roundIdx];
+    const renderKey = `${tState.roundIdx}:${tState.qIdx}`;
+    if (tState._timerKey !== renderKey) {
+      tState._timerKey = renderKey;
+      tState.remSecs = cfg.secs;
+    }
+    const startSecs = typeof tState.remSecs === 'number' ? tState.remSecs : cfg.secs;
+
     const q = tState.qs[tState.qIdx];
     const tOpts = q.opts || q.options || [];
+    const savedSel = tState.roundAnswers[tState.qIdx];
     box.innerHTML = `
-      <div style="background:white;border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <span style="font-weight:800;font-size:0.88rem;color:#059669">Round ${cfg.round} · Question ${tState.qIdx + 1} / ${cfg.count}</span>
-          <span id="tripleTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${cfg.secs}s</span>
+      <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <span style="font-weight:700;font-size:0.88rem;color:#059669">Round ${cfg.round} · Question ${tState.qIdx + 1} / ${cfg.count} · Cut-off: ${cfg.cutoff}</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="tripleTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${startSecs}s</span>
+            <button type="button" class="topbar-btn" style="padding:4px 10px;font-size:0.74rem;color:#DC2626"
+                    onclick="window.dash.exitTripleRound()">
+              Quit Quiz
+            </button>
+          </div>
         </div>
-        <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px">${this._formatQuestionHtml(q.q)}</div>
+        <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px;color:var(--text-primary)">${this._formatQuestionHtml(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
           ${tOpts.map((opt, oi) => `
-            <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer">
-              <input type="radio" name="tripleOpt" value="${oi}">
-              <span>${this._esc(opt)}</span>
+            <label style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--bg-page);color:var(--text-primary)">
+              <input type="radio" name="tripleOpt" value="${oi}" ${savedSel === oi ? 'checked' : ''} onchange="window.dash.saveTripleSelection(${oi})">
+              <span>${this._formatInlineText(opt)}</span>
             </label>`).join('')}
         </div>
-        <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer"
-                onclick="window.dash.submitTripleAnswer()">Submit &amp; Next →</button>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap">
+          <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer"
+                  onclick="window.dash.submitTripleAnswer(false)">
+            ${tState.qIdx + 1 < cfg.count ? 'Submit & Next →' : 'Submit Round ' + cfg.round}
+          </button>
+        </div>
       </div>`;
 
     this._renderMath(box);
-    this._startTimer(cfg.secs, (rem) => {
-      const el = document.getElementById('tripleTimerBadge');
-      if (el) el.textContent = rem + 's';
-    }, () => this.submitTripleAnswer(true));
+    if (!this._timerPaused) {
+      this._startTimer(startSecs, (rem) => {
+        tState.remSecs = rem;
+        const el = document.getElementById('tripleTimerBadge');
+        if (el) el.textContent = rem + 's';
+      }, () => this.submitTripleAnswer(true), () => tState.remSecs);
+    }
   };
 
-  P._sampleAllSubjects = function (n) {
+  P.exitTripleRound = function () {
+    this._requestQuizExit(() => {
+      this._clearQuizTimer();
+      this._activeTimerCfg = null;
+      this.state.tripleState = null;
+      this._renderTripleRound();
+    }, 'Are you sure you want to quit the Triple-Round Challenge?');
+  };
+
+  P._sampleAllSubjects = function (n, excludeSet) {
     const pool = [];
+    const seen = excludeSet || new Set();
     Object.values(window.QUIZ_BANK || {}).forEach(subj => {
-      (subj.topics || []).forEach(t => (t.questions || []).forEach(q => pool.push(q)));
+      const list = (subj.topics || []).flatMap(t => t.questions || []);
+      list.forEach(q => {
+        const key = this._normQuestionKey(q);
+        if (key && !seen.has(key)) pool.push(q);
+      });
     });
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-    return pool.slice(0, n);
+    const picked = this._pickNonRepeatingDeck(pool, n);
+    picked.forEach(q => seen.add(this._normQuestionKey(q)));
+    return picked;
   };
 
   P.startTripleRound = function () {
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
+    const seen = new Set();
     this.state.tripleState = {
       roundIdx: 0,
       qIdx: 0,
       roundScore: 0,
       totalScore: 0,
-      qs: this._sampleAllSubjects(TRIPLE_CFG[0].count),
-      roundDone: false
+      roundAnswers: {},
+      seenQs: seen,
+      qs: this._sampleAllSubjects(TRIPLE_CFG[0].count, seen),
+      roundDone: false,
+      _timerKey: '',
+      remSecs: TRIPLE_CFG[0].secs
     };
     this._renderTripleRound();
   };
 
   P.nextTripleRound = function () {
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
     const st = this.state.tripleState;
     st.roundIdx += 1;
     st.qIdx = 0;
     st.roundScore = 0;
+    st.roundAnswers = {};
     st.roundDone = false;
-    st.qs = this._sampleAllSubjects(TRIPLE_CFG[st.roundIdx].count);
+    st._timerKey = '';
+    st.remSecs = TRIPLE_CFG[st.roundIdx].secs;
+    st.qs = this._sampleAllSubjects(TRIPLE_CFG[st.roundIdx].count, st.seenQs);
     this._renderTripleRound();
   };
 
+  P.saveTripleSelection = function (oi) {
+    if (this.state.tripleState) {
+      this.state.tripleState.roundAnswers[this.state.tripleState.qIdx] = oi;
+    }
+  };
+
+  P.prevTripleQuestion = function () {
+    return;
+  };
+
+  P._recordTripleProgress = function (totalMarks, maxRoundCleared, passedAll) {
+    const user = JSON.parse(localStorage.getItem('vwj_user') || '{}');
+    const name = user.name || 'Candidate';
+    const lb = JSON.parse(localStorage.getItem('vwj_triple_leaderboard') || '[]');
+    lb.push({ name: name, marks: totalMarks });
+    lb.sort((a, b) => b.marks - a.marks);
+    localStorage.setItem('vwj_triple_leaderboard', JSON.stringify(lb.slice(0, 50)));
+
+    const hist = JSON.parse(localStorage.getItem('vwj_triple_history') || '[]');
+    hist.unshift({ name, marks: totalMarks, roundReached: maxRoundCleared, passedAll, at: new Date().toISOString() });
+    localStorage.setItem('vwj_triple_history', JSON.stringify(hist.slice(0, 50)));
+  };
+
   P.submitTripleAnswer = function (timedOut) {
-    if (this._quizTimer) { clearInterval(this._quizTimer); this._quizTimer = null; }
+    this._clearQuizTimer();
+    this._activeTimerCfg = null;
     const st = this.state.tripleState;
     if (!st || st.roundDone) return;
-    const q = st.qs[st.qIdx];
     const sel = document.querySelector('input[name="tripleOpt"]:checked');
-    const chosen = (!timedOut && sel) ? parseInt(sel.value, 10) : -1;
-    const tAns = q.ans !== undefined ? q.ans : q.answer;
-    if (chosen === tAns) {
-      st.roundScore += 1;
-      st.totalScore += 1;
+    if (sel) {
+      st.roundAnswers[st.qIdx] = parseInt(sel.value, 10);
+    } else if (timedOut && st.roundAnswers[st.qIdx] === undefined) {
+      st.roundAnswers[st.qIdx] = -1;
     }
+
     st.qIdx += 1;
     if (st.qIdx >= st.qs.length) {
+      let rScore = 0;
+      st.qs.forEach((q, idx) => {
+        const chosen = st.roundAnswers[idx];
+        const tAns = q.ans !== undefined ? q.ans : q.answer;
+        if (chosen === tAns) rScore += 1;
+      });
+      st.roundScore = rScore;
+      st.totalScore += rScore;
       st.roundDone = true;
+
       const cfg = TRIPLE_CFG[st.roundIdx];
       const passed = st.roundScore >= cfg.cutoff;
       if (!passed || st.roundIdx === 2) {
-        const user = JSON.parse(localStorage.getItem('vwj_user') || '{}');
-        const name = user.name || 'Candidate';
-        const lb = JSON.parse(localStorage.getItem('vwj_triple_leaderboard') || '[]');
-        lb.push({ name: name, marks: st.totalScore });
-        lb.sort((a, b) => b.marks - a.marks);
-        localStorage.setItem('vwj_triple_leaderboard', JSON.stringify(lb.slice(0, 50)));
+        this._recordTripleProgress(st.totalScore, cfg.round, passed && st.roundIdx === 2);
       }
     }
     this._renderTripleRound();

@@ -9,150 +9,21 @@
   <!-- Favicon -->
   <link rel="icon" href="assets/logo.png">
 
-  <!-- Google Fonts: Inter (Unified Clean Sans) + JetBrains Mono (Code) -->
+  <!-- Google Fonts: Roboto Regular (400), Medium (500), Bold (700) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- Modern Design System Stylesheet & Local KaTeX -->
   <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="css/guide-utils.css">
+  <link rel="stylesheet" href="css/simulators.css">
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
 <!-- ══ Subtle Silicon Circuit Canvas Background ══ -->
 <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
-
-<!-- ══ AUTHENTICATION MODAL GATE ══ -->
-<div class="auth-modal-backdrop" id="auth-modal" style="display:none">
-  <div class="auth-card fade-in">
-    <div style="text-align:center;margin-bottom:20px">
-      <img src="assets/logo.png" alt="verifywithjay" style="height:48px;border-radius:8px;margin-bottom:8px">
-      <div style="font-size:1.4rem;font-weight:800;letter-spacing:-0.02em">
-        <span style="color:#2563EB;">verifywith</span><span style="color:#000000;" class="brand-jay-text">jay</span>
-      </div>
-      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">ASIC Design Verification Portal Login</p>
-    </div>
-
-    <!-- Visible Inline Alert Banner (Always above backdrop, never hidden) -->
-    <div id="auth-inline-alert" class="auth-inline-alert" style="display:none" role="alert"></div>
-
-    <!-- Social OAuth Providers via Supabase -->
-    <div class="auth-oauth-grid">
-      <button type="button" class="auth-oauth-btn" id="btn-oauth-google" onclick="window.dash && window.dash.signInWithOAuth('google')">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.03-4.38 3.03-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
-          <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.3-2.56c-.9.6-2.05.96-3.31.96-2.55 0-4.71-1.72-5.48-4.04H3.11v2.64A9.99 9.99 0 0 0 12 22z"/>
-          <path fill="#4A90E2" d="M6.52 13.93A5.97 5.97 0 0 1 6.2 12c0-.67.12-1.32.32-1.93V7.43H3.11A9.99 9.99 0 0 0 2 12c0 1.61.39 3.13 1.11 4.57l3.41-2.64z"/>
-          <path fill="#FBBC05" d="M12 6.03c1.47 0 2.79.51 3.83 1.5l2.87-2.87C16.95 3.04 14.7 2 12 2A9.99 9.99 0 0 0 3.11 7.43l3.41 2.64C7.29 7.75 9.45 6.03 12 6.03z"/>
-        </svg>
-        <span>Continue with Google</span>
-      </button>
-      <button type="button" class="auth-oauth-btn" id="btn-oauth-github" onclick="window.dash && window.dash.signInWithOAuth('github')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-        </svg>
-        <span>Continue with GitHub</span>
-      </button>
-    </div>
-
-    <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
-
-    <!-- Tab Switcher: Sign In vs Create Account -->
-    <div class="auth-tabs">
-      <button type="button" class="auth-tab-btn active" id="tab-login" onclick="window.dash && window.dash.switchAuthTab('login')">Sign In</button>
-      <button type="button" class="auth-tab-btn" id="tab-register" onclick="window.dash && window.dash.switchAuthTab('register')">Create Account</button>
-    </div>
-
-    <!-- Form 1: Sign In Form (Email + Password OR Email OTP) -->
-    <form id="form-login" onsubmit="window.dash.handleLogin(event); return false;">
-      <div class="form-group">
-        <label class="form-label" for="login-username">Personal Email Address</label>
-        <input type="email" id="login-username" class="form-input" placeholder="you@example.com" required autocomplete="email">
-      </div>
-
-      <!-- Login Mode Switcher: Password vs Email OTP -->
-      <div style="display:flex;gap:14px;margin-bottom:12px">
-        <label style="font-size:0.75rem;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary);font-weight:600">
-          <input type="radio" name="login-mode" value="password" checked onchange="window.dash.toggleLoginMode('password')"> Password
-        </label>
-        <label style="font-size:0.75rem;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary);font-weight:600">
-          <input type="radio" name="login-mode" value="otp" onchange="window.dash.toggleLoginMode('otp')"> Email OTP
-        </label>
-      </div>
-
-      <!-- Password Field (Active when mode is password) -->
-      <div class="form-group" id="login-pass-group">
-        <label class="form-label" for="login-password">Password</label>
-        <input type="password" id="login-password" class="form-input" placeholder="Enter your password" autocomplete="current-password">
-      </div>
-
-      <!-- Email OTP Login Field (Active when mode is otp) -->
-      <div id="login-otp-group" style="display:none;margin-bottom:14px">
-        <div style="display:flex;gap:8px;margin-bottom:8px">
-          <button type="button" class="auth-secondary-btn" id="btn-login-get-otp" onclick="window.dash.requestLoginOTP()" style="flex:1">
-            Send OTP to Email
-          </button>
-        </div>
-        <div id="login-otp-dispatch-banner" class="otp-banner-alert" style="display:none"></div>
-        <div class="form-group" style="margin-top:8px">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-            <label class="form-label" for="login-otp-input" style="margin:0">Enter 6-Digit Email OTP</label>
-            <span class="otp-timer-badge">Valid for 5 mins</span>
-          </div>
-          <input type="text" id="login-otp-input" class="form-input" placeholder="• • • • • •" maxlength="6" style="letter-spacing:6px;font-weight:800;font-size:1.15rem;text-align:center">
-        </div>
-      </div>
-
-      <button type="submit" class="auth-submit-btn" id="btn-login-submit">Sign In</button>
-    </form>
-
-    <!-- Form 2: Registration & Email OTP Verification Flow -->
-    <form id="form-register" style="display:none" onsubmit="window.dash.handleRegisterSubmit(event); return false;">
-      <div class="form-group">
-        <label class="form-label" for="reg-name">Full Name</label>
-        <input type="text" id="reg-name" class="form-input" placeholder="e.g., Jayavanth" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="reg-contact">Personal Email Address</label>
-        <input type="email" id="reg-contact" class="form-input" placeholder="you@example.com" required autocomplete="email">
-      </div>
-      <div class="form-group" id="reg-pass-group">
-        <label class="form-label" for="reg-password">Set New Password</label>
-        <input type="password" id="reg-password" class="form-input"
-               placeholder="Upper, lower, number &amp; special char (min 8)"
-               required minlength="8" autocomplete="new-password"
-               oninput="window.dash && window.dash.updatePasswordChecklist(this.value)">
-        <div id="reg-pass-checklist" class="pass-checklist" style="margin-top:6px;font-size:0.72rem;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;color:var(--text-muted)">
-          <span id="pw-chk-lower">• Lowercase (a–z)</span>
-          <span id="pw-chk-upper">• Uppercase (A–Z)</span>
-          <span id="pw-chk-digit">• Number (0–9)</span>
-          <span id="pw-chk-spec">• Special (!@#$...)</span>
-        </div>
-      </div>
-
-      <!-- Email OTP Verification Box -->
-      <div id="otp-section" style="margin-top:12px;padding:12px 14px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px">
-        <div id="reg-otp-dispatch-banner" class="otp-banner-alert" style="display:none;margin-bottom:10px"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <label class="form-label" for="reg-otp" style="margin:0;font-weight:700">Enter 6-Digit Email OTP</label>
-          <span id="reg-otp-timer" class="otp-timer-badge">Valid for 5 mins</span>
-        </div>
-        <input type="text" id="reg-otp" class="form-input" placeholder="• • • • • •" maxlength="6" style="letter-spacing:6px;font-weight:800;font-size:1.15rem;text-align:center">
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
-        <button type="button" id="btn-request-otp" class="auth-secondary-btn" onclick="window.dash.requestOTP()">
-          Send OTP to Email
-        </button>
-        <button type="submit" id="btn-complete-reg" class="auth-submit-btn">
-          Verify OTP &amp; Register
-        </button>
-      </div>
-    </form>
-  </div>
-</div>
 
 <!-- ══ DASHBOARD LAYOUT (Sidebar Open by Default) ══ -->
 <div class="dashboard-layout" id="dashboard-layout">
@@ -431,17 +302,6 @@
       </button>
     </div>
 
-    <!-- Admin Status Banner & User Data Audit Access (Only for Admin) -->
-    <div id="drawer-admin-section" style="display:none;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;padding:14px;border-radius:var(--r-md);margin-bottom:16px">
-      <div style="font-size:0.8rem;font-weight:800;margin-bottom:6px">👑 Admin Data &amp; Audit Portal</div>
-      <p style="font-size:0.74rem;line-height:1.4;margin-bottom:10px;color:#1E3A8A">
-        Access real-time user registry data and inspection audit logs of users logging into the platform.
-      </p>
-      <button class="topbar-btn" style="width:100%;justify-content:center;font-size:0.75rem;background:white;color:#1D4ED8;border-color:#93C5FD;font-weight:700" onclick="window.dash.openAdminAuditModal()">
-        📊 View User Data &amp; Login Logs
-      </button>
-    </div>
-
     <div style="margin-top:auto">
       <button class="topbar-btn" style="width:100%;justify-content:center;color:#EF4444;border-color:#FCA5A5;background:#FEF2F2" onclick="window.dash.logout()">
         Log Out
@@ -450,64 +310,127 @@
   </div>
 </div>
 
-<!-- ══ ADMIN USER DATA & AUDIT MODAL (FOR ADMIN ONLY) ══ -->
-<div class="auth-modal-backdrop" id="admin-audit-modal" style="display:none">
-  <div class="auth-card fade-in" style="max-width:760px;width:92%;max-height:85vh;overflow-y:auto">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:12px">
-      <div>
-        <h2 style="font-size:1.3rem;font-weight:800;color:var(--text-primary);margin:0">Admin User Registry &amp; Login Audit</h2>
-        <p style="font-size:0.78rem;color:var(--text-muted);margin:2px 0 0">Confidential admin access to registered accounts and platform login history.</p>
+<!-- ══ AUTHENTICATION MODAL GATE (Rendered after main content & hidden by default for SEO) ══ -->
+<div class="auth-modal-backdrop" id="auth-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="if(event.target===this && window.dash) window.dash.dismissAuthModal()">
+  <div class="auth-card fade-in" style="position:relative">
+    <button type="button" id="btn-auth-close" onclick="window.dash && window.dash.dismissAuthModal()" aria-label="Close sign in dialog"
+            style="position:absolute;top:14px;right:14px;background:none;border:none;font-size:1.35rem;line-height:1;color:var(--text-muted);cursor:pointer;padding:4px 8px">
+      &times;
+    </button>
+    <div style="text-align:center;margin-bottom:18px">
+      <img src="assets/logo.png" alt="verifywithjay" style="height:46px;border-radius:8px;margin-bottom:8px">
+      <div id="auth-modal-title" style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em">
+        <span style="color:#2563EB;">verifywith</span><span style="color:#000000;" class="brand-jay-text">jay</span>
       </div>
-      <button style="background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--text-muted)" onclick="document.getElementById('admin-audit-modal').style.display='none'">✕</button>
+      <p id="auth-modal-subtitle" style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">Sign in or create a free account to track your verification progress</p>
     </div>
 
-    <!-- Admin Metric Chips -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;margin-bottom:20px">
-      <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:var(--r-md);padding:12px">
-        <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Registered Accounts</div>
-        <div style="font-size:1.4rem;font-weight:800;color:#2563EB" id="admin-stat-users">0</div>
-      </div>
-      <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:var(--r-md);padding:12px">
-        <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Total Login Sessions</div>
-        <div style="font-size:1.4rem;font-weight:800;color:#059669" id="admin-stat-logins">0</div>
-      </div>
+    <div id="auth-inline-alert" class="auth-inline-alert" style="display:none" role="alert"></div>
+
+    <div class="auth-oauth-grid">
+      <button type="button" class="auth-oauth-btn" id="btn-oauth-google" onclick="window.dash && window.dash.signInWithOAuth('google')">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.03-4.38 3.03-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
+          <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.3-2.56c-.9.6-2.05.96-3.31.96-2.55 0-4.71-1.72-5.48-4.04H3.11v2.64A9.99 9.99 0 0 0 12 22z"/>
+          <path fill="#4A90E2" d="M6.52 13.93A5.97 5.97 0 0 1 6.2 12c0-.67.12-1.32.32-1.93V7.43H3.11A9.99 9.99 0 0 0 2 12c0 1.61.39 3.13 1.11 4.57l3.41-2.64z"/>
+          <path fill="#FBBC05" d="M12 6.03c1.47 0 2.79.51 3.83 1.5l2.87-2.87C16.95 3.04 14.7 2 12 2A9.99 9.99 0 0 0 3.11 7.43l3.41 2.64C7.29 7.75 9.45 6.03 12 6.03z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+      <button type="button" class="auth-oauth-btn" id="btn-oauth-github" onclick="window.dash && window.dash.signInWithOAuth('github')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>Continue with GitHub</span>
+      </button>
     </div>
 
-    <!-- Table 1: Registered Accounts -->
-    <div style="margin-bottom:24px">
-      <div style="font-size:0.86rem;font-weight:800;color:var(--text-primary);margin-bottom:8px">Registered User Database</div>
-      <div style="border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden">
-        <table style="width:100%;border-collapse:collapse;font-size:0.78rem;text-align:left">
-          <thead style="background:#F1F5F9;border-bottom:1px solid var(--border)">
-            <tr>
-              <th style="padding:8px 12px">Name</th>
-              <th style="padding:8px 12px">Contact (Email/Mobile)</th>
-              <th style="padding:8px 12px">Registered At</th>
-              <th style="padding:8px 12px">Role</th>
-            </tr>
-          </thead>
-          <tbody id="admin-table-users-body"></tbody>
-        </table>
-      </div>
+    <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" id="tab-login" onclick="window.dash && window.dash.switchAuthTab('login')">Sign In</button>
+      <button type="button" class="auth-tab-btn" id="tab-register" onclick="window.dash && window.dash.switchAuthTab('register')">Create Account</button>
     </div>
 
-    <!-- Table 2: Login Activity Log -->
-    <div>
-      <div style="font-size:0.86rem;font-weight:800;color:var(--text-primary);margin-bottom:8px">Recent Login Audit Trail</div>
-      <div style="border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;max-height:220px;overflow-y:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:0.78rem;text-align:left">
-          <thead style="background:#F1F5F9;border-bottom:1px solid var(--border);position:sticky;top:0">
-            <tr>
-              <th style="padding:8px 12px">User</th>
-              <th style="padding:8px 12px">Contact</th>
-              <th style="padding:8px 12px">Timestamp</th>
-              <th style="padding:8px 12px">Method</th>
-            </tr>
-          </thead>
-          <tbody id="admin-table-logins-body"></tbody>
-        </table>
+    <form id="form-login" onsubmit="window.dash.handleLogin(event); return false;">
+      <div class="form-group">
+        <label class="form-label" for="login-username">Personal Email Address</label>
+        <input type="email" id="login-username" class="form-input" placeholder="you@example.com" required autocomplete="email">
       </div>
-    </div>
+      <div style="display:flex;gap:14px;margin-bottom:12px">
+        <label style="font-size:0.75rem;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary);font-weight:600">
+          <input type="radio" name="login-mode" value="password" checked onchange="window.dash.toggleLoginMode('password')"> Password
+        </label>
+        <label style="font-size:0.75rem;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary);font-weight:600">
+          <input type="radio" name="login-mode" value="otp" onchange="window.dash.toggleLoginMode('otp')"> Email OTP
+        </label>
+      </div>
+      <div class="form-group" id="login-pass-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <div id="login-otp-group" style="display:none;margin-bottom:14px">
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button type="button" class="auth-secondary-btn" id="btn-login-get-otp" onclick="window.dash.requestLoginOTP()" style="flex:1">
+            Send OTP to Email
+          </button>
+        </div>
+        <div id="login-otp-dispatch-banner" class="otp-banner-alert" style="display:none"></div>
+        <div class="form-group" style="margin-top:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <label class="form-label" for="login-otp-input" style="margin:0">Enter 6-Digit Email OTP</label>
+            <span class="otp-timer-badge">Valid for 5 mins</span>
+          </div>
+          <input type="text" id="login-otp-input" class="form-input" placeholder="• • • • • •" maxlength="6" style="letter-spacing:6px;font-weight:700;font-size:1.15rem;text-align:center">
+        </div>
+      </div>
+      <button type="submit" class="auth-submit-btn" id="btn-login-submit">Sign In</button>
+    </form>
+
+    <form id="form-register" style="display:none" onsubmit="window.dash.handleRegisterSubmit(event); return false;">
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="form-input" placeholder="e.g., Jayavanth" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-contact">Personal Email Address</label>
+        <input type="email" id="reg-contact" class="form-input" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group" id="reg-pass-group">
+        <label class="form-label" for="reg-password">Set New Password</label>
+        <input type="password" id="reg-password" class="form-input"
+               placeholder="Upper, lower, number &amp; special char (min 8)"
+               required minlength="8" autocomplete="new-password"
+               oninput="window.dash && window.dash.updatePasswordChecklist(this.value)">
+        <div id="reg-pass-checklist" class="pass-checklist" style="margin-top:6px;font-size:0.72rem;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;color:var(--text-muted)">
+          <span id="pw-chk-lower">• Lowercase (a–z)</span>
+          <span id="pw-chk-upper">• Uppercase (A–Z)</span>
+          <span id="pw-chk-digit">• Number (0–9)</span>
+          <span id="pw-chk-spec">• Special (!@#$...)</span>
+        </div>
+      </div>
+      <div id="otp-section" style="margin-top:12px;padding:12px 14px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px">
+        <div id="reg-otp-dispatch-banner" class="otp-banner-alert" style="display:none;margin-bottom:10px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <label class="form-label" for="reg-otp" style="margin:0;font-weight:700">Enter 6-Digit Email OTP</label>
+          <span id="reg-otp-timer" class="otp-timer-badge">Valid for 5 mins</span>
+        </div>
+        <input type="text" id="reg-otp" class="form-input" placeholder="• • • • • •" maxlength="6" style="letter-spacing:6px;font-weight:700;font-size:1.15rem;text-align:center">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+        <button type="button" id="btn-request-otp" class="auth-secondary-btn" onclick="window.dash.requestOTP()">
+          Send OTP to Email
+        </button>
+        <button type="submit" id="btn-complete-reg" class="auth-submit-btn">
+          Verify OTP &amp; Register
+        </button>
+      </div>
+    </form>
+
+    <button type="button" id="btn-auth-guest" onclick="window.dash && window.dash.dismissAuthModal()"
+            style="width:100%;margin-top:12px;padding:8px 12px;background:transparent;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.78rem;font-weight:600;color:var(--text-secondary);cursor:pointer">
+      Continue as Guest
+    </button>
   </div>
 </div>
 
@@ -596,6 +519,8 @@
 <script src="js/canvas-bg.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/curriculum.js"></script>
+<script src="js/routes.js"></script>
+<script src="js/simulators.js"></script>
 <script src="js/interview-prep.js"></script>
 <script src="js/quiz-bank.js"></script>
 <script src="js/dashboard.js"></script>

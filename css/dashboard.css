@@ -2,10 +2,10 @@
    VerifyWithJay — Premium Modern Design System v4
    Inspired by VerifyEd & Verification Academy Design Standards
    Palette: Ambient Glow Mesh, Deep Slate, Indigo, Emerald, Violet & Copper
-   Typography: Inter (Unified UI & Headings) + JetBrains Mono (Code)
+   Typography: Roboto (400 Regular Body, 700 Bold Headings) + JetBrains Mono (Code)
 ══════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 /* ── Custom Properties & Palette ─────────────────────────── */
 :root {
@@ -102,7 +102,7 @@
 html { font-size: 15px; color-scheme: light; scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-weight: 400;
   background: var(--bg-page-gradient);
   background-attachment: fixed;
@@ -114,7 +114,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6, .font-display, .de-sec-heading, .de-subsec-heading {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -159,8 +159,8 @@ p, li, td {
 .de-code-block,
 .vwj-code-block,
 .interview-answer-box pre {
-  background: #F6F8FA;
-  color: #1E293B;
+  background: transparent;
+  color: #0F172A;
   padding: 16px 20px;
   border-radius: 10px;
   overflow-x: auto;
@@ -168,7 +168,7 @@ p, li, td {
   font-size: 0.84rem;
   line-height: 1.65;
   margin: 14px 0;
-  border: 1px solid #D8DEE6;
+  border: 1px solid #CBD5E1;
   tab-size: 2;
 }
 .de-code-block code,
@@ -236,7 +236,7 @@ body.dark-theme .interview-answer-box pre {
   font-size: 0.82rem !important;
   font-weight: 700 !important;
   border-radius: 9px !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
 }
 
 .topbar-progress-bar {
@@ -267,7 +267,7 @@ body.dark-theme .interview-answer-box pre {
 }
 
 .topbar-brand-name {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -314,7 +314,7 @@ body.dark-theme .interview-answer-box pre {
   border: 1px solid var(--border-mid);
   border-radius: 9px;
   font-size: 0.82rem;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   color: var(--text-primary);
   outline: none;
   transition: var(--transition);
@@ -361,7 +361,7 @@ body.dark-theme .interview-answer-box pre {
   cursor: pointer;
   text-decoration: none;
   transition: var(--transition);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   white-space: nowrap;
   box-shadow: var(--shadow-xs);
 }
@@ -429,7 +429,7 @@ body.dark-theme .interview-answer-box pre {
   text-transform: uppercase;
   color: var(--text-faint);
   padding: 10px 10px 6px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
 .sidebar-nav-item {
@@ -447,7 +447,7 @@ body.dark-theme .interview-answer-box pre {
   width: 100%;
   text-align: left;
   transition: var(--transition);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   position: relative;
 }
 .sidebar-nav-item:hover {
@@ -512,7 +512,7 @@ body.dark-theme .interview-answer-box pre {
   transition: var(--transition);
   user-select: none;
   margin: 0 10px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 .track-nav-header:hover {
   background: rgba(241, 245, 249, 0.9);
@@ -660,10 +660,10 @@ body.dark-theme .interview-answer-box pre {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 4px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 .stat-value {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 1.8rem;
   font-weight: 800;
   line-height: 1;
@@ -722,7 +722,7 @@ body.dark-theme .interview-answer-box pre {
 }
 .track-card-meta { text-align: right; }
 .track-chapters-count {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -738,7 +738,7 @@ body.dark-theme .interview-answer-box pre {
 }
 
 .track-card-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
   color: var(--text-primary);
@@ -782,7 +782,7 @@ body.dark-theme .interview-answer-box pre {
   cursor: pointer;
   border: 1px solid;
   transition: var(--transition);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 .track-btn:hover {
   transform: translateY(-1px);
@@ -815,7 +815,7 @@ body.dark-theme .interview-answer-box pre {
   text-transform: uppercase;
   color: var(--text-faint);
   margin-bottom: 18px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
 /* ═══════════════════════════════════════════════
@@ -872,11 +872,11 @@ body.dark-theme .interview-answer-box pre {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   margin-bottom: 4px;
 }
 .chapter-panel-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--text-primary);
@@ -970,7 +970,7 @@ body.dark-theme .interview-answer-box pre {
   margin-bottom: 12px;
 }
 .reader-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 1.45rem;
   font-weight: 800;
   color: var(--text-primary);
@@ -992,7 +992,7 @@ body.dark-theme .interview-answer-box pre {
   text-transform: uppercase;
   color: var(--text-faint);
   margin-bottom: 12px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
 .theory-body {
@@ -1018,11 +1018,12 @@ body.dark-theme .interview-answer-box pre {
 .theory-body code {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.84em;
-  background: #F1F5F9;
-  padding: 2px 7px;
+  background: transparent;
+  padding: 1px 5px;
   border-radius: var(--r-xs);
+  border: 1px solid #E2E8F0;
   color: #0F172A;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Code block */
@@ -1056,7 +1057,7 @@ body.dark-theme .interview-answer-box pre {
   color: #CBD5E1;
   cursor: pointer;
   transition: var(--transition);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 .code-copy-btn:hover {
   background: rgba(255, 255, 255, 0.16);
@@ -1117,7 +1118,7 @@ body.dark-theme .interview-answer-box pre {
   color: var(--text-secondary);
   cursor: pointer;
   transition: var(--transition);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 .reader-nav-btn:hover:not(:disabled) {
   background: var(--bg-page);
@@ -1157,7 +1158,7 @@ body.dark-theme .interview-answer-box pre {
 }
 .quiz-header svg { width: 17px; height: 17px; color: var(--accent-gold); }
 .quiz-header-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 800;
   color: var(--text-primary);
@@ -1369,7 +1370,7 @@ body.dark-theme .interview-answer-box pre {
   text-transform: uppercase;
   color: var(--text-faint);
   padding: 12px 20px 6px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 .cmd-item {
   display: flex;
@@ -1588,13 +1589,19 @@ body.dark-theme .interview-answer-box pre {
 
 /* Topics list inside subject */
 .sidebar-topics-box {
-  display: none;
-  padding: 4px 6px 8px 16px;
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 6px 0 16px;
   border-left: 2px solid var(--border);
   margin-left: 16px;
+  transition: max-height 0.28s ease, opacity 0.2s ease, padding 0.2s ease;
 }
 .sidebar-topics-box.open {
-  display: block;
+  max-height: 4000px;
+  opacity: 1;
+  padding: 4px 6px 8px 16px;
 }
 .sidebar-topic-row {
   margin-bottom: 4px;
@@ -1638,13 +1645,19 @@ body.dark-theme .interview-answer-box pre {
 
 /* Sub-topics list inside topic */
 .sidebar-subtopics-box {
-  display: none;
-  padding: 3px 0 3px 14px;
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 0 0 14px;
   border-left: 1.5px dashed var(--border-mid);
   margin-left: 12px;
+  transition: max-height 0.25s ease, opacity 0.18s ease, padding 0.18s ease;
 }
 .sidebar-subtopics-box.open {
-  display: block;
+  max-height: 2000px;
+  opacity: 1;
+  padding: 3px 0 3px 14px;
 }
 .sidebar-subtopic-link {
   display: flex;
@@ -1660,6 +1673,7 @@ body.dark-theme .interview-answer-box pre {
   font-size: 0.72rem;
   color: var(--text-muted);
   text-align: left;
+  text-decoration: none;
   transition: var(--transition);
 }
 .sidebar-subtopic-link:hover {
@@ -1677,8 +1691,8 @@ body.dark-theme .interview-answer-box pre {
 ═══════════════════════════════════════════════ */
 .verilog-selector-card {
   margin: 18px 0;
-  background: #F6F8FA;
-  border: 1px solid #D8DEE6;
+  background: transparent;
+  border: 1px solid #CBD5E1;
   border-radius: var(--r-xl);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
@@ -1688,8 +1702,8 @@ body.dark-theme .interview-answer-box pre {
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #EEF2F7;
-  border-bottom: 1px solid #D8DEE6;
+  background: transparent;
+  border-bottom: 1px solid #CBD5E1;
 }
 .verilog-selector-label {
   font-size: 0.72rem;
@@ -1732,10 +1746,10 @@ body.dark-theme .interview-answer-box pre {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.84rem;
   line-height: 1.65;
-  color: #1E293B;
+  color: #0F172A;
   overflow-x: auto;
   margin: 0;
-  background: #F6F8FA;
+  background: transparent;
 }
 body.dark-theme .verilog-selector-card {
   background: #161B22;
@@ -3007,7 +3021,7 @@ body.dark-theme .quiz-qnav-pill.current {
 
 /* ── Overview Section Labels, Workflow Tools & Bottom Footer Portal ── */
 .overview-section-label {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3124,7 +3138,7 @@ body.dark-theme .quiz-qnav-pill.current {
   background: none;
   border: none;
   padding: 4px 2px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-secondary);
@@ -3139,7 +3153,7 @@ body.dark-theme .quiz-qnav-pill.current {
 
 /* Portal Info Modal Body */
 .portal-modal-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.92rem;
   line-height: 1.68;
   color: var(--text-secondary);
@@ -3538,5 +3552,121 @@ body.dark-theme .auth-oauth-btn {
 body.dark-theme .auth-oauth-btn:hover {
   background: #273449;
   border-color: #60A5FA;
+}
+
+/* ── Light Mode Transparent Code Blocks (No Dark Box Behind Code) ───────── */
+body:not(.dark-theme) #view-learn pre,
+body:not(.dark-theme) .theory-body pre,
+body:not(.dark-theme) pre.v-code,
+body:not(.dark-theme) pre.sv-code,
+body:not(.dark-theme) .code-tab-panel pre,
+body:not(.dark-theme) .code-block-wrapper,
+body:not(.dark-theme) .code-block-header,
+body:not(.dark-theme) .code-block-body,
+body:not(.dark-theme) .code-block-body pre {
+  background: transparent !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: none !important;
+}
+body:not(.dark-theme) .code-block-wrapper pre,
+body:not(.dark-theme) pre.v-code,
+body:not(.dark-theme) pre.sv-code {
+  border: 1px solid #CBD5E1 !important;
+}
+body:not(.dark-theme) .code-tab-card {
+  background: transparent !important;
+  border-color: #CBD5E1 !important;
+}
+body:not(.dark-theme) .code-copy-btn {
+  background: transparent !important;
+  color: #334155 !important;
+  border: 1px solid #CBD5E1 !important;
+}
+body:not(.dark-theme) .de-code-chip,
+body:not(.dark-theme) .theory-body code,
+body:not(.dark-theme) #view-learn code {
+  background: transparent !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0;
+}
+body:not(.dark-theme) pre code {
+  border: none !important;
+  padding: 0 !important;
+}
+body:not(.dark-theme) #view-learn .kw,
+body:not(.dark-theme) .kw { color: #1D4ED8 !important; font-weight: 600; }
+body:not(.dark-theme) #view-learn .sys,
+body:not(.dark-theme) .sys { color: #B45309 !important; font-weight: 600; }
+body:not(.dark-theme) #view-learn .str,
+body:not(.dark-theme) .str { color: #047857 !important; }
+body:not(.dark-theme) #view-learn .cmt,
+body:not(.dark-theme) .cmt { color: #64748B !important; font-style: italic; }
+body:not(.dark-theme) #view-learn .num,
+body:not(.dark-theme) .num { color: #BE185D !important; }
+body:not(.dark-theme) #view-learn .typ,
+body:not(.dark-theme) .typ { color: #0F766E !important; font-weight: 600; }
+
+body.dark-theme .de-code-block,
+body.dark-theme .vwj-code-block,
+body.dark-theme pre.v-code,
+body.dark-theme pre.sv-code,
+body.dark-theme .code-block-body {
+  background: #0F172A !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+body.dark-theme .theory-body code {
+  background: #1E293B;
+  color: #E2E8F0;
+  border-color: #334155;
+}
+
+/* Auth modal mandatory lock & dismiss visibility */
+.auth-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-mid);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.auth-close-btn:hover {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-primary);
+}
+.auth-guest-wrap {
+  margin-top: 12px;
+  text-align: center;
+}
+.auth-guest-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 6px 10px;
+}
+.auth-guest-btn:hover {
+  color: var(--text-primary);
+}
+#auth-card {
+  position: relative;
+}
+body.auth-locked {
+  overflow: hidden !important;
 }
 

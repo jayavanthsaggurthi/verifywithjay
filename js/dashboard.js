@@ -1,15 +1,13 @@
 /**
  * verifywithjay — Unified Application Controller
  * Features:
- *   - Authentication Gate & Phone/Email OTP Verification
- *   - User Profile with Photo Upload from Local Storage & Settings Menu
- *   - Admin User Registry & Login Audit Trail
- *   - 3-Tier Dynamic Sidebar (Subject -> Topic -> Sub-topic)
+ *   - Progressive Auth Gate (1 Free Entry Topic -> 3 Optional Modals -> Mandatory Sign-In)
+ *   - User Profile with Photo Upload & Settings Menu
+ *   - 3-Tier Dynamic Sidebar (Subject -> Topic -> Sub-topic Real <a href> Links)
  *   - Vertical Dialog Box Syllabus Layout (No time duration)
- *   - Focused Full-Width Lesson Reader (Topic chapters menu box removed)
- *   - ASIC Verification Interview Bank with Working Taglines & Company in Brackets
+ *   - Focused Full-Width Lesson Reader + Interactive Logic & UVM Simulators
+ *   - ASIC Verification Interview Bank
  *   - Quiz Arena with 1 Mark per Question & Jumbled Options
- *   - Strict LRM Coverage & Zero GTKWave
  */
 
 class Dashboard {
@@ -19,8 +17,8 @@ class Dashboard {
       trackId: null,
       topicId: null,
       subtopicId: null,
-      expandedSubject: null,
-      expandedTopic: null,
+      openSubjects: new Set(),
+      openTopics: new Set(),
       selectedVerilogStyle: 'behavioral',
       interviewFilter: 'all',
       quizSubject: 'digital',
@@ -43,6 +41,7 @@ class Dashboard {
     this._pendingExitAction = null;
     this._bypassExitGuard = false;
     this._timerPaused = false;
+    this._authMandatory = false;
     this.pendingOtp = null;
     this.pendingContact = null;
     this.loginOtp = null;
@@ -54,11 +53,31 @@ class Dashboard {
   }
 
   _init() {
-    this._checkAuth();
     this._initSupabaseAuth();
     this._loadProgress();
     this._initTheme();
     this._bindGlobalEvents();
+
+    // Static SEO Topic Page Mode
+    if (window.VWJ_STATIC_TOPIC) {
+      const cfg = window.VWJ_STATIC_TOPIC;
+      this.state.view = 'learn';
+      this.state.trackId = cfg.trackId;
+      this.state.topicId = cfg.topicId;
+      this.state.subtopicId = cfg.subtopicId;
+      this.state.openSubjects.add(cfg.trackId);
+      this.state.openTopics.add(cfg.topicId);
+      this._updateUserUI();
+      this._renderSidebarNav();
+      const readerEl = document.getElementById('content-reader') || document;
+      this._bindInteractiveLessonControls(readerEl);
+      if (window.vwjInitSimulators) window.vwjInitSimulators(readerEl);
+      if (cfg.trackId === 'digital') this._renderMath(readerEl);
+      this._recordAndGateTopic(cfg.subtopicId);
+      return;
+    }
+
+    this._checkAuth();
     this._renderSidebarNav();
     this._renderOverviewTracks();
 
@@ -93,19 +112,10 @@ class Dashboard {
     const keys = [];
     if (user.email) keys.push(user.email.toLowerCase().trim());
     if (user.phone) keys.push(user.phone.replace(/\s+/g, '').trim());
-    if (user.role === 'admin') keys.push('__admin__');
     keys.push('__default_profile__');
     for (const k of keys) {
       if (store[k]) return store[k];
     }
-    try {
-      const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-      const match = registered.find(u =>
-        (user.email && u.email && u.email.toLowerCase() === user.email.toLowerCase()) ||
-        (user.phone && u.phone && u.phone === user.phone)
-      );
-      if (match && match.photo) return match.photo;
-    } catch {}
     return user.photo || null;
   }
 
@@ -115,7 +125,6 @@ class Dashboard {
     const keys = ['__default_profile__'];
     if (user.email) keys.push(user.email.toLowerCase().trim());
     if (user.phone) keys.push(user.phone.replace(/\s+/g, '').trim());
-    if (user.role === 'admin') keys.push('__admin__');
 
     for (const k of keys) {
       if (dataUrl) store[k] = dataUrl;
@@ -126,19 +135,6 @@ class Dashboard {
     } catch (err) {
       console.warn('Could not save photo to store:', err);
     }
-
-    try {
-      const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-      const idx = registered.findIndex(u =>
-        (user.email && u.email && u.email.toLowerCase() === user.email.toLowerCase()) ||
-        (user.phone && u.phone && u.phone === user.phone)
-      );
-      if (idx !== -1) {
-        if (dataUrl) registered[idx].photo = dataUrl;
-        else delete registered[idx].photo;
-        localStorage.setItem('vwj_registered_accounts', JSON.stringify(registered));
-      }
-    } catch {}
   }
 
   _compressImageDataUrl(rawDataUrl, maxSize = 256) {
@@ -190,15 +186,101 @@ class Dashboard {
     } catch { return null; }
   }
 
+  _getViewedTopics() {
+    try {
+      const arr = JSON.parse(localStorage.getItem('vwj_viewed_topics') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  _recordAndGateTopic(subtopicId) {
+    if (!subtopicId) return;
+    const viewed = this._getViewedTopics();
+    if (!viewed.includes(subtopicId)) {
+      viewed.push(subtopicId);
+      try {
+        localStorage.setItem('vwj_viewed_topics', JSON.stringify(viewed));
+      } catch {}
+    }
+
+    if (this.state.user) {
+      this._authMandatory = false;
+      this.dismissAuthModal(true);
+      this._updateUserUI();
+      return;
+    }
+
+    const count = viewed.length;
+    if (count <= 1) {
+      // Entry topic is completely open (no auth modal)
+      this._authMandatory = false;
+      const authModal = document.getElementById('auth-modal');
+      if (authModal) authModal.style.display = 'none';
+      document.body.classList.remove('auth-locked');
+    } else if (count <= 4) {
+      // Topics #2, #3, #4: show dismissible optional sign-in prompt
+      this.openAuthModal(false, 5 - count);
+    } else {
+      // Topic #5+: mandatory sign-in gate until authenticated
+      this.openAuthModal(true, 0);
+    }
+  }
+
+  openAuthModal(mandatory = false, remaining = null) {
+    const authModal = document.getElementById('auth-modal');
+    if (!authModal) return;
+    this._authMandatory = Boolean(mandatory);
+    const closeBtn = document.getElementById('btn-auth-close');
+    const guestBtn = document.getElementById('btn-auth-guest');
+    const subEl = document.getElementById('auth-modal-subtitle');
+
+    if (mandatory) {
+      if (closeBtn) closeBtn.style.display = 'none';
+      if (guestBtn) guestBtn.style.display = 'none';
+      if (subEl) subEl.innerText = 'Free preview limit reached (4 topics viewed). Sign in with Google, GitHub, or Email to unlock all remaining topics.';
+      document.body.classList.add('auth-locked');
+    } else {
+      if (closeBtn) closeBtn.style.display = 'inline-flex';
+      if (guestBtn) {
+        guestBtn.style.display = 'inline-block';
+        guestBtn.innerText = typeof remaining === 'number' && remaining > 0
+          ? `Continue as Guest (${remaining} free topic${remaining === 1 ? '' : 's'} remaining)`
+          : 'Continue as Guest';
+      }
+      if (subEl) subEl.innerText = 'Sign in or create a free account to track your verification progress';
+      document.body.classList.remove('auth-locked');
+    }
+    authModal.style.display = 'flex';
+  }
+
+  dismissAuthModal(force = false) {
+    if (this._authMandatory && !this.state.user && !force) return;
+    const authModal = document.getElementById('auth-modal');
+    if (authModal) authModal.style.display = 'none';
+    document.body.classList.remove('auth-locked');
+  }
+
   _checkAuth() {
     const authModal = document.getElementById('auth-modal');
-    if (!this.state.user) {
-      if (authModal) authModal.style.display = 'flex';
-      this._updateUserUI();
-    } else {
+    if (this.state.user) {
+      this._authMandatory = false;
       if (authModal) authModal.style.display = 'none';
+      document.body.classList.remove('auth-locked');
       this._updateUserUI();
+      return;
     }
+    // Unauthenticated users can freely browse dashboard & entry topic; gate only activates after viewing topics >= 2
+    const viewed = this._getViewedTopics();
+    if (this.state.subtopicId) {
+      this._recordAndGateTopic(this.state.subtopicId);
+    } else if (viewed.length >= 5) {
+      this._authMandatory = false;
+      if (authModal) authModal.style.display = 'none';
+    } else {
+      this._authMandatory = false;
+      if (authModal) authModal.style.display = 'none';
+    }
+    this._updateUserUI();
   }
 
   _updateUserUI() {
@@ -207,7 +289,6 @@ class Dashboard {
     const drawerBadge = document.getElementById('drawer-user-role-badge');
     const emailInput = document.getElementById('drawer-email-input');
     const phoneInput = document.getElementById('drawer-phone-input');
-    const adminSection = document.getElementById('drawer-admin-section');
     const drawerAvatarCircle = document.getElementById('drawer-avatar-circle');
     const topAvatarCircle = document.getElementById('top-avatar-circle');
     const btnRemovePhoto = document.getElementById('btn-remove-photo');
@@ -216,13 +297,12 @@ class Dashboard {
       if (topName) topName.innerText = this.state.user.name.split(' ')[0] || 'User';
       if (drawerName) drawerName.innerText = this.state.user.name;
       if (drawerBadge) {
-        drawerBadge.innerText = this.state.user.role === 'admin' ? '👑 Admin' : 'Engineer';
-        drawerBadge.style.background = this.state.user.role === 'admin' ? '#FEF3C7' : '#EFF6FF';
-        drawerBadge.style.color = this.state.user.role === 'admin' ? '#B45309' : '#1D4ED8';
+        drawerBadge.innerText = 'Engineer';
+        drawerBadge.style.background = '#EFF6FF';
+        drawerBadge.style.color = '#1D4ED8';
       }
       if (emailInput) emailInput.value = this.state.user.email || '';
       if (phoneInput) phoneInput.value = this.state.user.phone || '';
-      if (adminSection) adminSection.style.display = this.state.user.role === 'admin' ? 'block' : 'none';
 
       // Avatar photo update
       if (this.state.user.photo) {
@@ -243,7 +323,6 @@ class Dashboard {
       if (topName) topName.innerText = 'Sign In';
       if (drawerName) drawerName.innerText = 'Guest';
       if (drawerBadge) drawerBadge.innerText = 'Not Signed In';
-      if (adminSection) adminSection.style.display = 'none';
     }
   }
 
@@ -451,7 +530,6 @@ class Dashboard {
     userObj.photo = savedPhoto || meta.avatar_url || meta.picture || undefined;
     this.state.user = userObj;
     localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
-    this._recordLoginAudit(this.state.user, authMethod);
     this.clearAuthAlert();
     this._checkAuth();
   }
@@ -777,17 +855,10 @@ class Dashboard {
         this.state.user = {
           name: 'Saggurthi Jayavanth',
           email: 'verifywithjay@gmail.com',
-          role: 'admin'
+          role: 'user'
         };
       } else {
-        const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-        const found = registered.find(u => u.email && u.email.toLowerCase() === email);
-        this.state.user = found ? {
-          name: found.name,
-          email: found.email,
-          photo: found.photo,
-          role: 'user'
-        } : {
+        this.state.user = {
           name: email.split('@')[0],
           email,
           role: 'user'
@@ -797,7 +868,6 @@ class Dashboard {
       const savedPhoto = this._getSavedPhoto(this.state.user);
       if (savedPhoto) this.state.user.photo = savedPhoto;
 
-      this._recordLoginAudit(this.state.user, 'Email OTP');
       localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
       this._checkAuth();
       this.showToast(`Verified & Signed in! Welcome, ${this.state.user.name}.`, 'success');
@@ -843,7 +913,6 @@ class Dashboard {
             this.state.user = authData.user;
             const savedPhoto = this._getSavedPhoto(this.state.user);
             if (savedPhoto) this.state.user.photo = savedPhoto;
-            this._recordLoginAudit(this.state.user, 'Password');
             localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
             this._checkAuth();
             this.showToast(`Welcome back, ${this.state.user.name}!`, 'success');
@@ -853,32 +922,8 @@ class Dashboard {
       } catch {}
     }
 
-    const passHash = await this._sha256(pass);
-    const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-    const found = registered.find(u =>
-      u.email && u.email.toLowerCase() === email &&
-      (u.passwordHash === passHash || u.password === pass)
-    );
-
     if (btn) { btn.disabled = false; btn.innerText = 'Sign In'; }
-
-    if (found) {
-      this.state.user = {
-        name: found.name,
-        email: found.email,
-        photo: found.photo,
-        role: 'user'
-      };
-      const savedPhoto = this._getSavedPhoto(this.state.user);
-      if (savedPhoto) this.state.user.photo = savedPhoto;
-
-      this._recordLoginAudit(this.state.user, 'Password');
-      localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
-      this._checkAuth();
-      this.showToast(`Welcome back, ${found.name}!`, 'success');
-    } else {
-      this.showAuthAlert(sbLoginErr ? `Sign In Failed: ${sbLoginErr}` : 'Sign In Failed: Invalid email or password.', 'error');
-    }
+    this.showAuthAlert(sbLoginErr ? `Sign In Failed: ${sbLoginErr}` : 'Sign In Failed: Invalid email or password.', 'error');
   }
 
   async handleRegisterSubmit(e) {
@@ -955,31 +1000,12 @@ class Dashboard {
       return;
     }
 
-    const passwordHash = await this._sha256(pass);
-    const newUser = {
+    this.state.user = {
       name,
       email,
-      passwordHash,
-      registeredAt: new Date().toLocaleDateString()
-    };
-
-    const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-    const existingIdx = registered.findIndex(u => u.email && u.email.toLowerCase() === email);
-    if (existingIdx !== -1) {
-      newUser.photo = registered[existingIdx].photo;
-      registered[existingIdx] = newUser;
-    } else {
-      registered.push(newUser);
-    }
-    localStorage.setItem('vwj_registered_accounts', JSON.stringify(registered));
-
-    this.state.user = {
-      name: newUser.name,
-      email: newUser.email,
-      photo: newUser.photo || this._getSavedPhoto(newUser),
+      photo: this._getSavedPhoto({ email }),
       role: 'user'
     };
-    this._recordLoginAudit(this.state.user, 'Supabase Email OTP Registration');
     localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
 
     this._checkAuth();
@@ -1053,68 +1079,9 @@ class Dashboard {
     }
   }
 
-  _recordLoginAudit(user, method) {
-    const audit = JSON.parse(localStorage.getItem('vwj_login_audit') || '[]');
-    audit.unshift({
-      name: user.name,
-      contact: user.email || user.phone,
-      role: user.role || 'user',
-      timestamp: new Date().toLocaleString(),
-      method: method || 'Password'
-    });
-    if (audit.length > 100) audit.pop();
-    localStorage.setItem('vwj_login_audit', JSON.stringify(audit));
-  }
-
-  openAdminAuditModal() {
-    if (!this.state.user || this.state.user.role !== 'admin') {
-      alert('Access Denied: Only platform admin has access to user registry and audit data.');
-      return;
-    }
-
-    const modal = document.getElementById('admin-audit-modal');
-    if (!modal) return;
-    modal.style.display = 'flex';
-
-    const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-    const audits = JSON.parse(localStorage.getItem('vwj_login_audit') || '[]');
-
-    document.getElementById('admin-stat-users').innerText = registered.length + 1; // +1 for default admin
-    document.getElementById('admin-stat-logins').innerText = audits.length;
-
-    const usersTbody = document.getElementById('admin-table-users-body');
-    const loginsTbody = document.getElementById('admin-table-logins-body');
-
-    usersTbody.innerHTML = `
-      <tr style="border-bottom:1px solid var(--border);background:rgba(37,99,235,0.04)">
-        <td style="padding:8px 12px;font-weight:700">Saggurthi Jayavanth</td>
-        <td style="padding:8px 12px">verifywithjay@gmail.com / +91 9014744696</td>
-        <td style="padding:8px 12px">Platform Origin</td>
-        <td style="padding:8px 12px"><span style="color:#B45309;font-weight:800">👑 Admin</span></td>
-      </tr>
-      ${registered.map(u => `
-        <tr style="border-bottom:1px solid var(--border)">
-          <td style="padding:8px 12px;font-weight:600">${u.name}</td>
-          <td style="padding:8px 12px">${u.email || u.phone}</td>
-          <td style="padding:8px 12px">${u.registeredAt || 'Active'}</td>
-          <td style="padding:8px 12px"><span style="color:#2563EB;font-weight:600">Student</span></td>
-        </tr>
-      `).join('')}
-    `;
-
-    loginsTbody.innerHTML = audits.length ? audits.map(a => `
-      <tr style="border-bottom:1px solid var(--border)">
-        <td style="padding:8px 12px;font-weight:600">${a.name}</td>
-        <td style="padding:8px 12px">${a.contact}</td>
-        <td style="padding:8px 12px;color:var(--text-muted)">${a.timestamp}</td>
-        <td style="padding:8px 12px"><span style="font-size:0.7rem;padding:2px 8px;border-radius:4px;background:#F1F5F9;font-weight:700">${a.method}</span></td>
-      </tr>
-    `).join('') : `<tr><td colspan="4" style="padding:16px;text-align:center;color:var(--text-muted)">No login logs recorded yet.</td></tr>`;
-  }
-
   openProfileDrawer() {
     if (!this.state.user) {
-      this._checkAuth();
+      this.openAuthModal(false);
       return;
     }
     const drawer = document.getElementById('profile-drawer-backdrop');
@@ -1128,8 +1095,6 @@ class Dashboard {
 
   saveProfileDetails() {
     if (!this.state.user) return;
-    const prevEmail = this.state.user.email || '';
-    const prevPhone = this.state.user.phone || '';
     const email = document.getElementById('drawer-email-input').value.trim();
     const phone = document.getElementById('drawer-phone-input').value.trim();
 
@@ -1139,19 +1104,6 @@ class Dashboard {
 
     if (this.state.user.photo) {
       this._persistPhoto(this.state.user, this.state.user.photo);
-    }
-
-    const registered = JSON.parse(localStorage.getItem('vwj_registered_accounts') || '[]');
-    const idx = registered.findIndex(u =>
-      (prevEmail && u.email && u.email.toLowerCase() === prevEmail.toLowerCase()) ||
-      (prevPhone && u.phone && u.phone === prevPhone) ||
-      (email && u.email && u.email.toLowerCase() === email.toLowerCase()) ||
-      (phone && u.phone && u.phone === phone)
-    );
-    if (idx !== -1) {
-      registered[idx].email = email;
-      registered[idx].phone = phone;
-      localStorage.setItem('vwj_registered_accounts', JSON.stringify(registered));
     }
 
     this._updateUserUI();
@@ -1279,6 +1231,10 @@ class Dashboard {
 
   /* ═══════════════ NAVIGATION & SIDEBAR (3-TIER ACCORDION) ═══════════════ */
   goHome() {
+    if (!document.getElementById('view-overview')) {
+      window.location.href = (window.VWJ_BASE_PREFIX || '') + 'index.html';
+      return;
+    }
     this._requestQuizExit(() => {
       this._clearQuizTimer();
       this._activeTimerCfg = null;
@@ -1360,13 +1316,16 @@ class Dashboard {
     if (navQuiz) navQuiz.classList.toggle('active', this.state.view === 'quiz');
 
     container.innerHTML = this.curriculum.tracks.map(track => {
-      const isSubjOpen = this.state.expandedSubject === track.id || (this.state.trackId === track.id);
+      const isSubjOpen = this.state.openSubjects.has(track.id);
       const prog = this._getTrackProgress(track.id);
+      const base = window.VWJ_BASE_PREFIX || '';
+      const sylHref = base + 'index.html#syllabus/' + track.id;
 
       return `
       <div class="sidebar-subject-group" style="margin-bottom:8px">
         <!-- Level 1: Subject Button -->
-        <button class="sidebar-subject-btn ${isSubjOpen ? 'expanded' : ''}" 
+        <button type="button" class="sidebar-subject-btn ${isSubjOpen ? 'expanded' : ''}"
+                aria-expanded="${isSubjOpen}"
                 onclick="window.dash.toggleSubject('${track.id}')">
           <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
             <span style="width:9px;height:9px;border-radius:50%;background:${track.color};flex-shrink:0"></span>
@@ -1379,38 +1338,41 @@ class Dashboard {
           </svg>
         </button>
 
-        <!-- Level 2: Topics Container (Disclosed ONLY when Subject is clicked) -->
+        <!-- Level 2: Topics Container -->
         <div class="sidebar-topics-box ${isSubjOpen ? 'open' : ''}">
           <div style="padding:6px 10px;margin-bottom:4px">
-            <button class="topbar-btn" style="width:100%;font-size:0.7rem;padding:4px 8px;justify-content:center"
-                    onclick="window.dash.openSyllabus('${track.id}')">
+            <a href="${sylHref}" class="topbar-btn" style="width:100%;font-size:0.7rem;padding:4px 8px;justify-content:center;text-decoration:none"
+               onclick="event.stopPropagation(); if(document.getElementById('view-syllabus')){ event.preventDefault(); window.dash.openSyllabus('${track.id}'); }">
               <span>📋 View Full Syllabus</span>
-            </button>
+            </a>
           </div>
 
           ${track.topics.map(topic => {
-            const isTopicOpen = this.state.expandedTopic === topic.id || (this.state.topicId === topic.id);
+            const isTopicOpen = this.state.openTopics.has(topic.id);
+            const topicLabel = topic.title || topic.number || 'Topic';
             return `
             <div class="sidebar-topic-row">
-              <button class="sidebar-topic-btn ${isTopicOpen ? 'expanded active-topic' : ''}"
-                      onclick="window.dash.toggleTopic('${topic.id}', '${track.id}')">
-                <span>${topic.number || topic.title}</span>
+              <button type="button" class="sidebar-topic-btn ${isTopicOpen ? 'expanded active-topic' : ''}"
+                      aria-expanded="${isTopicOpen}"
+                      onclick="event.stopPropagation(); window.dash.toggleTopic('${topic.id}', '${track.id}')">
+                <span>${topicLabel}</span>
                 <svg class="topic-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
               </button>
 
-              <!-- Level 3: Subtopics Box (Disclosed ONLY when Topic is clicked) -->
+              <!-- Level 3: Subtopics Box (Real crawlable <a href> links) -->
               <div class="sidebar-subtopics-box ${isTopicOpen ? 'open' : ''}">
                 ${topic.subtopics.map(sub => {
                   const done = this._isComplete(track.id, sub.id);
                   const active = this.state.subtopicId === sub.id;
+                  const subHref = window.getTopicHref ? window.getTopicHref(track.id, topic.id, sub.id) : `${base}index.html#learn/${track.id}/${topic.id}/${sub.id}`;
                   return `
-                  <button class="sidebar-subtopic-link ${active ? 'active-sub' : ''}"
-                          onclick="window.dash.openSubtopic('${track.id}', '${topic.id}', '${sub.id}')">
+                  <a href="${subHref}" class="sidebar-subtopic-link ${active ? 'active-sub' : ''}"
+                     onclick="event.stopPropagation();">
                     <span style="font-size:0.75rem">${done ? '✓' : '•'}</span>
                     <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub.title}</span>
-                  </button>
+                  </a>
                   `;
                 }).join('')}
               </div>
@@ -1424,26 +1386,30 @@ class Dashboard {
   }
 
   toggleSubject(trackId) {
-    if (this.state.expandedSubject === trackId) {
-      this.state.expandedSubject = null;
+    if (this.state.openSubjects.has(trackId)) {
+      this.state.openSubjects.delete(trackId);
     } else {
-      this.state.expandedSubject = trackId;
+      this.state.openSubjects.add(trackId);
     }
     this._renderSidebarNav();
   }
 
   toggleTopic(topicId, trackId) {
-    this.state.expandedSubject = trackId;
-    if (this.state.expandedTopic === topicId) {
-      this.state.expandedTopic = null;
+    this.state.openSubjects.add(trackId);
+    if (this.state.openTopics.has(topicId)) {
+      this.state.openTopics.delete(topicId);
     } else {
-      this.state.expandedTopic = topicId;
+      this.state.openTopics.add(topicId);
     }
     this._renderSidebarNav();
   }
 
   /* ═══════════════ SYLLABUS VIEW: VERTICAL INDIVIDUAL DIALOG BOXES ═══════════════ */
   openSyllabus(trackId) {
+    if (!document.getElementById('view-syllabus')) {
+      window.location.href = (window.VWJ_BASE_PREFIX || '') + 'index.html#syllabus/' + trackId;
+      return;
+    }
     this._requestQuizExit(() => {
       this._clearQuizTimer();
       this._activeTimerCfg = null;
@@ -1452,7 +1418,7 @@ class Dashboard {
 
       this.state.view = 'syllabus';
       this.state.trackId = trackId;
-      this.state.expandedSubject = trackId;
+      this.state.openSubjects.add(trackId);
       window.location.hash = `#syllabus/${trackId}`;
 
       document.getElementById('view-overview').style.display = 'none';
@@ -1490,8 +1456,9 @@ class Dashboard {
         <div class="subtopics-vertical-list">
           ${top.subtopics.map((sub, sIdx) => {
             const isDone = this._isComplete(track.id, sub.id);
+            const subHref = window.getTopicHref ? window.getTopicHref(track.id, top.id, sub.id) : `index.html#learn/${track.id}/${top.id}/${sub.id}`;
             return `
-            <div class="subtopic-vertical-item" onclick="window.dash.openSubtopic('${track.id}', '${top.id}', '${sub.id}')">
+            <a href="${subHref}" class="subtopic-vertical-item" style="text-decoration:none">
               <div style="display:flex;align-items:center;gap:12px">
                 <span style="font-size:0.74rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:${isDone ? '#10B981' : 'var(--text-muted)'}">
                   ${sIdx+1 < 10 ? '0' + (sIdx+1) : sIdx+1}
@@ -1503,7 +1470,7 @@ class Dashboard {
                   ${isDone ? '✓ Completed' : '→'}
                 </span>
               </div>
-            </div>
+            </a>
             `;
           }).join('')}
         </div>
@@ -1519,6 +1486,10 @@ class Dashboard {
 
   /* ═══════════════ SUB-TOPIC LESSON VIEW (CLEAN FULL-WIDTH, NO CHAPTERS BOX) ═══════════════ */
   openSubtopic(trackId, topicId, subtopicId) {
+    if (!document.getElementById('view-learn') && window.getTopicHref) {
+      window.location.href = window.getTopicHref(trackId, topicId, subtopicId);
+      return;
+    }
     this._requestQuizExit(() => {
       this._clearQuizTimer();
       this._activeTimerCfg = null;
@@ -1531,8 +1502,8 @@ class Dashboard {
       this.state.trackId = trackId;
       this.state.topicId = topic.id;
       this.state.subtopicId = subtopic.id;
-      this.state.expandedSubject = trackId;
-      this.state.expandedTopic = topic.id;
+      this.state.openSubjects.add(trackId);
+      this.state.openTopics.add(topic.id);
 
       window.location.hash = `#learn/${trackId}/${topic.id}/${subtopic.id}`;
 
@@ -1546,6 +1517,7 @@ class Dashboard {
 
       this._renderLearnView(track, topic, subtopic);
       this._renderSidebarNav();
+      this._recordAndGateTopic(subtopic.id);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 'Are you sure you want to leave the active quiz and open this lesson?');
   }
@@ -1665,13 +1637,13 @@ class Dashboard {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px">
         <div>
           ${prevItem ? `
-          <button class="topbar-btn" onclick="window.dash.openSubtopic('${track.id}', '${prevItem.topic.id}', '${prevItem.subtopic.id}')">
+          <a href="${window.getTopicHref ? window.getTopicHref(track.id, prevItem.topic.id, prevItem.subtopic.id) : `#learn/${track.id}/${prevItem.topic.id}/${prevItem.subtopic.id}`}" class="topbar-btn" style="text-decoration:none">
             ← Previous: ${prevItem.subtopic.title}
-          </button>
+          </a>
           ` : `
-          <button class="topbar-btn" onclick="window.dash.openSyllabus('${track.id}')">
+          <a href="index.html#syllabus/${track.id}" class="topbar-btn" style="text-decoration:none" onclick="event.preventDefault(); window.dash.openSyllabus('${track.id}')">
             ← Back to Syllabus
-          </button>
+          </a>
           `}
         </div>
 
@@ -1680,9 +1652,9 @@ class Dashboard {
             <span>Mark Lesson Completed ✓</span>
           </button>
           ${nextItem ? `
-          <button class="topbar-btn" onclick="window.dash.openSubtopic('${track.id}', '${nextItem.topic.id}', '${nextItem.subtopic.id}')">
+          <a href="${window.getTopicHref ? window.getTopicHref(track.id, nextItem.topic.id, nextItem.subtopic.id) : `#learn/${track.id}/${nextItem.topic.id}/${nextItem.subtopic.id}`}" class="topbar-btn" style="text-decoration:none">
             Next: ${nextItem.subtopic.title} →
-          </button>
+          </a>
           ` : ''}
         </div>
       </div>
@@ -1690,7 +1662,8 @@ class Dashboard {
     `;
 
     this._bindInteractiveLessonControls(readerEl);
-    this._renderMath(readerEl);
+    if (window.vwjInitSimulators) window.vwjInitSimulators(readerEl);
+    if (track.id === 'digital') this._renderMath(readerEl);
   }
 
   _bindInteractiveLessonControls(rootEl) {
@@ -1812,6 +1785,10 @@ class Dashboard {
 
   /* ═══════════════ INTERVIEW PREPARATION VIEW ═══════════════ */
   openInterviewPrep() {
+    if (!document.getElementById('view-interview')) {
+      window.location.href = (window.VWJ_BASE_PREFIX || '') + 'index.html#interview';
+      return;
+    }
     this._requestQuizExit(() => {
       this._clearQuizTimer();
       this._activeTimerCfg = null;
@@ -2008,6 +1985,10 @@ class Dashboard {
   }
 
   openQuizArena() {
+    if (!document.getElementById('view-quiz')) {
+      window.location.href = (window.VWJ_BASE_PREFIX || '') + 'index.html#quiz';
+      return;
+    }
     this._clearQuizTimer();
     this._activeTimerCfg = null;
     this.state.view = 'quiz';
@@ -2431,9 +2412,10 @@ class Dashboard {
 
     container.innerHTML = this.curriculum.tracks.map(track => {
       const prog = this._getTrackProgress(track.id);
+      const sylHref = (window.VWJ_BASE_PREFIX || '') + 'index.html#syllabus/' + track.id;
       return `
-      <div class="track-card" onclick="window.dash.openSyllabus('${track.id}')"
-           style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)"
+      <a href="${sylHref}" class="track-card" onclick="event.preventDefault(); window.dash.openSyllabus('${track.id}')"
+           style="display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)"
            onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'"
            onmouseout="this.style.transform='none';this.style.boxShadow='var(--shadow-sm)'">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
@@ -2444,7 +2426,7 @@ class Dashboard {
             ${track.topics.length} ${['digital', 'verilog', 'systemverilog', 'uvm'].includes(track.id) ? 'Units' : 'Topics'}
           </span>
         </div>
-        <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-bottom:4px">
+        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:4px">
           ${track.title}
         </h3>
         <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.5;margin-bottom:18px">
@@ -2454,7 +2436,7 @@ class Dashboard {
           <span>Progress: ${prog.pct}%</span>
           <span style="font-weight:700;color:${track.color}">Open Syllabus →</span>
         </div>
-      </div>
+      </a>
       `;
     }).join('');
   }

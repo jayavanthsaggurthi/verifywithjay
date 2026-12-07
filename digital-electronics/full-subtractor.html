@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Full Subtractor (Including Two-Half-Subtractor + OR Realization) | Digital Electronics — verifywithjay</title>
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/logo.png">
+
+  <!-- Google Fonts: Roboto Regular (400), Medium (500), Bold (700) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- Modern Design System Stylesheet & Local KaTeX -->
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/guide-utils.css">
+  <link rel="stylesheet" href="../css/simulators.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+<meta name="description" content="A Full Subtractor (FS) computes $A -B -B_{in}$, taking two operand bits ($A$, $B$) plus an incoming borrow ($B_{in}$) borrowed by the previous...">
+  <link rel="canonical" href="https://verifywithjay.in/digital-electronics/full-subtractor.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="4. Full Subtractor (Including Two-Half-Subtractor + OR Realization) | Digital Electronics — verifywithjay">
+  <meta property="og:description" content="A Full Subtractor (FS) computes $A -B -B_{in}$, taking two operand bits ($A$, $B$) plus an incoming borrow ($B_{in}$) borrowed by the previous...">
+  <meta property="og:url" content="https://verifywithjay.in/digital-electronics/full-subtractor.html">
+  <meta property="og:site_name" content="verifywithjay">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4. Full Subtractor (Including Two-Half-Subtractor + OR Realization)", "description": "A Full Subtractor (FS) computes $A -B -B_{in}$, taking two operand bits ($A$, $B$) plus an incoming borrow ($B_{in}$) borrowed by the previous...", "url": "https://verifywithjay.in/digital-electronics/full-subtractor.html", "author": {"@type": "Organization", "name": "verifywithjay"}}</script>
+</head>
+<body>
+
+<!-- ══ Subtle Silicon Circuit Canvas Background ══ -->
+<canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+<!-- ══ DASHBOARD LAYOUT (Sidebar Open by Default) ══ -->
+<div class="dashboard-layout" id="dashboard-layout">
+
+  <!-- ━━━━━━━━━━━━━━━━━━━ TOP BAR ━━━━━━━━━━━━━━━━━━━ -->
+  <header class="topbar">
+    <div class="topbar-progress-bar" id="topbar-progress" style="width:0%"></div>
+
+    <!-- Top-Left Corner: Menu Toggle First + Logo & Strictly Lowercase Brand Right Beside It -->
+    <div class="topbar-left-row">
+      <button class="topbar-btn topbar-menu-btn" id="sidebar-toggle-btn" title="Toggle Navigation Sidebar" aria-label="Toggle Navigation Sidebar"
+              onclick="window.dash ? window.dash.toggleSidebar() : document.getElementById('dashboard-layout').classList.toggle('sidebar-collapsed')">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <span class="menu-btn-label">Menu</span>
+      </button>
+
+      <a class="topbar-brand" href="#" onclick="window.dash && window.dash.goHome(); return false;">
+        <img src="../assets/logo.png" alt="verifywithjay logo" class="topbar-brand-logo">
+        <div class="topbar-brand-name">
+          <span class="brand-verifywith">verifywith</span><span class="brand-jay-text">jay</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Right Side: Compact Icon-Only Search (Expands on Click) + Feedback Trigger + Profile -->
+    <div class="topbar-actions">
+      <div class="topbar-search-compact" id="topbar-search-compact">
+        <button type="button" class="topbar-btn search-icon-trigger" id="search-toggle-btn" title="Search LRM topics" aria-label="Search LRM topics"
+                onclick="window.dash && window.dash.toggleCompactSearch()">
+          <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+        <div class="topbar-search-expandable" id="topbar-search-box">
+          <input type="text" id="topbar-search-input" placeholder="Search LRM topics: FSM, SVA, Mailbox..."
+                 oninput="window.dash && window.dash.handleTopSearch(this.value)"
+                 onfocus="if(this.value.trim()) window.dash && window.dash.handleTopSearch(this.value)"
+                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); window.dash && window.dash.submitTopSearch(); } else if(event.key==='Escape'){ window.dash && window.dash.toggleCompactSearch(false); }">
+          <button type="button" class="search-close-btn" aria-label="Close search" onclick="window.dash && window.dash.toggleCompactSearch(false)">✕</button>
+          <div id="topbar-search-dropdown" class="topbar-search-dropdown" style="display:none"></div>
+        </div>
+      </div>
+
+      <button class="topbar-btn feedback-trigger-btn" id="open-feedback-btn" onclick="window.dash && window.dash.openFeedbackModal()" title="Share feedback or topic requests">
+        💬 <span class="feedback-btn-label">Feedback</span>
+      </button>
+      <button class="user-profile-btn" onclick="window.dash && window.dash.openProfileDrawer()" title="User Profile &amp; Settings">
+        <div class="user-avatar-circle" id="top-avatar-circle">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </div>
+        <span class="user-name-display" id="top-user-name">Guest</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━ SIDEBAR (3-TIER DYNAMIC ACCORDION) ━━━━━━━━━━━━━━━━━━━ -->
+  <aside class="sidebar">
+
+    <!-- Academy Navigation -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Academy Navigation</div>
+      <!-- Renamed from "Academy Dashboard" to "Dashboard" -->
+      <button class="sidebar-nav-item active" id="nav-dashboard" onclick="window.dash && window.dash.goHome()">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Dashboard
+      </button>
+
+      <button class="sidebar-nav-item" id="nav-interview" onclick="window.dash && window.dash.openInterviewPrep()">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Interview Preparation
+      </button>
+
+      <button class="sidebar-nav-item" id="nav-quiz" onclick="window.dash && window.dash.openQuizArena()">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Quiz Arena
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Verification Subjects (Dynamic 3-Tier Hierarchy: Subject -> Topic -> Sub-topic) -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Verification Subjects</div>
+    </div>
+
+    <!-- Dynamic 3-tier sidebar container -->
+    <div id="sidebar-track-nav" style="padding: 0 12px 10px;"></div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Workflow and Tools Section -->
+    <div class="sidebar-section" style="padding-bottom:18px">
+      <div class="sidebar-section-label">Workflow and Tools</div>
+      <a class="sidebar-nav-item" href="../gvim-commands.html">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+        </svg>
+        GVim Editor Commands
+      </a>
+      <a class="sidebar-nav-item" href="../linux-commands.html">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        Linux CLI Reference
+      </a>
+      <a class="sidebar-nav-item" href="../git-commands.html">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+        </svg>
+        Git Version Control
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━ MAIN CONTENT ━━━━━━━━━━━━━━━━━━━ -->
+  
+  <main class="main-content">
+    <div id="view-learn" style="display:block">
+      <article class="reader-container" id="content-reader">
+        <div class="fade-in">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <a href="../digital-electronics/half-subtractor.html" class="topbar-btn" style="padding:6px 13px;font-size:0.78rem;font-weight:700;text-decoration:none">
+                ← Back / Previous
+              </a>
+              <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;font-family:'JetBrains Mono',monospace;color:#2563EB">
+                <a href="../index.html#syllabus/digital" style="color:inherit;text-decoration:none;font-weight:700">
+                  DIGITAL ELECTRONICS
+                </a>
+                <span>/</span>
+                <span style="color:var(--text-secondary)">Combinational Circuits — Arithmetic &amp; Comparison</span>
+              </div>
+            </div>
+            <a href="../index.html#syllabus/digital" class="topbar-btn" style="padding:6px 12px;font-size:0.75rem;font-weight:600;text-decoration:none">
+              ← All Units
+            </a>
+          </div>
+
+          <h1 style="font-size:1.75rem;font-weight:700;color:var(--text-primary);line-height:1.3;margin-bottom:8px">
+            4. Full Subtractor (Including Two-Half-Subtractor + OR Realization)
+          </h1>
+          <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.55;margin-bottom:22px;border-bottom:1px solid var(--border);padding-bottom:14px">
+            A Full Subtractor (FS) computes $A -B -B_{in}$, taking two operand bits ($A$, $B$) plus an incoming borrow ($B_{in}$) borrowed by the previous less-significant stage, and...
+          </p>
+
+          <div class="theory-body" style="font-size:0.94rem;line-height:1.8;color:var(--text-secondary)">
+            <div class="de-callout"><p><strong>Deep Intuition — Difference vs. Borrow:</strong> Subtracting <code>A &minus; B &minus; B<sub>in</sub></code> still gives parity <code>Diff = A &oplus; B &oplus; B<sub>in</sub></code>, identical to a Full Adder! The key asymmetry appears in <code>B<sub>out</sub></code>: you only need to borrow from the next higher bit column when the minuend bit <code>A</code> is overwhelmed by the subtrahends—specifically whenever <code>A&#773; &middot; B</code>, <code>A&#773; &middot; B<sub>in</sub></code>, or <code>B &middot; B<sub>in</sub></code> holds.</p></div>
+<h3 class="de-sec-heading">4. Full Subtractor (Including Two-Half-Subtractor + OR Realization)</h3>
+<h4 class="de-subsec-heading">4.1 Conceptual Theory &amp; Purpose</h4>
+<p>A <strong>Full Subtractor (FS)</strong> computes $A -B -B_{in}$, taking two operand bits ($A$, $B$) plus an incoming borrow ($B_{in}$) borrowed by the previous less-significant stage, and producing Difference ($D$) and Borrow-Out ($B_{out}$).</p>
+<ul class="de-pdf-list"><li><strong>How it works internally:</strong> $D= A \oplus B \oplus B_{in}$ (identical odd-parity check to Full Adder Sum). $B_{out} =1$ whenever $A -B -$ $B_{in}<0.$</li></ul>
+<h4 class="de-subsec-heading">4.2 Block Diagram &amp; Pin Description</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../assets/de_diagrams/fig_p029_2.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Pin</strong></th><th><strong>Direction</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">A</code><strong>, </strong> <code class="de-code-chip">B</code></td><td>Input</td><td>Minuend ($A$) and Subtrahend ($B$) bits</td></tr><tr><td><code class="de-code-chip">B_in</code></td><td>Input</td><td>Borrow-In taken by the adjacent lower-order stage</td></tr><tr><td><code class="de-code-chip">D</code></td><td>Output</td><td>Difference output bit</td></tr><tr><td><code class="de-code-chip">B_out</code></td><td>Output</td><td>Borrow-Out requested from the next higher-order stage</td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">4.3 Complete Truth Table ($2^{3}=8$ Rows)</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Row</strong></th><th>$A$</th><th>$B$</th><th>$Bin$</th><th><strong>Difference (</strong>$D$<strong>)</strong></th><th><strong>Borrow-Out (</strong>$Bout$<strong>)</strong></th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$1$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$2$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$3$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$4$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$5$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$6$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$7$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">4.4 Karnaugh Map &amp; Step-by-Step Minimization</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../assets/de_diagrams/fig_p030_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">4.5 Gate-Level Realizations (Two-HS+OR, NAND-Only, NOR-Only)</h4>
+<h5 class="de-gate-heading"><strong>Realization Using Two Half Subtractors + 1 OR Gate</strong></h5>
+<div class="de-formula-block">$$D= (A \oplus B) \oplus B_{in},B_{out} =A B^{'} +(A \oplus B) B^{'}_{in}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../assets/de_diagrams/fig_p030_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>Universal NAND-Only Realization (9 NAND2 Gates)</strong></h5>
+<p>In two cascaded 4-NAND XOR stages, notice that gate $G_{3} =\overline{A B^{'}}$ (bottom gate of stage 1) and gate $G_{7} =\overline{(A \oplus B) B^{'}_{in}}$ (bottom gate of stage 2). Feeding $G_{3}$ and $G_{7}$ into a 9th NAND gate computes:</p>
+<div class="de-formula-block">$$B_{out} =\overline{G_{3} \cdot G_{7}}=A B^{'} +(A \oplus B) B^{'}_{in}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../assets/de_diagrams/fig_p031_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>Universal NOR-Only Realization (9 NOR2 Gates)</strong></h5>
+<p>In two cascaded 4-NOR XNOR stages ($N_{8} =(A \odot B) \odot B_{in} =D$), notice $N_{3} =AB^{'}$ (<code class="de-code-chip">100, 101</code>) and $N_{7} =(A \odot B)B_{in}^{'}$ (<code class="de-code-chip">000,</code> <code class="de-code-chip">110</code>) together cover <strong>all four </strong> <code class="de-code-chip">0</code><strong>-rows</strong> of $B_{out}$ (<code class="de-code-chip">000, 100, 101, 110</code>). Therefore, one 9th NOR gate gives $B_{out} =\overline{N_{3} + N_{7}}$!</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../assets/de_diagrams/fig_p031_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+
+<div class="vwj-sim-slot" data-sim="full_subtractor_lab"></div>
+          </div>
+
+          
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px">
+            <div>
+              <a href="../digital-electronics/half-subtractor.html" class="topbar-btn" style="text-decoration:none">← Previous: 3. Half Subtractor</a>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="topbar-btn primary" onclick="window.dash && window.dash.markAndNext('digital', 'digital_unit_3', 'digital_u3_s4')">
+                <span>Mark Lesson Completed ✓</span>
+              </button>
+              <a href="../digital-electronics/4-bit-ripple-carry-adder-rca.html" class="topbar-btn" style="text-decoration:none">Next: 5. 4-Bit Ripple Carry Adder (RCA) →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+<!-- end dashboard-layout -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━ USER PROFILE & SETTINGS DRAWER ━━━━━━━━━━━━━━━━━━━ -->
+<div class="profile-drawer-backdrop" id="profile-drawer-backdrop" onclick="if(event.target===this)window.dash.closeProfileDrawer()">
+  <div class="profile-drawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+      <div style="font-size:1.1rem;font-weight:800;color:var(--text-primary)">User Profile &amp; Settings</div>
+      <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text-muted)" onclick="window.dash.closeProfileDrawer()">✕</button>
+    </div>
+
+    <!-- Profile Avatar & Photo Upload Section -->
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="position:relative;width:80px;height:80px;margin:0 auto 10px">
+        <label for="profile-photo-input" class="user-avatar-circle" id="drawer-avatar-circle" style="width:80px;height:80px;font-size:1.6rem;cursor:pointer;overflow:hidden;box-shadow:var(--shadow-sm);margin:0 auto;display:flex;align-items:center;justify-content:center" title="Click to upload profile photo">
+          <svg width="34" height="34" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </label>
+        <!-- Camera Icon Overlay -->
+        <label for="profile-photo-input" style="position:absolute;bottom:0;right:0;width:28px;height:28px;border-radius:50%;background:#2563EB;color:white;border:2px solid white;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-xs)" title="Upload photo">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </label>
+      </div>
+
+      <!-- Hidden Local Photo File Input -->
+      <input type="file" id="profile-photo-input" accept="image/*" style="display:none" onchange="window.dash && window.dash.handlePhotoUpload(event)">
+
+      <div style="font-size:1.1rem;font-weight:800;color:var(--text-primary)" id="drawer-user-name">Engineer</div>
+      <div style="display:inline-block;padding:2px 10px;border-radius:99px;font-size:0.7rem;font-weight:700;margin-top:4px" id="drawer-user-role-badge">Student</div>
+
+      <div style="margin-top:8px;display:flex;justify-content:center;gap:12px">
+        <label for="profile-photo-input" style="color:#2563EB;font-size:0.75rem;font-weight:700;cursor:pointer;text-decoration:underline">
+          Upload Photo
+        </label>
+        <button type="button" id="btn-remove-photo" style="display:none;background:none;border:none;color:#EF4444;font-size:0.75rem;font-weight:700;cursor:pointer;text-decoration:underline" onclick="window.dash.removePhoto()">
+          Remove Photo
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Settings Menu: Linked Contact Information (Hidden under Settings by default with visible vertical scroll) -->
+    <div class="account-settings-card">
+      <button type="button" class="settings-toggle-btn" onclick="window.dash && window.dash.toggleSettingsAccordion()" style="width:100%;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;border:none;cursor:pointer;font-family:inherit;font-size:0.86rem;font-weight:700;color:var(--text-primary)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span>⚙️</span>
+          <span>Account Settings</span>
+        </div>
+        <span id="settings-toggle-arrow" style="font-size:0.75rem;color:var(--text-muted);transition:transform 0.2s">▼</span>
+      </button>
+
+      <div id="settings-accordion-panel" class="settings-accordion-panel" style="display:none;">
+        <div style="font-size:0.72rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px">
+          Linked Contact Information
+        </div>
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label">Linked Email</label>
+          <input type="email" id="drawer-email-input" class="form-input" placeholder="Your email address">
+        </div>
+        <div class="form-group" style="margin-bottom:12px">
+          <label class="form-label">Linked Phone Number</label>
+          <input type="text" id="drawer-phone-input" class="form-input" placeholder="Your phone number">
+        </div>
+        <button class="topbar-btn primary" style="width:100%;justify-content:center" onclick="window.dash.saveProfileDetails()">
+          Save Contact Settings
+        </button>
+      </div>
+    </div>
+
+    <!-- Theme Toggle (Dark Mode vs Light Mode) -->
+    <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-size:0.86rem;font-weight:700;color:var(--text-primary)">Color Theme</div>
+        <div style="font-size:0.72rem;color:var(--text-muted)">Toggle Dark / Light Mode</div>
+      </div>
+      <button class="topbar-btn" id="theme-toggle-btn" onclick="window.dash.toggleTheme()">
+        <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+      </button>
+    </div>
+
+    <div style="margin-top:auto">
+      <button class="topbar-btn" style="width:100%;justify-content:center;color:#EF4444;border-color:#FCA5A5;background:#FEF2F2" onclick="window.dash.logout()">
+        Log Out
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTHENTICATION MODAL GATE (Rendered after main content & hidden by default for SEO) ══ -->
+<div class="auth-modal-backdrop" id="auth-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="if(event.target===this && window.dash) window.dash.dismissAuthModal()">
+  <div class="auth-card fade-in" style="position:relative">
+    <button type="button" id="btn-auth-close" onclick="window.dash && window.dash.dismissAuthModal()" aria-label="Close sign in dialog"
+            style="position:absolute;top:14px;right:14px;background:none;border:none;font-size:1.35rem;line-height:1;color:var(--text-muted);cursor:pointer;padding:4px 8px">
+      &times;
+    </button>
+    <div style="text-align:center;margin-bottom:18px">
+      <img src="../assets/logo.png" alt="verifywithjay" style="height:46px;border-radius:8px;margin-bottom:8px">
+      <div id="auth-modal-title" style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em">
+        <span style="color:#2563EB;">verifywith</span><span style="color:#000000;" class="brand-jay-text">jay</span>
+      </div>
+      <p id="auth-modal-subtitle" style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">Sign in or create a free account to track your verification progress</p>
+    </div>
+
+    <div id="auth-inline-alert" class="auth-inline-alert" style="display:none" role="alert"></div>
+
+    <div class="auth-oauth-grid">
+      <button type="button" class="auth-oauth-btn" id="btn-oauth-google" onclick="window.dash && window.dash.signInWithOAuth('google')">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.03-4.38 3.03-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
+          <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.3-2.56c-.9.6-2.05.96-3.31.96-2.55 0-4.71-1.72-5.48-4.04H3.11v2.64A9.99 9.99 0 0 0 12 22z"/>
+          <path fill="#4A90E2" d="M6.52 13.93A5.97 5.97 0 0 1 6.2 12c0-.67.12-1.32.32-1.93V7.43H3.11A9.99 9.99 0 0 0 2 12c0 1.61.39 3.13 1.11 4.57l3.41-2.64z"/>
+          <path fill="#FBBC05" d="M12 6.03c1.47 0 2.79.51 3.83 1.5l2.87-2.87C16.95 3.04 14.7 2 12 2A9.99 9.99 0 0 0 3.11 7.43l3.41 2.64C7.29 7.75 9.45 6.03 12 6.03z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+      <button type="button" class="auth-oauth-btn" id="btn-oauth-github" onclick="window.dash && window.dash.signInWithOAuth('github')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>Continue with GitHub</span>
+      </button>
+    </div>
+
+    <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" id="tab-login" onclick="window.dash && window.dash.switchAuthTab('login')">Sign In</button>
+      <button type="button" class="auth-tab-btn" id="tab-register" onclick="window.dash && window.dash.switchAuthTab('register')">Create Account</button>
+    </div>
+
+    <form id="form-login" onsubmit="window.dash.handleLogin(event); return false;">
+      <div class="form-group">
+        <label class="form-label" for="login-username">Personal Email Address</label>
+        <input type="email" id="login-username" class="form-input" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div style="display:flex;gap:14px;margin-bottom:12px">
+        <label style="font-size:0.75rem;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary);font-weight:600">
+          <input type="radio" name="login-mode" value="password" checked onchange="window.dash.toggleLoginMode('password')"> Password
+        </label>
+        <label style="font-size:0.75rem;display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary);font-weight:600">
+          <input type="radio" name="login-mode" value="otp" onchange="window.dash.toggleLoginMode('otp')"> Email OTP
+        </label>
+      </div>
+      <div class="form-group" id="login-pass-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <div id="login-otp-group" style="display:none;margin-bottom:14px">
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button type="button" class="auth-secondary-btn" id="btn-login-get-otp" onclick="window.dash.requestLoginOTP()" style="flex:1">
+            Send OTP to Email
+          </button>
+        </div>
+        <div id="login-otp-dispatch-banner" class="otp-banner-alert" style="display:none"></div>
+        <div class="form-group" style="margin-top:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <label class="form-label" for="login-otp-input" style="margin:0">Enter 6-Digit Email OTP</label>
+            <span class="otp-timer-badge">Valid for 5 mins</span>
+          </div>
+          <input type="text" id="login-otp-input" class="form-input" placeholder="• • • • • •" maxlength="6" style="letter-spacing:6px;font-weight:700;font-size:1.15rem;text-align:center">
+        </div>
+      </div>
+      <button type="submit" class="auth-submit-btn" id="btn-login-submit">Sign In</button>
+    </form>
+
+    <form id="form-register" style="display:none" onsubmit="window.dash.handleRegisterSubmit(event); return false;">
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="form-input" placeholder="e.g., Jayavanth" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-contact">Personal Email Address</label>
+        <input type="email" id="reg-contact" class="form-input" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group" id="reg-pass-group">
+        <label class="form-label" for="reg-password">Set New Password</label>
+        <input type="password" id="reg-password" class="form-input"
+               placeholder="Upper, lower, number &amp; special char (min 8)"
+               required minlength="8" autocomplete="new-password"
+               oninput="window.dash && window.dash.updatePasswordChecklist(this.value)">
+        <div id="reg-pass-checklist" class="pass-checklist" style="margin-top:6px;font-size:0.72rem;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;color:var(--text-muted)">
+          <span id="pw-chk-lower">• Lowercase (a–z)</span>
+          <span id="pw-chk-upper">• Uppercase (A–Z)</span>
+          <span id="pw-chk-digit">• Number (0–9)</span>
+          <span id="pw-chk-spec">• Special (!@#$...)</span>
+        </div>
+      </div>
+      <div id="otp-section" style="margin-top:12px;padding:12px 14px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px">
+        <div id="reg-otp-dispatch-banner" class="otp-banner-alert" style="display:none;margin-bottom:10px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <label class="form-label" for="reg-otp" style="margin:0;font-weight:700">Enter 6-Digit Email OTP</label>
+          <span id="reg-otp-timer" class="otp-timer-badge">Valid for 5 mins</span>
+        </div>
+        <input type="text" id="reg-otp" class="form-input" placeholder="• • • • • •" maxlength="6" style="letter-spacing:6px;font-weight:700;font-size:1.15rem;text-align:center">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+        <button type="button" id="btn-request-otp" class="auth-secondary-btn" onclick="window.dash.requestOTP()">
+          Send OTP to Email
+        </button>
+        <button type="submit" id="btn-complete-reg" class="auth-submit-btn">
+          Verify OTP &amp; Register
+        </button>
+      </div>
+    </form>
+
+    <button type="button" id="btn-auth-guest" onclick="window.dash && window.dash.dismissAuthModal()"
+            style="width:100%;margin-top:12px;padding:8px 12px;background:transparent;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.78rem;font-weight:600;color:var(--text-secondary);cursor:pointer">
+      Continue as Guest
+    </button>
+  </div>
+</div>
+
+<!-- ══ ACTIVE QUIZ EXIT CONFIRMATION MODAL ══ -->
+<div class="auth-modal-backdrop" id="quiz-exit-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="quiz-exit-title">
+  <div class="auth-card fade-in" style="max-width:440px;width:92%;text-align:center">
+    <div style="font-size:2.2rem;margin-bottom:8px">⚠️</div>
+    <h2 id="quiz-exit-title" style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin-bottom:8px">Leave Active Quiz?</h2>
+    <p id="quiz-exit-msg" style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;margin-bottom:20px">
+      Your current quiz session is still in progress. Are you sure you want to quit this quiz section?
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="topbar-btn primary" id="btn-quiz-stay" onclick="window.dash && window.dash.cancelQuizExit()" style="padding:10px 20px;font-weight:700">
+        Stay in Quiz
+      </button>
+      <button type="button" class="topbar-btn" id="btn-quiz-leave" onclick="window.dash && window.dash.confirmQuizExit()" style="padding:10px 20px;font-weight:700;color:#DC2626;border-color:#FCA5A5;background:#FEF2F2">
+        Leave Quiz
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PORTAL INFO MODAL (About / Roadmap / Careers / FAQ / Contact) ══ -->
+<div class="auth-modal-backdrop" id="portal-info-modal" style="display:none" onclick="if(event.target===this)window.dash.closePortalModal()">
+  <div class="auth-card fade-in portal-modal-card" style="max-width:860px;width:94%;max-height:88vh;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+      <div>
+        <h2 id="portal-modal-title" style="font-size:1.25rem;color:var(--text-primary);margin:0">Portal Guide</h2>
+        <p id="portal-modal-subtitle" style="font-size:0.8rem;color:var(--text-muted);margin:4px 0 0"></p>
+      </div>
+      <button type="button" style="background:none;border:none;cursor:pointer;font-size:1.35rem;color:var(--text-muted);padding:4px 8px" onclick="window.dash.closePortalModal()" aria-label="Close modal">✕</button>
+    </div>
+    <div id="portal-modal-body" class="portal-modal-body"></div>
+  </div>
+</div>
+
+<!-- ══ USER FEEDBACK & TOPIC REQUEST MODAL ══ -->
+<div class="auth-modal-backdrop" id="feedback-modal" style="display:none" onclick="if(event.target===this)window.dash.closeFeedbackModal()">
+  <div class="auth-card fade-in" style="max-width:520px;width:92%">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+      <div>
+        <h2 style="font-size:1.2rem;font-weight:800;color:var(--text-primary);margin:0">Platform Feedback &amp; Topic Requests</h2>
+        <p style="font-size:0.76rem;color:var(--text-muted);margin:3px 0 0">Submit new syllabus requests, improvements, or feedback directly to verifywithjay@gmail.com</p>
+      </div>
+      <button type="button" style="background:none;border:none;cursor:pointer;font-size:1.25rem;color:var(--text-muted)" onclick="window.dash.closeFeedbackModal()">✕</button>
+    </div>
+    <form id="form-feedback" onsubmit="window.dash.submitFeedback(event); return false;">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select id="fb-category" class="form-input">
+          <option value="Topic Request">New Verification Topic Request</option>
+          <option value="Platform Improvement">Website / UI Improvement</option>
+          <option value="Quiz / Question Suggestion">Quiz / Interview Question Suggestion</option>
+          <option value="Bug Report">Report an Issue</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject / Requested Topic</label>
+        <input type="text" id="fb-subject" class="form-input" placeholder="e.g. AXI5 / UVM RAL Backdoor / Formal SVA" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Details &amp; Requirements</label>
+        <textarea id="fb-message" class="form-input" rows="4" style="resize:vertical;font-family:inherit" placeholder="Describe what you'd like added or improved..." required></textarea>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+        <button type="submit" class="auth-submit-btn" id="btn-submit-feedback" style="flex:1">Send Feedback to verifywithjay</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━ TOAST ━━━━━━━━━━━━━━━━━━━ -->
+<div class="toast" id="global-toast">
+  <div id="toast-icon-wrapper" style="display:inline-flex;align-items:center;justify-content:center;margin-right:6px">
+    <svg id="toast-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+  </div>
+  <span id="toast-text">Action completed</span>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━ SCRIPTS ━━━━━━━━━━━━━━━━━━━ -->
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/canvas-bg.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  window.VWJ_BASE_PREFIX = '../';
+  window.VWJ_STATIC_TOPIC = {"trackId": "digital", "topicId": "digital_unit_3", "subtopicId": "digital_u3_s4"};
+</script>
+<script src="../js/curriculum.js"></script>
+<script src="../js/routes.js"></script>
+<script src="../js/simulators.js"></script>
+<script src="../js/interview-prep.js"></script>
+<script src="../js/quiz-bank.js"></script>
+<script src="../js/dashboard.js"></script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    if (window.VLSICanvasBackground) {
+      window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -2903,15 +2903,20 @@ class Dashboard {
     return { total, completed, pct };
   }
 
-  _updateProgressUI() {
-    let totalAll = 0;
-    let completedAll = 0;
-    this.curriculum.tracks.forEach(track => {
+  _getOverallStats() {
+    let total = 0;
+    let completed = 0;
+    (this.curriculum.tracks || []).forEach(track => {
       const p = this._getTrackProgress(track.id);
-      totalAll += p.total;
-      completedAll += p.completed;
+      total += p.total;
+      completed += p.completed;
     });
-    const globalPct = totalAll === 0 ? 0 : Math.round((completedAll / totalAll) * 100);
+    const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+    return { total, completed, pct };
+  }
+
+  _updateProgressUI() {
+    const { pct: globalPct } = this._getOverallStats();
     const pBar = document.getElementById('topbar-progress');
     if (pBar) pBar.style.width = `${globalPct}%`;
   }
@@ -3067,7 +3072,7 @@ class Dashboard {
       : pct < 90
       ? 'UVM Factory Commander 🛡️'
       : 'Golden Tapeout Legend 🚀';
-    const nextLesson = this._findNextUnfinishedLesson();
+    const nextLesson = this._getNextRecommendedLesson();
     const coffeeMood = st.coffees >= 5
       ? 'Overclocked RTL Mode (PLL Locked at 4GHz)'
       : st.coffees >= 3

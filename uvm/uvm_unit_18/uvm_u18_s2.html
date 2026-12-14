@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18.2 AMBA APB Basic Sanity Test Cases &amp; Sequence Library | verifywithjay</title>
+  <meta name="description" content="Modular apb_tb_pkg package, directed/random sanity sequences, reset default check, write-read walking-1s, and PSLVERR sanity tests.">
+  <meta name="keywords" content="UVM Architecture, AMBA APB UVM Testbench Architecture &amp; Sanity Suite, 18.2 AMBA APB Basic Sanity Test Cases &amp; Sequence Library, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="18.2 AMBA APB Basic Sanity Test Cases &amp; Sequence Library | verifywithjay">
+    <meta property="og:description" content="Modular apb_tb_pkg package, directed/random sanity sequences, reset default check, write-read walking-1s, and PSLVERR sanity tests.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="AMBA APB UVM Testbench Architecture & Sanity Suite">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="18.2 AMBA APB Basic Sanity Test Cases &amp; Sequence Library | verifywithjay">
+    <meta name="twitter:description" content="Modular apb_tb_pkg package, directed/random sanity sequences, reset default check, write-read walking-1s, and PSLVERR sanity tests.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "18.2 AMBA APB Basic Sanity Test Cases & Sequence Library",
+  "description": "Modular apb_tb_pkg package, directed/random sanity sequences, reset default check, write-read walking-1s, and PSLVERR sanity tests.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, AMBA APB UVM Testbench Architecture & Sanity Suite, 18.2 AMBA APB Basic Sanity Test Cases & Sequence Library, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
+</head>
+<body data-track="uvm">
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="uvm" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">AMBA APB UVM Testbench Architecture &amp; Sanity Suite</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">18.2 AMBA APB Basic Sanity Test Cases &amp; Sequence Library</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 18
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          18.2 AMBA APB Basic Sanity Test Cases &amp; Sequence Library
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
+          Modular apb_tb_pkg package, directed/random sanity sequences, reset default check, write-read walking-1s, and PSLVERR sanity tests.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> AMBA APB UVM Testbench Architecture &amp; Sanity Suite</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6 unit-single-col">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Unit 18.2 · APB Sanity Verification</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Basic AMBA APB Sanity Test Cases, Sequences &amp; Run Commands</h3>
+    </div>
+
+    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <p>Before launching overnight constrained-random regressions, every DV bring-up runs a fast, deterministic <strong>Sanity Test Suite</strong> to prove clocks, reset, address decoding, read/write data paths, and scoreboard plumbing work cleanly.</p>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr>
+              <th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Sanity Test Name</th>
+              <th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Sequence Executed</th>
+              <th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">What It Validates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_reset_default_test</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_reset_default_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Confirms all CSR addresses come out of <code>preset_n</code> at expected reset defaults with zero X-propagation.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_sanity_rw_test</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_single_wr_rd_seq</code> + <code>apb_walk_ones_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Verifies address decoding, 32-bit datapath stuck-at/aliasing faults via walking-1s, and scoreboard consistency.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm"><code>apb_error_resp_test</code></td><td class="px-3 py-2 text-xs sm:text-sm"><code>apb_slverr_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm">Turns off valid-address constraint with <code>constraint_mode(0)</code> to confirm DUT asserts <code>pslverr</code> cleanly.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="font-bold text-base text-slate-900 dark:text-white mt-4">Package, Sequences &amp; Sanity UVM Tests</h4>
+      
+        <div class="code-tabs-wrapper space-y-2 my-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" class="style-tab-btn active px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs" data-tab="pkg">1. Package (apb_tb_pkg.sv)</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="seqs">2. Sanity Sequences</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="tests">3. Sanity UVM Tests</button>
+            </div>
+            <button type="button" class="copy-active-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:opacity-90 transition">Copy Active File</button>
+          </div>
+          
+          <div class="tab-panel" data-panel="pkg">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_tb_pkg.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// Compile-order safe UVM Package for AMBA APB Verification
+// ============================================================
+package apb_tb_pkg;
+  import uvm_pkg::*;
+  `include "uvm_macros.svh"
+
+  `include "apb_seq_item.sv"
+  `include "apb_sequencer.sv"
+  `include "apb_driver.sv"
+  `include "apb_monitor.sv"
+  `include "apb_agent.sv"
+  `include "apb_scoreboard.sv"
+  `include "apb_coverage.sv"
+  `include "apb_env.sv"
+  `include "apb_sanity_seqs.sv"
+  `include "apb_sanity_tests.sv"
+endpackage</code></pre>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="seqs">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_sanity_seqs.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// Basic Sanity &amp; Directed-Random AMBA APB Sequences
+// ============================================================
+class apb_base_seq extends uvm_sequence #(apb_seq_item);
+  `uvm_object_utils(apb_base_seq)
+
+  function new(string name = "apb_base_seq");
+    super.new(name);
+  endfunction
+
+  task write_reg(bit [31:0] addr, bit [31:0] data);
+    apb_seq_item req = apb_seq_item::type_id::create("wr_req");
+    start_item(req);
+    if (!req.randomize() with { dir == APB_WRITE; addr == local::addr; wdata == local::data; })
+      `uvm_fatal("SEQ_RAND", "Failed to randomize APB write")
+    finish_item(req);
+  endtask
+
+  task read_reg(bit [31:0] addr, output bit [31:0] data);
+    apb_seq_item req = apb_seq_item::type_id::create("rd_req");
+    start_item(req);
+    if (!req.randomize() with { dir == APB_READ; addr == local::addr; })
+      `uvm_fatal("SEQ_RAND", "Failed to randomize APB read")
+    finish_item(req);
+    data = req.rdata;
+  endtask
+endclass
+
+// Sanity Sequence 1: Reset default read check across register map
+class apb_reset_default_seq extends apb_base_seq;
+  `uvm_object_utils(apb_reset_default_seq)
+  function new(string name = "apb_reset_default_seq"); super.new(name); endfunction
+
+  virtual task body();
+    bit [31:0] rd_val;
+    for (int i = 0; i &lt; 8; i++) begin
+      read_reg(32'h0000_0000 + (i * 4), rd_val);
+      `uvm_info("SANITY_RST", $sformatf("Reset read reg[%0d]=0x%08h", i, rd_val), UVM_LOW)
+    end
+  endtask
+endclass
+
+// Sanity Sequence 2: Write-then-Read-Back across 16 aligned CSR addresses
+class apb_single_wr_rd_seq extends apb_base_seq;
+  `uvm_object_utils(apb_single_wr_rd_seq)
+  function new(string name = "apb_single_wr_rd_seq"); super.new(name); endfunction
+
+  virtual task body();
+    bit [31:0] addr, wval, rval;
+    for (int i = 0; i &lt; 16; i++) begin
+      addr = 32'h0000_0000 + (i * 4);
+      wval = 32'hA5A5_0000 | i;
+      write_reg(addr, wval);
+      read_reg(addr, rval);
+      if (rval !== wval)
+        `uvm_error("SANITY_WR_RD", $sformatf("Addr 0x%08h mismatch exp=0x%08h got=0x%08h", addr, wval, rval))
+    end
+  endtask
+endclass
+
+// Sanity Sequence 3: Walking-1s + Back-to-Back Burst Stress
+class apb_walk_ones_seq extends apb_base_seq;
+  `uvm_object_utils(apb_walk_ones_seq)
+  function new(string name = "apb_walk_ones_seq"); super.new(name); endfunction
+
+  virtual task body();
+    bit [31:0] rval;
+    for (int b = 0; b &lt; 32; b++) begin
+      write_reg(32'h0000_0010, (32'h1 &lt;&lt; b));
+      read_reg(32'h0000_0010, rval);
+    end
+  endtask
+endclass
+
+// Sanity Sequence 4: Unmapped Address PSLVERR Check
+class apb_slverr_seq extends apb_base_seq;
+  `uvm_object_utils(apb_slverr_seq)
+  function new(string name = "apb_slverr_seq"); super.new(name); endfunction
+
+  virtual task body();
+    apb_seq_item req = apb_seq_item::type_id::create("err_req");
+    start_item(req);
+    req.c_valid_range.constraint_mode(0); // Bypass valid range intentionally
+    if (!req.randomize() with { dir == APB_READ; addr == 32'h0000_0FFC; })
+      `uvm_fatal("SEQ_RAND", "Failed to randomize invalid APB address")
+    finish_item(req);
+    if (!req.slverr)
+      `uvm_error("SANITY_ERR", "Expected PSLVERR=1 on unmapped decode address 0xFFC")
+  endtask
+endclass</code></pre>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="tests">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_sanity_tests.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// Base Test + Basic AMBA APB Sanity Tests
+// ============================================================
+class apb_base_test extends uvm_test;
+  `uvm_component_utils(apb_base_test)
+
+  apb_env env;
+
+  function new(string name = "apb_base_test", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    env = apb_env::type_id::create("env", this);
+  endfunction
+
+  virtual function void end_of_elaboration_phase(uvm_phase phase);
+    super.end_of_elaboration_phase(phase);
+    uvm_top.print_topology();
+  endfunction
+endclass
+
+// Test 1: Basic Reset Default Value Sanity Check
+class apb_reset_default_test extends apb_base_test;
+  `uvm_component_utils(apb_reset_default_test)
+  function new(string name = "apb_reset_default_test", uvm_component parent = null); super.new(name, parent); endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    apb_reset_default_seq seq;
+    phase.raise_objection(this);
+    phase.phase_done.set_drain_time(this, 50ns);
+    seq = apb_reset_default_seq::type_id::create("seq");
+    seq.start(env.agent.sqr);
+    phase.drop_objection(this);
+  endtask
+endclass
+
+// Test 2: Write/Read Sanity + Walking-1s Data Bus Integrity
+class apb_sanity_rw_test extends apb_base_test;
+  `uvm_component_utils(apb_sanity_rw_test)
+  function new(string name = "apb_sanity_rw_test", uvm_component parent = null); super.new(name, parent); endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    apb_single_wr_rd_seq rw_seq;
+    apb_walk_ones_seq    w1_seq;
+
+    phase.raise_objection(this);
+    phase.phase_done.set_drain_time(this, 100ns);
+
+    rw_seq = apb_single_wr_rd_seq::type_id::create("rw_seq");
+    w1_seq = apb_walk_ones_seq::type_id::create("w1_seq");
+
+    rw_seq.start(env.agent.sqr);
+    w1_seq.start(env.agent.sqr);
+
+    phase.drop_objection(this);
+  endtask
+endclass
+
+// Test 3: Decode Error (PSLVERR) Sanity Test
+class apb_error_resp_test extends apb_base_test;
+  `uvm_component_utils(apb_error_resp_test)
+  function new(string name = "apb_error_resp_test", uvm_component parent = null); super.new(name, parent); endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    apb_slverr_seq err_seq;
+    phase.raise_objection(this);
+    phase.phase_done.set_drain_time(this, 50ns);
+    err_seq = apb_slverr_seq::type_id::create("err_seq");
+    err_seq.start(env.agent.sqr);
+    phase.drop_objection(this);
+  endtask
+endclass</code></pre>
+          </div>
+        </div>
+
+      <h4 class="font-bold text-base text-slate-900 dark:text-white mt-4">Running the Sanity Suite &amp; Expected UVM Summary</h4>
+      <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code># Compile &amp; simulate any sanity test via +UVM_TESTNAME
+vcs -full64 -sverilog -ntb_opts uvm-1.2 apb_if.sv apb_reg_slave.sv apb_tb_pkg.sv tb_top.sv -R +UVM_TESTNAME=apb_sanity_rw_test +UVM_VERBOSITY=UVM_MEDIUM
+
+# Expected passing scoreboard summary in transcript:
+# UVM_INFO @ 1125ns: uvm_test_top.env.scb [APB_SCB_SUMMARY] Writes=48 Reads=48 SlvErr=0 Mismatches=0
+# --- UVM Report Summary ---
+# UVM_ERROR :    0
+# UVM_FATAL :    0</code></pre>
+
+      <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-950 dark:text-amber-200 my-4">
+        <strong>Sanity Bring-Up Tip:</strong> Always configure a short <code>set_drain_time(this, 50ns)</code> in your sanity tests so the monitor finishes sampling the final <code>posedge pclk</code> completion edge before <code>run_phase</code> drops objections and jumps into <code>extract_phase</code>.
+      </div>
+    </div>
+  </div>
+  
+  
+</section>
+      </div>
+      <div id="vwj-bottom-kc-host" class="vwj-bottom-kc-wrap uvm-bottom-kc-wrap">
+        <aside class="knowledge-check-sidebar bg-gradient-to-b from-rose-50/90 to-orange-50/60 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-rose-200/80 dark:border-rose-900/60 shadow-sm p-5 space-y-3.5">
+    <div class="flex items-start justify-between gap-2 border-b border-rose-200/70 dark:border-slate-800 pb-3">
+      <div>
+        <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-600 text-white">Instant Knowledge Check</span>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">AMBA APB Sanity Testing</h4>
+      </div>
+      <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-slate-700 shrink-0">Show All</button>
+    </div>
+    <div class="space-y-2.5 text-xs">
+      
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-rose-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Why does apb_slverr_seq call req.c_valid_range.constraint_mode(0) before randomizing an out-of-range address?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-rose-700 dark:text-rose-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-rose-700 dark:text-rose-400">Answer:</strong> Because apb_seq_item restricts legal addresses with c_valid_range; disabling that specific constraint lets the error-injection test reach an unmapped decode address without solver contradiction.</div>
+      </div>
+
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-rose-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Why should sanity tests verify both walking-1s patterns and sequential address writes before full random testing?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-rose-700 dark:text-rose-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-rose-700 dark:text-rose-400">Answer:</strong> Walking-1s isolates bit-level stuck-at faults or swapped bus wires, while multi-address writes catch address-decode aliasing (e.g., two addresses writing the same flop) cleanly in seconds.</div>
+      </div>
+    </div>
+  </aside>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
+
+  <script>
+    // Initialize KaTeX & static page interactive controls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (targetTab) {
+              panels.forEach(p => {
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -22,7 +22,7 @@ const SITE_URL = 'https://verifywithjay.in';
 const SITE_TITLE = 'VerifyWithJay — ASIC Design Verification Learning Platform';
 const SITE_DESCRIPTION = 'Master Digital Electronics, Verilog HDL, SystemVerilog, UVM Architecture, and Verification Workflow. Interactive simulators, quiz arena, and interview preparation.';
 
-function relocateUvmKnowledgeCheckHtml(theoryHtml) {
+function relocateKnowledgeCheckHtml(theoryHtml) {
   const kcBlocks = [];
   let updated = String(theoryHtml || '').replace(
     /<aside\b[^>]*class=["'][^"']*knowledge-check-sidebar[^"']*["'][^>]*>[\s\S]*?<\/aside>/gi,
@@ -38,7 +38,7 @@ function relocateUvmKnowledgeCheckHtml(theoryHtml) {
   return {
     theoryHtml: updated,
     bottomKcHtml: kcBlocks.length
-      ? `\n      <div id="vwj-bottom-kc-host" class="uvm-bottom-kc-wrap">\n        ${kcBlocks.join('\n        ')}\n      </div>`
+      ? `\n      <div id="vwj-bottom-kc-host" class="vwj-bottom-kc-wrap uvm-bottom-kc-wrap">\n        ${kcBlocks.join('\n        ')}\n      </div>`
       : ''
   };
 }
@@ -49,13 +49,10 @@ function fixRelativeAssetPaths(html) {
 
 // Template for static HTML pages
 function generatePageHTML(track, topic, subtopic, theoryContent) {
-  const isUvm = track.id === 'uvm';
   const normalizedTheory = fixRelativeAssetPaths(theoryContent);
-  const uvmSplit = isUvm
-    ? relocateUvmKnowledgeCheckHtml(normalizedTheory)
-    : { theoryHtml: normalizedTheory, bottomKcHtml: '' };
-  const articleMaxWidth = isUvm ? '1440px' : '900px';
-  const summaryMaxWidth = isUvm ? 'none' : '800px';
+  const split = relocateKnowledgeCheckHtml(normalizedTheory);
+  const articleMaxWidth = '1440px';
+  const summaryMaxWidth = 'none';
   const pageTitle = `${subtopic.title} | ${SITE_NAME}`;
   const pageUrl = `${SITE_URL}/${track.id}/${topic.id}/${subtopic.id}.html`;
   const pageDescription = subtopic.summary || `Learn ${subtopic.title} in ${track.title}. ${topic.title} - ${subtopic.difficulty || 'Intermediate'} level.`;
@@ -175,10 +172,10 @@ ${JSON.stringify(structuredData, null, 2)}
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
   <!-- Silicon Circuit Canvas Background -->
-  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
     <article class="content-reader-full vwj-static-article fade-in" data-track="${track.id}" style="max-width:${articleMaxWidth};margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -211,8 +208,8 @@ ${JSON.stringify(structuredData, null, 2)}
 
       <!-- Theory Content -->
       <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
-        ${uvmSplit.theoryHtml}
-      </div>${uvmSplit.bottomKcHtml}
+        ${split.theoryHtml}
+      </div>${split.bottomKcHtml}
 
       <!-- Navigation -->
       <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
@@ -290,14 +287,26 @@ ${JSON.stringify(structuredData, null, 2)}
       document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
         const btns = wrap.querySelectorAll('.style-tab-btn');
         const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
-        btns.forEach(btn => {
+        btns.forEach((btn, i) => {
           btn.addEventListener('click', () => {
             const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
-            btns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
             if (targetTab) {
               panels.forEach(p => {
-                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
               });
             }
           });

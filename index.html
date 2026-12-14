@@ -24,8 +24,8 @@
 </head>
 <body>
 
-<!-- ══ Subtle Silicon Circuit Canvas Background ══ -->
-<canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+<!-- ══ Interactive Silicon Circuit Canvas Background ══ -->
+<canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
 
 <!-- ══ DASHBOARD LAYOUT (Sidebar Open by Default) ══ -->
 <div class="dashboard-layout" id="dashboard-layout">
@@ -168,6 +168,9 @@
 
     <!-- ══ VIEW 1: OVERVIEW DASHBOARD ══ -->
     <div id="view-overview" class="fade-in">
+
+      <!-- Playful Interactive DV Lab Console & Rank Cards -->
+      <section id="overview-fun-lab" class="vwj-fun-bento" aria-label="Interactive Verification Lab"></section>
 
       <!-- 4-Stage Guided Progression: Scratch to Advanced -->
       <section id="overview-roadmap" class="vwj-roadmap-shell" aria-label="Learning Progression"></section>

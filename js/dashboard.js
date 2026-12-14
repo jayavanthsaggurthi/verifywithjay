@@ -169,7 +169,7 @@ class Dashboard {
       this._updateUserUI();
       this._renderSidebarNav();
       const readerEl = document.getElementById('content-reader') || document;
-      this._relocateUvmKnowledgeCheck(readerEl, cfg.trackId);
+      this._relocateKnowledgeCheckToBottom(readerEl);
       this._bindInteractiveLessonControls(readerEl);
       if (window.vwjInitSimulators) window.vwjInitSimulators(readerEl);
       if (cfg.trackId === 'digital') this._renderMath(readerEl);
@@ -1588,7 +1588,7 @@ class Dashboard {
         }
       }
     });
-    // Keep desktop sidebar open by default; auto-collapse only on compact mobile/tablet viewports
+    this._initInteractiveCards();
     const syncResponsiveSidebar = () => {
       const layout = document.getElementById('dashboard-layout') || document.querySelector('.dashboard-layout');
       if (!layout) return;
@@ -1614,6 +1614,52 @@ class Dashboard {
       const authModal = document.getElementById('auth-modal');
       if (authModal && authModal.style.display === 'flex') {
         this.closeAuthBack();
+      }
+    });
+  }
+
+  _initInteractiveCards() {
+    if (typeof window === 'undefined' || this._interactiveCardsBound) return;
+    this._interactiveCardsBound = true;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (reduced || coarse) return;
+
+    const SELECTOR = '.track-card, .vwj-roadmap-step, .vwj-practice-card, .workflow-tool-card, .vwj-fun-card, .vertical-topic-box';
+    let activeCard = null;
+
+    const resetCard = (card) => {
+      if (!card) return;
+      card.style.removeProperty('--vwj-rx');
+      card.style.removeProperty('--vwj-ry');
+      card.classList.remove('vwj-tilting');
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest(SELECTOR) : null;
+      if (activeCard && activeCard !== card) resetCard(activeCard);
+      activeCard = card;
+      if (!card) return;
+
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      const rx = ((0.5 - y / rect.height) * 5.5).toFixed(2);
+      const ry = (((x / rect.width) - 0.5) * 6.5).toFixed(2);
+      card.style.setProperty('--vwj-mx', `${px.toFixed(1)}%`);
+      card.style.setProperty('--vwj-my', `${py.toFixed(1)}%`);
+      card.style.setProperty('--vwj-rx', `${rx}deg`);
+      card.style.setProperty('--vwj-ry', `${ry}deg`);
+      card.classList.add('vwj-tilting');
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
       }
     });
   }
@@ -2005,14 +2051,14 @@ class Dashboard {
     </div>
     `;
 
-    this._relocateUvmKnowledgeCheck(readerEl, track.id);
+    this._relocateKnowledgeCheckToBottom(readerEl);
     this._bindInteractiveLessonControls(readerEl);
     if (window.vwjInitSimulators) window.vwjInitSimulators(readerEl);
     if (track.id === 'digital') this._renderMath(readerEl);
   }
 
-  _relocateUvmKnowledgeCheck(rootEl, trackId) {
-    if (!rootEl || trackId !== 'uvm') return;
+  _relocateKnowledgeCheckToBottom(rootEl) {
+    if (!rootEl) return;
     const host = rootEl.querySelector('#vwj-bottom-kc-host');
     const theoryBody = rootEl.querySelector('.theory-body');
     if (!theoryBody) return;
@@ -2891,6 +2937,7 @@ class Dashboard {
       digital: {
         stage: 'STAGE 01 · FOUNDATION',
         level: 'Beginner',
+        quip: 'Where 1 + 1 = 10 and sleep = 0',
         skills: ['Boolean & K-Maps', 'FSMs & Latches', 'Timing & Memory'],
         summary: 'Build silicon intuition from binary arithmetic, Karnaugh maps, combinational & sequential circuits, and FSM design.',
         icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>',
@@ -2898,6 +2945,7 @@ class Dashboard {
       verilog: {
         stage: 'STAGE 02 · RTL DESIGN',
         level: 'Intermediate',
+        quip: 'Blocking = vs Non-blocking <=: Choose wisely',
         skills: ['Synthesizable RTL', 'Blocking vs <=', 'AMBA APB3 & FIFO'],
         summary: 'Write clean, race-free IEEE 1364 RTL across dataflow, behavioral, and structural modeling with real bus & FIFO blocks.',
         icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg>',
@@ -2905,6 +2953,7 @@ class Dashboard {
       systemverilog: {
         stage: 'STAGE 03 · VERIFICATION & SVA',
         level: 'Intermediate → Advanced',
+        quip: 'Constraints so tight even the solver sweats',
         skills: ['OOP & Interfaces', 'CRV & Coverage', 'SVA Assertions'],
         summary: 'Master IEEE 1800 verification: scheduling regions, OOP, constrained-random stimulus, functional coverage, SVA, and APB testbenches.',
         icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>',
@@ -2912,8 +2961,9 @@ class Dashboard {
       uvm: {
         stage: 'STAGE 04 · UVM METHODOLOGY',
         level: 'Advanced VIP',
-        skills: ['Factory & Phasing', 'TLM & Sequences', 'RAL & UBus VIP'],
-        summary: 'Architect scalable IEEE 1800.2 UVM testbenches: factory overrides, objection phasing, TLM 1.0/2.0, virtual sequences, and RAL.',
+        quip: '500 lines of factory code to wiggle PSEL',
+        skills: ['Factory & Phasing', 'TLM & Sequences', 'APB VIP & RAL'],
+        summary: 'Architect scalable IEEE 1800.2 UVM testbenches: factory overrides, objection phasing, TLM 1.0/2.0, RAL, and full AMBA APB VIP + Sanity tests.',
         icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>',
       },
     };
@@ -2926,7 +2976,142 @@ class Dashboard {
     };
   }
 
+  _getFunLabStore() {
+    try {
+      return JSON.parse(localStorage.getItem('vwj_fun_stats') || '{"bugs":0,"coffees":1,"bugIdx":0}');
+    } catch {
+      return { bugs: 0, coffees: 1, bugIdx: 0 };
+    }
+  }
+
+  _saveFunLabStore(st) {
+    try { localStorage.setItem('vwj_fun_stats', JSON.stringify(st)); } catch {}
+  }
+
+  _getBugScenarios() {
+    return [
+      { tag: 'UVM_FATAL', color: '#E11D48', msg: 'Forgot phase.drop_objection(this). Legend says simulation is still running.' },
+      { tag: 'COVERAGE 100%', color: '#059669', msg: 'Achieved 100% functional coverage in 1ns! (Forgot to connect cg.sample())' },
+      { tag: 'GATE-LEVEL X', color: '#D97706', msg: 'RTL waveform looks poetic. Post-synthesis netlist: everything turned red X.' },
+      { tag: 'NON-BLOCKING', color: '#2563EB', msg: 'Used "=" in sequential always @(posedge clk). Race condition sends its regards.' },
+      { tag: 'PREADY STALL', color: '#7C3AED', msg: 'APB driver politely waiting for PREADY=1 since Friday afternoon.' },
+      { tag: 'SVA FALSE PASS', color: '#0891B2', msg: 'Antecedent never fired, so vacuous success made the boss smile for 10 minutes.' },
+      { tag: 'LATCH INFERRED', color: '#EA580C', msg: 'Missed one else branch in FSM combinational block — surprise transparent latch!' },
+      { tag: 'NOUVM_VIF', color: '#DC2626', msg: 'Typed "vif " with a trailing space in uvm_config_db::set. Spent 4 hours questioning existence.' }
+    ];
+  }
+
+  rollBugScenario() {
+    const st = this._getFunLabStore();
+    const list = this._getBugScenarios();
+    st.bugIdx = (Number(st.bugIdx || 0) + 1) % list.length;
+    this._saveFunLabStore(st);
+    this._renderFunLabCards();
+  }
+
+  squishBug() {
+    const st = this._getFunLabStore();
+    const list = this._getBugScenarios();
+    st.bugs = Number(st.bugs || 0) + 1;
+    st.bugIdx = (Number(st.bugIdx || 0) + 1) % list.length;
+    this._saveFunLabStore(st);
+    this._renderFunLabCards();
+    this.showToast(`Bug #${st.bugs} squished cleanly! Mismatches=0`, 'success');
+  }
+
+  brewTapeoutCoffee() {
+    const st = this._getFunLabStore();
+    st.coffees = Number(st.coffees || 1) + 1;
+    this._saveFunLabStore(st);
+    this._renderFunLabCards();
+    const jokes = [
+      'Coffee brewed! Setup slack improved by +0.2ns!',
+      'Double espresso shot! Suddenly understanding UVM virtual sequences.',
+      'Caffeine overflow! Spotting missing break statements in your sleep.',
+      'Peak tapeout energy! Even the linter fears you now.'
+    ];
+    this.showToast(jokes[st.coffees % jokes.length], 'success');
+  }
+
+  launchTrackQuiz(trackId, ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    const quizMap = {
+      digital: 'digital',
+      verilog: 'verilog',
+      systemverilog: 'systemverilog',
+      uvm: 'uvm'
+    };
+    const targetSubj = quizMap[trackId] || 'digital';
+    if (typeof this.switchQuizCategory === 'function') this.switchQuizCategory('subject');
+    if (typeof this.switchQuizSubject === 'function') this.switchQuizSubject(targetSubj);
+    this.openQuizArena();
+  }
+
+  _renderFunLabCards() {
+    const host = document.getElementById('overview-fun-lab');
+    if (!host) return;
+    const st = this._getFunLabStore();
+    const list = this._getBugScenarios();
+    const curBug = list[Number(st.bugIdx || 0) % list.length];
+    const stats = this._getOverallStats();
+    const pct = stats.pct || 0;
+    const rankTitle = pct === 0
+      ? 'Freshman Wave Watcher 👀'
+      : pct < 25
+      ? 'Clock-Edge Detective ⚡'
+      : pct < 60
+      ? 'Assertion Sorcerer 🧙‍♂️'
+      : pct < 90
+      ? 'UVM Factory Commander 🛡️'
+      : 'Golden Tapeout Legend 🚀';
+    const nextLesson = this._findNextUnfinishedLesson();
+    const coffeeMood = st.coffees >= 5
+      ? 'Overclocked RTL Mode (PLL Locked at 4GHz)'
+      : st.coffees >= 3
+      ? 'Zero-Wait PREADY Focus Activated'
+      : 'Warming up waveform viewers';
+
+    host.innerHTML = `
+      <div class="vwj-fun-card bug-lab">
+        <div class="vwj-fun-head">
+          <span class="vwj-fun-badge" style="background:rgba(225,29,72,0.12);color:#E11D48;border:1px solid rgba(225,29,72,0.28)">
+            <span class="vwj-pulse-dot"></span> ${this._esc(curBug.tag)}
+          </span>
+          <span class="vwj-fun-counter" title="Bugs squished in your session">🐞 ${st.bugs} Squished</span>
+        </div>
+        <h3 class="vwj-fun-title">Silicon Sanity &amp; Bug Comedy Console</h3>
+        <p class="vwj-fun-quote">“${this._esc(curBug.msg)}”</p>
+        <div class="vwj-fun-actions">
+          <button type="button" class="vwj-fun-btn secondary" onclick="window.dash.rollBugScenario()">🎲 Roll Next Bug</button>
+          <button type="button" class="vwj-fun-btn primary" onclick="window.dash.squishBug()">🔨 Squish Bug</button>
+        </div>
+      </div>
+
+      <div class="vwj-fun-card rank-lab">
+        <div class="vwj-fun-head">
+          <span class="vwj-fun-badge" style="background:rgba(37,99,235,0.12);color:#2563EB;border:1px solid rgba(37,99,235,0.28)">
+            ⚡ ENGINEER RANK · ${pct}%
+          </span>
+          <span class="vwj-fun-counter">☕ ${st.coffees} Espressos</span>
+        </div>
+        <h3 class="vwj-fun-title">${rankTitle}</h3>
+        <p class="vwj-fun-quote">${stats.completed} / ${stats.total} lessons verified · ${this._esc(coffeeMood)}</p>
+        <div class="vwj-fun-actions">
+          <button type="button" class="vwj-fun-btn secondary" onclick="window.dash.brewTapeoutCoffee()">☕ Brew Espresso</button>
+          ${nextLesson ? `
+          <button type="button" class="vwj-fun-btn primary" onclick="window.dash.openSubtopic('${nextLesson.track.id}', '${nextLesson.topic.id}', '${nextLesson.subtopic.id}')">
+            Continue: ${this._esc(nextLesson.subtopic.title.slice(0, 26))}${nextLesson.subtopic.title.length > 26 ? '…' : ''} →
+          </button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   _renderOverviewShowcase() {
+    this._renderFunLabCards();
     const roadmapEl = document.getElementById('overview-roadmap');
     const tracks = this.curriculum.tracks || [];
 
@@ -2996,7 +3181,9 @@ class Dashboard {
       const sylHref = (window.VWJ_BASE_PREFIX || '') + 'index.html#syllabus/' + track.id;
       const ctaText = prog.completed > 0 ? 'Continue Track →' : 'Open Syllabus →';
       return `
-      <a href="${sylHref}" class="track-card vwj-track-card" onclick="event.preventDefault(); window.dash.openSyllabus('${track.id}')">
+      <div role="button" tabindex="0" class="track-card vwj-track-card"
+           onclick="window.dash.openSyllabus('${track.id}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.dash.openSyllabus('${track.id}')}">
         <div class="track-card-accent-line" style="background:${track.color}"></div>
         <div class="track-card-header">
           <div style="display:flex;align-items:center;gap:12px">
@@ -3013,6 +3200,7 @@ class Dashboard {
           </div>
         </div>
         <p class="track-card-subtitle">${track.subtitle}</p>
+        ${meta.quip ? `<div class="vwj-track-quip">💬 ${this._esc(meta.quip)}</div>` : ''}
         <div class="vwj-track-skills-row">
           ${meta.skills.map(s => `<span class="vwj-track-chip">${this._esc(s)}</span>`).join('')}
         </div>
@@ -3021,9 +3209,14 @@ class Dashboard {
         </div>
         <div class="track-card-cta">
           <span class="track-progress-text">${prog.completed} / ${prog.total} completed (${prog.pct}%)</span>
-          <span class="vwj-track-cta-link" style="color:${track.color}">${ctaText}</span>
+          <div class="vwj-track-card-actions">
+            <button type="button" class="vwj-quick-quiz-pill" onclick="window.dash.launchTrackQuiz('${track.id}', event)" title="Jump straight into ${this._esc(track.title)} quiz">
+              ⚡ Quick Quiz
+            </button>
+            <a href="${sylHref}" class="vwj-track-cta-link" style="color:${track.color}" onclick="event.preventDefault(); event.stopPropagation(); window.dash.openSyllabus('${track.id}')">${ctaText}</a>
+          </div>
         </div>
-      </a>
+      </div>
       `;
     }).join('');
   }

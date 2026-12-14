@@ -5530,5 +5530,279 @@ body.dark-theme .quiz-option-row {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   INTERACTIVE CARDS (SPOTLIGHT + 3D TILT), FUN DV LAB & CURSOR CANVAS
+═══════════════════════════════════════════════════════════════════════════ */
+.vwj-cursor-canvas {
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
+}
+
+.track-card,
+.vwj-roadmap-step,
+.vwj-practice-card,
+.workflow-tool-card,
+.vwj-fun-card,
+.vertical-topic-box {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s var(--ease), box-shadow 0.25s var(--ease), border-color 0.22s var(--ease);
+}
+
+.track-card::after,
+.vwj-roadmap-step::after,
+.vwj-practice-card::after,
+.workflow-tool-card::after,
+.vwj-fun-card::after,
+.vertical-topic-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--vwj-mx, 50%) var(--vwj-my, 50%),
+    rgba(37, 99, 235, 0.11),
+    transparent 62%
+  );
+}
+
+body.dark-theme .track-card::after,
+body.dark-theme .vwj-roadmap-step::after,
+body.dark-theme .vwj-practice-card::after,
+body.dark-theme .workflow-tool-card::after,
+body.dark-theme .vwj-fun-card::after,
+body.dark-theme .vertical-topic-box::after {
+  background: radial-gradient(
+    420px circle at var(--vwj-mx, 50%) var(--vwj-my, 50%),
+    rgba(56, 189, 248, 0.16),
+    transparent 62%
+  );
+}
+
+.track-card.vwj-tilting,
+.vwj-roadmap-step.vwj-tilting,
+.vwj-practice-card.vwj-tilting,
+.workflow-tool-card.vwj-tilting,
+.vwj-fun-card.vwj-tilting {
+  transform: perspective(900px) rotateX(var(--vwj-rx, 0deg)) rotateY(var(--vwj-ry, 0deg)) translateY(-4px);
+}
+
+.track-card:hover::after,
+.vwj-roadmap-step:hover::after,
+.vwj-practice-card:hover::after,
+.workflow-tool-card:hover::after,
+.vwj-fun-card:hover::after,
+.vertical-topic-box:hover::after {
+  opacity: 1;
+}
+
+.vwj-fun-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.vwj-fun-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2xl);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+}
+
+.vwj-fun-card:hover {
+  border-color: #93C5FD;
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-theme .vwj-fun-card {
+  background: #121721 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .vwj-fun-card:hover {
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+
+.vwj-fun-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vwj-fun-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.vwj-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: vwjPulseDot 1.6s ease-in-out infinite;
+}
+
+@keyframes vwjPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.vwj-fun-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-subtle, #F1F5F9);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+body.dark-theme .vwj-fun-counter {
+  background: rgba(30, 41, 59, 0.85);
+  color: #E2E8F0;
+}
+
+.vwj-fun-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.vwj-fun-quote {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  min-height: 2.7em;
+}
+
+body.dark-theme .vwj-fun-quote {
+  color: #CBD5E1;
+}
+
+.vwj-fun-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.vwj-fun-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.vwj-fun-btn:hover {
+  transform: translateY(-1px);
+}
+
+.vwj-fun-btn:active {
+  transform: scale(0.97);
+}
+
+.vwj-fun-btn.primary {
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border: 1px solid #2563EB;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+}
+
+.vwj-fun-btn.secondary {
+  background: #F8FAFC;
+  color: #1E293B;
+  border: 1px solid var(--border-mid, #CBD5E1);
+}
+
+body.dark-theme .vwj-fun-btn.secondary {
+  background: #1E293B;
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.vwj-track-quip {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted);
+  background: rgba(37, 99, 235, 0.05);
+  border-left: 3px solid rgba(37, 99, 235, 0.45);
+  padding: 6px 10px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 10px;
+}
+
+body.dark-theme .vwj-track-quip {
+  background: rgba(56, 189, 248, 0.08);
+  border-left-color: rgba(56, 189, 248, 0.55);
+  color: #CBD5E1;
+}
+
+.vwj-track-card {
+  cursor: pointer;
+}
+
+.vwj-track-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vwj-quick-quiz-pill {
+  border: 1px solid var(--border-mid, #CBD5E1);
+  background: rgba(16, 185, 129, 0.10);
+  color: #047857;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.vwj-quick-quiz-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(16, 185, 129, 0.18);
+}
+
+body.dark-theme .vwj-quick-quiz-pill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+@media (max-width: 900px) {
+  .vwj-fun-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 

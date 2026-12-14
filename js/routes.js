@@ -858,6 +858,18 @@
     "topic": "uvm_unit_17",
     "path": "/uvm/uvm_unit_17/uvm_u17_s1.html",
     "rel": "uvm/uvm_unit_17/uvm_u17_s1.html"
+  },
+  "uvm_u18_s1": {
+    "track": "uvm",
+    "topic": "uvm_unit_18",
+    "path": "/uvm/uvm_unit_18/uvm_u18_s1.html",
+    "rel": "uvm/uvm_unit_18/uvm_u18_s1.html"
+  },
+  "uvm_u18_s2": {
+    "track": "uvm",
+    "topic": "uvm_unit_18",
+    "path": "/uvm/uvm_unit_18/uvm_u18_s2.html",
+    "rel": "uvm/uvm_unit_18/uvm_u18_s2.html"
   }
 };
 

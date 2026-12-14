@@ -97,11 +97,11 @@
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
   <!-- Silicon Circuit Canvas Background -->
-  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -121,7 +121,7 @@
         <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
           1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms
         </h1>
-        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
           In two-valued switching algebra over set $B= \{0, 1\}$, signals obey three primary operators: AND ($\cdot$), OR ($+$), and NOT (complement, written $X^{&#39;}$ or $\overline{X}$)....
         </p>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
@@ -234,14 +234,26 @@
       document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
         const btns = wrap.querySelectorAll('.style-tab-btn');
         const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
-        btns.forEach(btn => {
+        btns.forEach((btn, i) => {
           btn.addEventListener('click', () => {
             const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
-            btns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
             if (targetTab) {
               panels.forEach(p => {
-                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
               });
             }
           });

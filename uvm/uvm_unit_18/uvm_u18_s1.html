@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18.1 Standard AMBA APB UVM Environment &amp; Agent Code | verifywithjay</title>
+  <meta name="description" content="End-to-end reusable AMBA APB UVM testbench files from apb_if and apb_seq_item through agent, scoreboard, coverage, env, and tb_top.">
+  <meta name="keywords" content="UVM Architecture, AMBA APB UVM Testbench Architecture &amp; Sanity Suite, 18.1 Standard AMBA APB UVM Environment &amp; Agent Code, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="18.1 Standard AMBA APB UVM Environment &amp; Agent Code | verifywithjay">
+    <meta property="og:description" content="End-to-end reusable AMBA APB UVM testbench files from apb_if and apb_seq_item through agent, scoreboard, coverage, env, and tb_top.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="AMBA APB UVM Testbench Architecture & Sanity Suite">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="18.1 Standard AMBA APB UVM Environment &amp; Agent Code | verifywithjay">
+    <meta name="twitter:description" content="End-to-end reusable AMBA APB UVM testbench files from apb_if and apb_seq_item through agent, scoreboard, coverage, env, and tb_top.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "18.1 Standard AMBA APB UVM Environment & Agent Code",
+  "description": "End-to-end reusable AMBA APB UVM testbench files from apb_if and apb_seq_item through agent, scoreboard, coverage, env, and tb_top.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, AMBA APB UVM Testbench Architecture & Sanity Suite, 18.1 Standard AMBA APB UVM Environment & Agent Code, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
+</head>
+<body data-track="uvm">
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="uvm" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">AMBA APB UVM Testbench Architecture &amp; Sanity Suite</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">18.1 Standard AMBA APB UVM Environment &amp; Agent Code</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 18
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          18.1 Standard AMBA APB UVM Environment &amp; Agent Code
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
+          End-to-end reusable AMBA APB UVM testbench files from apb_if and apb_seq_item through agent, scoreboard, coverage, env, and tb_top.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> AMBA APB UVM Testbench Architecture &amp; Sanity Suite</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6 unit-single-col">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Unit 18.1 · Complete APB VIP Blueprint</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Standard AMBA APB UVM Testbench Architecture &amp; Full RTL-to-VIP Code</h3>
+    </div>
+
+    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <p>The <strong>AMBA APB (Advanced Peripheral Bus)</strong> protocol is the industry workhorse for low-power control/status register (CSR) access across SoCs. Building a clean, reusable <strong>IEEE 1800.2 UVM</strong> testbench for APB is one of the most common interview and project milestones in Design Verification.</p>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr>
+              <th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">UVM File / Class</th>
+              <th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Base Type</th>
+              <th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Role in APB Testbench</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_if</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">SV Interface + SVA</td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Skew-safe clocking blocks (<code>drv_cb</code>, <code>mon_cb</code>) plus protocol assertions.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_seq_item</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>uvm_sequence_item</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Carries <code>dir</code>, aligned <code>addr</code>, <code>wdata</code>, captured <code>rdata</code>, <code>slverr</code>, and wait count.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_driver</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>uvm_driver</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Executes IDLE &rarr; SETUP (1 cycle) &rarr; ACCESS (hold until <code>pready</code>) pin timing.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_monitor</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>uvm_monitor</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Samples completed handshakes (<code>psel &amp;&amp; penable &amp;&amp; pready</code>) and broadcasts via <code>uvm_analysis_port</code>.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_agent</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>uvm_agent</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Bundles sequencer, driver, monitor; supports <code>UVM_ACTIVE</code> or <code>UVM_PASSIVE</code>.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>apb_scoreboard</code> &amp; <code>apb_coverage</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800"><code>uvm_scoreboard</code> / <code>uvm_subscriber</code></td><td class="px-3 py-2 text-xs sm:text-sm border-b border-slate-100 dark:border-slate-800">Maintains golden associative memory model and samples APB functional covergroups.</td></tr>
+            <tr><td class="px-3 py-2 text-xs sm:text-sm"><code>apb_env</code> &amp; <code>tb_top</code></td><td class="px-3 py-2 text-xs sm:text-sm"><code>uvm_env</code> / Module</td><td class="px-3 py-2 text-xs sm:text-sm">Connects TLM ports, registers <code>vif</code> via <code>uvm_config_db</code>, and launches <code>run_test()</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="font-bold text-base text-slate-900 dark:text-white mt-4">Complete Modular UVM Testbench Files (Interactive Tabs)</h4>
+      <p>Switch between the 5 tabs below to inspect every reusable component in the standard AMBA APB UVM VIP:</p>
+      
+        <div class="code-tabs-wrapper space-y-2 my-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" class="style-tab-btn active px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs" data-tab="if_item">1. apb_if & Seq Item</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="drv_sqr">2. Driver & Sequencer</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="mon_agt">3. Monitor & Agent</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="scb_cov">4. Scoreboard & Coverage</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="env_top">5. Env & tb_top</button>
+            </div>
+            <button type="button" class="copy-active-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:opacity-90 transition">Copy Active File</button>
+          </div>
+          
+          <div class="tab-panel" data-panel="if_item">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_if.sv & apb_seq_item.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// File 1: apb_if.sv — AMBA APB3/4 Interface + SVA Protocol Checks
+// ============================================================
+interface apb_if #(parameter int ADDR_W = 32, parameter int DATA_W = 32) (
+  input logic pclk,
+  input logic preset_n
+);
+  logic [ADDR_W-1:0] paddr;
+  logic              psel;
+  logic              penable;
+  logic              pwrite;
+  logic [DATA_W-1:0] pwdata;
+  logic [DATA_W-1:0] prdata;
+  logic              pready;
+  logic              pslverr;
+
+  clocking drv_cb @(posedge pclk);
+    default input #1step output #1ns;
+    output paddr, psel, penable, pwrite, pwdata;
+    input  prdata, pready, pslverr;
+  endclocking
+
+  clocking mon_cb @(posedge pclk);
+    default input #1step output #1ns;
+    input paddr, psel, penable, pwrite, pwdata, prdata, pready, pslverr;
+  endclocking
+
+  // SVA 1: PENABLE must assert 1 cycle after PSEL goes high from IDLE
+  property p_setup_to_access;
+    @(posedge pclk) disable iff (!preset_n)
+    (psel &amp;&amp; !penable) |=&gt; (psel &amp;&amp; penable);
+  endproperty
+  a_setup_to_access: assert property (p_setup_to_access)
+    else `uvm_error("APB_SVA", "Protocol violation: PSEL&amp;&amp;!PENABLE did not advance to ACCESS");
+
+  // SVA 2: Control/Address/Write signals remain stable during wait-states
+  property p_stable_during_wait;
+    @(posedge pclk) disable iff (!preset_n)
+    (psel &amp;&amp; penable &amp;&amp; !pready) |=&gt; ($stable(paddr) &amp;&amp; $stable(pwrite) &amp;&amp; (!pwrite || $stable(pwdata)));
+  endproperty
+  a_stable_during_wait: assert property (p_stable_during_wait)
+    else `uvm_error("APB_SVA", "Protocol violation: APB signals changed while PREADY==0");
+endinterface
+
+// ============================================================
+// File 2: apb_seq_item.sv — APB Transaction Class
+// ============================================================
+typedef enum bit { APB_READ = 1'b0, APB_WRITE = 1'b1 } apb_dir_e;
+
+class apb_seq_item extends uvm_sequence_item;
+  rand apb_dir_e    dir;
+  rand bit [31:0]   addr;
+  rand bit [31:0]   wdata;
+       bit [31:0]   rdata;
+       bit          slverr;
+       int unsigned wait_cycles;
+
+  constraint c_word_aligned { addr[1:0] == 2'b00; }
+  constraint c_valid_range  { addr inside {[32'h0000_0000 : 32'h0000_00FC]}; }
+
+  `uvm_object_utils_begin(apb_seq_item)
+    `uvm_field_enum(apb_dir_e, dir, UVM_ALL_ON)
+    `uvm_field_int(addr,        UVM_ALL_ON | UVM_HEX)
+    `uvm_field_int(wdata,       UVM_ALL_ON | UVM_HEX)
+    `uvm_field_int(rdata,       UVM_ALL_ON | UVM_HEX)
+    `uvm_field_int(slverr,      UVM_ALL_ON)
+    `uvm_field_int(wait_cycles, UVM_ALL_ON | UVM_DEC)
+  `uvm_object_utils_end
+
+  function new(string name = "apb_seq_item");
+    super.new(name);
+  endfunction
+
+  virtual function string convert2string();
+    return $sformatf("%s addr=0x%08h wdata=0x%08h rdata=0x%08h slverr=%0b waits=%0d",
+                     dir.name(), addr, wdata, rdata, slverr, wait_cycles);
+  endfunction
+endclass</code></pre>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="drv_sqr">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_sequencer.sv & apb_driver.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// File 3: apb_sequencer.sv
+// ============================================================
+typedef uvm_sequencer #(apb_seq_item) apb_sequencer;
+
+// ============================================================
+// File 4: apb_driver.sv — Cycle-Accurate APB Master BFM
+// ============================================================
+class apb_driver extends uvm_driver #(apb_seq_item);
+  `uvm_component_utils(apb_driver)
+
+  virtual apb_if vif;
+
+  function new(string name = "apb_driver", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    if (!uvm_config_db #(virtual apb_if)::get(this, "", "vif", vif))
+      `uvm_fatal("NOVIF", {"Virtual interface must be set for: ", get_full_name()})
+  endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    apb_seq_item req;
+    reset_bus();
+    forever begin
+      seq_item_port.get_next_item(req);
+      drive_transfer(req);
+      seq_item_port.item_done();
+    end
+  endtask
+
+  virtual task reset_bus();
+    vif.drv_cb.psel    &lt;= 1'b0;
+    vif.drv_cb.penable &lt;= 1'b0;
+    vif.drv_cb.pwrite  &lt;= 1'b0;
+    vif.drv_cb.paddr   &lt;= '0;
+    vif.drv_cb.pwdata  &lt;= '0;
+    wait (vif.preset_n === 1'b1);
+    @(vif.drv_cb);
+  endtask
+
+  virtual task drive_transfer(apb_seq_item req);
+    int unsigned waits = 0;
+
+    // 1) SETUP Phase (1 clock cycle): PSEL=1, PENABLE=0
+    @(vif.drv_cb);
+    vif.drv_cb.psel    &lt;= 1'b1;
+    vif.drv_cb.penable &lt;= 1'b0;
+    vif.drv_cb.paddr   &lt;= req.addr;
+    vif.drv_cb.pwrite  &lt;= (req.dir == APB_WRITE);
+    vif.drv_cb.pwdata  &lt;= (req.dir == APB_WRITE) ? req.wdata : '0;
+
+    // 2) ACCESS Phase: PENABLE=1, hold until PREADY=1
+    @(vif.drv_cb);
+    vif.drv_cb.penable &lt;= 1'b1;
+
+    do begin
+      @(vif.drv_cb);
+      if (!vif.drv_cb.pready) waits++;
+    end while (vif.drv_cb.pready !== 1'b1);
+
+    // Sample response on completing edge
+    if (req.dir == APB_READ)
+      req.rdata = vif.drv_cb.prdata;
+    req.slverr      = vif.drv_cb.pslverr;
+    req.wait_cycles = waits;
+
+    // 3) Return to IDLE (or seamlessly transition on back-to-back)
+    vif.drv_cb.psel    &lt;= 1'b0;
+    vif.drv_cb.penable &lt;= 1'b0;
+    `uvm_info("APB_DRV", {"Drove: ", req.convert2string()}, UVM_HIGH)
+  endtask
+endclass</code></pre>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="mon_agt">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_monitor.sv & apb_agent.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// File 5: apb_monitor.sv — Passive Pin-to-Transaction Observer
+// ============================================================
+class apb_monitor extends uvm_monitor;
+  `uvm_component_utils(apb_monitor)
+
+  virtual apb_if vif;
+  uvm_analysis_port #(apb_seq_item) ap;
+
+  function new(string name = "apb_monitor", uvm_component parent = null);
+    super.new(name, parent);
+    ap = new("ap", this);
+  endfunction
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    if (!uvm_config_db #(virtual apb_if)::get(this, "", "vif", vif))
+      `uvm_fatal("NOVIF", {"Virtual interface must be set for: ", get_full_name()})
+  endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    int unsigned waits = 0;
+    apb_seq_item tr;
+
+    wait (vif.preset_n === 1'b1);
+    forever begin
+      @(vif.mon_cb);
+      if (!vif.preset_n) begin
+        waits = 0;
+        continue;
+      end
+
+      if (vif.mon_cb.psel &amp;&amp; vif.mon_cb.penable) begin
+        if (vif.mon_cb.pready === 1'b1) begin
+          tr             = apb_seq_item::type_id::create("tr");
+          tr.dir         = vif.mon_cb.pwrite ? APB_WRITE : APB_READ;
+          tr.addr        = vif.mon_cb.paddr;
+          tr.wdata       = vif.mon_cb.pwdata;
+          tr.rdata       = vif.mon_cb.prdata;
+          tr.slverr      = vif.mon_cb.pslverr;
+          tr.wait_cycles = waits;
+
+          `uvm_info("APB_MON", {"Observed: ", tr.convert2string()}, UVM_HIGH)
+          ap.write(tr);
+          waits = 0;
+        end else begin
+          waits++;
+        end
+      end else begin
+        waits = 0;
+      end
+    end
+  endtask
+endclass
+
+// ============================================================
+// File 6: apb_agent.sv — Configurable Active/Passive Agent
+// ============================================================
+class apb_agent extends uvm_agent;
+  `uvm_component_utils(apb_agent)
+
+  apb_driver    drv;
+  apb_sequencer sqr;
+  apb_monitor   mon;
+
+  uvm_analysis_port #(apb_seq_item) ap;
+
+  function new(string name = "apb_agent", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    mon = apb_monitor::type_id::create("mon", this);
+    if (get_is_active() == UVM_ACTIVE) begin
+      drv = apb_driver::type_id::create("drv", this);
+      sqr = apb_sequencer::type_id::create("sqr", this);
+    end
+  endfunction
+
+  virtual function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    ap = mon.ap; // Export monitor analysis port to agent boundary
+    if (get_is_active() == UVM_ACTIVE)
+      drv.seq_item_port.connect(sqr.seq_item_export);
+  endfunction
+endclass</code></pre>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="scb_cov">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_scoreboard.sv & apb_coverage.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// File 7: apb_scoreboard.sv — Golden Reference Memory Checker
+// ============================================================
+class apb_scoreboard extends uvm_scoreboard;
+  `uvm_component_utils(apb_scoreboard)
+
+  uvm_analysis_imp #(apb_seq_item, apb_scoreboard) ap_imp;
+
+  bit [31:0] ref_mem[bit [31:0]];
+  int unsigned num_writes    = 0;
+  int unsigned num_reads     = 0;
+  int unsigned num_err_resps = 0;
+  int unsigned num_mismatches = 0;
+
+  function new(string name = "apb_scoreboard", uvm_component parent = null);
+    super.new(name, parent);
+    ap_imp = new("ap_imp", this);
+  endfunction
+
+  virtual function void write(apb_seq_item tr);
+    bit [31:0] exp_data;
+
+    if (tr.slverr) begin
+      num_err_resps++;
+      `uvm_info("APB_SCB", $sformatf("Slave error observed cleanly: %s", tr.convert2string()), UVM_MEDIUM)
+      return;
+    end
+
+    if (tr.dir == APB_WRITE) begin
+      ref_mem[tr.addr] = tr.wdata;
+      num_writes++;
+      `uvm_info("APB_SCB", $sformatf("WRITE updated ref_mem[0x%08h]=0x%08h", tr.addr, tr.wdata), UVM_MEDIUM)
+    end else begin
+      num_reads++;
+      exp_data = ref_mem.exists(tr.addr) ? ref_mem[tr.addr] : 32'h0000_0000;
+      if (tr.rdata !== exp_data) begin
+        num_mismatches++;
+        `uvm_error("APB_SCB_MISMATCH",
+          $sformatf("READ mismatch @0x%08h: exp=0x%08h got=0x%08h", tr.addr, exp_data, tr.rdata))
+      end else begin
+        `uvm_info("APB_SCB",
+          $sformatf("READ MATCH @0x%08h == 0x%08h", tr.addr, tr.rdata), UVM_MEDIUM)
+      end
+    end
+  endfunction
+
+  virtual function void report_phase(uvm_phase phase);
+    super.report_phase(phase);
+    `uvm_info("APB_SCB_SUMMARY",
+      $sformatf("Writes=%0d Reads=%0d SlvErr=%0d Mismatches=%0d",
+                num_writes, num_reads, num_err_resps, num_mismatches), UVM_NONE)
+    if (num_mismatches &gt; 0)
+      `uvm_fatal("APB_SCB_FAIL", "Scoreboard detected APB read/write data corruption!")
+  endfunction
+endclass
+
+// ============================================================
+// File 8: apb_coverage.sv — Functional Coverage Subscriber
+// ============================================================
+class apb_coverage extends uvm_subscriber #(apb_seq_item);
+  `uvm_component_utils(apb_coverage)
+
+  apb_seq_item cov_tr;
+
+  covergroup cg_apb;
+    option.per_instance = 1;
+    cp_dir:    coverpoint cov_tr.dir { bins rd = {APB_READ}; bins wr = {APB_WRITE}; }
+    cp_addr:   coverpoint cov_tr.addr[7:2] {
+      bins low_regs  = {[0:15]};
+      bins mid_regs  = {[16:47]};
+      bins high_regs = {[48:63]};
+    }
+    cp_waits:  coverpoint cov_tr.wait_cycles {
+      bins zero_wait = {0};
+      bins short_ws  = {[1:3]};
+      bins long_ws   = {[4:$]};
+    }
+    cp_slverr: coverpoint cov_tr.slverr { bins ok = {0}; bins err = {1}; }
+    cx_rw_addr: cross cp_dir, cp_addr;
+  endgroup
+
+  function new(string name = "apb_coverage", uvm_component parent = null);
+    super.new(name, parent);
+    cg_apb = new();
+  endfunction
+
+  virtual function void write(apb_seq_item t);
+    cov_tr = t;
+    cg_apb.sample();
+  endfunction
+endclass</code></pre>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="env_top">
+            <div class="flex items-center justify-between bg-slate-800 text-slate-200 px-4 py-2 rounded-t-xl border border-b-0 border-slate-700">
+              <span class="text-xs font-mono font-semibold text-rose-300">apb_env.sv & tb_top.sv</span>
+              <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+            </div>
+            <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code>// ============================================================
+// File 9: apb_env.sv — Top Verification Environment
+// ============================================================
+class apb_env extends uvm_env;
+  `uvm_component_utils(apb_env)
+
+  apb_agent      agent;
+  apb_scoreboard scb;
+  apb_coverage   cov;
+
+  function new(string name = "apb_env", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    uvm_config_db #(uvm_active_passive_enum)::set(this, "agent", "is_active", UVM_ACTIVE);
+    agent = apb_agent::type_id::create("agent", this);
+    scb   = apb_scoreboard::type_id::create("scb", this);
+    cov   = apb_coverage::type_id::create("cov", this);
+  endfunction
+
+  virtual function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    agent.ap.connect(scb.ap_imp);
+    agent.ap.connect(cov.analysis_export);
+  endfunction
+endclass
+
+// ============================================================
+// File 10: tb_top.sv — DUT + Interface + UVM Entry Point
+// ============================================================
+module tb_top;
+  import uvm_pkg::*;
+  import apb_tb_pkg::*;
+
+  logic pclk = 1'b0;
+  logic preset_n;
+
+  always #5 pclk = ~pclk; // 100 MHz APB clock
+
+  apb_if #(32, 32) u_apb_if (.pclk(pclk), .preset_n(preset_n));
+
+  // Reference AMBA APB Slave DUT instantiation
+  apb_reg_slave u_dut (
+    .pclk     (pclk),
+    .preset_n (preset_n),
+    .paddr    (u_apb_if.paddr),
+    .psel     (u_apb_if.psel),
+    .penable  (u_apb_if.penable),
+    .pwrite   (u_apb_if.pwrite),
+    .pwdata   (u_apb_if.pwdata),
+    .prdata   (u_apb_if.prdata),
+    .pready   (u_apb_if.pready),
+    .pslverr  (u_apb_if.pslverr)
+  );
+
+  initial begin
+    preset_n = 1'b0;
+    repeat (5) @(posedge pclk);
+    preset_n = 1'b1;
+  end
+
+  initial begin
+    uvm_config_db #(virtual apb_if)::set(null, "uvm_test_top.env.agent*", "vif", u_apb_if);
+    run_test("apb_sanity_rw_test");
+  end
+endmodule</code></pre>
+          </div>
+        </div>
+
+      <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-950 dark:text-amber-200 my-4">
+        <strong>VIP Design Best Practice:</strong> Keep scoreboard checks decoupled from driver stimulus! Both active tests and passive SoC monitoring work identically when <code>apb_scoreboard</code> subscribes strictly to <code>apb_monitor.ap</code> rather than snooping <code>apb_driver</code>.
+      </div>
+    </div>
+  </div>
+  
+  
+</section>
+      </div>
+      <div id="vwj-bottom-kc-host" class="vwj-bottom-kc-wrap uvm-bottom-kc-wrap">
+        <aside class="knowledge-check-sidebar bg-gradient-to-b from-rose-50/90 to-orange-50/60 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-rose-200/80 dark:border-rose-900/60 shadow-sm p-5 space-y-3.5">
+    <div class="flex items-start justify-between gap-2 border-b border-rose-200/70 dark:border-slate-800 pb-3">
+      <div>
+        <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-600 text-white">Instant Knowledge Check</span>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">AMBA APB UVM Architecture</h4>
+      </div>
+      <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-slate-700 shrink-0">Show All</button>
+    </div>
+    <div class="space-y-2.5 text-xs">
+      
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-rose-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Why does apb_driver sample prdata and pready through a clocking block (vif.drv_cb) instead of reading raw interface wires directly?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-rose-700 dark:text-rose-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-rose-700 dark:text-rose-400">Answer:</strong> Clocking blocks sample inputs cleanly in the Preponed/Observed scheduling region (#1step) and drive outputs safely after the clock edge, eliminating zero-time RTL-to-testbench race conditions.</div>
+      </div>
+
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-rose-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">What condition signals the exact completion cycle of an AMBA APB3/APB4 transfer inside apb_monitor?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-rose-700 dark:text-rose-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-rose-700 dark:text-rose-400">Answer:</strong> A transfer completes only when <code>psel && penable && pready</code> are all asserted simultaneously at <code>posedge pclk</code>. Sampling before <code>pready</code> goes high would read invalid wait-state data.</div>
+      </div>
+    </div>
+  </aside>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
+
+  <script>
+    // Initialize KaTeX & static page interactive controls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (targetTab) {
+              panels.forEach(p => {
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

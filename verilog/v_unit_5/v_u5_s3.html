@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA) | verifywithjay</title>
+  <meta name="description" content="RCA cascades 4 Full Adders with O(N) serial carry ripple delay. CLA precomputes Propagate (P = a^b) and Generate (G = a&amp;b) in parallel to resolve all carries C1..C4 in constant 2-l">
+  <meta name="keywords" content="Verilog HDL, Multi-Style Combinational Circuits (Adders, Encoders &amp; ALU), Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_5/v_u5_s3.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA) | verifywithjay">
+    <meta property="og:description" content="RCA cascades 4 Full Adders with O(N) serial carry ripple delay. CLA precomputes Propagate (P = a^b) and Generate (G = a&amp;b) in parallel to resolve all carries C1..C4 in constant 2-l">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_5/v_u5_s3.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Multi-Style Combinational Circuits (Adders, Encoders & ALU)">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA) | verifywithjay">
+    <meta name="twitter:description" content="RCA cascades 4 Full Adders with O(N) serial carry ripple delay. CLA precomputes Propagate (P = a^b) and Generate (G = a&amp;b) in parallel to resolve all carries C1..C4 in constant 2-l">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Circuits 05 & 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA)",
+  "description": "RCA cascades 4 Full Adders with O(N) serial carry ripple delay. CLA precomputes Propagate (P = a^b) and Generate (G = a&b) in parallel to resolve all carries C1..C4 in constant 2-l",
+  "url": "https://verifywithjay.in/verilog/v_unit_5/v_u5_s3.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Multi-Style Combinational Circuits (Adders, Encoders & ALU), Circuits 05 & 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Multi-Style Combinational Circuits (Adders, Encoders &amp; ALU)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 5
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          RCA cascades 4 Full Adders with O(N) serial carry ripple delay. CLA precomputes Propagate (P = a^b) and Generate (G = a&amp;b) in parallel to resolve all carries C1..C4 in constant 2-l
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Multi-Style Combinational Circuits (Adders, Encoders &amp; ALU)</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6">
+      <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Circuits 05 &amp; 06</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA)</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">RCA cascades 4 Full Adders with O(N) serial carry ripple delay. CLA precomputes Propagate (P = a^b) and Generate (G = a&b) in parallel to resolve all carries C1..C4 in constant 2-level SOP gate depth.</p>
+        <figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4"><svg viewBox="0 0 780 165" class="w-full h-auto"><text x="390" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">4-Bit Carry Lookahead Adder (CLA) Parallel Carry Logic Diagram</text><rect x="60" y="34" width="145" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="132" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Bit 0 PG Unit</text><text x="132" y="69" text-anchor="middle" font-size="9" fill="#475569">P0=a0^b0, G0=a0&amp;b0</text><rect x="230" y="34" width="145" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="302" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Bit 1 PG Unit</text><text x="302" y="69" text-anchor="middle" font-size="9" fill="#475569">P1=a1^b1, G1=a1&amp;b1</text><rect x="400" y="34" width="145" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="472" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Bit 2 PG Unit</text><text x="472" y="69" text-anchor="middle" font-size="9" fill="#475569">P2=a2^b2, G2=a2&amp;b2</text><rect x="570" y="34" width="145" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="642" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Bit 3 PG Unit</text><text x="642" y="69" text-anchor="middle" font-size="9" fill="#475569">P3=a3^b3, G3=a3&amp;b3</text><rect x="60" y="102" width="655" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="387" y="123" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Parallel 2-Level SOP Lookahead Carry Generator (C1..C4)</text><text x="387" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#78350f">C1=G0+P0·Cin | C2=G1+P1·G0+P1·P0·Cin | Sum[3:0] = P[3:0] ^ {C3,C2,C1,Cin}</text><line x1="132" y1="78" x2="132" y2="102" stroke="#2563eb" stroke-width="1.8"/><line x1="302" y1="78" x2="302" y2="102" stroke="#2563eb" stroke-width="1.8"/><line x1="472" y1="78" x2="472" y2="102" stroke="#2563eb" stroke-width="1.8"/><line x1="642" y1="78" x2="642" y2="102" stroke="#2563eb" stroke-width="1.8"/></svg></figure>
+        <div class="p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 font-mono text-xs sm:text-sm text-blue-900 dark:text-blue-200"><span class="font-bold uppercase text-[11px] tracking-wider text-blue-600 dark:text-blue-400 mr-2">Output Expression:</span>Pi = Ai ⊕ Bi, Gi = Ai · Bi  |  Ci+1 = Gi + (Pi · Ci)  |  Sumi = Pi ⊕ Ci</div>
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+          <strong>DV &amp; Synthesis Pitfall:</strong> Worst-Case Carry Chain Corner: Carry wiring bugs only fail when carry ripples across all 4 bits (4'hF + 4'h0 + 1'b1 = 5'h10). Always sweep all 512 combinations!
+        </div>
+        <div class="code-tabs-wrapper space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs" data-tab="struct">1. Structural</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="df">2. Dataflow</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="beh">3. Behavioral</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="tb">4. Testbench</button>
+            </div>
+            <button type="button" class="copy-active-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Copy Code</button>
+          </div>
+          <pre class="v-code tab-panel bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="struct"><code>module cla_4bit_struct (
+  input  wire [3:0] a, b,
+  input  wire       cin,
+  output wire [3:0] sum,
+  output wire       cout
+);
+  wire [3:0] p, g;
+  wire c1, c2, c3, t1, t21, t22, t31, t32, t33, t41, t42, t43, t44;
+  xor (p[0], a[0], b[0]); and (g[0], a[0], b[0]);
+  xor (p[1], a[1], b[1]); and (g[1], a[1], b[1]);
+  xor (p[2], a[2], b[2]); and (g[2], a[2], b[2]);
+  xor (p[3], a[3], b[3]); and (g[3], a[3], b[3]);
+
+  and (t1, p[0], cin); or (c1, g[0], t1);
+  and (t21, p[1], g[0]); and (t22, p[1], p[0], cin); or (c2, g[1], t21, t22);
+  and (t31, p[2], g[1]); and (t32, p[2], p[1], g[0]); and (t33, p[2], p[1], p[0], cin);
+  or  (c3, g[2], t31, t32, t33);
+  and (t41, p[3], g[2]); and (t42, p[3], p[2], g[1]);
+  and (t43, p[3], p[2], p[1], g[0]); and (t44, p[3], p[2], p[1], p[0], cin);
+  or  (cout, g[3], t41, t42, t43, t44);
+
+  xor (sum[0], p[0], cin); xor (sum[1], p[1], c1);
+  xor (sum[2], p[2], c2);  xor (sum[3], p[3], c3);
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="df"><code>module cla_4bit_df (
+  input  wire [3:0] a, b,
+  input  wire       cin,
+  output wire [3:0] sum,
+  output wire       cout
+);
+  wire [3:0] p = a ^ b;
+  wire [3:0] g = a &amp; b;
+  wire c1 = g[0] | (p[0] &amp; cin);
+  wire c2 = g[1] | (p[1] &amp; g[0]) | (p[1] &amp; p[0] &amp; cin);
+  wire c3 = g[2] | (p[2] &amp; g[1]) | (p[2] &amp; p[1] &amp; g[0]) | (p[2] &amp; p[1] &amp; p[0] &amp; cin);
+  assign cout = g[3] | (p[3] &amp; g[2]) | (p[3] &amp; p[2] &amp; g[1]) |
+                (p[3] &amp; p[2] &amp; p[1] &amp; g[0]) | (p[3] &amp; p[2] &amp; p[1] &amp; p[0] &amp; cin);
+  assign sum  = p ^ {c3, c2, c1, cin};
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="beh"><code>module rca_4bit_beh (
+  input  wire [3:0] a, b,
+  input  wire       cin,
+  output reg  [3:0] sum,
+  output reg        cout
+);
+  integer k;
+  reg c;
+  always @(a or b or cin) begin
+    c = cin; // Blocking '=' required so iteration k+1 sees updated carry
+    for (k = 0; k &lt; 4; k = k + 1) begin
+      sum[k] = a[k] ^ b[k] ^ c;
+      c      = (a[k] &amp; b[k]) | (c &amp; (a[k] ^ b[k]));
+    end
+    cout = c;
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="tb"><code>`timescale 1ns/1ps
+module stimulus_cla4;
+  reg [3:0] a, b; reg cin;
+  wire [3:0] sum_s, sum_d, sum_b;
+  wire cout_s, cout_d, cout_b;
+  integer i, errors;
+  reg [4:0] exp_res;
+
+  cla_4bit_struct u_s (.a(a), .b(b), .cin(cin), .sum(sum_s), .cout(cout_s));
+  cla_4bit_df     u_d (.a(a), .b(b), .cin(cin), .sum(sum_d), .cout(cout_d));
+  rca_4bit_beh    u_b (.a(a), .b(b), .cin(cin), .sum(sum_b), .cout(cout_b));
+
+  initial begin
+    errors = 0;
+    for (i = 0; i &lt; 512; i = i + 1) begin
+      {a, b, cin} = i[8:0]; #2;
+      exp_res = a + b + cin;
+      if ({cout_s, sum_s} !== exp_res || {cout_d, sum_d} !== exp_res || {cout_b, sum_b} !== exp_res)
+        errors = errors + 1;
+    end
+    $display("4-Bit CLA/RCA Exhaustive Test (512 vectors): errors=%0d", errors);
+    $finish;
+  end
+endmodule</code></pre>
+        </div>
+      </div>
+
+      <aside class="knowledge-check-sidebar bg-gradient-to-b from-emerald-50/90 to-teal-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-900/60 shadow-sm p-5 space-y-3.5">
+        <div class="flex items-start justify-between gap-2 border-b border-emerald-200/70 dark:border-slate-800 pb-3">
+          <div>
+            <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white">Instant Knowledge Check</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Circuits 05 &amp; 06: 4-Bit Ripple Carry Adder (RCA) vs. Carry Lookahead Adder (CLA)</h4>
+          </div>
+          <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 shrink-0">Show All</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-emerald-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Q5.1: Why does a Carry Lookahead Adder achieve faster Fmax than a Ripple Carry Adder?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">Answer:</strong> CLA computes all carry bits C1..C4 simultaneously in constant 2-level SOP logic from Propagate/Generate terms rather than waiting O(N) stages for carries to ripple sequentially.</div>
+      </div>
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-emerald-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Q5.2: What single test vector exercises the worst-case full-chain carry propagation in a 4-bit adder?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">Answer:</strong> A = 4'hF, B = 4'h0, cin = 1'b1 (or any A ^ B == 4'hF with cin = 1), forcing carry to propagate through all 4 stages.</div>
+      </div></div>
+      </aside>
+    </section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction) | verifywithjay</title>
+  <meta name="description" content="The root polymorphic hierarchy and universal object services—identity, cloning, comparison, printing, bit-packing, recording, and IEEE 1800.2 field operation dispatch.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 Foundations &amp; Base Infrastructure (Clauses 1–6), Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_11/uvm_u11_s5.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction) | verifywithjay">
+    <meta property="og:description" content="The root polymorphic hierarchy and universal object services—identity, cloning, comparison, printing, bit-packing, recording, and IEEE 1800.2 field operation dispatch.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_11/uvm_u11_s5.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6)">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction) | verifywithjay">
+    <meta name="twitter:description" content="The root polymorphic hierarchy and universal object services—identity, cloning, comparison, printing, bit-packing, recording, and IEEE 1800.2 field operation dispatch.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 5: Base Classes (uvm_void, uvm_object & uvm_transaction)",
+  "description": "The root polymorphic hierarchy and universal object services—identity, cloning, comparison, printing, bit-packing, recording, and IEEE 1800.2 field operation dispatch.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_11/uvm_u11_s5.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6), Clause 5: Base Classes (uvm_void, uvm_object & uvm_transaction), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 Foundations &amp; Base Infrastructure (Clauses 1–6)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 11
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          The root polymorphic hierarchy and universal object services—identity, cloning, comparison, printing, bit-packing, recording, and IEEE 1800.2 field operation dispatch.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 Foundations &amp; Base Infrastructure (Clauses 1–6)</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 5 · Core Infrastructure · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 5: Base Classes (uvm_void, uvm_object &amp; uvm_transaction)</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">The root polymorphic hierarchy and universal object services—identity, cloning, comparison, printing, bit-packing, recording, and IEEE 1800.2 field operation dispatch.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c5-root"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.1</span><span>Root Class Hierarchy (uvm_void)</span></h4><p><code>uvm_void</code> is an abstract (<code>virtual</code>) empty root class sitting at the apex of the UVM inheritance graph. Because SystemVerilog lacks a universal <code>Object</code> root type (unlike Java or C#), <code>uvm_void</code> acts as the common polymorphic handle enabling generic containers (queues, pools, associative maps) and core service descriptors to store references to otherwise unrelated UVM entities.</p>
+<p>Directly extending <code>uvm_void</code> are two key types: <code>uvm_object</code> (the ancestor of virtually all UVM data and structural classes) and <code>uvm_coreservice_t</code> (the global singleton service locator). Everything from a 16-byte bus packet to a multi-thousand-component SoC environment ultimately inherits from <code>uvm_void</code>.</p>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_03_uvm_class_hierarchy.png" alt="UVM Core Class Inheritance Hierarchy" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 3 — Complete UVM Class Inheritance Tree from uvm_void into Transient Data, Components, Policies, and RAL</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c5-object-services"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.2</span><span>Core Object Services (uvm_object)</span></h4><p><code>uvm_object</code> establishes the universal contract for identity, metadata, and utility operations across all UVM classes:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong>Instance &amp; Hierarchical Identity:</strong> <code>set_name()</code> / <code>get_name()</code> manage the local string name, while <code>get_full_name()</code> returns the full path (equal to <code>get_name()</code> for standalone objects, and overridden by <code>uvm_component</code> to return dot-separated hierarchical paths). <code>get_inst_id()</code> returns a process-unique monotonic integer assigned at construction, and <code>get_inst_count()</code> reports total allocated <code>uvm_object</code> instances.</li>
+  <li><strong>Factory &amp; Runtime Type Introspection:</strong> <code>get_type()</code> (static) and <code>get_object_type()</code> (virtual) return the <code>uvm_object_wrapper</code> proxy registered with the factory, while <code>get_type_name()</code> returns the symbolic class name string for debugging and reporting.</li>
+  <li><strong>Field Operation Dispatch (IEEE 1800.2):</strong> In IEEE 1800.2, <code>uvm_object</code> introduces <code>do_execute_op(uvm_field_op op)</code> alongside the <code>uvm_field_op</code> descriptor class. Rather than duplicating traversal logic across six separate macro expansions, all policy-driven operations (copy, compare, print, pack, unpack, record) can flow through a single unified operation descriptor.</li>
+</ul>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_04_object_lifecycle_operations.png" alt="uvm_object Core Services and IEEE 1800.2 Field Op Dispatch" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 4 — Template Method Architecture of uvm_object Operations, Policy Delegation, and Cycle-Safe Deep Recursion</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c5-create-clone"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.3</span><span>Creation &amp; Cloning Operations</span></h4><p>UVM cleanly distinguishes <strong>in-place mutation</strong> from <strong>factory-mediated duplication</strong>:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><code>create(string name="")</code>: A virtual method overridden by factory registration macros that allocates a fresh instance of the object's concrete runtime type (respecting factory overrides if invoked via <code>type_id::create()</code>).</li>
+  <li><code>copy(uvm_object rhs, uvm_copier copier=null)</code>: Mutates the <em>existing</em> <code>this</code> object to match the fields of <code>rhs</code>. Internally, it guards against null handles, checks recursion limits via the active <code>uvm_copier</code> policy (preventing infinite loops on cyclic references), executes field automation, and delegates to the virtual <code>do_copy(uvm_object rhs)</code> hook.</li>
+  <li><code>clone()</code>: Allocates a brand-new instance via <code>create(get_name())</code> and immediately invokes <code>new_obj.copy(this)</code>, returning a deep independent copy. Crucially, <code>clone()</code> is non-virtual in practice—never override <code>clone()</code>; customize <code>do_copy()</code> instead.</li>
+</ul>
+<div class="uvm-callout uvm-callout-pitfall">
+  <strong class="uvm-callout-title">Common Pitfall: Mutating Shared Transaction Handles</strong>
+  Because SystemVerilog passes class handles by reference, a monitor broadcasting a transaction via <code>analysis_port.write(tr)</code> shares the same object handle across all subscribers. If a monitor reuses and mutates <code>tr</code> on the next bus cycle without calling <code>clone()</code>, downstream FIFOs and scoreboards will observe corrupted fields!
+</div></div><div class="uvm-subtopic-block" id="c5-compare-print"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.4</span><span>Comparison &amp; Printing Utilities</span></h4><p>Structural equivalence and formatted inspection follow the same Template Method + Policy delegation pattern:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong>Comparison (<code>compare</code> / <code>do_compare</code>):</strong> Returns a <code>bit</code> (<code>1</code> if structurally equal, <code>0</code> otherwise) governed by a <code>uvm_comparer</code> policy. The comparer controls maximum miscompare reporting (<code>show_max</code>), severity of mismatch messages, physical vs. abstract comparison modes, and visited-object tracking for nested sub-objects.</li>
+  <li><strong>Printing (<code>print</code> / <code>sprint</code> / <code>do_print</code>):</strong> <code>print()</code> writes formatted output to the active file descriptor, whereas <code>sprint()</code> returns the formatted string for embedding inside <code>`uvm_info</code> messages without side-effect printing. Formatting layout (table, hierarchical tree, or single line), radix, and recursion depth are dictated by the passed <code>uvm_printer</code> policy (or the global default printer).</li>
+</ul></div><div class="uvm-subtopic-block" id="c5-pack-unpack"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.5</span><span>Bit-Stream Packing &amp; Unpacking</span></h4><p>Verification environments frequently need to serialize structured OOP transactions into flat bit, byte, or integer vectors—for example, to compute hardware CRCs, drive serial interfaces, feed C/Python DPI reference models, or deserialize raw Ethernet/PCIe byte streams back into class objects.</p>
+<p><code>pack()</code>, <code>pack_bytes()</code>, and <code>pack_ints()</code> delegate to <code>do_pack(uvm_packer packer)</code> to push fields sequentially into a linear bitstream according to the <code>uvm_packer</code>'s endianness (<code>big_endian</code>) and metadata settings. Conversely, <code>unpack()</code>, <code>unpack_bytes()</code>, and <code>unpack_ints()</code> invoke <code>do_unpack(uvm_packer packer)</code> to reconstruct object properties from the raw vector, returning the total number of bits consumed.</p></div><div class="uvm-subtopic-block" id="c5-record-seed"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.6</span><span>Transaction Recording, Seeding &amp; uvm_transaction</span></h4><p><code>record(uvm_recorder recorder=null)</code> invokes <code>do_record()</code> to serialize object attributes onto an open database handle for waveform transaction viewing (Clause 7). Meanwhile, <code>reseed()</code> hashes <code>get_type_name()</code> and <code>get_full_name()</code> via <code>uvm_create_random_seed()</code> to initialize the object's SystemVerilog RNG state whenever <code>use_uvm_seeding</code> is active—preserving random stability even when unrelated testbench branches change.</p>
+<p>Extending <code>uvm_object</code>, the <strong><code>uvm_transaction</code></strong> class adds transaction-level timing and stream semantics: initiator component tracking, <code>begin_time</code> / <code>end_time</code> / <code>accept_time</code> timestamps, named <code>uvm_event</code> notifications for transaction start and completion, and <code>accept_tr()</code>, <code>begin_tr()</code>, <code>end_tr()</code> hooks. Clause 5 also specifies <code>uvm_port_base</code> (the foundational hierarchy for TLM ports) and core helper structures.</p></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

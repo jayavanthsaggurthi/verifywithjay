@@ -17,6 +17,9 @@
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 1.5rem;
   }
+  .unit-container.unit-single-col {
+    grid-template-columns: 1fr;
+  }
   .knowledge-check-sidebar {
     position: sticky;
     top: 84px;
@@ -46,15 +49,69 @@
   line-height: 1.58;
   tab-size: 2;
 }
-body.dark-theme #view-learn .kw { color: #93c5fd; font-weight: 600; }
-body.dark-theme #view-learn .sys { color: #fcd34d; }
-body.dark-theme #view-learn .str { color: #86efac; }
-body.dark-theme #view-learn .cmt { color: #94a3b8; font-style: italic; }
-body.dark-theme #view-learn .num { color: #f9a8d4; }
-body.dark-theme #view-learn .typ { color: #5eead4; }
-body:not(.dark-theme) #view-learn .kw { color: #1d4ed8; font-weight: 600; }
-body:not(.dark-theme) #view-learn .sys { color: #b45309; font-weight: 600; }
-body:not(.dark-theme) #view-learn .str { color: #047857; }
-body:not(.dark-theme) #view-learn .cmt { color: #64748b; font-style: italic; }
-body:not(.dark-theme) #view-learn .num { color: #be185d; }
-body:not(.dark-theme) #view-learn .typ { color: #0f766e; font-weight: 600; }
+body.dark-theme #view-learn .kw,
+body.dark-theme .theory-body .kw,
+body.dark-theme .content-reader-full .kw { color: #93c5fd; font-weight: 600; }
+body.dark-theme #view-learn .sys,
+body.dark-theme .theory-body .sys,
+body.dark-theme .content-reader-full .sys { color: #fcd34d; }
+body.dark-theme #view-learn .str,
+body.dark-theme .theory-body .str,
+body.dark-theme .content-reader-full .str { color: #86efac; }
+body.dark-theme #view-learn .cmt,
+body.dark-theme .theory-body .cmt,
+body.dark-theme .content-reader-full .cmt { color: #94a3b8; font-style: italic; }
+body.dark-theme #view-learn .num,
+body.dark-theme .theory-body .num,
+body.dark-theme .content-reader-full .num { color: #f9a8d4; }
+body.dark-theme #view-learn .typ,
+body.dark-theme .theory-body .typ,
+body.dark-theme .content-reader-full .typ { color: #5eead4; }
+body:not(.dark-theme) #view-learn .kw,
+body:not(.dark-theme) .theory-body .kw,
+body:not(.dark-theme) .content-reader-full .kw { color: #1d4ed8; font-weight: 600; }
+body:not(.dark-theme) #view-learn .sys,
+body:not(.dark-theme) .theory-body .sys,
+body:not(.dark-theme) .content-reader-full .sys { color: #b45309; font-weight: 600; }
+body:not(.dark-theme) #view-learn .str,
+body:not(.dark-theme) .theory-body .str,
+body:not(.dark-theme) .content-reader-full .str { color: #047857; }
+body:not(.dark-theme) #view-learn .cmt,
+body:not(.dark-theme) .theory-body .cmt,
+body:not(.dark-theme) .content-reader-full .cmt { color: #475569; font-style: italic; }
+body:not(.dark-theme) #view-learn .num,
+body:not(.dark-theme) .theory-body .num,
+body:not(.dark-theme) .content-reader-full .num { color: #be185d; }
+body:not(.dark-theme) #view-learn .typ,
+body:not(.dark-theme) .theory-body .typ,
+body:not(.dark-theme) .content-reader-full .typ { color: #0f766e; font-weight: 600; }
+
+/* Missing Utility Classes Used in UVM / Verilog / SystemVerilog Track Content */
+.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}
+.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}
+.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}
+.border-b-0{border-bottom-width:0px}
+.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}
+.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}
+.border-rose-200\/70{border-color:rgb(254 205 211 / 0.7)}
+.border-rose-200\/80{border-color:rgb(254 205 211 / 0.8)}
+.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}
+.from-rose-50\/90{--tw-gradient-from:rgb(255 241 242 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 241 242 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}
+.to-orange-50\/60{--tw-gradient-to:rgb(255 247 237 / 0.6) var(--tw-gradient-to-position)}
+.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}
+.rounded-b-xl{border-bottom-left-radius:0.75rem;border-bottom-right-radius:0.75rem}
+.my-4{margin-top:1rem;margin-bottom:1rem}
+.mt-4{margin-top:1rem}
+.pb-6{padding-bottom:1.5rem}
+.align-top{vertical-align:top}
+.max-w-full{max-width:100%}
+.shadow-xs{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);box-shadow:var(--tw-shadow)}
+.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}
+.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}
+body.dark-theme .dark\:border-rose-900\/60:is(body.dark-theme *){border-color:rgb(136 19 55 / 0.6)}
+body.dark-theme .dark\:text-rose-300:is(body.dark-theme *){--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}
+body.dark-theme .dark\:text-slate-400:is(body.dark-theme *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}
+body.dark-theme .dark\:text-amber-200:is(body.dark-theme *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}
+body.dark-theme .text-amber-950:is(body.dark-theme *){color:rgb(253 230 138 / 0.95)}
+body.dark-theme #view-learn .text-slate-500,
+body.dark-theme .theory-body .text-slate-500{color:#94a3b8}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.2 Lexical Conventions, Data Types, System Tasks &amp; Directives | verifywithjay</title>
+  <meta name="description" content="Putting - before an unsigned based constant ( -&#39;d10 ) converts it to unsigned 2^32 - 10 = 4294967286 , so -&#39;d10 / 5 evaluates to 858993457 instead of -2 ! Also, always leave a trai">
+  <meta name="keywords" content="Verilog HDL, Foundations, VLSI Design Flow &amp; Data Types, 1.2 Lexical Conventions, Data Types, System Tasks &amp; Directives, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_1/v_u1_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="1.2 Lexical Conventions, Data Types, System Tasks &amp; Directives | verifywithjay">
+    <meta property="og:description" content="Putting - before an unsigned based constant ( -&#39;d10 ) converts it to unsigned 2^32 - 10 = 4294967286 , so -&#39;d10 / 5 evaluates to 858993457 instead of -2 ! Also, always leave a trai">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_1/v_u1_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Foundations, VLSI Design Flow & Data Types">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1.2 Lexical Conventions, Data Types, System Tasks &amp; Directives | verifywithjay">
+    <meta name="twitter:description" content="Putting - before an unsigned based constant ( -&#39;d10 ) converts it to unsigned 2^32 - 10 = 4294967286 , so -&#39;d10 / 5 evaluates to 858993457 instead of -2 ! Also, always leave a trai">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "1.2 Lexical Conventions, Data Types, System Tasks & Directives",
+  "description": "Putting - before an unsigned based constant ( -'d10 ) converts it to unsigned 2^32 - 10 = 4294967286 , so -'d10 / 5 evaluates to 858993457 instead of -2 ! Also, always leave a trai",
+  "url": "https://verifywithjay.in/verilog/v_unit_1/v_u1_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Foundations, VLSI Design Flow & Data Types, 1.2 Lexical Conventions, Data Types, System Tasks & Directives, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Foundations, VLSI Design Flow &amp; Data Types</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">1.2 Lexical Conventions, Data Types, System Tasks &amp; Directives</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          1.2 Lexical Conventions, Data Types, System Tasks &amp; Directives
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Putting - before an unsigned based constant ( -&#39;d10 ) converts it to unsigned 2^32 - 10 = 4294967286 , so -&#39;d10 / 5 evaluates to 858993457 instead of -2 ! Also, always leave a trai
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Foundations, VLSI Design Flow &amp; Data Types</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" data-toc-group="Part 1: Core Modules (1–9)" data-toc-label="Module 3: Data Types &amp; Directives" id="mod-3">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 03</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Lexical Conventions, Data Types, System Tasks &amp; Directives</h3>
+</div>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<li><strong>Automatic MSB Extension Rule:</strong> When a literal has fewer bits than <code class="font-mono text-xs">&lt;size&gt;</code>: if MSB is <code class="font-mono text-xs">0</code> or <code class="font-mono text-xs">1</code>, upper bits fill with <code class="font-mono text-xs">0</code> (zero-extended, NOT sign-extended!); if MSB is <code class="font-mono text-xs">x</code>, fills with <code class="font-mono text-xs">x</code>; if MSB is <code class="font-mono text-xs">z</code>, fills with <code class="font-mono text-xs">z</code> (<code class="font-mono text-xs">32'bz</code> sets all 32 bits to <code class="font-mono text-xs">z</code>).</li>
+<li><strong>4-Value Logic &amp; 8 Signal Strengths:</strong> <code class="font-mono text-xs">0, 1, x, z</code> resolved across <code class="font-mono text-xs">supply(8) &gt; strong(7) &gt; pull(6) &gt; large(5) &gt; weak(4) &gt; medium(3) &gt; small(2) &gt; highz(1)</code>. Equal strengths with opposite values resolve to <code class="font-mono text-xs">x</code>.</li>
+<li><strong>Nets vs. Registers:</strong> Nets (<code class="font-mono text-xs">wire, tri, wand, wor, tri0, tri1, trireg</code>) model continuous hardware connections (default <code class="font-mono text-xs">z</code>). <code class="font-mono text-xs">reg</code> is a procedural variable (default <code class="font-mono text-xs">x</code>, unsigned)—it does NOT automatically infer a flip-flop!</li>
+<li><strong>Memories vs. Vectors:</strong> <code class="font-mono text-xs">reg [7:0] mem [0:1023];</code> is a 1K×8-bit memory array, whereas <code class="font-mono text-xs">reg [1023:0] vec;</code> is a single 1024-bit vector.</li>
+<li><strong>Compiler Directives:</strong> <code class="font-mono text-xs">`define</code>, <code class="font-mono text-xs">`include</code>, <code class="font-mono text-xs">`ifdef/`endif</code>, and <code class="font-mono text-xs">`timescale unit/precision</code> (magnitudes 1, 10, 100 only).</li>
+</ul>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr><th class="p-2.5">Net / Var Type</th><th class="p-2.5">Kind</th><th class="p-2.5">Default Init</th><th class="p-2.5">Contention / Hardware Behavior</th></tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2 font-mono font-semibold">wire / tri</td><td class="p-2">Net</td><td class="p-2 font-mono">'z</td><td class="p-2">Standard interconnect / tri-state bus; conflicting 0 &amp; 1 resolve to <code class="font-mono text-xs">x</code>.</td></tr>
+<tr><td class="p-2 font-mono font-semibold">wand / wor</td><td class="p-2">Net</td><td class="p-2 font-mono">'z</td><td class="p-2">Wired-AND (0 dominates) / Wired-OR (1 dominates) open-drain/collector buses.</td></tr>
+<tr><td class="p-2 font-mono font-semibold">tri0 / tri1</td><td class="p-2">Net</td><td class="p-2 font-mono">0 / 1 (pull)</td><td class="p-2">Models physical pull-down / pull-up resistors when undriven (<code class="font-mono text-xs">z</code>).</td></tr>
+<tr><td class="p-2 font-mono font-semibold">trireg</td><td class="p-2">Storage Net</td><td class="p-2 font-mono">'x</td><td class="p-2">Retains capacitive charge (<code class="font-mono text-xs">small/medium/large</code>) when all drivers go <code class="font-mono text-xs">z</code>.</td></tr>
+<tr><td class="p-2 font-mono font-semibold">reg / integer</td><td class="p-2">Variable</td><td class="p-2 font-mono">'x</td><td class="p-2"><code class="font-mono text-xs">reg</code> is unsigned procedural variable; <code class="font-mono text-xs">integer</code> is signed 32-bit loop/math variable.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm">
+<div class="font-bold text-amber-900 dark:text-amber-300">DV Pitfall: Negative Based Constants (-'d10 / 5) &amp; Escaped Identifiers</div>
+<p class="text-amber-800 dark:text-amber-200/90 mt-1">Putting <code class="font-mono text-xs">-</code> before an unsigned based constant (<code class="font-mono text-xs">-'d10</code>) converts it to unsigned <code class="font-mono text-xs">2^32 - 10 = 4294967286</code>, so <code class="font-mono text-xs">-'d10 / 5</code> evaluates to <code class="font-mono text-xs">858993457</code> instead of <code class="font-mono text-xs">-2</code>! Also, always leave a trailing space after an escaped identifier (<code class="font-mono text-xs">wire \a+b-c ;</code>) so <code class="font-mono text-xs">;</code> is not absorbed into the name.</p>
+</div>
+</div>
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-3.5">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 3</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Data Types, Literals &amp; Directives</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-2.5 text-xs">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.1: What 12-bit binary value does <code class="font-mono">12'b101</code> expand to in Verilog?</p>
+<button class="reveal-btn mt-1.5 font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">A3.1:</strong> <code class="font-mono">12'b0000_0000_0101</code>. When the MSB of a literal is <code class="font-mono">1</code> or <code class="font-mono">0</code>, Verilog zero-extends upper bits (only <code class="font-mono">x</code> or <code class="font-mono">z</code> MSBs replicate <code class="font-mono">x</code> or <code class="font-mono">z</code>).</div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.2: Does declaring <code class="font-mono">reg y;</code> guarantee that synthesis will infer a flip-flop?</p>
+<button class="reveal-btn mt-1.5 font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">A3.2:</strong> No. <code class="font-mono">reg</code> simply indicates a procedural variable. Inside <code class="font-mono">always @(*)</code>, it synthesizes into pure combinational logic; only inside <code class="font-mono">always @(posedge clk)</code> does it infer a flip-flop.</div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.3: What is the difference between <code class="font-mono">$display</code>, <code class="font-mono">$strobe</code>, and <code class="font-mono">$monitor</code>?</p>
+<button class="reveal-btn mt-1.5 font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">A3.3:</strong> <code class="font-mono">$display</code> prints immediately in Active; <code class="font-mono">$strobe</code> prints once at the end of the current timestamp after NBA updates settle; <code class="font-mono">$monitor</code> prints automatically at the end of every timestamp where any watched argument changes.</div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

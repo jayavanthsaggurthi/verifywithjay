@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms | verifywithjay</title>
+  <meta name="description" content="In two-valued switching algebra over set $B= \{0, 1\}$, signals obey three primary operators: AND ($\cdot$), OR ($+$), and NOT (complement, written $X^{&#39;}$ or $\overline{X}$)....">
+  <meta name="keywords" content="Digital Electronics, Boolean Algebra, Karnaugh Maps &amp; Universal Realizations, 1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_2/digital_u2_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms | verifywithjay">
+    <meta property="og:description" content="In two-valued switching algebra over set $B= \{0, 1\}$, signals obey three primary operators: AND ($\cdot$), OR ($+$), and NOT (complement, written $X^{&#39;}$ or $\overline{X}$)....">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_2/digital_u2_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Boolean Algebra, Karnaugh Maps & Universal Realizations">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms | verifywithjay">
+    <meta name="twitter:description" content="In two-valued switching algebra over set $B= \{0, 1\}$, signals obey three primary operators: AND ($\cdot$), OR ($+$), and NOT (complement, written $X^{&#39;}$ or $\overline{X}$)....">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "1. Boolean Algebra Postulates, Theorems & Canonical Forms",
+  "description": "In two-valued switching algebra over set $B= \\{0, 1\\}$, signals obey three primary operators: AND ($\\cdot$), OR ($+$), and NOT (complement, written $X^{'}$ or $\\overline{X}$)....",
+  "url": "https://verifywithjay.in/digital/digital_unit_2/digital_u2_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Boolean Algebra, Karnaugh Maps & Universal Realizations, 1. Boolean Algebra Postulates, Theorems & Canonical Forms, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Boolean Algebra, Karnaugh Maps &amp; Universal Realizations</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 2
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          In two-valued switching algebra over set $B= \{0, 1\}$, signals obey three primary operators: AND ($\cdot$), OR ($+$), and NOT (complement, written $X^{&#39;}$ or $\overline{X}$)....
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Boolean Algebra, Karnaugh Maps &amp; Universal Realizations</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout" style="margin-bottom:18px"><p>Boolean algebra provides the mathematical framework for describing, simplifying, and transforming digital switching circuits. Every algebraic simplification directly reduces silicon area, transistor count, power dissipation, and propagation delay. This unit establishes the axioms and theorems of two-valued Boolean algebra, canonical and standard forms, rigorous Karnaugh map minimization, and complete universal realizations using NAND, NOR, and 2:1 Multiplexers.</p></div>
+<h3 class="de-sec-heading">1. Boolean Algebra Postulates, Theorems &amp; Canonical Forms</h3>
+<h4 class="de-subsec-heading">1.1 Fundamental Postulates and Laws (Two-Valued Boolean Algebra)</h4>
+<p>In two-valued switching algebra over set $B= \{0, 1\}$, signals obey three primary operators: <strong>AND</strong> ($\cdot$), <strong>OR</strong> ($+$), and <strong>NOT</strong> (complement, written $X^{'}$ or $\overline{X}$). <strong>Operator precedence</strong> from highest to lowest is: <strong>Parentheses</strong> $\rightarrow$ <strong>NOT</strong> $\rightarrow$ <strong>AND</strong> $\rightarrow$ <strong>OR</strong>.</p>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Law / Theorem</strong></th><th><strong>Primal Form (AND / </strong>$+$<strong>)</strong></th><th><strong>Dual Form (OR / </strong>$\cdot$<strong>)</strong></th><th><strong>Hardware Intuition</strong></th></tr></thead><tbody><tr><td><strong>Identity</strong></td><td>$X+ 0 = X$</td><td>$X\cdot 1 = X$</td><td><code class="de-code-chip">0</code> passes OR unchanged; <code class="de-code-chip">1</code> passes AND<br>unchanged</td></tr><tr><td><code class="de-code-chip">Null / Dominance</code></td><td><code class="de-code-chip">X+ 1 = 1</code></td><td><code class="de-code-chip">X⋅0 = 0</code></td><td><code class="de-code-chip">1 forces OR high; 0 forces AND low</code></td></tr><tr><td><strong>Idempotent</strong></td><td>$X+ X= X$</td><td>$X\cdot X= X$</td><td>Combining identical signals changes nothing</td></tr><tr><td><code class="de-code-chip">Complement</code></td><td><code class="de-code-chip">X+ X′=1</code></td><td><code class="de-code-chip">X⋅X′=0</code></td><td><code class="de-code-chip">Signal OR its inverse = 1 ; AND its inverse = 0</code></td></tr><tr><td><strong>Involution (Double</strong><br><strong>Negation)</strong></td><td>$(X^{'})^{'}=X$</td><td>$(X^{'})^{'}=X$</td><td>Two series inverters cancel out</td></tr><tr><td><code class="de-code-chip">Commutative</code></td><td><code class="de-code-chip">X+ Y= Y+ X</code></td><td><code class="de-code-chip">X⋅Y= Y⋅X</code></td><td><code class="de-code-chip">Pin order on a gate does not change its function</code></td></tr><tr><td><strong>Associative</strong></td><td>$(X+ Y ) + Z= X+ (Y+ Z)$</td><td>$(XY )Z= X(Y Z)$</td><td>Cascaded 2-input gates equal a multi-input gate</td></tr><tr><td><strong>Distributive</strong></td><td>$X(Y+ Z) = XY+ XZ$</td><td>$X+ Y Z= (X+ Y )(X+ Z)$</td><td>Note: OR distributes over AND in Boolean<br>algebra!</td></tr><tr><td><strong>Absorption</strong></td><td>$X+ XY= X$</td><td>$X(X+ Y ) = X$</td><td>Absorbs redundant product/sum terms</td></tr><tr><td><code class="de-code-chip">Simplification (Uniting)</code></td><td><code class="de-code-chip">XY+ XY′=X</code></td><td><code class="de-code-chip">(X+ Y )(X+ Y′) =X</code></td><td><code class="de-code-chip">Basis of Karnaugh map cell grouping</code></td></tr><tr><td><strong>Redundancy Absorption</strong></td><td>$X+ X^{'}Y=X+ Y$</td><td>$X(X^{'}+Y ) = XY$</td><td>Eliminates complemented guard literal</td></tr><tr><td><strong>De Morgan's Theorem</strong></td><td>$(X+ Y )^{'}=X^{'}\cdot Y^{'}$</td><td>$(X\cdot Y )^{'}=X^{'}+Y^{'}$</td><td>Generalizes to $n$ vars; exchanges AND/OR via<br>bubbles</td></tr><tr><td><strong>Consensus Theorem</strong></td><td>$XY+ X^{'}Z +Y Z= XY+$<br>$X^{'}Z$</td><td>$(X+ Y )(X^{'}+Z)(Y+ Z) = (X+$<br>$Y )(X^{'}+Z)$</td><td>Eliminates static hazard / redundant consensus<br>term</td></tr></tbody></table></div>
+<h5 class="de-gate-heading"><strong>Algebraic Proof of Key Non-Obvious Theorems</strong></h5>
+<p>1. <strong>OR Distributive over AND:</strong> $X+ Y Z= (X+ Y )(X+ Z)$</p>
+<div class="de-formula-block">$$RHS = XX+ XZ + Y X+ Y Z= X+ X(Z + Y ) + Y Z= X(1 + Z + Y ) + Y Z= X\cdot 1 + Y Z= X+ Y Z= LHS$$</div>
+<p>2. <strong>Consensus Theorem:</strong> $XY+ X^{'}Z +Y Z= XY+ X^{'}Z$</p>
+<div class="de-formula-block">$$LHS = XY+ X^{'}Z +Y Z(X+ X^{'}) =XY+ X^{'}Z +XY Z + X^{'}Y Z=XY (1 + Z) + X^{'}Z(1 +Y ) = XY+ X^{'}Z$$</div>
+<p><em>(VLSI insight: Although </em>$Y Z$<em> is logically redundant for steady-state output, omitting it creates a </em><strong>Static-1 Hazard</strong><em> when </em>$Y= Z= 1$<em> and </em>$X$ <em>transitions </em>$1 \rightarrow 0$<em>.)</em></p>
+<h4 class="de-subsec-heading">1.2 The Principle of Duality</h4>
+<p>Every valid Boolean identity remains valid if you obtain its <strong>dual</strong> by simultaneously replacing:</p>
+<ul class="de-pdf-list"><li>Every <code class="de-code-chip">+</code> (OR) with <code class="de-code-chip">.</code> (AND), AND every <code class="de-code-chip">.</code> (AND) with <code class="de-code-chip">+</code> (OR).</li><li>Every <code class="de-code-chip">0</code> with <code class="de-code-chip">1</code>, AND every <code class="de-code-chip">1</code> with <code class="de-code-chip">0</code>. <em>(Keep variable names and complements untouched, while preserving original operator grouping</em> <em>parentheses.)</em></li></ul>
+<div class="de-callout"><p><strong>Caution:</strong> <strong>Dual </strong>$\neq$<strong> Complement.</strong> Taking the <strong>complement</strong> flips operators AND complements every literal (via De Morgan's theorem). Taking the <strong>dual</strong> flips operators and constants <code class="de-code-chip">0</code>/<code class="de-code-chip">1</code>, while leaving variables uncomplemented.</p></div>
+<h4 class="de-subsec-heading">1.3 Canonical Forms (Minterms &amp; Maxterms) vs. Standard Forms</h4>
+<p>1. <strong>Minterm (</strong>$m_{i}$<strong>):</strong> A product (AND) term containing <strong>every variable</strong> of the function exactly once (either primed if bit $= 0$, or unprimed if bit $= 1$). $m_{i}$ evaluates to <code class="de-code-chip">1</code> on <strong>exactly row </strong>$i$ of the truth table. 2. <strong>Maxterm (</strong>$M_{i}$<strong>):</strong> A sum (OR) term containing <strong>every variable</strong> of the function exactly once (unprimed if bit $= 0$, primed if bit $= 1$). $M_{i}$ evaluates to <code class="de-code-chip">0</code> on <strong>exactly row </strong>$i$ of the truth table. 3. <strong>Complement Identity:</strong> By De Morgan's law, every minterm is the exact complement of the same-index maxterm:</p>
+<div class="de-formula-block">$$M_{i} =(m_{i})^{'}andm_{i} =(M_{i})^{'}$$</div>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Row Index (</strong>$i$<strong>)</strong></th><th>$A$</th><th>$B$</th><th>$C$</th><th><strong>Minterm (</strong>$mi =1$<strong> at row </strong>$i$<strong>)</strong></th><th><strong>Maxterm (</strong>$Mi =0$<strong> at row </strong>$i$<strong>)</strong></th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$m_{0} =A B C^{'''}$</td><td>$M_{0} =A + B + C$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">m1 =A B C′′</code></td><td><code class="de-code-chip">M1 =A + B + C′</code></td></tr><tr><td>$2$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$m_{2} =A BC^{''}$</td><td>$M_{2} =A + B^{'}+C$</td></tr><tr><td><code class="de-code-chip">3</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">m3 =A BC′</code></td><td><code class="de-code-chip">M3 =A + B′+C′</code></td></tr><tr><td>$4$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$m_{4} =AB C^{''}$</td><td>$M_{4} =A^{'}+B + C$</td></tr><tr><td><code class="de-code-chip">5</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">m5 =AB C′</code></td><td><code class="de-code-chip">M5 =A′+B + C′</code></td></tr><tr><td>$6$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$m_{6} =ABC^{'}$</td><td>$M_{6} =A^{'}+B^{'}+C$</td></tr><tr><td><code class="de-code-chip">7</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">m7 =ABC</code></td><td><code class="de-code-chip">M7 =A′+B′+C′</code></td></tr></tbody></table></div>
+<h5 class="de-gate-heading"><strong>Canonical Forms vs. Standard Forms vs. Non-Standard Forms</strong></h5>
+<ul class="de-pdf-list"><li><strong>Canonical Sum of Products (Sum of Minterms):</strong> Expresses $F$ as the OR of all minterms where $F= 1$, written $F(A, B, C) =\sum m(1, 2, 5, 7)$. Every product contains all variables.</li><li><strong>Canonical Product of Sums (Product of Maxterms):</strong> Expresses $F$ as the AND of all maxterms where $F= 0$, written $F(A, B, C) =$ $\prod M(0, 3, 4, 6).$</li><li><strong>Converting Between Canonical Forms:</strong> 1. $F$'s complement $F^{'}$ contains the complementary set of indices: if $F(A, B, C) =\sum m(1, 2, 5, 7)$, then $F^{'}=\sum m(0, 3, 4, 6)$. 2. Applying De Morgan's theorem switches $\sum m$ to $\prod M$ on those missing indices:</li></ul>
+<div class="de-formula-block">$$F(A, B, C) =\sum m(1, 2, 5, 7)\Longleftrightarrow F(A, B, C) =\prod M(0, 3, 4, 6)$$</div>
+<ul class="de-pdf-list"><li><strong>Standard Forms (Two-Level Logic):</strong> Terms may drop eliminated variables after simplification: <strong>Standard SOP:</strong> e.g., $F= B C^{'} +A BC^{''}+AC$ (AND level feeding one OR gate). <strong>Standard POS:</strong> e.g., $F= (A + B)(B^{'}+C)$ (OR level feeding one AND gate).</li><li><strong>Non-Standard (Factored Multi-Level) Form:</strong> e.g., $F= (AB + C)(A^{'}+DE)$ uses more than two logic levels to save fan-in or share common subexpressions in standard-cell synthesis.</li></ul>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

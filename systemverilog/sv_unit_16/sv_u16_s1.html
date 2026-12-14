@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16.1 All 56 SystemVerilog &amp; DV Interview Q&amp;As | verifywithjay</title>
+  <meta name="description" content="Interactive LRM Q&amp;A bank organized across Simulation Regions, OOP, CRV, Coverage, SVA &amp; APB Testbench.">
+  <meta name="keywords" content="SystemVerilog, Comprehensive VLSI DV Interview Q&amp;A Bank (56 Q&amp;As), 16.1 All 56 SystemVerilog &amp; DV Interview Q&amp;As, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_16/sv_u16_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="16.1 All 56 SystemVerilog &amp; DV Interview Q&amp;As | verifywithjay">
+    <meta property="og:description" content="Interactive LRM Q&amp;A bank organized across Simulation Regions, OOP, CRV, Coverage, SVA &amp; APB Testbench.">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_16/sv_u16_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Comprehensive VLSI DV Interview Q&A Bank (56 Q&As)">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="16.1 All 56 SystemVerilog &amp; DV Interview Q&amp;As | verifywithjay">
+    <meta name="twitter:description" content="Interactive LRM Q&amp;A bank organized across Simulation Regions, OOP, CRV, Coverage, SVA &amp; APB Testbench.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "16.1 All 56 SystemVerilog & DV Interview Q&As",
+  "description": "Interactive LRM Q&A bank organized across Simulation Regions, OOP, CRV, Coverage, SVA & APB Testbench.",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_16/sv_u16_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Comprehensive VLSI DV Interview Q&A Bank (56 Q&As), 16.1 All 56 SystemVerilog & DV Interview Q&As, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Comprehensive VLSI DV Interview Q&amp;A Bank (56 Q&amp;As)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">16.1 All 56 SystemVerilog &amp; DV Interview Q&amp;As</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 16
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          16.1 All 56 SystemVerilog &amp; DV Interview Q&amp;As
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Interactive LRM Q&amp;A bank organized across Simulation Regions, OOP, CRV, Coverage, SVA &amp; APB Testbench.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Comprehensive VLSI DV Interview Q&amp;A Bank (56 Q&amp;As)</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="space-y-5"><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 1: Event Scheduling Semantics &amp; Simulation Regions</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q1.1: Why does a nonblocking assignment (&lt;=) prevent race conditions between two flip-flops on the same clock edge?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Because the RHS of every nonblocking assignment evaluates in the Active region before any LHS updates commit in the NBA region. Regardless of which flip-flop process the simulator picks first in Active, both sample clean pre-edge values and update outputs simultaneously in NBA.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q1.2: What is the exact execution difference between <code>$display</code>, <code>$strobe</code>, and <code>$monitor</code>?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed"><code>$display</code> executes immediately in the Active (or Reactive) region when reached, before NBA commits. <code>$strobe</code> prints once at the end of the current time slot in the read-only Postponed region after all delta cycles and NBA/Re-NBA updates settle. <code>$monitor</code> prints persistently in Postponed at the end of every time slot where any watched argument changed.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q1.3: In a single simulation time slot, how do delta cycles form between Active, NBA, Observed, and Reactive?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">If an NBA commit modifies a signal that triggers a sensitive RTL always_comb or gate, the scheduler loops back to Active at the same simulation time (a delta cycle). Likewise, after Observed checks assertions, if a program thread or Re-NBA clocking drive writes a DUT net, the scheduler loops back to Active so the DUT reacts before entering Postponed.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q1.4: Why can inserting #0 fail to cure a simulation race condition?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">#0 merely defers execution from Active to Inactive within the same time slot. If another module or testbench thread also relies on #0, both collide back inside Inactive in arbitrary order—whereas clocking blocks and NBA enforce deterministic cross-region boundaries.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 2: Data Types: 2-State, 4-State, Nets &amp; Specials</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q2.1: Can a logic signal have multiple drivers? How does it differ from wire and uwire?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">No. logic is a 4-state variable permitting only one continuous assign OR procedural writes from a single process (multiple continuous drivers cause an elaboration error). wire is a resolved net allowing multiple drivers (resolving 0 vs 1 to x). uwire is an unresolved single-driver net like logic, except it remains a net and cannot be procedurally assigned.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q2.2: What happens when a signed byte holding -1 is compared to an unsigned bit [7:0] holding 255?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">In SystemVerilog, if any operand in an expression is unsigned, the entire expression converts to unsigned. The signed byte -1 (8'b1111_1111) promotes to unsigned 255, so s_byte == u_vec evaluates to true (1) and s_byte &gt; 8'd10 evaluates to true!</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q2.3: Why is connecting a 4-state RTL output directly to a 2-state bit or int scoreboard variable risky?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Assigning 'x or 'z to a 2-state type silently coerces unknown bits to 0 with zero warning. If an uninitialized register drives 'x out of reset when expected data happens to be 0, a 2-state scoreboard falsely reports a pass.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q2.4: Compare trireg, tri0, and wand when modeling shared hardware buses.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">wand resolves conflicting simultaneous drivers using wired-AND (0 dominates 1). When all drivers disable to 1'bz, tri0 actively pulls the net to 0 with resistive pull strength, whereas trireg remembers capacitive charge of the last active driven value.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 3: User-Defined Types: Enumerations, Structures &amp; Unions</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q3.1: What is the difference between static cast state_e'(x) and <code>$cast</code>(s, x) when assigning an integer to an enum?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">A static cast blindly copies the raw bits of x into the enum variable without validating range membership. <code>$cast</code>(s, x) checks at runtime whether x matches a legal enumerator: if valid, it updates s and returns 1; if invalid, it preserves s and returns 0 (or errors if called as a task).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q3.2: How do packed unions, soft packed unions, and tagged unions differ?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">A standard union packed requires every member to have the exact same bit width and overlays them as one contiguous vector. A union soft packed relaxes the width rule, aligning shorter members to the LSB. A union tagged embeds tag bits tracking the active member and enforces runtime safety via tagged and matches.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q3.3: Why should RTL state machines explicitly specify a 4-state base type (enum logic [1:0])?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">A bare enum {IDLE, RUN, ERR} defaults to 32-bit 2-state int, initializing to 0 (IDLE) at time 0 instead of 'x—masking missing-reset bugs during gate and RTL simulation.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q3.4: Compare memory layout and type restrictions of unpacked structs vs. packed structs.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Unpacked structs store members independently in simulator-chosen layout and permit any type (string, real, dynamic arrays, handles) without bitwise vector operations. Packed structs allow only integral/packed members, packing fields contiguously with the first member in the MSB so they slice and synthesize identically to vectors.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 4: Arrays &amp; Aggregate Data Structures</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q4.1: Why does arr.sum() on a bit arr[10] often return 0 or 1 instead of the count of ones?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Array reduction methods compute arithmetic at the bit width of the array's element type (here 1 bit), causing 1-bit modulo overflow on every addition. Always cast inside with: arr.sum() with (int'(item)).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q4.2: When should you choose an associative array over a dynamic array or a queue?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Choose an associative array for massive sparse address maps (e.g., 64-bit memory models) or non-integer keys (such as strings), since entries allocate on write only. Use a dynamic array for variable-length contiguous bursts/packets and a queue for FIFO/deque operations.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q4.3: Why should you avoid wildcard associative arrays (int aa[*];) in verification code?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Wildcard associative arrays cannot be traversed with foreach, cannot be constrained inside CRV solvers, and disable strict key type checking. Explicitly type the key (e.g., int aa [bit [63:0]];).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q4.4: What does reading an out-of-bounds index on a dynamic array or queue return, vs. reading a missing key in an associative array?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Out-of-bounds dynamic/queue reads return the element's default uninitialized value ('x or '0) silently without crashing. Reading a missing associative-array key returns the default value (or custom '{default: 0}) and emits a simulator warning unless guarded with exists(key).</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 5: Procedural Blocks, Assignments &amp; Control Flow</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q5.1: How does always_comb improve upon legacy always @(*)?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">always_comb automatically executes once at time 0 after initial/always blocks start, inspects signal reads inside called helper functions for automatic sensitivity, forbids internal timing controls (# / @ / wait), and enforces single-driver ownership on LHS signals.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q5.2: Why is case inside preferred over casex in RTL and verification?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">casex treats x and z as don't-cares in both the case expression (LHS) and case items (RHS), so an uninitialized 'x control bus falsely matches the first arm. case inside is asymmetric: only RHS x/z/? act as wildcards, keeping LHS 'x unmatched unless caught by default.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q5.3: Compare unique, unique0, and priority qualifiers on case / if statements.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">unique requires exactly 1 matching branch (warns on 0 or &gt;1 matches); unique0 forbids overlapping matches (&gt;1) while permitting 0 matches; priority evaluates branches top-to-bottom and warns if 0 branches match.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q5.4: Why are always_ff signals forbidden from being initialized in a testbench initial block?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Because always_ff enforces strict single-driver elaboration checks prohibiting any other procedural block or continuous assign from writing its LHS flip-flop variable—always initialize via synchronous or asynchronous reset.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 6: Subroutines: Tasks, Functions &amp; Lifetimes</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q6.1: Why can a function not call a task, and what is the one legal exception?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Functions must execute in zero simulation time, whereas tasks can block on delays or events. The sole legal exception is launching a task inside a fork...join_none block inside the function, because join_none returns immediately without blocking.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q6.2: Why must a subroutine with a ref or const ref argument be declared automatic?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Static subroutines have one fixed memory slot shared across invocations, which conflicts with binding direct caller variable references per call. Dynamic stack allocation via automatic is mandatory for ref parameters.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q6.3: Explain the 'sticky' argument declaration hazard in SystemVerilog task/function headers.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Across comma-separated port lists, both direction and data type persist until changed: function void f(output logic [7:0] a, b); makes b an output logic [7:0] too! Always re-specify input/output and type when switching parameter attributes.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q6.4: What happens if a static task declared in a module is invoked concurrently by two forked threads?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Both threads share the exact same static argument and local variable addresses; the second call overwrites the first call's inputs and locals mid-delay, causing silent data corruption. Always declare concurrent module/interface tasks as task automatic.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 7: Processes &amp; Inter-Process Synchronization</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q7.1: Why is disable fork dangerous if called directly inside a task, and how do you make it safe?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">disable fork kills every active descendant child thread of the calling process—including background agents spawned earlier before the watchdog! Wrap the watchdog inside an isolating fork begin fork ... join_any disable fork; end join guard block.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q7.2: Explain the race condition between -&gt;e and @(e) and how wait(e.triggered) solves it.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">If -&gt;e triggers earlier in the same simulation time slot before another thread reaches @(e), @(e) misses the instantaneous event pulse and deadlocks. e.triggered latches true for the entire rest of that time slot, so wait(e.triggered) always proceeds safely.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q7.3: Describe the loop-index capture bug inside fork...join_none and show the exact fix.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">In for (int i=0; i&lt;4; i++) fork task_n(i); join_none, children do not start until the parent finishes the loop (i=4), so all 4 threads see 4. Fix by declaring an automatic int idx = i; variable inside the loop body before fork.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q7.4: When should you use mailbox #(txn) vs. semaphore?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Use a parameterized mailbox #(txn) as a thread-safe FIFO passing transaction handles between producers and consumers (e.g., Generator → Driver). Use a semaphore as a token bucket controlling mutual exclusion or shared bus arbitration across concurrent requesters.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 8: Interfaces, Modports, Clocking Blocks &amp; Program Blocks</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q8.1: Explain the exact simulation region semantics of default input #1step output #0;</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">#1step clocking inputs sample signals in the Preponed region of the clock-edge time slot, strictly before any Active/NBA RTL changes. #0 clocking outputs drive signals in the Re-NBA region after Active and Observed settle, eliminating DUT hold-time races.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q8.2: Why can a virtual interface be stored inside a class while a concrete interface instance cannot?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Interfaces are static elaboration-time hardware scopes, whereas classes are dynamically allocated on the heap at runtime. A virtual interface holds a dynamic reference handle pointing to the static interface instance.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q8.3: What happens when all initial blocks across all program blocks complete?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">The simulator implicitly calls <code>$exit</code>() once all program initial threads finish—terminating simulation even if always clock generators or DUT forever loops inside modules are still running.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q8.4: Why must you never mix clocking drives (vif.cb.sig &lt;= ) with direct raw interface assignments (vif.sig = )?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Mixing clocking and raw interface assignments creates competing drivers across Active and Re-NBA regions, causing bus contention ('x) or overwritten values. Restrict raw interface reads/writes strictly to asynchronous resets.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 9: Object-Oriented Programming (OOP) &amp; Polymorphism</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q9.1: What happens when you call a non-virtual method vs. a virtual method through a base-class handle pointing to a derived object?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">A non-virtual method uses static dispatch based on the handle's declared base type (executing the base implementation). A virtual method uses dynamic dispatch via the runtime heap object's actual type, executing the derived override.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q9.2: How does an interface class differ from an abstract (virtual) class?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">An abstract virtual class can hold data fields, concrete methods, and constructors, but regular classes allow extending only one parent. An interface class contains only pure virtual methods, typedefs, and parameters—allowing safe multiple inheritance via implements IF1, IF2.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q9.3: Contrast handle assignment, shallow copy (new h1), and deep copy when nested class handles exist.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Handle assignment aliases everything; shallow copy duplicates top-level scalars/arrays without calling new(), leaving nested class handles shared/aliased; deep copy recursively constructs new clones of every nested sub-object.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q9.4: Why is calling an overridden virtual method from inside a base constructor dangerous?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">SystemVerilog executes the base constructor (via super.new()) before the derived class initializes its own properties or nested handles—so dynamic dispatch invokes derived logic against uninitialized/null fields.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 10: Constrained Random Verification (CRV)</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q10.1: Does solve A before B; change the set of legal solutions? What does it actually alter?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">No—it never adds or removes legal solutions. It changes the probability distribution by forcing the solver to choose A uniformly first and then solve B conditioned on A, preventing wide domains of B from starving rare A values in implications.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q10.2: What is the exact difference between := and :/ in a dist constraint?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">In x dist {[1:4] := 10}, each of the 4 elements receives weight 10 (total weight 40). In x dist {[1:4] :/ 10}, total weight 10 is divided evenly across the 4 values (weight 2.5 each).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q10.3: How do soft constraints interact with inline randomize() with {} constraints?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">A soft constraint acts as an overridable default profile. Any contradicting hard constraint inside a test-specific randomize() with { ... } call silently supersedes the soft constraint without solver failure.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q10.4: How does SystemVerilog guarantee Random Stability when you add a debug <code>$urandom</code> call to one agent?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Every thread and newly constructed class instance maintains an independent RNG state seeded deterministically from its parent thread/object (hierarchical seeding), isolating random streams from unrelated code changes.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 11: Functional Coverage</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q11.1: What is the difference between option and type_option inside a covergroup?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">option controls settings for a specific covergroup instance (e.g., per_instance = 1, at_least, auto_bin_max) modifiable procedurally per handle. type_option configures global properties shared across the covergroup type (merge_instances, type weight/goal).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q11.2: How do ignore_bins, illegal_bins, and default bins affect the coverage score?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">None of the three appear in the coverage percentage denominator. However, ignore_bins silently drops hits, default collects unbinned hits for inspection only, and illegal_bins throws an immediate runtime error whenever hit.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q11.3: Why can setting coverpoint addr32; without explicit bins produce misleading 100% coverage?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Automatic bins partition a 32-bit range into option.auto_bin_max (64) massive buckets (~67 million addresses each), letting 1 arbitrary hit per bucket report 100% while completely missing boundaries like 0, page crosses, and '1.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q11.4: Why does calling cg.get_inst_coverage() sometimes return the merged type coverage instead of instance coverage?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Per-instance coverage tracking is disabled by default to save memory; you must explicitly set option.per_instance = 1; inside the covergroup declaration.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 12: SystemVerilog Assertions (SVA)</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q12.1: What is the exact difference between a[=2] ##1 b (non-consecutive) and a[-&gt;2] ##1 b (goto) repetition?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">a[-&gt;2] completes on the exact clock edge where a hits for the 2nd time, forcing b strictly on the next cycle. a[=2] permits zero or more trailing !a cycles after the 2nd hit before b arrives (equivalent to a[-&gt;2] ##1 !a[*0:$] ##1 b).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q12.2: Why is assert #0 (observed deferred immediate assertion) preferred over simple assert inside always_comb?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Combinational blocks can execute multiple times across zero-time delta cycles before settling, causing simple assert to trigger false alarms on transient glitches. assert #0 flushes earlier queued failures from that process in the same slot and reports only the settled Observed result.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q12.3: Why should every important concurrent implication assertion be paired with a cover property?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">When an implication's antecedent stays false, the assertion achieves a vacuous pass with zero failures—masking broken stimulus or dead protocol modes. Pairing with cover property proves the antecedent actually fired and finished non-vacuously.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q12.4: Contrast s1 and s2 vs. s1 intersect s2 in sequence composition.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Both require s1 and s2 to start on the same cycle and match. However, and succeeds as soon as the longer sequence completes (different end times allowed), whereas intersect requires both sequences to have the exact same start and exact same end length.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 13: Hierarchy, Parameters, Generate &amp; Packages</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q13.1: Why does wildcard importing a package (import pkg::*;) inside another package fail to expose its symbols downstream, and what fixes it?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">SystemVerilog package imports are non-transitive by default—import A::*; inside package B makes A's names visible inside B only. Package B must declare export A::*; to re-export them downstream.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q13.2: What is the difference between parameter, localparam, and parameter type?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">parameter exposes overridable public configuration constants; localparam holds strictly non-overridable derived constants that automatically recompute from overridden parameters; parameter type parameterizes modules/classes by data type.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q13.3: Why are named overrides #(.W(16)) preferred over positional overrides and defparam?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Named overrides stay safe across parameter reordering and extensions. Positional overrides break silently on parameter insertion, and defparam is deprecated because it violates encapsulation and creates elaboration-order bugs.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q13.4: Why do verification teams put shared typedefs in a package instead of `include-ing them directly in global scope?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Including headers outside modules/packages places declarations in separate per-compilation-unit <code>$unit</code> scopes—creating distinct incompatible types across independently compiled files and failing port type checks.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Topic 14: Layered SV Testbench Architecture &amp; AMBA APB Verification</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q14.1: Why must the Monitor observe DUT interface pins passively instead of receiving transactions from the Driver?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Sending transactions directly from Driver to Scoreboard bypasses the physical pins completely—missing Driver BFM bugs, protocol timing errors, wait-state mishandling, and actual DUT read responses (prdata / pslverr).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q14.2: In an APB testbench, how does the Driver handle wait states inserted by a slave via pready?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">After driving SETUP (psel=1, penable=0) for 1 cycle and asserting penable=1 for ACCESS, the Driver holds psel, penable, pwrite, paddr, and pwdata unchanged across clock cycles (do @(vif.drv_cb); while (vif.drv_cb.pready !== 1'b1);) until pready=1.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q14.3: Why do apb_gen and apb_mon push tr.copy() into mailboxes rather than pushing tr directly?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Mailboxes store handle references only. Without deep-copying, subsequent mutations or re-randomizations on tr silently overwrite transactions already sitting inside mailboxes or scoreboards.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q14.4: Why does apb_env::run() launch components with fork...join_none instead of fork...join?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">drv, mon, scb, and cov run infinite forever loops waiting on mailboxes and interface clocks; fork...join would wait forever and deadlock, whereas join_none plus waiting on gen_done and pipeline drain allows clean program termination.</div>
+        </div></div></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

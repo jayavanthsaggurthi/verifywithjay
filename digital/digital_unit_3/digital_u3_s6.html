@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. 4-Bit Carry Look-Ahead (CLA) Adder | verifywithjay</title>
+  <meta name="description" content="A Carry Look-Ahead (CLA) Adder eliminates linear ripple carry delay by computing all bit carries ( $C_{1}, C_{2}, C_{3}, C_{4}$ ) simultaneously in two-level AND-OR logic directly...">
+  <meta name="keywords" content="Digital Electronics, Combinational Circuits — Arithmetic &amp; Comparison, 6. 4-Bit Carry Look-Ahead (CLA) Adder, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_3/digital_u3_s6.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="6. 4-Bit Carry Look-Ahead (CLA) Adder | verifywithjay">
+    <meta property="og:description" content="A Carry Look-Ahead (CLA) Adder eliminates linear ripple carry delay by computing all bit carries ( $C_{1}, C_{2}, C_{3}, C_{4}$ ) simultaneously in two-level AND-OR logic directly...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_3/digital_u3_s6.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Combinational Circuits — Arithmetic & Comparison">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="6. 4-Bit Carry Look-Ahead (CLA) Adder | verifywithjay">
+    <meta name="twitter:description" content="A Carry Look-Ahead (CLA) Adder eliminates linear ripple carry delay by computing all bit carries ( $C_{1}, C_{2}, C_{3}, C_{4}$ ) simultaneously in two-level AND-OR logic directly...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "6. 4-Bit Carry Look-Ahead (CLA) Adder",
+  "description": "A Carry Look-Ahead (CLA) Adder eliminates linear ripple carry delay by computing all bit carries ( $C_{1}, C_{2}, C_{3}, C_{4}$ ) simultaneously in two-level AND-OR logic directly...",
+  "url": "https://verifywithjay.in/digital/digital_unit_3/digital_u3_s6.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 6. 4-Bit Carry Look-Ahead (CLA) Adder, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Combinational Circuits — Arithmetic &amp; Comparison</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">6. 4-Bit Carry Look-Ahead (CLA) Adder</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 3
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          6. 4-Bit Carry Look-Ahead (CLA) Adder
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          A Carry Look-Ahead (CLA) Adder eliminates linear ripple carry delay by computing all bit carries ( $C_{1}, C_{2}, C_{3}, C_{4}$ ) simultaneously in two-level AND-OR logic directly...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Combinational Circuits — Arithmetic &amp; Comparison</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout"><p><strong>Deep Intuition — Breaking the Ripple Bottleneck:</strong> In a Ripple Carry Adder, Bit 3 must wait idly until carries ripple sequentially from Bit 0 &rarr; 1 &rarr; 2 &rarr; 3. A Carry Look-Ahead (CLA) adder pre-computes two local signals in parallel at time <code>t = 1 gate</code>: <strong>Generate</strong> (<code>G<sub>i</sub> = A<sub>i</sub> &middot; B<sub>i</sub></code>, this stage creates a carry regardless of incoming carry) and <strong>Propagate</strong> (<code>P<sub>i</sub> = A<sub>i</sub> &oplus; B<sub>i</sub></code>, if a carry arrives, pass it straight onward). Unrolling <code>C<sub>i+1</sub> = G<sub>i</sub> + P<sub>i</sub>&middot;C<sub>i</sub></code> resolves all carries in constant 2-level SOP delay!</p></div>
+<h3 class="de-sec-heading">6. 4-Bit Carry Look-Ahead (CLA) Adder</h3>
+<h4 class="de-subsec-heading">6.1 Conceptual Theory &amp; Purpose</h4>
+<p>A <strong>Carry Look-Ahead (CLA) Adder</strong> eliminates linear ripple carry delay by computing <strong>all bit carries (</strong>$C_{1}, C_{2}, C_{3}, C_{4}$<strong>)</strong> <strong>simultaneously in two-level AND-OR logic</strong> directly from the primary inputs $A, B, C_{0}$.</p>
+<ul class="de-pdf-list"><li><strong>Key Insight:</strong> Define two per-bit intermediate signals at stage $i$ that depend <em>only</em> on $A_{i}$ and $B_{i}$ (not on any incoming carry): 1. <strong>Carry Propagate (</strong>$P_{i}$<strong>):</strong> Passes an incoming carry $C_{i}$ forward when $A_{i} \neq B_{i}$:</li></ul>
+<div class="de-formula-block">$$P_{i} =A_{i} \oplus B_{i}$$</div>
+<p>2. <strong>Carry Generate (</strong>$G_{i}$<strong>):</strong> Unconditionally creates a carry when both bits are <code class="de-code-chip">1 :</code></p>
+<div class="de-formula-block">$$G_{i} =A_{i} \cdot B_{i}$$</div>
+<ul class="de-pdf-list"><li><strong>Real VLSI Applications:</strong> High-speed CPU/GPU ALUs, wide 32/64-bit hierarchical adders, and critical-path address comparators.</li></ul>
+<h4 class="de-subsec-heading">6.2 Block Diagram &amp; Pin Description</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p033_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">6.3 Per-Bit P/G Truth Table &amp; K-Map for $C_{1} =G_{0} +P_{0}C_{0}$</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$Ai$</th><th>$Bi$</th><th>$Gi =AiBi$</th><th>$Pi =Ai \oplus Bi$</th><th><strong>Role in Carry Chain</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><strong>Carry Kill:</strong> $C_{i+1} =0$ regardless of $C_{i}$</td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><strong>Carry Propagate:</strong> $C_{i+1} =C_{i}$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><strong>Carry Propagate:</strong> $C_{i+1} =C_{i}$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><strong>Carry Generate:</strong> $C_{i+1} =1$ regardless of $C_{i}$</td></tr></tbody></table></div>
+<p>Since $C_{i+1} =G_{i} +P_{i}C_{i}$, substituting each stage recursively flattens every carry into <strong>two-level AND-OR expressions</strong>:</p>
+<div class="de-formula-block">$$C_{1} =G_{0} +P_{0}C_{0}$$</div>
+<div class="de-formula-block">$$C_{2} =G_{1} +P_{1}G_{0} +P_{1}P_{0}C_{0}$$</div>
+<div class="de-formula-block">$$C_{3} =G_{2} +P_{2}G_{1} +P_{2}P_{1}G_{0} +P_{2}P_{1}P_{0}C_{0}$$</div>
+<div class="de-formula-block">$$C_{4} =G_{3} +P_{3}G_{2} +P_{3}P_{2}G_{1} +P_{3}P_{2}P_{1}G_{0} +P_{3}P_{2}P_{1}P_{0}C_{0}$$</div>
+<p><em>(For hierarchical 16-bit or 64-bit CLA trees, the 4-bit block exports </em><strong>Group Propagate</strong> $P_{G} =P_{3}P_{2}P_{1}P_{0}$<em> and </em><strong>Group Generate</strong> $G_{G} =$ $G_{3} +P_{3}G_{2} +P_{3}P_{2}G_{1} +P_{3}P_{2}P_{1}G_{0}.)$</p>
+<h4 class="de-subsec-heading">6.4 Gate-Level &amp; Universal NAND/NOR Realizations</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p034_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<ul class="de-pdf-list"><li><strong>Critical-Path Delay:</strong> All $P_{i}, G_{i}$ settle in 2 gate delays (or 1 gate delay using $P_{i} =A_{i} +B_{i}$ OR-propagate in the carry generator while using $A_{i} \oplus B_{i}$ for Sum!). All carries $C_{1}..C_{4}$ settle in <strong>2 gate levels</strong>, and Sums settle 2 levels later $\Longrightarrow$ <strong>constant </strong>$\sim 4-5$ <strong>gate delays</strong> vs. $9-10$ in a 4-bit RCA!</li><li><strong>Universal Realizations:</strong> Replacing each AND-OR block with NAND-NAND (inverting direct $G_{i}$ inputs once or feeding $\overline{G_{i}}=$ $\overline{A_{i}B_{i}}$ directly without inverting!) requires <strong>14 multi-input NAND gates</strong> for $C_{1}..C_{4}$ alone (1 for $P_{0}C_{0}$, 1 OR-NAND for $C_{1}$; 2+1 for $C_{2}$; 3+1 for $C_{3}$; 4+1 for $C_{4}$ + direct $\overline{G_{i}}$), or converting POS carry equations to NOR-NOR!</li></ul>
+
+<div class="vwj-sim-slot" data-sim="cla_lab"></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

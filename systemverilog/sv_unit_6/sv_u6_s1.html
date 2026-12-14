@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.1 Subroutines — Tasks, Functions &amp; Lifetime Semantics | verifywithjay</title>
+  <meta name="description" content="1) Calling a module-level task (default static !) from two concurrent branches in a fork...join silently corrupts both threads&#39; locals and arguments—always mark concurrent module/i">
+  <meta name="keywords" content="SystemVerilog, Subroutines: Tasks, Functions &amp; Lifetime Semantics, 6.1 Subroutines — Tasks, Functions &amp; Lifetime Semantics, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_6/sv_u6_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="6.1 Subroutines — Tasks, Functions &amp; Lifetime Semantics | verifywithjay">
+    <meta property="og:description" content="1) Calling a module-level task (default static !) from two concurrent branches in a fork...join silently corrupts both threads&#39; locals and arguments—always mark concurrent module/i">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_6/sv_u6_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Subroutines: Tasks, Functions & Lifetime Semantics">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="6.1 Subroutines — Tasks, Functions &amp; Lifetime Semantics | verifywithjay">
+    <meta name="twitter:description" content="1) Calling a module-level task (default static !) from two concurrent branches in a fork...join silently corrupts both threads&#39; locals and arguments—always mark concurrent module/i">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "6.1 Subroutines — Tasks, Functions & Lifetime Semantics",
+  "description": "1) Calling a module-level task (default static !) from two concurrent branches in a fork...join silently corrupts both threads' locals and arguments—always mark concurrent module/i",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_6/sv_u6_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Subroutines: Tasks, Functions & Lifetime Semantics, 6.1 Subroutines — Tasks, Functions & Lifetime Semantics, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Subroutines: Tasks, Functions &amp; Lifetime Semantics</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">6.1 Subroutines — Tasks, Functions &amp; Lifetime Semantics</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 6
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          6.1 Subroutines — Tasks, Functions &amp; Lifetime Semantics
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          1) Calling a module-level task (default static !) from two concurrent branches in a fork...join silently corrupts both threads&#39; locals and arguments—always mark concurrent module/i
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Subroutines: Tasks, Functions &amp; Lifetime Semantics</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-6">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 06</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Subroutines — Tasks, Functions &amp; Lifetime Semantics</h3>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Feature</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700"><code class="font-mono text-xs">function</code> (Zero-Time)</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700"><code class="font-mono text-xs">task</code> (Time-Consuming)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">Simulation Time</td><td class="p-2.5">Must execute in zero time (no <code class="font-mono text-xs">#</code>, <code class="font-mono text-xs">@</code>, <code class="font-mono text-xs">wait</code>).</td><td class="p-2.5">May consume simulation time and block on events/clocks.</td></tr>
+<tr><td class="p-2.5 font-semibold">Return Type</td><td class="p-2.5">Returns a value (usable in expressions) or <code class="font-mono text-xs">void</code> (callable as statement).</td><td class="p-2.5">Cannot return a value; called only as a standalone statement.</td></tr>
+<tr><td class="p-2.5 font-semibold">Subroutine Calls</td><td class="p-2.5">Cannot call tasks directly (exception: spawning a task inside <code class="font-mono text-xs">fork...join_none</code>).</td><td class="p-2.5">Can freely call both functions and other tasks.</td></tr>
+<tr><td class="p-2.5 font-semibold">Default Storage Lifetime</td><td class="p-2.5"><code class="font-mono text-xs">static</code> inside <code class="font-mono text-xs">module/interface/program</code>; <code class="font-mono text-xs">automatic</code> inside <code class="font-mono text-xs">class</code>.</td><td class="p-2.5"><code class="font-mono text-xs">static</code> inside <code class="font-mono text-xs">module/interface/program</code>; <code class="font-mono text-xs">automatic</code> inside <code class="font-mono text-xs">class</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">Storage Lifetimes &amp; Argument Passing Modes</h4>
+<ul class="list-disc pl-5 space-y-1.5">
+<li><strong><code class="font-mono text-xs">static</code> vs. <code class="font-mono text-xs">automatic</code>:</strong> A <code class="font-mono text-xs">static</code> subroutine shares one single static allocation for its arguments and locals across all calls (initializers run once at <code class="font-mono text-xs">T=0</code>; concurrent threads overwrite each other). An <code class="font-mono text-xs">automatic</code> subroutine allocates fresh stack space per invocation, isolating recursive and concurrent threads.</li>
+<li><strong>Argument Modes:</strong> <code class="font-mono text-xs">input</code> (default; value copied at entry), <code class="font-mono text-xs">output</code> (copied back at exit), <code class="font-mono text-xs">inout</code> (copied in &amp; out), <code class="font-mono text-xs">ref</code> (zero-copy direct pointer; updates visible immediately to caller—requires <code class="font-mono text-xs">automatic</code> subroutine), and <code class="font-mono text-xs">const ref</code> (zero-copy read-only reference).</li>
+<li><strong>Defaults &amp; Named Binding:</strong> Supports default values (<code class="font-mono text-xs">int cyc = 1</code>) and pass-by-name (<code class="font-mono text-xs">send(.len(4), .id(1))</code>).</li>
+</ul>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">6.4 Pitfall: Static Task Data Corruption in fork &amp; Sticky Argument Directions</div>
+<p class="text-amber-800 dark:text-amber-200/90">1) Calling a module-level <code class="font-mono text-xs">task</code> (default <code class="font-mono text-xs">static</code>!) from two concurrent branches in a <code class="font-mono text-xs">fork...join</code> silently corrupts both threads' locals and arguments—always mark concurrent module/interface tasks <code class="font-mono text-xs">task automatic</code>. 2) Direction and type are sticky across comma-separated lists: <code class="font-mono text-xs">task t(output int a, b);</code> makes <code class="font-mono text-xs">b</code> an <code class="font-mono text-xs">output int</code> too!</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">6.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod6_subr_demo;
+  <span class="kw">function</span> <span class="kw">static</span> <span class="typ">int</span> gen_seq_id();
+    <span class="typ">int</span> seq = <span class="num">0</span>; <span class="cmt">// Initialized ONCE at T=0 because function is static</span>
+    <span class="kw">return</span> ++seq;
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function</span> <span class="kw">automatic</span> <span class="kw">void</span> add_offset(<span class="kw">const ref</span> <span class="typ">int</span> off, <span class="kw">ref</span> <span class="typ">int</span> arr[$]);
+    <span class="kw">foreach</span> (arr[i]) arr[i] += off;
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="kw">automatic</span> pulse_wait(<span class="typ">string</span> label, <span class="typ">int</span> delay_t = <span class="num">3</span>);
+    <span class="typ">int</span> local_id = gen_seq_id(); <span class="cmt">// Isolated per concurrent call</span>
+    #(delay_t);
+    <span class="sys">$display</span>(<span class="str">"T=%0t [%s] local_id=%0d"</span>, <span class="sys">$time</span>, label, local_id);
+  <span class="kw">endtask</span>
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    <span class="typ">int</span> bias = <span class="num">10</span>;
+    <span class="typ">int</span> q[$] = '{<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+    add_offset(bias, q);
+    <span class="sys">$display</span>(<span class="str">"After ref modify: q=%p"</span>, q);
+
+    <span class="kw">fork</span>
+      pulse_wait(<span class="str">"SLOW"</span>, <span class="num">5</span>);
+      pulse_wait(.label(<span class="str">"FAST"</span>)); <span class="cmt">// Uses default delay_t = 3</span>
+    <span class="kw">join</span>
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output:</span>
+  <span class="cmt">// After ref modify: q='{11, 12, 13}</span>
+  <span class="cmt">// T=3 [FAST] local_id=2</span>
+  <span class="cmt">// T=5 [SLOW] local_id=1</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 6 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 6</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Subroutines — Tasks, Functions &amp; Lifetimes</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q6.1: Several concurrent threads call a module-level task that uses local temporary variables. How must the task be declared so each call's temporary state stays completely independent?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A6.1:</strong> <code class="font-mono">task automatic</code>. Module-level tasks default to <code class="font-mono">static</code> storage; declaring <code class="font-mono">automatic</code> allocates fresh stack storage for arguments and local variables on every invocation.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q6.2: What is the ONLY legal way for a SystemVerilog function to invoke a time-consuming task?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A6.2:</strong> Spawning the task inside a <code class="font-mono">fork...join_none</code> block inside the function, because <code class="font-mono">fork...join_none</code> returns immediately in zero simulation time.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q6.3: Why does passing a dynamic array by <code class="font-mono text-xs">ref</code> require the subroutine to be <code class="font-mono text-xs">automatic</code>?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A6.3:</strong> A <code class="font-mono">ref</code> parameter binds directly to a caller variable on the stack/heap per call; <code class="font-mono">static</code> subroutines have fixed shared parameter storage slots and cannot dynamically alias distinct call instances.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q6.4: In <code class="font-mono text-xs">function void calc(output logic [7:0] sum, carry);</code>, what is the direction and type of <code class="font-mono text-xs">carry</code>?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A6.4:</strong> <code class="font-mono">output logic [7:0] carry</code>! Both direction (<code class="font-mono">output</code>) and type (<code class="font-mono">logic [7:0]</code>) stick across commas until overridden.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q6.5: In a <code class="font-mono text-xs">static</code> function, what is the difference between <code class="font-mono text-xs">int n = 0; n++;</code> and <code class="font-mono text-xs">int n; n = 0; n++;</code>?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A6.5:</strong> With <code class="font-mono">int n = 0;</code> in a <code class="font-mono">static</code> function, initialization happens once at <code class="font-mono">T=0</code>, so <code class="font-mono">n</code> increments across calls (1, 2, 3...). Separating <code class="font-mono">int n; n = 0;</code> resets <code class="font-mono">n</code> to <code class="font-mono">0</code> procedurally on every call (always returning 1).
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

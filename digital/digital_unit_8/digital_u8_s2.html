@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4) | verifywithjay</title>
+  <meta name="description" content="Answer: In silicon, electron mobility in NMOS transistors ($\mu _{n}$) is roughly $2 to 3\times$ higher than hole mobility in PMOS transistors ($\mu _{p}$). A 2-input NAND places...">
+  <meta name="keywords" content="Digital Electronics, VLSI Digital Design &amp; Verification Interview Q&amp;A Bank, Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_8/digital_u8_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4) | verifywithjay">
+    <meta property="og:description" content="Answer: In silicon, electron mobility in NMOS transistors ($\mu _{n}$) is roughly $2 to 3\times$ higher than hole mobility in PMOS transistors ($\mu _{p}$). A 2-input NAND places...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_8/digital_u8_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="VLSI Digital Design & Verification Interview Q&A Bank">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4) | verifywithjay">
+    <meta name="twitter:description" content="Answer: In silicon, electron mobility in NMOS transistors ($\mu _{n}$) is roughly $2 to 3\times$ higher than hole mobility in PMOS transistors ($\mu _{p}$). A 2-input NAND places...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Group B: Boolean Algebra, Universal Gates, Hazards & MUX Logic (Unit 2 & Unit 4)",
+  "description": "Answer: In silicon, electron mobility in NMOS transistors ($\\mu _{n}$) is roughly $2 to 3\\times$ higher than hole mobility in PMOS transistors ($\\mu _{p}$). A 2-input NAND places...",
+  "url": "https://verifywithjay.in/digital/digital_unit_8/digital_u8_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, VLSI Digital Design & Verification Interview Q&A Bank, Group B: Boolean Algebra, Universal Gates, Hazards & MUX Logic (Unit 2 & Unit 4), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">VLSI Digital Design &amp; Verification Interview Q&amp;A Bank</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 8
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Answer: In silicon, electron mobility in NMOS transistors ($\mu _{n}$) is roughly $2 to 3\times$ higher than hole mobility in PMOS transistors ($\mu _{p}$). A 2-input NAND places...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> VLSI Digital Design &amp; Verification Interview Q&amp;A Bank</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">Group B: Boolean Algebra, Universal Gates, Hazards &amp; MUX Logic (Unit 2 &amp; Unit 4)</h3>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q5. Why do CMOS ASIC standard-cell libraries strongly prefer NAND gates over NOR gates for universal logic implementation?</h4>
+<p><strong>Answer:</strong> In silicon, electron mobility in <strong>NMOS</strong> transistors ($\mu _{n}$) is roughly $2 to 3\times$<strong> higher</strong> than hole mobility in <strong>PMOS</strong> transistors ($\mu _{p}$).</p>
+<ul class="de-pdf-list"><li>A <strong>2-input NAND</strong> places the <strong>fast NMOS transistors in series</strong> (pull-down network) and the slower PMOS transistors in <strong>parallel</strong> (pull-up). Series NMOS stays compact and fast.</li><li>A <strong>2-input NOR</strong> places the <strong>already-slow PMOS transistors in series</strong>! To match rise/fall symmetry with NAND, those series PMOS widths must be enlarged $4-6\times$ larger than minimum NMOS, inflating area, input gate capacitance ($C_{in}$), and dynamic switching power. Hence CMOS designers push bubbles to convert logic into <strong>NAND/OAI/AOI</strong> structures over wide NOR gates.</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q6. How do you realize XOR and XNOR using ONLY 2-input NAND gates vs. ONLY 2-input NOR gates, and what are the exact minimum gate counts?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>NAND-Only:</strong> <strong>XOR (</strong><code class="de-code-chip">A ⊕ B</code><strong>) takes 4 NAND2 gates:</strong> Compute $G_{1} =\overline{AB}$, then $G_{2} =\overline{A \cdot G_{1}}=\overline{\overline{ABAB}}$, $G_{3} =\overline{B \cdot G_{1}}=\overline{\overline{AA}BB}$, and $Y=\overline{G_{2} \cdot G_{3}}=A\overline{B}+\overline{A}B.$ <strong>XNOR (</strong><code class="de-code-chip">A ⊙ B</code><strong>) takes 5 NAND2 gates:</strong> Add one NAND inverter to $Y$ (or use parallel inverted-input XNOR).</li><li><strong>NOR-Only (Exact Dual):</strong> <strong>XNOR (</strong><code class="de-code-chip">A ⊙ B</code><strong>) takes 4 NOR2 gates:</strong> Compute $N_{1} =\overline{A + B}$, then $N_{2} =\overline{A + N_{1}}=\overline{A}B$, $N_{3} =\overline{B + N_{1}}=\overline{AB}$, and $Y=\overline{N_{2} + N_{3}}=AB +\overline{AB AB}$. <strong>XOR (</strong><code class="de-code-chip">A ⊕ B</code><strong>) takes 5 NOR2 gates:</strong> Invert the 4-NOR XNOR output with a 5th NOR inverter.</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q7. Define Static-1, Static-0, and Dynamic Hazards. How do you detect and eliminate a Static-1 Hazard using a Karnaugh Map?</h4>
+<p><strong>Answer:</strong> A <strong>Combinational Hazard</strong> is an unwanted transient voltage glitch caused by unequal propagation delays along reconvergent fanout paths when a <strong>single input variable changes</strong>:</p>
+<p>1. <strong>Static-1 Hazard:</strong> Output should remain steadily at <code class="de-code-chip">1</code>, but briefly dips <code class="de-code-chip">1 → 0 → 1</code> during a single-input transition. Happens in two-level AND-OR (SOP) logic when two adjacent <code class="de-code-chip">1</code> cells on a K-map belong to <strong>separate prime</strong> <strong>implicant loops with no overlapping loop bridging them</strong>! 2. <strong>Static-0 Hazard:</strong> Output should stay at <code class="de-code-chip">0</code>, but briefly pulses <code class="de-code-chip">0 → 1 → 0</code> (occurs in OR-AND / POS circuits across adjacent uncovered <code class="de-code-chip">0</code> pairs). 3. <strong>Dynamic Hazard:</strong> Output toggles multiple times (<code class="de-code-chip">1 → 0 → 1 → 0</code> or <code class="de-code-chip">0 → 1 → 0 → 1</code>) during a single intended transition in <strong>multi-level</strong> factored circuits.</p>
+<p><strong>How to Eliminate Static-1 Hazards:</strong> On the K-map, add the redundant <strong>Consensus Prime Implicant</strong> bridging every adjacent <code class="de-code-chip">1</code> pair whose loops do not overlap! For example, in a 2:1 MUX $Y=\overline{S}I_{0} +SI_{1}$, when $I_{0} =I_{1} =1$ and $S$ transitions $1 \rightarrow 0$, if the inverter $\overline{S}$ delays turn-on of $\overline{S}I_{0}$ slightly after $SI_{1}$ shuts off, $Y$ glitches <code class="de-code-chip">1 → 0 → 1</code>. Adding the redundant consensus term $+I_{0}I_{1}$ holds $Y= 1$ solidly across the transition!</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p099_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q8. How do you implement ANY 3-variable Boolean function using only a 4:1 Multiplexer (and an optional inverter), and what happens if all variables are available in true form only?</h4>
+<p><strong>Answer:</strong> Apply <strong>Shannon's Expansion Theorem</strong>:</p>
+<p>1. Connect the two higher-order variables ($A, B$) to select pins ($S_{1}, S_{0}$). 2. Group truth-table pairs by $(A, B) \in \{00, 01, 11, 10\}$; within each pair of rows where $C\in \{0, 1\}$, inspect $F$ to assign data pin $I_{k} \in \{0, 1, C,\overline{C}\}$. 3. <strong>Gate Budget:</strong> Requires <strong>one 4:1 MUX + at most 1 inverter</strong> (to create $\overline{C}$ if any pair outputs $(1, 0)$). If only uncomplemented single-rail inputs and 2:1 MUXes are allowed, a second MUX can act as the inverter ($S= C, I_{0} =$ $1, I_{1} =0).$</p>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q9. How do you build a 4:16 Decoder using 2:4 Decoders ONLY? How many 2:4 Decoders are needed?</h4>
+<p><strong>Answer:</strong> You need <strong>5</strong> copies of a 2:4 Decoder (each equipped with an active-high Enable pin $E$):</p>
+<ul class="de-pdf-list"><li><strong>Stage 1 (1 Master Decoder):</strong> Takes MSBs $A_{3}, A_{2}$ as inputs ($E= 1$ always). Its four outputs ($E_{0}..E_{3}$) each correspond to one 4-address quadrant (<code class="de-code-chip">0–3</code>, <code class="de-code-chip">4–7</code>, <code class="de-code-chip">8–11</code>, <code class="de-code-chip">12–15</code>).</li><li><strong>Stage 2 (4 Output Decoders):</strong> Receive LSBs $A_{1}, A_{0}$ in parallel, while Stage 1's four outputs drive their respective <strong>Enable (</strong>$E$<strong>)</strong> pins!</li><li><em>General Rule:</em> Building a $1 : 2^{n}$ decoder tree from $k: 2^{k}$ modules requires $\lceil (2^{n}-1)/(2^{k}-1)\rceil$ modules (<code class="de-code-chip">(16-1)/(4-1)</code> <code class="de-code-chip">= 15/3 = 5</code>).</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q10. Why does a Priority Encoder outperform a Binary Encoder in hardware interrupt controllers, and why is the Valid bit ($V$) critical?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>Simultaneous Assertion Tolerance:</strong> In a microcontroller, UART RX and DMA Done IRQs may trigger on the exact same clock cycle. A basic binary encoder assumes strict one-hot inputs (<code class="de-code-chip">OR</code>ing indices together produces corrupted index <code class="de-code-chip">1 | 2 = 3</code>!). A Priority Encoder enforces deterministic precedence ($D_{3}>D_{2} >D_{1} >D_{0}$), servicing IRQ3 first cleanly.</li><li><strong>Role of Valid (</strong>$V$<strong>):</strong> Without $V$, "no IRQ active (<code class="de-code-chip">0000</code>)" and "IRQ0 active (<code class="de-code-chip">0001</code>)" both output binary code <code class="de-code-chip">00</code>! $V=$ $D_{3} +D_{2} +D_{1} +D_{0}$ disambiguates <code class="de-code-chip">0000</code> (<code class="de-code-chip">V=0</code>) from <code class="de-code-chip">0001</code> (<code class="de-code-chip">V=1</code>).</li></ul>
+</div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

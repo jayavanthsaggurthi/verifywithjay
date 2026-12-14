@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6) | verifywithjay</title>
+  <meta name="description" content="Answer: Triggering: Latch is level-sensitive (transparent throughout EN=1 ); Flip-Flop is edge-triggered (samples only on ↑ or ↓ clock edge). Area/Power: A latch uses roughly half...">
+  <meta name="keywords" content="Digital Electronics, VLSI Digital Design &amp; Verification Interview Q&amp;A Bank, Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_8/digital_u8_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6) | verifywithjay">
+    <meta property="og:description" content="Answer: Triggering: Latch is level-sensitive (transparent throughout EN=1 ); Flip-Flop is edge-triggered (samples only on ↑ or ↓ clock edge). Area/Power: A latch uses roughly half...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_8/digital_u8_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="VLSI Digital Design & Verification Interview Q&A Bank">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6) | verifywithjay">
+    <meta name="twitter:description" content="Answer: Triggering: Latch is level-sensitive (transparent throughout EN=1 ); Flip-Flop is edge-triggered (samples only on ↑ or ↓ clock edge). Area/Power: A latch uses roughly half...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Group D: Sequential Logic, Race-Around & Finite State Machines (Unit 5 & Unit 6)",
+  "description": "Answer: Triggering: Latch is level-sensitive (transparent throughout EN=1 ); Flip-Flop is edge-triggered (samples only on ↑ or ↓ clock edge). Area/Power: A latch uses roughly half...",
+  "url": "https://verifywithjay.in/digital/digital_unit_8/digital_u8_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, VLSI Digital Design & Verification Interview Q&A Bank, Group D: Sequential Logic, Race-Around & Finite State Machines (Unit 5 & Unit 6), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">VLSI Digital Design &amp; Verification Interview Q&amp;A Bank</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 8
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Answer: Triggering: Latch is level-sensitive (transparent throughout EN=1 ); Flip-Flop is edge-triggered (samples only on ↑ or ↓ clock edge). Area/Power: A latch uses roughly half...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> VLSI Digital Design &amp; Verification Interview Q&amp;A Bank</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">Group D: Sequential Logic, Race-Around &amp; Finite State Machines (Unit 5 &amp; Unit 6)</h3>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q16. Contrast a Latch vs. a Flip-Flop across triggering sensitivity, power, timing, and DFT (Design for Testability).</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>Triggering:</strong> Latch is <strong>level-sensitive</strong> (transparent throughout <code class="de-code-chip">EN=1</code>); Flip-Flop is <strong>edge-triggered</strong> (samples only on <code class="de-code-chip">↑</code> or <code class="de-code-chip">↓</code> clock edge).</li><li><strong>Area/Power:</strong> A latch uses roughly half the transistors of a master-slave flip-flop.</li><li><strong>Timing &amp; Safety:</strong> Flip-flops isolate combinational stages completely, eliminating feed-through race loops and simplifying STA (<code class="de-code-chip">setup</code>/<code class="de-code-chip">hold</code>). Latches allow feedback oscillation if enabled too long and complicate <strong>ATPG scan-</strong> <strong>chain testing</strong> (often failing design-rule checks unless replaced/paired with scan flip-flops).</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q17. Explain the Race-Around Condition in JK circuits and why "1's Catching" occurs in a basic Master-Slave JK Flip-Flop.</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>Race-Around:</strong> In a <strong>level-triggered</strong> JK latch with $J= K= 1$, whenever clock pulse duration $t_{p} >t_{pd}$, output $Q$ feeds back and continuously toggles every $t_{pd}$ ns throughout the HIGH clock pulse, leaving the final state unpredictable.</li><li><strong>Solutions:</strong> (1) Enforce $t_{p} <t_{pd}$ (fragile across PVT), (2) True Edge Triggering, or (3) Master-Slave JK isolation.</li><li><strong>"1's Catching" Caveat:</strong> Even though a Master-Slave JK eliminates race-around oscillation, its <strong>Master latch remains</strong> <strong>level-transparent during the entire </strong> <code class="de-code-chip">CLK=1</code><strong> phase</strong>. If a brief glitch (<code class="de-code-chip">0 → 1 → 0</code>) hits <code class="de-code-chip">J</code> while <code class="de-code-chip">Q=0</code> and <code class="de-code-chip">CLK=1</code>, the Master latches (<code class="de-code-chip">"catches"</code>) that <code class="de-code-chip">1</code> permanently until the negative clock edge copies it to the Slave—even though <code class="de-code-chip">J=0</code> before the clock edge arrived! True <strong>edge-triggered</strong> FFs avoid 1's catching completely.</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q18. Compare Moore vs. Mealy FSMs for designing a high-speed AXI/AHB SoC protocol controller. Which should drive the inter-module outputs?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>Moore outputs (</strong>$Z= G(Q)$<strong>)</strong> are strongly preferred for inter-IP bus ports (<code class="de-code-chip">ARVALID</code>, <code class="de-code-chip">RREADY</code>): every output comes straight from flip-flops (or registered output logic), guaranteeing <strong>zero combinational input-to-output paths</strong> across hierarchical module boundaries, <strong>zero glitches</strong>, and straightforward timing closure.</li><li><strong>Mealy outputs (</strong>$Z= G(Q, X)$<strong>)</strong> save 1 clock cycle of latency and fewer states, so they work well <em>inside</em> a self- contained block (e.g., immediate same-cycle <code class="de-code-chip">ready</code>/<code class="de-code-chip">grant</code> response), OR when registered at the boundary (<code class="de-code-chip">Registered Mealy</code>—note registering a Mealy output preserves Mealy state count while behaving externally like a 1- cycle-latency glitch-free Moore port!).</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q19. Why is One-Hot state encoding preferred in FPGAs while Binary or Gray encoding dominates small ASIC FSMs?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>FPGAs</strong> contain huge ratios of flip-flops per Logic Cell (every LUT sits beside a dedicated D-FF that would otherwise go unused). One-Hot gives $N$<strong> states </strong>$\rightarrow N$<strong> FFs</strong>, making Next-State equations tiny (typically 1–2 inputs, fitting inside a</li></ul>
+<p>single 4-input LUT for maximum $f_{max}$!) and output decode virtually free (a single wire!).</p>
+<ul class="de-pdf-list"><li><strong>ASICs</strong> pay directly for flip-flop area and clock-tree power, whereas combinational gates are cheap. Binary or Gray encoding shrinks $64$ states from $64$ flip-flops down to just $6$<strong> flip-flops</strong>, saving significant leakage, dynamic clock power, and scan-chain overhead.</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q20. What is FSM Lockup (Dead-State Recovery), and how do you guarantee a "Safe FSM" in Verilog/ASIC design?</h4>
+<p><strong>Answer:</strong> If an FSM has $N$ valid states that are not a power of 2 (e.g., 5 states in 3 FFs leaving <code class="de-code-chip">101, 110, 111</code> unused), radiation upsets or asynchronous reset glitches can land the machine in an unused binary state. If synthesis exploits unused states as <code class="de-code-chip">Don't-Care (X)</code>, the optimized circuit can trap the FSM permanently in an isolated dead-end loop (<strong>lockup</strong>). <em>Safe FSM Practices:</em></p>
+<p>1. Always include a <code class="de-code-chip">default</code> branch in <code class="de-code-chip">case (state)</code> explicitly jumping to <code class="de-code-chip">IDLE</code> (<code class="de-code-chip">S0</code>). 2. Enable synthesis <code class="de-code-chip">safe_fsm</code><strong> / </strong> <code class="de-code-chip">full_case</code><strong> attributes</strong> carefully so the tool preserves explicit recovery transitions rather than turning unused transitions into don't-cares!</p>
+</div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

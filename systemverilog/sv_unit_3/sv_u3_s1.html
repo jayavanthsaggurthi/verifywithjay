@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.1 User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs | verifywithjay</title>
+  <meta name="description" content="User-defined types enforce strong compile-time type checking via typedef . Forward typedefs ( typedef class txn; , typedef struct pkt_s; ) declare type names before full definition">
+  <meta name="keywords" content="SystemVerilog, User-Defined Types: Enum, Struct, Union &amp; Typedefs, 3.1 User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_3/sv_u3_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="3.1 User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs | verifywithjay">
+    <meta property="og:description" content="User-defined types enforce strong compile-time type checking via typedef . Forward typedefs ( typedef class txn; , typedef struct pkt_s; ) declare type names before full definition">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_3/sv_u3_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="User-Defined Types: Enum, Struct, Union & Typedefs">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.1 User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs | verifywithjay">
+    <meta name="twitter:description" content="User-defined types enforce strong compile-time type checking via typedef . Forward typedefs ( typedef class txn; , typedef struct pkt_s; ) declare type names before full definition">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "3.1 User-Defined Types — Enumerations, Structures, Unions & Typedefs",
+  "description": "User-defined types enforce strong compile-time type checking via typedef . Forward typedefs ( typedef class txn; , typedef struct pkt_s; ) declare type names before full definition",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_3/sv_u3_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, User-Defined Types: Enum, Struct, Union & Typedefs, 3.1 User-Defined Types — Enumerations, Structures, Unions & Typedefs, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">User-Defined Types: Enum, Struct, Union &amp; Typedefs</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">3.1 User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 3
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          3.1 User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          User-defined types enforce strong compile-time type checking via typedef . Forward typedefs ( typedef class txn; , typedef struct pkt_s; ) declare type names before full definition
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> User-Defined Types: Enum, Struct, Union &amp; Typedefs</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-3">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 03</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">User-Defined Types — Enumerations, Structures, Unions &amp; Typedefs</h3>
+</div>
+<div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">3.1 Detailed Theoretical Explanation &amp; Complete Comparison Matrix</h4>
+<p>User-defined types enforce strong compile-time type checking via <code class="font-mono text-xs">typedef</code>. Forward typedefs (<code class="font-mono text-xs">typedef class txn;</code>, <code class="font-mono text-xs">typedef struct pkt_s;</code>) declare type names before full definitions to break circular dependencies.</p>
+<ul class="list-disc pl-5 space-y-1.5">
+<li><strong>Enumerations (<code class="font-mono text-xs">enum</code>):</strong> Define a discrete named set of integral constants backed by a base type (default is 2-state 32-bit <code class="font-mono text-xs">int</code>). Enumerators start at <code class="font-mono text-xs">0</code> and auto-increment unless assigned explicitly. Indexed range syntax (<code class="font-mono text-xs">S[4]</code> creates <code class="font-mono text-xs">S0..S3</code>; <code class="font-mono text-xs">S[2:5]</code> creates <code class="font-mono text-xs">S2..S5</code>) auto-generates numbered labels. Built-in methods: <code class="font-mono text-xs">first()</code>, <code class="font-mono text-xs">last()</code>, <code class="font-mono text-xs">next(N)</code>, <code class="font-mono text-xs">prev(N)</code>, <code class="font-mono text-xs">num()</code>, and <code class="font-mono text-xs">name()</code>.</li>
+<li><strong>Structures (<code class="font-mono text-xs">struct</code>):</strong> Allocate separate, non-overlapping storage for every member simultaneously (total size = sum of members). Unpacked structs allow any type (strings, reals, handles, dynamic arrays) with simulator-chosen padding; <code class="font-mono text-xs">struct packed [signed | unsigned]</code> packs integral fields into a contiguous vector with the first declared member in the MSB position.</li>
+<li><strong>Unions (<code class="font-mono text-xs">union</code>):</strong> Map all members onto the exact same overlapping memory region (total size = largest member, plus tag bits if tagged). Variants are Unpacked Union, Packed Union, Soft Packed Union, Tagged Unpacked Union, and Tagged Packed Union.</li>
+</ul>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">User-Defined Aggregate Variant</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Memory Layout &amp; Size</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Allowed Member Types</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Synth / Vector Ops</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Key Semantics &amp; Verification Use Case</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">Unpacked Struct</td><td class="p-2.5">Separate fields; sum of members (padded)</td><td class="p-2.5">Any type (strings, reals, handles, dyn arrays)</td><td class="p-2.5">No / No</td><td class="p-2.5">Software-like heterogeneous records and scoreboard bundles.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">Packed Struct</td><td class="p-2.5">Contiguous bit vector; exact sum of bit widths</td><td class="p-2.5">Integral / packed types only</td><td class="p-2.5">Yes / Yes</td><td class="p-2.5">Protocol headers, control registers; supports bit-slicing &amp; arithmetic.</td></tr>
+<tr><td class="p-2.5 font-semibold">Unpacked Union</td><td class="p-2.5">Overlapping storage; size of largest member</td><td class="p-2.5">Any non-handle, non-dynamic type</td><td class="p-2.5">No / No</td><td class="p-2.5">Memory-saving overlay; type-unsafe (reading wrong member yields raw bits).</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">Packed Union</td><td class="p-2.5">Overlapping contiguous vector; identical width</td><td class="p-2.5">Integral / packed types only</td><td class="p-2.5">Yes / Yes</td><td class="p-2.5">Zero-cost bit reinterpretation (e.g., 16-bit raw word vs. <code class="font-mono text-xs">{opcode, addr}</code>).</td></tr>
+<tr><td class="p-2.5 font-semibold">Soft Packed Union</td><td class="p-2.5">Overlapping vector; size = largest member</td><td class="p-2.5">Integral / packed of differing widths</td><td class="p-2.5">Limited / Yes</td><td class="p-2.5">Overlays unequal-width packed views; shorter members align to LSB.</td></tr>
+<tr><td class="p-2.5 font-semibold">Tagged Unpacked Union</td><td class="p-2.5">Overlapping storage + hidden tag field</td><td class="p-2.5">Any type (including <code class="font-mono text-xs">void</code>, handles, strings)</td><td class="p-2.5">No / No</td><td class="p-2.5">Type-safe polymorphic container; checked via <code class="font-mono text-xs">tagged</code> &amp; <code class="font-mono text-xs">matches</code>.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">Tagged Packed Union</td><td class="p-2.5">Contiguous vector + explicit tag bits in MSB</td><td class="p-2.5">Integral / packed types (and <code class="font-mono text-xs">void</code>)</td><td class="p-2.5">Yes / Yes</td><td class="p-2.5">Hardware-synthesizable variant types (e.g., option/result buses).</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">3.2 Hardware &amp; Verification Purpose</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Enumerations eliminate fragile <code class="font-mono text-xs">`define</code> macros, giving waveform viewers human-readable state names while catching illegal integer assignments. Packed structs bundle AXI/Ethernet bus headers into single synthesizable bit vectors, while packed unions allow zero-copy decoding of raw packet words.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">3.3 Exact Simulation &amp; Elaboration Semantics</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Enums are strictly typed: assigning a plain integer to an enum variable is a compile error without an explicit static cast (<code class="font-mono text-xs">state_e'(val)</code>) or dynamic runtime check (<code class="font-mono text-xs">$cast(st, val)</code>). On packed structs/unions, if any member is 4-state, the entire packed vector becomes 4-state; default signedness is unsigned.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">3.4 Pitfall: Default 2-State Base Type on RTL FSM Enums &amp; Static Cast Blindness</div>
+<p class="text-amber-800 dark:text-amber-200/90">1) Declaring <code class="font-mono text-xs">enum {IDLE, RUN} state;</code> defaults to 32-bit 2-state <code class="font-mono text-xs">int</code>, which initializes to <code class="font-mono text-xs">0</code> (<code class="font-mono text-xs">IDLE</code>) at time 0 instead of <code class="font-mono text-xs">'x</code>—hiding missing reset bugs in RTL FSMs! Always declare <code class="font-mono text-xs">enum logic [1:0]</code> for hardware FSMs. 2) Static cast <code class="font-mono text-xs">state_e'(99)</code> succeeds silently even if <code class="font-mono text-xs">99</code> is invalid, causing <code class="font-mono text-xs">st.name()</code> to return an empty string; use <code class="font-mono text-xs">$cast(st, val)</code> in testbenches.</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">3.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod3_user_types_demo;
+  <span class="kw">typedef enum</span> <span class="typ">logic</span> [<span class="num">1:0</span>] {IDLE=<span class="num">2'b00</span>, RUN=<span class="num">2'b01</span>, DONE=<span class="num">2'b10</span>} state_e;
+
+  <span class="kw">typedef struct packed</span> {
+    <span class="typ">logic</span> [<span class="num">3:0</span>]  opcode; <span class="cmt">// [15:12]</span>
+    <span class="typ">logic</span> [<span class="num">11:0</span>] addr;   <span class="cmt">// [11:0]</span>
+  } instr_fields_t;
+
+  <span class="kw">typedef union packed</span> {
+    instr_fields_t fields;
+    <span class="typ">logic</span> [<span class="num">15:0</span>]   raw_word;
+  } instr_u;
+
+  <span class="kw">typedef union tagged</span> {
+    <span class="kw">void</span> Empty;
+    <span class="typ">int</span>  Payload;
+  } box_u;
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    state_e st = IDLE;
+    instr_u pkt;
+    box_u   bx;
+    <span class="typ">int</span>     cast_ok;
+
+    st = st.next();               <span class="cmt">// Moves IDLE -&gt; RUN</span>
+    pkt.raw_word = <span class="num">16'hB4F0</span>;      <span class="cmt">// Bit overlay onto packed struct</span>
+    bx = <span class="kw">tagged</span> Payload <span class="num">77</span>;
+    cast_ok = <span class="sys">$cast</span>(st, <span class="num">2'b11</span>);   <span class="cmt">// Invalid enum check -&gt; returns 0, keeps RUN</span>
+
+    <span class="sys">$display</span>(<span class="str">"State=%s val=%0d cast_ok=%0d"</span>, st.name(), st, cast_ok);
+    <span class="sys">$display</span>(<span class="str">"Overlay opcode=0x%0h addr=0x%0h"</span>, pkt.fields.opcode, pkt.fields.addr);
+    <span class="kw">if</span> (bx <span class="kw">matches tagged</span> Payload .v) <span class="sys">$display</span>(<span class="str">"Tagged payload=%0d"</span>, v);
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output:</span>
+  <span class="cmt">// State=RUN val=1 cast_ok=0</span>
+  <span class="cmt">// Overlay opcode=0xb addr=0x4f0</span>
+  <span class="cmt">// Tagged payload=77</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 3 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 3</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">User-Defined Types — Enums, Structs &amp; Unions</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.1: A designer needs a single 16-bit packed object viewable either as a 16-bit raw word or as a 4-bit opcode and 12-bit address. Which declaration fits best?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A3.1:</strong> A <code class="font-mono">packed union</code> wrapping <code class="font-mono">struct packed</code> of <code class="font-mono">{logic [3:0] opcode; logic [11:0] addr;}</code> and a <code class="font-mono">logic [15:0]</code> raw vector—both share exact 16-bit width with zero-copy bit overlay.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.2: Why should RTL FSM state variables declare <code class="font-mono text-xs">enum logic [1:0]</code> instead of bare <code class="font-mono text-xs">enum {IDLE, BUSY, DONE}</code>?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A3.2:</strong> Bare <code class="font-mono">enum</code> defaults to 2-state <code class="font-mono">int</code> (initializing to <code class="font-mono">0</code> / <code class="font-mono">IDLE</code> at <code class="font-mono">T=0</code>), masking uninitialized-flop reset bugs; <code class="font-mono">enum logic [1:0]</code> initializes to <code class="font-mono">'x</code> until reset.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.3: Compare static cast <code class="font-mono text-xs">st = state_e'(val);</code> vs. dynamic <code class="font-mono text-xs">$cast(st, val)</code> when <code class="font-mono text-xs">val</code> does not correspond to a defined enumerator.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A3.3:</strong> Static cast copies raw bits blindly without validation; <code class="font-mono">$cast</code> checks whether <code class="font-mono">val</code> matches a defined enum value (returning <code class="font-mono">1</code> on match, or <code class="font-mono">0</code> without modifying <code class="font-mono">st</code> when invalid).
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.4: What distinguishes a soft packed union from a standard packed union?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A3.4:</strong> A standard packed union requires all members to have the exact same bit width, whereas a <code class="font-mono">union soft packed</code> permits members of different widths, right-aligning shorter members to the LSB.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q3.5: How does a tagged union prevent reading an inactive member?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A3.5:</strong> A tagged union maintains tag bits recording which member was written; reading via <code class="font-mono">if (u matches tagged Member .v)</code> or direct tagged projection enforces tag matching at runtime.
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

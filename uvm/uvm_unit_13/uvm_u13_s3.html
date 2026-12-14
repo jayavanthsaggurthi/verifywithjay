@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 14: Component Classes | verifywithjay</title>
+  <meta name="description" content="Standard structural building blocks: uvm_component lifecycle, test/env containers, active/passive agents, pull/push drivers, monitors, scoreboards, and comparators.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 TLM, Config DB, Components &amp; Sequences (Clauses 12–15), Clause 14: Component Classes, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_13/uvm_u13_s3.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 14: Component Classes | verifywithjay">
+    <meta property="og:description" content="Standard structural building blocks: uvm_component lifecycle, test/env containers, active/passive agents, pull/push drivers, monitors, scoreboards, and comparators.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_13/uvm_u13_s3.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15)">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 14: Component Classes | verifywithjay">
+    <meta name="twitter:description" content="Standard structural building blocks: uvm_component lifecycle, test/env containers, active/passive agents, pull/push drivers, monitors, scoreboards, and comparators.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 14: Component Classes",
+  "description": "Standard structural building blocks: uvm_component lifecycle, test/env containers, active/passive agents, pull/push drivers, monitors, scoreboards, and comparators.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_13/uvm_u13_s3.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15), Clause 14: Component Classes, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 TLM, Config DB, Components &amp; Sequences (Clauses 12–15)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 14: Component Classes</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 13
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 14: Component Classes
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Standard structural building blocks: uvm_component lifecycle, test/env containers, active/passive agents, pull/push drivers, monitors, scoreboards, and comparators.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 TLM, Config DB, Components &amp; Sequences (Clauses 12–15)</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 14 · Structural Library · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 14: Component Classes</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Standard structural building blocks: uvm_component lifecycle, test/env containers, active/passive agents, pull/push drivers, monitors, scoreboards, and comparators.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c14-component"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">14.1</span><span>Base Component Node (uvm_component)</span></h4><p><code>uvm_component</code> extends <code>uvm_report_object</code> and defines the structural backbone of every static UVM testbench entity. Unlike transient <code>uvm_object</code>s, every <code>uvm_component</code> constructor mandates <code>(string name, uvm_component parent)</code>, registering the child in its parent's associative child map (<code>get_parent()</code>, <code>get_child()</code>, <code>get_num_children()</code>, <code>lookup()</code>) and locking its hierarchical path (<code>get_full_name()</code>) for the remainder of simulation.</p>
+<p>It integrates all core infrastructure into one cohesive node: factory instantiation overrides (<code>create_component()</code> / <code>set_type_override()</code>), virtual phase callback stubs (<code>build_phase</code> through <code>final_phase</code>), automatic transaction recording stream helpers (<code>begin_tr</code> / <code>end_tr</code>), hierarchical verbosity control, and <code>apply_config_settings()</code>.</p></div><div class="uvm-subtopic-block" id="c14-test-env"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">14.2</span><span>Test &amp; Environment Containers (uvm_test &amp; uvm_env)</span></h4><ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_test</code>:</strong> The top-level user scenario root instantiated directly under <code>uvm_top</code> by <code>run_test()</code>. A well-architected <code>uvm_test</code> contains zero protocol pin logic; instead, it configures environment parameters, applies factory overrides, instantiates the reusable <code>uvm_env</code>, and starts virtual sequences on the environment's sequencers.</li>
+  <li><strong><code>uvm_env</code>:</strong> A reusable, self-contained verification container encapsulating protocol agents, register models, predictors, scoreboards, and virtual sequencers. Environments can be nested hierarchically—for instance, instantiating two block-level <code>uvm_env</code>s inside an SoC-level integration <code>uvm_env</code>.</li>
+</ul>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_14_component_agent_anatomy.png" alt="UVM Component Taxonomy and Active vs Passive Agent Anatomy" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 14 — UVM Component Taxonomy, Active vs. Passive Agent Switching, Subscribers, and Built-In Comparators</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c14-agent-drv-mon"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">14.3</span><span>Agent, Driver &amp; Monitor (uvm_agent, uvm_driver &amp; uvm_monitor)</span></h4><ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_agent</code>:</strong> Encapsulates a single physical interface protocol and exposes an <code>is_active</code> property (<code>uvm_active_passive_enum</code>: <code>UVM_ACTIVE</code> or <code>UVM_PASSIVE</code>, queried via <code>get_is_active()</code>). In active mode, it creates a sequencer, driver, and monitor and binds <code>driver.seq_item_port</code> to <code>sequencer.seq_item_export</code>. In passive mode—used when an interface connects internally between two RTL blocks in an SoC—it creates <em>only</em> the monitor, preventing bus driver contention while keeping protocol checking and functional coverage intact.</li>
+  <li><strong><code>uvm_driver #(type REQ=uvm_sequence_item, type RSP=REQ)</code>:</strong> Pulls randomized sequence items over <code>seq_item_port</code> (and optionally returns responses via <code>rsp_port</code> or <code>item_done(rsp)</code>), translating abstract transaction fields into cycle-accurate virtual interface signaling.</li>
+  <li><strong><code>uvm_monitor</code>:</strong> Passively samples virtual interface signals on clock edges, reconstructs protocol transactions, performs protocol timing checks, and publishes completed items via a <code>uvm_analysis_port</code>.</li>
+</ul></div><div class="uvm-subtopic-block" id="c14-scb-sub-comp"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">14.4</span><span>Scoreboard, Subscriber &amp; Push/Pull Components</span></h4><ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_scoreboard</code>:</strong> Thin semantic base class identifying verification checking components that compare predicted reference behavior against monitored DUT outputs.</li>
+  <li><strong><code>uvm_subscriber #(type T=int)</code>:</strong> Provides a built-in <code>analysis_export</code> wired to a pure virtual <code>write(T t)</code> method, serving as the standard base class for functional coverage collectors and single-stream checkers.</li>
+  <li><strong><code>uvm_push_driver #(REQ, RSP)</code> &amp; <code>uvm_random_stimulus #(T)</code>:</strong> Alternative push-based driver architecture (paired with <code>uvm_push_sequencer</code>) where items are pushed into <code>req_export</code> rather than pulled by the driver, plus a lightweight randomized TLM generator.</li>
+  <li><strong>Built-In Comparators:</strong> <code>uvm_in_order_comparator #(T, COMP, CONV)</code> (with specialized <code>uvm_in_order_built_in_comparator</code> and <code>uvm_in_order_class_comparator</code>) pairs two analysis FIFOs (<code>before_export</code> and <code>after_export</code>) to verify FIFO-ordered streams, while <code>uvm_algorithmic_comparator #(BEFORE, AFTER, TRANSFORMER)</code> applies a user transformation function to input transactions before comparing against transformed DUT egress items.</li>
+</ul></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

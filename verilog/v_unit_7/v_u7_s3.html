@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2&#39;s Complementer | verifywithjay</title>
+  <meta name="description" content="Vending Machine accumulates 5c (01) and 10c (10) coins across 5 Moore states (S0..S20), dispensing at S15 and returning change at S20 before returning to S0. Serial 2&#39;s Complemente">
+  <meta name="keywords" content="Verilog HDL, Finite State Machines &amp; Complete AMBA APB3 System, Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2&#39;s Complementer, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_7/v_u7_s3.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2&#39;s Complementer | verifywithjay">
+    <meta property="og:description" content="Vending Machine accumulates 5c (01) and 10c (10) coins across 5 Moore states (S0..S20), dispensing at S15 and returning change at S20 before returning to S0. Serial 2&#39;s Complemente">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_7/v_u7_s3.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Finite State Machines & Complete AMBA APB3 System">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2&#39;s Complementer | verifywithjay">
+    <meta name="twitter:description" content="Vending Machine accumulates 5c (01) and 10c (10) coins across 5 Moore states (S0..S20), dispensing at S15 and returning change at S20 before returning to S0. Serial 2&#39;s Complemente">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Circuits 38 & 39: Vending Machine FSM (Dispense @ 15, Change @ 20) & Serial 2's Complementer",
+  "description": "Vending Machine accumulates 5c (01) and 10c (10) coins across 5 Moore states (S0..S20), dispensing at S15 and returning change at S20 before returning to S0. Serial 2's Complemente",
+  "url": "https://verifywithjay.in/verilog/v_unit_7/v_u7_s3.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Finite State Machines & Complete AMBA APB3 System, Circuits 38 & 39: Vending Machine FSM (Dispense @ 15, Change @ 20) & Serial 2's Complementer, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Finite State Machines &amp; Complete AMBA APB3 System</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2&#39;s Complementer</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 7
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2&#39;s Complementer
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Vending Machine accumulates 5c (01) and 10c (10) coins across 5 Moore states (S0..S20), dispensing at S15 and returning change at S20 before returning to S0. Serial 2&#39;s Complemente
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Finite State Machines &amp; Complete AMBA APB3 System</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6">
+      <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Circuits 38 &amp; 39</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2's Complementer</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">Vending Machine accumulates 5c (01) and 10c (10) coins across 5 Moore states (S0..S20), dispensing at S15 and returning change at S20 before returning to S0. Serial 2's Complementer uses a 2-state Mealy FSM (1 D-FF + 1 OR + 1 XOR) scanning LSB-first.</p>
+        <figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4"><svg viewBox="0 0 760 155" class="w-full h-auto"><text x="380" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Serial Two's Complementer (LSB-First) — 2-State Mealy FSM Diagram</text><circle cx="210" cy="88" r="42" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="210" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">S_PASS (0)</text><text x="210" y="100" text-anchor="middle" font-size="9.5" fill="#475569">Pass bits</text><circle cx="550" cy="88" r="42" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="550" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">S_INV (1)</text><text x="550" y="100" text-anchor="middle" font-size="9.5" fill="#166534">Invert ~din</text><line x1="252" y1="88" x2="504" y2="88" stroke="#dc2626" stroke-width="2.2" marker-end="url(#v-arr)"/><text x="378" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">din=1 / z=1 (First 1 seen!)</text><text x="115" y="92" text-anchor="end" font-size="10" font-weight="700" fill="#1e3a8a">din=0 / z=0</text><text x="645" y="92" text-anchor="start" font-size="10" font-weight="700" fill="#15803d">din=0/1, 1/0 (~din)</text></svg></figure>
+        <div class="p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 font-mono text-xs sm:text-sm text-blue-900 dark:text-blue-200"><span class="font-bold uppercase text-[11px] tracking-wider text-blue-600 dark:text-blue-400 mr-2">Output Expression:</span>Vending: dispense = (state==S15)|(state==S20), change = (state==S20)  |  2's Comp: Dnext = Q + din, z = Q ⊕ din</div>
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+          <strong>DV &amp; Synthesis Pitfall:</strong> Boundary Reset on Serial 2's Complementer: You MUST pulse rst_n between words to return S_INV -> S_PASS before feeding the next word's LSB!
+        </div>
+        <div class="code-tabs-wrapper space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs" data-tab="struct">1. Structural</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="df">2. Dataflow</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="beh">3. Behavioral</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="tb">4. Testbench</button>
+            </div>
+            <button type="button" class="copy-active-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Copy Code</button>
+          </div>
+          <pre class="v-code tab-panel bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="struct"><code>module serial_twos_comp_struct (
+  input  wire clk, rst_n, din,
+  output wire z
+);
+  wire state, d_next;
+  or  u_or  (d_next, state, din);
+  xor u_xor (z, state, din);
+  d_ff_pos_beh u_ff (d_next, clk, 1'b0, rst_n, state, );
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="df"><code>module vending_fsm_df (
+  input  wire       clk, rst_n,
+  input  wire [1:0] coin,
+  output wire       dispense, change
+);
+  parameter [2:0] S0 = 3'd0, S5 = 3'd1, S10 = 3'd2, S15 = 3'd3, S20 = 3'd4;
+  reg [2:0] state;
+  wire c5 = (coin == 2'b01), c10 = (coin == 2'b10);
+  wire [2:0] next_state =
+    (state == S0)  ? (c10 ? S10 : c5 ? S5  : S0)  :
+    (state == S5)  ? (c10 ? S15 : c5 ? S10 : S5)  :
+    (state == S10) ? (c10 ? S20 : c5 ? S15 : S10) : S0;
+  assign dispense = (state == S15) | (state == S20);
+  assign change   = (state == S20);
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) state &lt;= S0; else state &lt;= next_state;
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="beh"><code>module vending_fsm_beh (
+  input  wire       clk, rst_n,
+  input  wire [1:0] coin,
+  output reg        dispense, change
+);
+  parameter [2:0] S0 = 3'd0, S5 = 3'd1, S10 = 3'd2, S15 = 3'd3, S20 = 3'd4;
+  reg [2:0] state, next_state;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) state &lt;= S0; else state &lt;= next_state;
+  always @(state or coin) begin
+    case (state)
+      S0:  next_state = (coin == 2'b10) ? S10 : (coin == 2'b01) ? S5  : S0;
+      S5:  next_state = (coin == 2'b10) ? S15 : (coin == 2'b01) ? S10 : S5;
+      S10: next_state = (coin == 2'b10) ? S20 : (coin == 2'b01) ? S15 : S10;
+      default: next_state = S0;
+    endcase
+  end
+  always @(state) begin
+    dispense = (state == S15) || (state == S20);
+    change   = (state == S20);
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="tb"><code>`timescale 1ns/1ps
+module stimulus_vending;
+  reg clk, rst_n; reg [1:0] coin;
+  wire dd, cd, db, cb; integer errors;
+  vending_fsm_df  u_d (clk, rst_n, coin, dd, cd);
+  vending_fsm_beh u_b (clk, rst_n, coin, db, cb);
+  initial begin clk = 0; forever #5 clk = ~clk; end
+  initial begin
+    errors = 0; rst_n = 0; coin = 0; #3; rst_n = 1;
+    @(negedge clk); coin = 2'b10; @(posedge clk); // 10
+    @(negedge clk); coin = 2'b10; @(posedge clk); #1; // 20 -&gt; dispense=1, change=1
+    if (!dd || !cd || !db || !cb) errors = errors + 1;
+    $display("Vending Machine FSM Complete: errors=%0d", errors);
+    $finish;
+  end
+endmodule</code></pre>
+        </div>
+      </div>
+
+      <aside class="knowledge-check-sidebar bg-gradient-to-b from-emerald-50/90 to-teal-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-900/60 shadow-sm p-5 space-y-3.5">
+        <div class="flex items-start justify-between gap-2 border-b border-emerald-200/70 dark:border-slate-800 pb-3">
+          <div>
+            <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white">Instant Knowledge Check</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Circuits 38 &amp; 39: Vending Machine FSM (Dispense @ 15, Change @ 20) &amp; Serial 2's Complementer</h4>
+          </div>
+          <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 shrink-0">Show All</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-emerald-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Q38.1: Why does the Vending Machine treat coin = 2'b11 safely as no-coin?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">Answer:</strong> If a sensor glitches and asserts both 5c and 10c lines simultaneously, defaulting to no-coin prevents skipping states or entering an unencoded state.</div>
+      </div></div>
+      </aside>
+    </section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

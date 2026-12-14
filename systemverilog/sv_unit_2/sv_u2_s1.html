@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.1 Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars | verifywithjay</title>
+  <meta name="description" content="SystemVerilog explicitly separates an object&#39;s kind (net vs. variable) from its data type (4-state vs. 2-state, bit width, signedness). A variable stores the last value written pro">
+  <meta name="keywords" content="SystemVerilog, Data Types: 2-State &amp; 4-State Integers, Nets &amp; Strings, 2.1 Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_2/sv_u2_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="2.1 Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars | verifywithjay">
+    <meta property="og:description" content="SystemVerilog explicitly separates an object&#39;s kind (net vs. variable) from its data type (4-state vs. 2-state, bit width, signedness). A variable stores the last value written pro">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_2/sv_u2_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Data Types: 2-State & 4-State Integers, Nets & Strings">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.1 Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars | verifywithjay">
+    <meta name="twitter:description" content="SystemVerilog explicitly separates an object&#39;s kind (net vs. variable) from its data type (4-state vs. 2-state, bit width, signedness). A variable stores the last value written pro">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "2.1 Data Types: 2-State & 4-State Integers, Nets, Variables & Scalars",
+  "description": "SystemVerilog explicitly separates an object's kind (net vs. variable) from its data type (4-state vs. 2-state, bit width, signedness). A variable stores the last value written pro",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_2/sv_u2_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Data Types: 2-State & 4-State Integers, Nets & Strings, 2.1 Data Types: 2-State & 4-State Integers, Nets, Variables & Scalars, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Data Types: 2-State &amp; 4-State Integers, Nets &amp; Strings</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">2.1 Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 2
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          2.1 Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          SystemVerilog explicitly separates an object&#39;s kind (net vs. variable) from its data type (4-state vs. 2-state, bit width, signedness). A variable stores the last value written pro
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Data Types: 2-State &amp; 4-State Integers, Nets &amp; Strings</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-2">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 02</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Data Types: 2-State &amp; 4-State Integers, Nets, Variables &amp; Scalars</h3>
+</div>
+<div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">2.1 Detailed Theoretical Explanation &amp; Complete Type Taxonomy</h4>
+<p>SystemVerilog explicitly separates an object's <strong>kind</strong> (net vs. variable) from its <strong>data type</strong> (4-state vs. 2-state, bit width, signedness). A <strong>variable</strong> stores the last value written procedurally (or by one single continuous <code class="font-mono text-xs">assign</code>), initialized at elaboration. A <strong>net</strong> represents a structural electrical wire whose value is continuously resolved from all attached drivers using resolution functions (it does not store state except <code class="font-mono text-xs">trireg</code>).</p>
+<p>In <strong>4-state types</strong>, every bit holds <code class="font-mono text-xs">0</code>, <code class="font-mono text-xs">1</code>, <code class="font-mono text-xs">x</code> (unknown/uninitialized/contention), or <code class="font-mono text-xs">z</code> (high-impedance). In <strong>2-state types</strong>, every bit holds strictly <code class="font-mono text-xs">0</code> or <code class="font-mono text-xs">1</code>; any incoming <code class="font-mono text-xs">x</code> or <code class="font-mono text-xs">z</code> is silently coerced to <code class="font-mono text-xs">0</code>.</p>
+</div>
+<!-- Integer Types Table -->
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Integer Type</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Logic State</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Default Width</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Default Sign</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Default Init</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Vectorizable?</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-mono font-semibold">logic / reg</td><td class="p-2.5">4-state var</td><td class="p-2.5">1 bit</td><td class="p-2.5">Unsigned</td><td class="p-2.5 font-mono">'x</td><td class="p-2.5">Yes (<code class="font-mono text-xs">logic [7:0]</code>)</td></tr>
+<tr><td class="p-2.5 font-mono font-semibold">integer</td><td class="p-2.5">4-state var</td><td class="p-2.5">32 bits</td><td class="p-2.5">Signed</td><td class="p-2.5 font-mono">'x</td><td class="p-2.5">Fixed width (no range)</td></tr>
+<tr><td class="p-2.5 font-mono font-semibold">time</td><td class="p-2.5">4-state var</td><td class="p-2.5">64 bits</td><td class="p-2.5">Unsigned</td><td class="p-2.5 font-mono">'x</td><td class="p-2.5">Fixed width (no range)</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">bit</td><td class="p-2.5">2-state var</td><td class="p-2.5">1 bit</td><td class="p-2.5">Unsigned</td><td class="p-2.5 font-mono">'0</td><td class="p-2.5">Yes (<code class="font-mono text-xs">bit [7:0]</code>)</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">byte</td><td class="p-2.5">2-state var</td><td class="p-2.5">8 bits</td><td class="p-2.5">Signed</td><td class="p-2.5 font-mono">0</td><td class="p-2.5">Fixed width (add <code class="font-mono text-xs">unsigned</code> if needed)</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">shortint</td><td class="p-2.5">2-state var</td><td class="p-2.5">16 bits</td><td class="p-2.5">Signed</td><td class="p-2.5 font-mono">0</td><td class="p-2.5">Fixed width</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">int</td><td class="p-2.5">2-state var</td><td class="p-2.5">32 bits</td><td class="p-2.5">Signed</td><td class="p-2.5 font-mono">0</td><td class="p-2.5">Fixed width</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">longint</td><td class="p-2.5">2-state var</td><td class="p-2.5">64 bits</td><td class="p-2.5">Signed</td><td class="p-2.5 font-mono">0</td><td class="p-2.5">Fixed width</td></tr>
+</tbody>
+</table>
+</div>
+<!-- Nets & Special Types Table -->
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700 w-44">Category</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700 w-52">Subtypes</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Exact Electrical / Simulation Behavior</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">Standard Resolution Nets</td><td class="p-2.5 font-mono text-xs">wire, tri</td><td class="p-2.5">Functionally identical multi-driver nets; conflicting <code class="font-mono text-xs">0</code> and <code class="font-mono text-xs">1</code> resolve to <code class="font-mono text-xs">x</code>; undriven resolves to <code class="font-mono text-xs">z</code>.</td></tr>
+<tr><td class="p-2.5 font-semibold">Wired-Logic Nets</td><td class="p-2.5 font-mono text-xs">wand / triand, wor / trior</td><td class="p-2.5"><code class="font-mono text-xs">wand/triand</code> implement wired-AND (any <code class="font-mono text-xs">0</code> dominates <code class="font-mono text-xs">1</code>); <code class="font-mono text-xs">wor/trior</code> implement wired-OR (any <code class="font-mono text-xs">1</code> dominates <code class="font-mono text-xs">0</code>).</td></tr>
+<tr><td class="p-2.5 font-semibold">Resistive Pull Nets</td><td class="p-2.5 font-mono text-xs">tri0, tri1</td><td class="p-2.5">Pull an undriven (<code class="font-mono text-xs">z</code>) net softly to <code class="font-mono text-xs">0</code> (<code class="font-mono text-xs">tri0</code>) or <code class="font-mono text-xs">1</code> (<code class="font-mono text-xs">tri1</code>) with pull strength; overridden by any strong driver.</td></tr>
+<tr><td class="p-2.5 font-semibold">Charge-Storage &amp; Supply</td><td class="p-2.5 font-mono text-xs">trireg, supply0, supply1</td><td class="p-2.5"><code class="font-mono text-xs">trireg</code> retains capacitive charge of last driven value when all drivers go <code class="font-mono text-xs">z</code>; <code class="font-mono text-xs">supply0/supply1</code> model power rails at supply strength.</td></tr>
+<tr><td class="p-2.5 font-semibold">Single-Driver &amp; Generic Nets</td><td class="p-2.5 font-mono text-xs">uwire, interconnect</td><td class="p-2.5"><code class="font-mono text-xs">uwire</code> enforces a strict unresolved single-driver net (multi-driver is an elaboration error). <code class="font-mono text-xs">interconnect</code> is a typeless generic net resolved by connected ports.</td></tr>
+<tr><td class="p-2.5 font-semibold">Floating-Point &amp; Special Types</td><td class="p-2.5 font-mono text-xs">real, shortreal, realtime, string, chandle, event, void, const</td><td class="p-2.5"><code class="font-mono text-xs">real</code> (64-bit IEEE float, init 0.0), <code class="font-mono text-xs">shortreal</code> (32-bit float), <code class="font-mono text-xs">realtime</code> (time storage), <code class="font-mono text-xs">string</code> (dynamic ASCII, init ""), <code class="font-mono text-xs">chandle</code> (DPI C pointer, init <code class="font-mono text-xs">null</code>), <code class="font-mono text-xs">event</code> (sync handle), <code class="font-mono text-xs">void</code> (no return), <code class="font-mono text-xs">const</code> (write-once variable).</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">2.2 Hardware &amp; Verification Purpose</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">4-state types accurately model silicon reset uncertainty (<code class="font-mono text-xs">x</code>) and bidirectional high-impedance pads (<code class="font-mono text-xs">z</code>) in RTL, whereas 2-state types accelerate verification scoreboards, transaction payloads, and reference models by slashing simulator memory and CPU overhead. <code class="font-mono text-xs">logic</code> removes legacy confusion between <code class="font-mono text-xs">reg</code> and <code class="font-mono text-xs">wire</code> for single-driver RTL signals.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">2.3 Exact Simulation &amp; Elaboration Semantics</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Variable declaration initializers (e.g., <code class="font-mono text-xs">int count = 5;</code>) execute during elaboration prior to time-0 procedural blocks and never trigger edge sensitivities (<code class="font-mono text-xs">@(count)</code>) at time 0. A <code class="font-mono text-xs">logic</code> variable accepts either procedural writes from one process OR one continuous <code class="font-mono text-xs">assign</code>—never multiple drivers. If ANY operand in an expression is unsigned, the entire expression evaluates as unsigned.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">2.4 Pitfall: Silent X/Z-to-0 Coercion and Mixed-Signedness Promotion</div>
+<p class="text-amber-800 dark:text-amber-200/90">1) Storing a 4-state DUT signal containing <code class="font-mono text-xs">'x</code> inside a 2-state <code class="font-mono text-xs">bit</code> or <code class="font-mono text-xs">int</code> scoreboard variable silently coerces <code class="font-mono text-xs">x</code> to <code class="font-mono text-xs">0</code> with no warning—use 4-state <code class="font-mono text-xs">logic</code> in scoreboards! 2) Comparing a signed <code class="font-mono text-xs">byte</code> (<code class="font-mono text-xs">-1 = 8'hFF</code>) against an unsigned <code class="font-mono text-xs">bit [7:0]</code> (<code class="font-mono text-xs">255 = 8'hFF</code>) promotes the entire expression to unsigned, making <code class="font-mono text-xs">-1 == 255</code> evaluate to TRUE (<code class="font-mono text-xs">1</code>) and <code class="font-mono text-xs">-1 &gt; 10</code> evaluate to TRUE (<code class="font-mono text-xs">1</code>)!</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">2.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod2_datatypes_demo;
+  <span class="typ">logic</span> [<span class="num">3:0</span>] l_val;            <span class="cmt">// Defaults to 4'bxxxx (unsigned)</span>
+  <span class="typ">bit</span>   [<span class="num">3:0</span>] b_val;            <span class="cmt">// Defaults to 4'b0000 (unsigned)</span>
+  <span class="typ">byte</span>        s_byte = -<span class="num">1</span>;      <span class="cmt">// 8-bit 2-state signed (-1 = 8'hFF)</span>
+  <span class="typ">bit</span>   [<span class="num">7:0</span>] u_vec  = <span class="num">8'd255</span>;  <span class="cmt">// 8-bit 2-state unsigned (255 = 8'hFF)</span>
+  <span class="typ">wand</span>        w_and;
+  <span class="typ">tri0</span>        t_pull0;          <span class="cmt">// Pulls undriven state to 0</span>
+
+  <span class="kw">assign</span> w_and = <span class="num">1'b0</span>;
+  <span class="kw">assign</span> w_and = <span class="num">1'b1</span>;          <span class="cmt">// Wired-AND resolves 0 &amp; 1 -&gt; 0</span>
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    #<span class="num">1</span>; b_val = l_val;          <span class="cmt">// Silent coercion: 4'bxxxx -&gt; 4'b0000!</span>
+    <span class="sys">$display</span>(<span class="str">"l_val=%b -&gt; coerced b_val=%b"</span>, l_val, b_val);
+    <span class="sys">$display</span>(<span class="str">"Mixed sign (-1==255): %0b | wand=%b | tri0=%b"</span>,
+             (s_byte == u_vec), w_and, t_pull0);
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output:</span>
+  <span class="cmt">// l_val=xxxx -&gt; coerced b_val=0000</span>
+  <span class="cmt">// Mixed sign (-1==255): 1 | wand=0 | tri0=0</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 2 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 2</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Data Types — 2-State, 4-State, Nets &amp; Scalars</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q2.1: True or False: A scoreboard stores a 4-state DUT output inside a 2-state <code class="font-mono text-xs">bit</code> variable. If the DUT drives <code class="font-mono text-xs">'x</code> during reset release, the scoreboard preserves <code class="font-mono text-xs">'x</code> for debugging.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A2.1:</strong> False. Assigning a 4-state <code class="font-mono">'x</code> or <code class="font-mono">'z</code> to a 2-state <code class="font-mono">bit</code> silently coerces unknown/floating states to <code class="font-mono">0</code>, hiding reset X-propagation bugs.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q2.2: Can a <code class="font-mono text-xs">logic</code> variable drive a bidirectional <code class="font-mono text-xs">inout</code> tri-state port with two continuous drivers? Why or why not?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A2.2:</strong> No. <code class="font-mono">logic</code> is a single-driver variable; connecting multiple drivers or driving an <code class="font-mono">inout</code> bidirectional net triggers an elaboration error. Bidirectional tri-state buses must use a resolved net type such as <code class="font-mono">wire</code> or <code class="font-mono">tri</code>.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q2.3: Differentiate <code class="font-mono text-xs">logic</code>, <code class="font-mono text-xs">wire</code>, and <code class="font-mono text-xs">uwire</code> with respect to multiple drivers and procedural assignments.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A2.3:</strong> <code class="font-mono">logic</code> is a single-driver variable (1 continuous OR 1 procedural process); <code class="font-mono">wire</code> is a resolved multi-driver net (continuous only); <code class="font-mono">uwire</code> is an unresolved single-driver net (multi-driver is an error, and procedural assignment is illegal).
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q2.4: Given <code class="font-mono text-xs">byte s = -4;</code> and <code class="font-mono text-xs">bit [7:0] u = 8'd10;</code>, what does <code class="font-mono text-xs">(s &lt; u)</code> evaluate to in SystemVerilog?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A2.4:</strong> False (<code class="font-mono">0</code>). Because <code class="font-mono">u</code> is unsigned, <code class="font-mono">s</code> is promoted to unsigned <code class="font-mono">8'hFC = 252</code>, so <code class="font-mono">252 &lt; 10</code> evaluates to <code class="font-mono">0</code>!
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q2.5: What is the difference between <code class="font-mono text-xs">trireg</code> and <code class="font-mono text-xs">tri0</code> when all external drivers switch to <code class="font-mono text-xs">1'bz</code>?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A2.5:</strong> <code class="font-mono">trireg</code> holds the last driven value (capacitive memory) at capacitive strength when drivers float to <code class="font-mono">z</code>, whereas <code class="font-mono">tri0</code> actively pulls an undriven net to logic <code class="font-mono">0</code> with pull strength.
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

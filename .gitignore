@@ -1,3 +1,12 @@
-node_modules/ 
-smtp.config.json 
-server.js 
+node_modules/
+dist/
+data/
+*.log
+.env
+.env.local
+.env.production
+js/config.js
+smtp.config.json
+server.js
+coverage/
+.vite/ 

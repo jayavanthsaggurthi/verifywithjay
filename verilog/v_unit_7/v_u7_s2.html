@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road) | verifywithjay</title>
+  <meta name="description" content="Fully synthesizable 3-always Moore FSM replacing non-synthesizable repeat(@(posedge clk)) delays with an explicit cycle timer (cnt[1:0]) enforcing Y2RDELAY=3 cycles and R2GDELAY=2 ">
+  <meta name="keywords" content="Verilog HDL, Finite State Machines &amp; Complete AMBA APB3 System, Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_7/v_u7_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road) | verifywithjay">
+    <meta property="og:description" content="Fully synthesizable 3-always Moore FSM replacing non-synthesizable repeat(@(posedge clk)) delays with an explicit cycle timer (cnt[1:0]) enforcing Y2RDELAY=3 cycles and R2GDELAY=2 ">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_7/v_u7_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Finite State Machines & Complete AMBA APB3 System">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road) | verifywithjay">
+    <meta name="twitter:description" content="Fully synthesizable 3-always Moore FSM replacing non-synthesizable repeat(@(posedge clk)) delays with an explicit cycle timer (cnt[1:0]) enforcing Y2RDELAY=3 cycles and R2GDELAY=2 ">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road)",
+  "description": "Fully synthesizable 3-always Moore FSM replacing non-synthesizable repeat(@(posedge clk)) delays with an explicit cycle timer (cnt[1:0]) enforcing Y2RDELAY=3 cycles and R2GDELAY=2 ",
+  "url": "https://verifywithjay.in/verilog/v_unit_7/v_u7_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Finite State Machines & Complete AMBA APB3 System, Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Finite State Machines &amp; Complete AMBA APB3 System</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 7
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Fully synthesizable 3-always Moore FSM replacing non-synthesizable repeat(@(posedge clk)) delays with an explicit cycle timer (cnt[1:0]) enforcing Y2RDELAY=3 cycles and R2GDELAY=2 
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Finite State Machines &amp; Complete AMBA APB3 System</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6">
+      <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Circuit 37</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road)</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">Fully synthesizable 3-always Moore FSM replacing non-synthesizable repeat(@(posedge clk)) delays with an explicit cycle timer (cnt[1:0]) enforcing Y2RDELAY=3 cycles and R2GDELAY=2 cycles.</p>
+        <figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4"><svg viewBox="0 0 780 175" class="w-full h-auto"><text x="390" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Traffic Signal Controller 5-State Moore FSM Diagram</text><rect x="30" y="42" width="125" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="92" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">S0: HWY=GRN</text><text x="92" y="76" text-anchor="middle" font-size="9" fill="#166534">CNTRY=RED</text><rect x="215" y="42" width="125" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="277" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">S1: HWY=YEL</text><text x="277" y="76" text-anchor="middle" font-size="9" fill="#78350f">3 cyc (cnt==2)</text><rect x="400" y="42" width="125" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="462" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">S2: ALL RED</text><text x="462" y="76" text-anchor="middle" font-size="9" fill="#991b1b">2 cyc (cnt==1)</text><rect x="585" y="42" width="145" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="657" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">S3: CNTRY=GRN</text><text x="657" y="76" text-anchor="middle" font-size="9" fill="#1e40af">While x==1</text><rect x="330" y="116" width="160" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="410" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">S4: CNTRY=YEL</text><text x="410" y="150" text-anchor="middle" font-size="9" fill="#78350f">3 cyc → S0</text><line x1="155" y1="64" x2="211" y2="64" stroke="#2563eb" stroke-width="1.8" marker-end="url(#v-arr)"/><text x="183" y="57" text-anchor="middle" font-size="9.5" font-weight="700">x=1</text><line x1="340" y1="64" x2="396" y2="64" stroke="#2563eb" stroke-width="1.8" marker-end="url(#v-arr)"/><line x1="525" y1="64" x2="581" y2="64" stroke="#2563eb" stroke-width="1.8" marker-end="url(#v-arr)"/><polyline points="657,86 657,138 494,138" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#v-arr)"/><text x="580" y="132" text-anchor="middle" font-size="9.5" font-weight="700">x=0</text><polyline points="330,138 92,138 92,90" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#v-arr)"/></svg></figure>
+        <div class="p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 font-mono text-xs sm:text-sm text-blue-900 dark:text-blue-200"><span class="font-bold uppercase text-[11px] tracking-wider text-blue-600 dark:text-blue-400 mr-2">Output Expression:</span>hwy = (state==S0)?GREEN : (state==S1)?YELLOW : RED  |  cntry = (state==S3)?GREEN : (state==S4)?YELLOW : RED</div>
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+          <strong>DV &amp; Synthesis Pitfall:</strong> All-Red Safety Invariant: Verify that hwy and cntry are NEVER simultaneously GREEN or YELLOW across all cycles, including reset and illegal-state recovery!
+        </div>
+        <div class="code-tabs-wrapper space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs" data-tab="struct">1. Structural</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="df">2. Dataflow</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="beh">3. Behavioral</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="tb">4. Testbench</button>
+            </div>
+            <button type="button" class="copy-active-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Copy Code</button>
+          </div>
+          <pre class="v-code tab-panel bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="struct"><code>module traffic_ctrl_df (
+  input  wire       clk, clear, x,
+  output wire [1:0] hwy, cntry
+);
+  parameter [2:0] S0 = 3'd0, S1 = 3'd1, S2 = 3'd2, S3 = 3'd3, S4 = 3'd4;
+  parameter [1:0] RED = 2'd0, YELLOW = 2'd1, GREEN = 2'd2;
+  reg [2:0] state; reg [1:0] cnt;
+
+  wire [2:0] next_state =
+    (state == S0) ? (x ? S1 : S0) :
+    (state == S1) ? ((cnt == 2'd2) ? S2 : S1) :
+    (state == S2) ? ((cnt == 2'd1) ? S3 : S2) :
+    (state == S3) ? (x ? S3 : S4) :
+    (state == S4) ? ((cnt == 2'd2) ? S0 : S4) : S0;
+
+  wire [1:0] next_cnt =
+    ((state == S1 &amp;&amp; cnt &lt; 2'd2) || (state == S2 &amp;&amp; cnt &lt; 2'd1) || (state == S4 &amp;&amp; cnt &lt; 2'd2))
+    ? (cnt + 2'd1) : 2'd0;
+
+  assign hwy   = (state == S0) ? GREEN : (state == S1) ? YELLOW : RED;
+  assign cntry = (state == S3) ? GREEN : (state == S4) ? YELLOW : RED;
+
+  always @(posedge clk) begin
+    if (clear) begin state &lt;= S0; cnt &lt;= 2'd0; end
+    else       begin state &lt;= next_state; cnt &lt;= next_cnt; end
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="df"><code>// See Structural/Dataflow tab for complete continuous next-state &amp; timer equations</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="beh"><code>module traffic_ctrl_beh (
+  input  wire       clk, clear, x,
+  output reg  [1:0] hwy, cntry
+);
+  parameter [2:0] S0 = 3'd0, S1 = 3'd1, S2 = 3'd2, S3 = 3'd3, S4 = 3'd4;
+  parameter [1:0] RED = 2'd0, YELLOW = 2'd1, GREEN = 2'd2;
+  parameter [1:0] Y2RDELAY = 2'd3, R2GDELAY = 2'd2;
+  reg [2:0] state, next_state; reg [1:0] cnt, next_cnt;
+
+  always @(posedge clk) begin
+    if (clear) begin state &lt;= S0; cnt &lt;= 2'd0; end
+    else       begin state &lt;= next_state; cnt &lt;= next_cnt; end
+  end
+
+  always @(state or cnt or x) begin
+    next_state = S0; next_cnt = 2'd0;
+    case (state)
+      S0: next_state = x ? S1 : S0;
+      S1: if (cnt == Y2RDELAY - 2'd1) next_state = S2;
+          else begin next_state = S1; next_cnt = cnt + 2'd1; end
+      S2: if (cnt == R2GDELAY - 2'd1) next_state = S3;
+          else begin next_state = S2; next_cnt = cnt + 2'd1; end
+      S3: next_state = x ? S3 : S4;
+      S4: if (cnt == Y2RDELAY - 2'd1) next_state = S0;
+          else begin next_state = S4; next_cnt = cnt + 2'd1; end
+      default: next_state = S0;
+    endcase
+  end
+
+  always @(state) begin
+    hwy = RED; cntry = RED;
+    case (state)
+      S0: begin hwy = GREEN;  cntry = RED; end
+      S1: begin hwy = YELLOW; cntry = RED; end
+      S2: begin hwy = RED;    cntry = RED; end
+      S3: begin hwy = RED;    cntry = GREEN; end
+      S4: begin hwy = RED;    cntry = YELLOW; end
+      default: begin hwy = RED; cntry = RED; end
+    endcase
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="tb"><code>`timescale 1ns/1ps
+module stimulus_traffic_ctrl;
+  reg clk, clear, x; wire [1:0] hd, cd, hb, cb; integer errors;
+  traffic_ctrl_df  u_d (clk, clear, x, hd, cd);
+  traffic_ctrl_beh u_b (clk, clear, x, hb, cb);
+  initial begin clk = 0; forever #5 clk = ~clk; end
+  always @(posedge clk) begin
+    #1;
+    if (!clear &amp;&amp; ({hd, cd} !== {hb, cb} || (hd != 2'd0 &amp;&amp; cd != 2'd0)))
+      errors = errors + 1;
+  end
+  initial begin
+    errors = 0; clear = 1; x = 0; repeat (2) @(posedge clk);
+    @(negedge clk); clear = 0; repeat (2) @(posedge clk);
+    @(negedge clk); x = 1; repeat (8) @(posedge clk);
+    @(negedge clk); x = 0; repeat (6) @(posedge clk);
+    $display("Traffic Controller Complete: errors=%0d", errors);
+    $finish;
+  end
+endmodule</code></pre>
+        </div>
+      </div>
+
+      <aside class="knowledge-check-sidebar bg-gradient-to-b from-emerald-50/90 to-teal-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-900/60 shadow-sm p-5 space-y-3.5">
+        <div class="flex items-start justify-between gap-2 border-b border-emerald-200/70 dark:border-slate-800 pb-3">
+          <div>
+            <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white">Instant Knowledge Check</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Circuit 37: Synthesizable Traffic Signal Controller FSM (Highway vs. Country Road)</h4>
+          </div>
+          <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 shrink-0">Show All</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-emerald-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Q37.1: Why must repeat(3) @(posedge clk) inside a combinational always block be replaced with a synchronous counter for synthesis?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">Answer:</strong> Combinational hardware cannot pause across multiple clock cycles; multi-cycle dwell states require an explicit synchronous timer register.</div>
+      </div></div>
+      </aside>
+    </section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 9: Phasing Architecture &amp; Lifecycle | verifywithjay</title>
+  <meta name="description" content="Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing &amp; Sync (Clauses 7–11), Clause 9: Phasing Architecture &amp; Lifecycle, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_12/uvm_u12_s3.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 9: Phasing Architecture &amp; Lifecycle | verifywithjay">
+    <meta property="og:description" content="Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_12/uvm_u12_s3.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11)">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 9: Phasing Architecture &amp; Lifecycle | verifywithjay">
+    <meta name="twitter:description" content="Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 9: Phasing Architecture & Lifecycle",
+  "description": "Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_12/uvm_u12_s3.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 9: Phasing Architecture & Lifecycle, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 Recording, Factory, Phasing &amp; Sync (Clauses 7–11)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 9: Phasing Architecture &amp; Lifecycle</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 12
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 9: Phasing Architecture &amp; Lifecycle
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 Recording, Factory, Phasing &amp; Sync (Clauses 7–11)</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 9 · Lifecycle · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 9: Phasing Architecture &amp; Lifecycle</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c9-graph"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.1</span><span>Phase Execution Graph (uvm_phase)</span></h4><p>Verification environments composed of dozens of independent VIPs cannot rely on ad-hoc initial blocks or arbitrary <code>#delay</code> races to sequence initialization, stimulus, and end-of-test checking. UVM models the entire simulation lifecycle as a <strong>Directed Acyclic Graph (DAG)</strong> of <code>uvm_phase</code> schedule nodes.</p>
+<p>Each phase class specializes one of three execution traversal strategies:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_topdown_phase</code>:</strong> Executes parent component before children (used when parents configure or allocate resources children depend on, e.g., <code>build_phase</code>, <code>final_phase</code>).</li>
+  <li><strong><code>uvm_bottomup_phase</code>:</strong> Executes children before parent (used when inner components must be ready before outer containers bind or aggregate them, e.g., <code>connect_phase</code>, <code>extract_phase</code>, <code>check_phase</code>, <code>report_phase</code>).</li>
+  <li><strong><code>uvm_task_phase</code>:</strong> Forks a concurrent SystemVerilog process per component so all components execute simultaneously in simulation time, governed by objections (e.g., <code>run_phase</code> and the 12 run-time sub-phases).</li>
+</ul>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_08_uvm_phasing_dag.png" alt="UVM Phasing Directed Acyclic Graph" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 8 — UVM Phasing Directed Acyclic Graph: Common Simulation Phases and Parallel Run-Time Sub-Phases</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c9-common"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.2</span><span>Common Simulation Phases</span></h4><p>The nine <strong>common phases</strong> belong to the shared <code>common_domain</code> and synchronize every component across the testbench:</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4"><table class="w-full border-collapse">
+  <thead><tr><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Phase</th><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Type &amp; Order</th><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Architectural Purpose &amp; Invariants</th></tr></thead>
+  <tbody>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>build_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Top-Down</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Constructs subcomponents via factory <code>create()</code> and pulls configuration via <code>uvm_config_db::get()</code>. Zero simulation time.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>connect_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Bottom-Up</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Binds TLM ports/exports/imps, RAL maps, and virtual interface pointers after all subcomponents exist.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>end_of_elaboration_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Bottom-Up</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Finalizes topology, validates connectivity, and optionally prints testbench structure (<code>uvm_top.print_topology()</code>).</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>start_of_simulation_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Bottom-Up</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Initializes pre-run banners, seeds, memory backdoors, and opens trace streams right before time advances.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>run_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Task · Concurrent</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Main simulation activity (driving, monitoring, sequences). Remains active until all objections drop + drain time elapses.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>extract_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Bottom-Up</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Collects coverage metrics, residual queues, and register statistics once simulation stops.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>check_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Bottom-Up</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Performs final end-of-test assertions (verifies scoreboards are empty, no orphan transactions remain).</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>report_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Bottom-Up</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Emits component-level pass/fail diagnostics prior to global report summary.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>final_phase</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Function · Top-Down</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Closes file descriptors, flushes databases, and performs final cleanup before <code>$finish</code>.</td></tr>
+  </tbody>
+</table></div></div><div class="uvm-subtopic-block" id="c9-runtime"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.3</span><span>UVM Run-Time Sub-Phases</span></h4><p>To structure complex power-up, initialization, traffic, and graceful quiescence flows, UVM partitions the simulation-time interval concurrently alongside <code>run_phase</code> into <strong>12 sequential task sub-phases</strong> grouped into four logical stages, each bracketed by <code>pre_*</code> and <code>post_*</code> transition hooks:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong>Reset:</strong> <code>pre_reset_phase</code> &rarr; <code>reset_phase</code> &rarr; <code>post_reset_phase</code></li>
+  <li><strong>Configure:</strong> <code>pre_configure_phase</code> &rarr; <code>configure_phase</code> &rarr; <code>post_configure_phase</code></li>
+  <li><strong>Main:</strong> <code>pre_main_phase</code> &rarr; <code>main_phase</code> &rarr; <code>post_main_phase</code></li>
+  <li><strong>Shutdown:</strong> <code>pre_shutdown_phase</code> &rarr; <code>shutdown_phase</code> &rarr; <code>post_shutdown_phase</code></li>
+</ul>
+<p>Critically, <code>run_phase</code> and the 12 run-time sub-phases start simultaneously after <code>start_of_simulation_phase</code>. Transition into <code>extract_phase</code> blocks until <em>both</em> <code>run_phase</code> and <code>post_shutdown_phase</code> have completed. Best practice recommends executing passive forever-loops (drivers, monitors) in <code>run_phase</code> while restricting sub-phases to well-coordinated stimulus sequences—avoiding cross-VIP deadlocks when mixing <code>run_phase</code> and sub-phase VIPs.</p></div><div class="uvm-subtopic-block" id="c9-domains-jump"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.4</span><span>Domains &amp; Phase Jumping (uvm_domain)</span></h4><p>In multi-clock or multi-power-domain SoCs, one subsystem (e.g., PCIe) may undergo a warm reset while an independent subsystem (e.g., an always-on management domain) stays in <code>main_phase</code>. A <strong><code>uvm_domain</code></strong> encapsulates an independent run-time phase schedule. Assigning components via <code>comp.set_domain(my_domain)</code> lets them progress through reset/configure/main independently, while <code>domain_a.sync(domain_b, phase)</code> creates explicit cross-domain rendezvous barriers where required.</p>
+<p><strong>Phase Jumping (<code>phase.jump(target_phase)</code>):</strong> Allows a domain to jump backward (e.g., from <code>main_phase</code> back to <code>pre_reset_phase</code> on an asynchronous hardware reset) or forward (e.g., jumping to <code>shutdown_phase</code> or <code>extract_phase</code> on fatal abort). When a jump occurs, UVM cleanly terminates all forked processes belonging to the current and bypassed task phases within that domain, clears their phase objections, invokes <code>phase_ended()</code> hooks, and resumes execution at the target phase.</p>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_09_domains_and_phase_jumping.png" alt="Multi-Domain Phasing, Synchronization and Phase Jumping" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 9 — Independent Phasing Domains, Phase State Lifecycle, and Forward/Backward Phase Jumping</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c9-state-transitions"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.5</span><span>Phase State, Timeouts &amp; Objection Transitions</span></h4><p>Each <code>uvm_phase</code> node traverses a deterministic state machine (<code>uvm_phase_state</code>): <code>UVM_PHASE_DORMANT</code> &rarr; <code>SCHEDULED</code> &rarr; <code>SYNCING</code> &rarr; <code>STARTED</code> &rarr; <code>EXECUTING</code> &rarr; <code>READY_TO_END</code> &rarr; <code>ENDED</code> &rarr; <code>DONE</code> (plus <code>JUMPING</code> on jump). When all objections for an executing task phase reach zero, the phase enters <code>UVM_PHASE_READY_TO_END</code> and invokes <code>phase_ready_to_end()</code> callbacks across components—giving scoreboards or monitors one last chance to raise an objection if in-flight packets are still draining from the DUT. To prevent infinite livelock if a component repeatedly re-raises and drops an objection, <code>uvm_coreservice_t</code> bounds iterations via <code>max_ready_to_end_iterations</code> (default 20), and <code>uvm_root::set_timeout()</code> / <code>+UVM_TIMEOUT</code> enforces a global simulation watchdog.</p>
+<p>IEEE 1800.2 also supports <strong>User-Defined Phases</strong> (extending <code>uvm_topdown_phase</code>, <code>uvm_bottomup_phase</code>, or <code>uvm_task_phase</code> and inserting them via <code>schedule.add()</code>) as well as automatic sequence-level phase objection via <code>set_automatic_phase_objection(1)</code>.</p></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

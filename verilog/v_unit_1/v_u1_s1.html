@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.1 Overview of Digital Design &amp; VLSI Design Flow | verifywithjay</title>
+  <meta name="description" content="Classical software languages (C, Pascal, FORTRAN) execute sequentially on a single program counter. Real digital silicon is massively concurrent: millions of flip-flops sample on t">
+  <meta name="keywords" content="Verilog HDL, Foundations, VLSI Design Flow &amp; Data Types, 1.1 Overview of Digital Design &amp; VLSI Design Flow, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_1/v_u1_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="1.1 Overview of Digital Design &amp; VLSI Design Flow | verifywithjay">
+    <meta property="og:description" content="Classical software languages (C, Pascal, FORTRAN) execute sequentially on a single program counter. Real digital silicon is massively concurrent: millions of flip-flops sample on t">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_1/v_u1_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Foundations, VLSI Design Flow & Data Types">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1.1 Overview of Digital Design &amp; VLSI Design Flow | verifywithjay">
+    <meta name="twitter:description" content="Classical software languages (C, Pascal, FORTRAN) execute sequentially on a single program counter. Real digital silicon is massively concurrent: millions of flip-flops sample on t">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "1.1 Overview of Digital Design & VLSI Design Flow",
+  "description": "Classical software languages (C, Pascal, FORTRAN) execute sequentially on a single program counter. Real digital silicon is massively concurrent: millions of flip-flops sample on t",
+  "url": "https://verifywithjay.in/verilog/v_unit_1/v_u1_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Foundations, VLSI Design Flow & Data Types, 1.1 Overview of Digital Design & VLSI Design Flow, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Foundations, VLSI Design Flow &amp; Data Types</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">1.1 Overview of Digital Design &amp; VLSI Design Flow</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          1.1 Overview of Digital Design &amp; VLSI Design Flow
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Classical software languages (C, Pascal, FORTRAN) execute sequentially on a single program counter. Real digital silicon is massively concurrent: millions of flip-flops sample on t
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Foundations, VLSI Design Flow &amp; Data Types</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" data-toc-group="Part 1: Core Modules (1–9)" data-toc-label="Module 1: VLSI Design Flow" id="mod-1">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 01</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Overview of Digital Design &amp; VLSI Design Flow</h3>
+</div>
+<div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">1.1 Evolution of Digital IC Design &amp; Emergence of HDLs</h4>
+<p>Classical software languages (C, Pascal, FORTRAN) execute sequentially on a single program counter. Real digital silicon is massively concurrent: millions of flip-flops sample on the same clock edge while thousands of combinational paths propagate simultaneously. Hardware Description Languages (HDLs) model <strong>true hardware concurrency</strong>, <strong>propagation delays</strong>, and <strong>structural connectivity</strong>. Verilog HDL originated in 1983, was standardized as IEEE 1364, and enabled automated logic synthesis from RTL into standard-cell gate netlists.</p>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr><th class="p-3">Era</th><th class="p-3">Full Name</th><th class="p-3">Scale</th><th class="p-3">Primary Design &amp; Verification Workflow</th></tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-mono font-bold">SSI</td><td class="p-2.5">Small Scale Integration</td><td class="p-2.5">1–10 gates</td><td class="p-2.5">Manual paper schematics, breadboard prototyping.</td></tr>
+<tr><td class="p-2.5 font-mono font-bold">MSI</td><td class="p-2.5">Medium Scale Integration</td><td class="p-2.5">10–100s gates</td><td class="p-2.5">Gate-level schematics (muxes, adders, counters), manual timing checks.</td></tr>
+<tr><td class="p-2.5 font-mono font-bold">LSI</td><td class="p-2.5">Large Scale Integration</td><td class="p-2.5">Thousands of gates</td><td class="p-2.5">Early CAD circuit &amp; logic simulators.</td></tr>
+<tr class="bg-blue-50/50 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-bold">VLSI</td><td class="p-2.5">Very Large Scale Integration</td><td class="p-2.5">&gt;100K to billions</td><td class="p-2.5">HDL-driven RTL design, automated logic synthesis, STA, P&amp;R, formal equivalence.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- Inline SVG: HDL-Based ASIC / VLSI Flow -->
+<figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4">
+<svg aria-label="HDL-Based ASIC VLSI Design Flow" class="w-full h-auto" role="img" viewbox="0 0 860 220">
+<defs><marker id="v-arr" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"></path></marker></defs>
+<text class="dark:fill-blue-300" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="14" font-weight="800" text-anchor="middle" x="430" y="20">HDL-Based ASIC / VLSI Design &amp; Verification Flow</text>
+<rect fill="#eff6ff" height="54" rx="8" stroke="#2563eb" stroke-width="1.5" width="180" x="20" y="38"></rect>
+<text fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle" x="110" y="61">1. Design Spec</text>
+<text fill="#475569" font-size="10" text-anchor="middle" x="110" y="78">Arch &amp; Requirements</text>
+<rect fill="#dbeafe" height="54" rx="8" stroke="#1d4ed8" stroke-width="1.5" width="180" x="235" y="38"></rect>
+<text fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle" x="325" y="61">2. RTL Coding</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="325" y="78">Synthesizable Verilog</text>
+<rect fill="#fef3c7" height="54" rx="8" stroke="#d97706" stroke-width="1.5" width="180" x="450" y="38"></rect>
+<text fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle" x="540" y="61">3. Functional Verif</text>
+<text fill="#78350f" font-size="10" text-anchor="middle" x="540" y="78">TB, Monitor, VCD</text>
+<rect fill="#eff6ff" height="54" rx="8" stroke="#2563eb" stroke-width="1.5" width="175" x="665" y="38"></rect>
+<text fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle" x="752" y="61">4. Logic Synthesis</text>
+<text fill="#475569" font-size="10" text-anchor="middle" x="752" y="78">RTL → Gate Netlist</text>
+<rect fill="#fef3c7" height="54" rx="8" stroke="#d97706" stroke-width="1.5" width="175" x="665" y="138"></rect>
+<text fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle" x="752" y="161">5. Post-Synth Verif</text>
+<text fill="#78350f" font-size="10" text-anchor="middle" x="752" y="178">GLS + STA + SDF</text>
+<rect fill="#eff6ff" height="54" rx="8" stroke="#2563eb" stroke-width="1.5" width="180" x="450" y="138"></rect>
+<text fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle" x="540" y="161">6. Floorplan &amp; P&amp;R</text>
+<text fill="#475569" font-size="10" text-anchor="middle" x="540" y="178">Placement &amp; Routing</text>
+<rect fill="#fef3c7" height="54" rx="8" stroke="#d97706" stroke-width="1.5" width="180" x="235" y="138"></rect>
+<text fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle" x="325" y="161">7. Physical Verif</text>
+<text fill="#78350f" font-size="10" text-anchor="middle" x="325" y="178">DRC / LVS / Parasitics</text>
+<rect fill="#dcfce7" height="54" rx="8" stroke="#16a34a" stroke-width="1.5" width="180" x="20" y="138"></rect>
+<text fill="#14532d" font-size="11.5" font-weight="700" text-anchor="middle" x="110" y="161">8. GDSII Tapeout</text>
+<text fill="#166534" font-size="10" text-anchor="middle" x="110" y="178">Silicon Fabrication</text>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="200" x2="231" y1="65" y2="65"></line>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="415" x2="446" y1="65" y2="65"></line>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="630" x2="661" y1="65" y2="65"></line>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="752" x2="752" y1="92" y2="134"></line>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="665" x2="634" y1="165" y2="165"></line>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="450" x2="419" y1="165" y2="165"></line>
+<line marker-end="url(#v-arr)" stroke="#2563eb" stroke-width="2" x1="235" x2="204" y1="165" y2="165"></line>
+<path d="M 540 138 L 540 115 L 325 115 L 325 96" fill="none" marker-end="url(#v-arr)" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.5"></path>
+<text fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" x="432" y="110">Timing / Bug Fix Loop</text>
+</svg>
+</figure>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1">
+<div class="font-bold text-amber-900 dark:text-amber-300">1.4 GIGO Rule &amp; Verification Pitfalls</div>
+<p class="text-amber-800 dark:text-amber-200/90"><strong>1) Confusing Verification Models with Synthesizable RTL:</strong> Behavioral constructs (<code class="font-mono text-xs">#delay</code>, <code class="font-mono text-xs">initial</code>, <code class="font-mono text-xs">force</code>) work in simulation but are ignored or rejected by synthesis. <strong>2) Skipping Pre- vs. Post-Synthesis Equivalence:</strong> Synthesis handles X-states optimistically; relying on uninitialized registers or <code class="font-mono text-xs">casex</code> causes gate-level mismatches.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+<h4 class="font-bold text-slate-900 dark:text-white">1.5 CAE vs. CAD &amp; Event-Driven Simulation Semantics</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Front-end <strong>Computer-Aided Engineering (CAE)</strong> encompasses RTL coding, functional verification, logic synthesis, formal equivalence checking (LEC), and Static Timing Analysis (STA). Back-end <strong>Computer-Aided Design (CAD)</strong> covers floorplanning, clock-tree synthesis (CTS), place-and-route (P&amp;R), and DRC/LVS layout verification. Event-driven simulators maintain a time-ordered event wheel, waking only processes sensitive to signals that actively toggle.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+<h4 class="font-bold text-slate-900 dark:text-white">1.6 Logic Synthesis vs. Behavioral vs. Formal Verification</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed"><strong>RTL Synthesis</strong> compiles cycle-accurate register transfers into foundry standard cells under SDC clock/area constraints. <strong>Behavioral Modeling</strong> uses untimed loops, file I/O, and delays for architectural exploration and testbenches. <strong>Formal Verification</strong> uses mathematical SAT/BDD solvers to prove Boolean equivalence (RTL == Gate Netlist) and temporal safety properties across 100% of reachable states.</p>
+</div>
+</div>
+</div>
+<p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            A Verilog <code class="font-mono text-xs">module</code> separates its external port interface from its internal implementation across four abstraction levels: <strong>Behavioral/Algorithmic</strong>, <strong>Dataflow</strong> (<code class="font-mono text-xs">assign</code>), <strong>Gate-Level/Structural</strong>, and <strong>Switch-Level</strong> (MOS transistors). <strong>RTL</strong> combines Dataflow and synthesizable Behavioral constructs. Modules must be defined at top-level scope (nested <code class="font-mono text-xs">module</code> definitions are illegal) and instantiated with unique instance names.
+          </p>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr><th class="p-3">Abstraction Level</th><th class="p-3">Hardware Representation</th><th class="p-3">Synthesis Support</th><th class="p-3">Primary Use Case</th></tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">1. Behavioral / Algorithmic</td><td class="p-2.5">Sequential algorithms (<code class="font-mono text-xs">if, case, while, #delay</code>) inside <code class="font-mono text-xs">initial/always</code></td><td class="p-2.5">Cycle-accurate subset only</td><td class="p-2.5">Testbenches, bus functional models, architectural prototypes.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">2. Dataflow</td><td class="p-2.5">Continuous <code class="font-mono text-xs">assign</code> Boolean &amp; arithmetic equations</td><td class="p-2.5">Fully synthesizable</td><td class="p-2.5">Combinational datapaths, MUXes, adders, status flags.</td></tr>
+<tr><td class="p-2.5 font-semibold">3. Gate-Level (Structural)</td><td class="p-2.5">Netlist of primitives (<code class="font-mono text-xs">and, or, nand, not</code>) &amp; module instances</td><td class="p-2.5">Fully synthesizable</td><td class="p-2.5">Post-synthesis netlists, hand-tuned critical paths, structural top-levels.</td></tr>
+<tr><td class="p-2.5 font-semibold">4. Switch-Level</td><td class="p-2.5">MOS transistors (<code class="font-mono text-xs">nmos, pmos, cmos, tran</code>) &amp; <code class="font-mono text-xs">trireg</code></td><td class="p-2.5">Non-synthesizable</td><td class="p-2.5">Custom standard-cell library characterization &amp; pass-gate analysis.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm space-y-1.5">
+<h4 class="font-bold text-slate-900 dark:text-white">2.3 Top-Down, Bottom-Up &amp; Testbench Topologies</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Top-Down</strong> decomposes the system specification into sub-blocks down to leaf cells; <strong>Bottom-Up</strong> assembles pre-verified IP/leaf cells into subsystems. Verification uses either <strong>Style 1</strong> (top-level <code class="font-mono text-xs">stimulus</code> instantiates DUT directly and drives <code class="font-mono text-xs">reg</code> inputs / observes <code class="font-mono text-xs">wire</code> outputs) or <strong>Style 2</strong> (a dummy top wrapper instantiates both <code class="font-mono text-xs">stimulus</code> and <code class="font-mono text-xs">DUT</code> side by side for clean architecture swapping).</p>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 shrink-0" type="button">Show All</button>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

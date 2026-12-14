@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Full Adder (Including Two-Half-Adder + OR Realization) | verifywithjay</title>
+  <meta name="description" content="A Full Adder (FA) adds three 1-bit binary inputs : two primary operand bits ($A$, $B$) plus an incoming carry from a less-significant column ($C_{in}$). It outputs a 1-bit Sum (...">
+  <meta name="keywords" content="Digital Electronics, Combinational Circuits — Arithmetic &amp; Comparison, 2. Full Adder (Including Two-Half-Adder + OR Realization), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_3/digital_u3_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="2. Full Adder (Including Two-Half-Adder + OR Realization) | verifywithjay">
+    <meta property="og:description" content="A Full Adder (FA) adds three 1-bit binary inputs : two primary operand bits ($A$, $B$) plus an incoming carry from a less-significant column ($C_{in}$). It outputs a 1-bit Sum (...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_3/digital_u3_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Combinational Circuits — Arithmetic & Comparison">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2. Full Adder (Including Two-Half-Adder + OR Realization) | verifywithjay">
+    <meta name="twitter:description" content="A Full Adder (FA) adds three 1-bit binary inputs : two primary operand bits ($A$, $B$) plus an incoming carry from a less-significant column ($C_{in}$). It outputs a 1-bit Sum (...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "2. Full Adder (Including Two-Half-Adder + OR Realization)",
+  "description": "A Full Adder (FA) adds three 1-bit binary inputs : two primary operand bits ($A$, $B$) plus an incoming carry from a less-significant column ($C_{in}$). It outputs a 1-bit Sum (...",
+  "url": "https://verifywithjay.in/digital/digital_unit_3/digital_u3_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 2. Full Adder (Including Two-Half-Adder + OR Realization), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Combinational Circuits — Arithmetic &amp; Comparison</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">2. Full Adder (Including Two-Half-Adder + OR Realization)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 3
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          2. Full Adder (Including Two-Half-Adder + OR Realization)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          A Full Adder (FA) adds three 1-bit binary inputs : two primary operand bits ($A$, $B$) plus an incoming carry from a less-significant column ($C_{in}$). It outputs a 1-bit Sum (...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Combinational Circuits — Arithmetic &amp; Comparison</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout"><p><strong>Deep Intuition — Why Two Half Adders + OR?</strong> Adding three single bits (<code>A</code>, <code>B</code>, <code>C<sub>in</sub></code>) produces a weight-1 bit (<code>Sum</code>) and a weight-2 overflow bit (<code>C<sub>out</sub></code>). Half Adder 1 adds <code>A + B</code> into a partial sum <code>S<sub>1</sub> = A &oplus; B</code> and generate carry <code>A &middot; B</code>. Half Adder 2 then adds <code>C<sub>in</sub></code> onto <code>S<sub>1</sub></code> to yield final <code>Sum</code> and propagate carry <code>(A &oplus; B) &middot; C<sub>in</sub></code>. Since at most one of those two internal carries can be 1 for any input combination, a single <strong>OR gate</strong> combines them into final <code>C<sub>out</sub></code> without ever losing a carry.</p></div>
+<h3 class="de-sec-heading">2. Full Adder (Including Two-Half-Adder + OR Realization)</h3>
+<h4 class="de-subsec-heading">2.1 Conceptual Theory &amp; Purpose</h4>
+<p>A <strong>Full Adder (FA)</strong> adds <strong>three 1-bit binary inputs</strong>: two primary operand bits ($A$, $B$) plus an incoming carry from a less-significant column ($C_{in}$). It outputs a 1-bit <strong>Sum (</strong>$S$<strong>)</strong> and a 1-bit <strong>Carry-Out (</strong>$C_{out}$<strong>)</strong>.</p>
+<ul class="de-pdf-list"><li><strong>Why it is needed:</strong> Cascading $n$-bit adders requires accepting the carry produced by bit $i -1$ alongside $A_{i}$ and $B_{i}$, which a Half Adder cannot do.</li><li><strong>How it works internally:</strong> $S$ equals <code class="de-code-chip">1</code> whenever an odd number of inputs (<code class="de-code-chip">1</code> or <code class="de-code-chip">3</code>) are high (3-input XOR). $C_{out}$ equals <code class="de-code-chip">1</code> whenever two or more inputs are high (3-input Majority function).</li><li><strong>Real VLSI Applications:</strong> Multi-bit integer adders, DSP multiply-accumulate (MAC) units, carry-save compressors (3:2 counters), and address-offset generators.</li></ul>
+<h4 class="de-subsec-heading">2.2 Block Diagram &amp; Pin Description</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p025_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Pin</strong></th><th><strong>Direction</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">A</code><strong>, </strong> <code class="de-code-chip">B</code></td><td>Input</td><td>Two significant operand bits at bit position $i$</td></tr><tr><td><code class="de-code-chip">C_in</code></td><td>Input</td><td>Carry-In bit arriving from bit position $i -1$</td></tr><tr><td><code class="de-code-chip">S</code></td><td>Output</td><td>1-bit Sum bit at position $i$</td></tr><tr><td><code class="de-code-chip">C_out</code></td><td>Output</td><td>1-bit Carry-Out bit forwarded to position $i + 1$</td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">2.3 Complete Truth Table ($2^{3}=8$ Rows)</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Row</strong></th><th>$A$</th><th>$B$</th><th>$C_{in}$</th><th><strong>Sum (</strong>$S$<strong>)</strong></th><th><strong>Carry-Out (</strong>$C_{out}$<strong>)</strong></th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$1$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$2$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$3$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$4$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$5$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$6$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$7$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">2.4 Karnaugh Map &amp; Step-by-Step Minimization</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p026_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">2.5 Gate-Level Realizations (Basic, Two-HA+OR, NAND-Only, NOR-Only)</h4>
+<h5 class="de-gate-heading"><strong>Realization Using Two Half Adders + 1 OR Gate (Equivalent Basic Gate Implementation)</strong></h5>
+<p>Expanding the algebraic form yields:</p>
+<div class="de-formula-block">$$S= (A \oplus B) \oplus C_{in},C_{out} =AB + (A \oplus B)C_{in}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p026_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>Universal NAND-Only Realization (9 NAND2 Gates)</strong></h5>
+<p>Because each 4-NAND XOR already generates an internal carry NAND ($G_{1} =\overline{AB}$ in stage 1, $G_{5} =\overline{(A \oplus B)C_{in}}$ in stage 2), a single 9th NAND gate applies De Morgan's Law directly:</p>
+<div class="de-formula-block">$$C_{out} =\overline{G_{1} \cdot G_{5}}=\overline{\overline{AB}\cdot\overline{(A \oplus B)C_{in}}}=AB + (A \oplus B)C_{in}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p027_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>Universal NOR-Only Realization (9 NOR2 Gates)</strong></h5>
+<p>Using two cascaded 4-NOR XNOR stages satisfies $(A \odot B) \odot C_{in} =A \oplus B \oplus C_{in} =S$ (<code class="de-code-chip">N8</code>). Meanwhile, combining internal nodes $N_{1} =\overline{A + B}$ and $N_{5} =\overline{(A \odot B) + C_{in}}$ in a 9th NOR gate yields:</p>
+<div class="de-formula-block">$$C_{out} =\overline{N_{1} + N_{5}}=(A + B)((A \odot B) + C_{in}) =AB + BC_{in} +AC_{in}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p027_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+
+<div class="vwj-sim-slot" data-sim="full_adder_lab"></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

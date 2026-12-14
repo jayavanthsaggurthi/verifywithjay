@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Edge-Triggered D Flip-Flop | verifywithjay</title>
+  <meta name="description" content="The D (Data/Delay) Flip-Flop is the workhorse storage element of nearly all modern ASICs, SoCs, and FPGAs. It samples input $D$ strictly at the active clock edge ( ↑ or ↓ ,...">
+  <meta name="keywords" content="Digital Electronics, Sequential Logic, Race-Around Condition &amp; All 12 Flip-Flop Conversions, 4. Edge-Triggered D Flip-Flop, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_5/digital_u5_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="4. Edge-Triggered D Flip-Flop | verifywithjay">
+    <meta property="og:description" content="The D (Data/Delay) Flip-Flop is the workhorse storage element of nearly all modern ASICs, SoCs, and FPGAs. It samples input $D$ strictly at the active clock edge ( ↑ or ↓ ,...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_5/digital_u5_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4. Edge-Triggered D Flip-Flop | verifywithjay">
+    <meta name="twitter:description" content="The D (Data/Delay) Flip-Flop is the workhorse storage element of nearly all modern ASICs, SoCs, and FPGAs. It samples input $D$ strictly at the active clock edge ( ↑ or ↓ ,...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "4. Edge-Triggered D Flip-Flop",
+  "description": "The D (Data/Delay) Flip-Flop is the workhorse storage element of nearly all modern ASICs, SoCs, and FPGAs. It samples input $D$ strictly at the active clock edge ( ↑ or ↓ ,...",
+  "url": "https://verifywithjay.in/digital/digital_unit_5/digital_u5_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions, 4. Edge-Triggered D Flip-Flop, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Sequential Logic, Race-Around Condition &amp; All 12 Flip-Flop Conversions</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">4. Edge-Triggered D Flip-Flop</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 5
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          4. Edge-Triggered D Flip-Flop
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          The D (Data/Delay) Flip-Flop is the workhorse storage element of nearly all modern ASICs, SoCs, and FPGAs. It samples input $D$ strictly at the active clock edge ( ↑ or ↓ ,...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Sequential Logic, Race-Around Condition &amp; All 12 Flip-Flop Conversions</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout"><p><strong>Deep Intuition — Why Edge Triggering Beats Level Sensitivity:</strong> A transparent D latch passes any noisy wiggle on <code>D</code> straight to <code>Q</code> for the entire time <code>CLK = 1</code>, making synchronous feedback loops unstable. An edge-triggered D flip-flop isolates input from output across two stages so <code>Q</code> strictly captures <code>D</code> during the vanishingly narrow rising clock edge (<code>0 &rarr; 1</code>), freezing steady for the rest of the clock period.</p></div>
+<h3 class="de-sec-heading">4. Edge-Triggered D Flip-Flop</h3>
+<h4 class="de-subsec-heading">4.1 Theory &amp; Triggering Behavior</h4>
+<p>The <strong>D (Data/Delay) Flip-Flop</strong> is the workhorse storage element of nearly all modern ASICs, SoCs, and FPGAs. It samples input $D$ <strong>strictly at the active clock edge</strong> (<code class="de-code-chip">↑</code> or <code class="de-code-chip">↓</code>, subject to setup time $t_{su}$ before and hold time $t_{h}$ after the edge) and holds $Q$ steady across the entire remaining cycle. Notice its internal <strong>6-NAND true positive-edge-triggered</strong> architecture uses <strong>three SR NAND latches</strong> so no narrow-pulse timing hack is needed.</p>
+<h4 class="de-subsec-heading">4.2 Complete Tables (Truth, Characteristic &amp; Excitation)</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$CLK$</th><th>$D$</th><th>$Q(t)$</th><th>$Q(t + 1)$</th><th><strong>Characteristic (</strong>$D$<strong> at </strong> <code class="de-code-chip">↑</code><strong>)</strong></th><th><strong>Transition</strong></th><th><strong>Excitation (</strong>$D$<strong>)</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code>, <code class="de-code-chip">1</code>, <code class="de-code-chip">↓</code></td><td><code class="de-code-chip">X</code></td><td>$Q(t)$</td><td>$Q(t)$ (Hold)</td><td><code class="de-code-chip">0</code> $\Longrightarrow Q(t + 1) = 0$</td><td><code class="de-code-chip">0</code>$\rightarrow$ <code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><code class="de-code-chip">↑</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0/1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code> $\Longrightarrow Q(t + 1) = 1$</td><td><code class="de-code-chip">0</code>$\rightarrow$ <code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><code class="de-code-chip">↑</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0/1</code></td><td><code class="de-code-chip">1</code></td><td></td><td><code class="de-code-chip">1</code>$\rightarrow$ <code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td><code class="de-code-chip">1</code>$\rightarrow$ <code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">4.3 K-Map Derivation &amp; Diagrams (6-NAND Positive-Edge Logic &amp; State Diagram)</h4>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p068_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+
+<div class="vwj-sim-slot" data-sim="flipflop_lab"></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

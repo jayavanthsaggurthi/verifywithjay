@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Complements: (r -1)&#39;s and r&#39;s Complement Arithmetic | verifywithjay</title>
+  <meta name="description" content="Digital hardware avoids building separate physical subtractor arrays for every ALU path by transforming subtraction $M-N$ into addition using complements . Given a base-$r$...">
+  <meta name="keywords" content="Digital Electronics, Number Systems, Complements &amp; Binary Codes, 2. Complements: (r -1)&#39;s and r&#39;s Complement Arithmetic, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="2. Complements: (r -1)&#39;s and r&#39;s Complement Arithmetic | verifywithjay">
+    <meta property="og:description" content="Digital hardware avoids building separate physical subtractor arrays for every ALU path by transforming subtraction $M-N$ into addition using complements . Given a base-$r$...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Number Systems, Complements & Binary Codes">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2. Complements: (r -1)&#39;s and r&#39;s Complement Arithmetic | verifywithjay">
+    <meta name="twitter:description" content="Digital hardware avoids building separate physical subtractor arrays for every ALU path by transforming subtraction $M-N$ into addition using complements . Given a base-$r$...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "2. Complements: (r -1)'s and r's Complement Arithmetic",
+  "description": "Digital hardware avoids building separate physical subtractor arrays for every ALU path by transforming subtraction $M-N$ into addition using complements . Given a base-$r$...",
+  "url": "https://verifywithjay.in/digital/digital_unit_1/digital_u1_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Number Systems, Complements & Binary Codes, 2. Complements: (r -1)'s and r's Complement Arithmetic, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Number Systems, Complements &amp; Binary Codes</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">2. Complements: (r -1)&#39;s and r&#39;s Complement Arithmetic</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          2. Complements: (r -1)&#39;s and r&#39;s Complement Arithmetic
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Digital hardware avoids building separate physical subtractor arrays for every ALU path by transforming subtraction $M-N$ into addition using complements . Given a base-$r$...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Number Systems, Complements &amp; Binary Codes</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">2. Complements: $(r -1)$'s and $r$'s Complement Arithmetic</h3>
+<p>Digital hardware avoids building separate physical subtractor arrays for every ALU path by transforming subtraction $M-N$ into addition using <strong>complements</strong>. Given a base-$r$ positive number $N$ having $n$ integer digits and $m$ fractional digits:</p>
+<p>1. <strong>Diminished Radix Complement — </strong>$(r -1)$<strong>'s Complement:</strong></p>
+<div class="de-formula-block">$$Comp_{r-1}(N) =(r^{n}-r^{-m}) -N$$</div>
+<p>Because $r^{n}-r^{-m}$ consists entirely of $(r -1)$ digits (e.g., all <code class="de-code-chip">9</code>s in decimal or all <code class="de-code-chip">1</code>s in binary), there are <strong>never any borrows</strong>. Simply subtract every digit from $(r -1)$:</p>
+<p><strong>9's Complement (Base 10):</strong> Subtract each digit from <code class="de-code-chip">9</code>. <strong>1's Complement (Base 2):</strong> Invert every bit (<code class="de-code-chip">0</code> $\rightarrow$ <code class="de-code-chip">1</code>, <code class="de-code-chip">1</code> $\rightarrow$ <code class="de-code-chip">0</code>).</p>
+<p>2. <strong>Radix Complement — </strong>$r$<strong>'s Complement:</strong></p>
+<div class="de-formula-block">$$Comp_{r}(N) =r^{n}-N= Comp_{r-1}(N) +r^{-m}$$</div>
+<p><strong>10's Complement (Base 10):</strong> Compute the 9's complement and add $1$ to the least significant position ($10^{-m}$ for fractions, $1$ for integers).</p>
+<ul class="de-pdf-list"><li><em>Shortcut:</em> Copy trailing <code class="de-code-chip">0</code>s unchanged from right to left, subtract the first nonzero digit from <code class="de-code-chip">10</code>, and subtract all remaining digits to the left from <code class="de-code-chip">9</code>.</li></ul>
+<p><strong>2's Complement (Base 2):</strong> Invert every bit (1's complement) and add <code class="de-code-chip">1</code> to the LSB.</p>
+<ul class="de-pdf-list"><li><em>Shortcut:</em> Copy bits unchanged from right to left up to and including the <strong>first </strong> <code class="de-code-chip">1</code>, then invert every remaining bit to the left.</li></ul>
+<h4 class="de-subsec-heading">2.1 Unsigned Subtraction Using $r$'s Complement (2's and 10's Complement)</h4>
+<p>To compute $M-N$ for two $n$-digit unsigned numbers $M$ and $N$ in base $r$:</p>
+<p>1. Compute the $r$'s complement of $N$ (padded to $n$ digits) and add it to $M$: $S= M+ (r^{n}-N)$. 2. Inspect the carry out of the leftmost (MSD) position: <strong>Case 1 (</strong>$M\ge N$<strong>, End Carry </strong>$= 1$<strong>):</strong> An end carry of $1$ (representing $+r^{n}$) occurs. <strong>Discard the end carry</strong>; the remaining $n$ digits give the positive exact answer $+(M-N)$. <strong>Case 2 (</strong>$M< N$<strong>, End Carry </strong>$= 0$<strong>):</strong> No end carry is generated because the sum equals $r^{n}-(N-M) < r^{n}$. The result is negative: take the $r$<strong>'s complement of the sum</strong> and attach a <strong>minus sign</strong> (<code class="de-code-chip">-</code>).</p>
+<h5 class="de-gate-heading"><strong>Worked Decimal (10's Complement) Examples</strong></h5>
+<ul class="de-pdf-list"><li><strong>Case 1 (</strong>$M\ge N$<strong>): Compute </strong>$72532 -3250$ (pad $N$ to 5 digits: <code class="de-code-chip">03250</code>) 10's complement of <code class="de-code-chip">03250</code> = $96749 + 1 = 96750$. Add: $72532 + 96750 = 1 69282$. End carry is <code class="de-code-chip">1</code> $\rightarrow$ discard it $\rightarrow$ <strong>Answer: </strong>$+69282$.</li><li><strong>Case 2 (</strong>$M< N$<strong>): Compute </strong>$3250 -72532$ 10's complement of <code class="de-code-chip">72532</code> = $27467 + 1 = 27468$. Add: $03250 + 27468 = 30718$ (end carry = <code class="de-code-chip">0</code>). No carry $\rightarrow$ negate and take 10's complement of <code class="de-code-chip">30718</code> ($= 69281 + 1 = 69282$) $\rightarrow$ <strong>Answer: </strong>$-69282$.</li></ul>
+<h5 class="de-gate-heading"><strong>Worked Binary (2's Complement) Examples (7-bit Unsigned)</strong></h5>
+<p>Let $M= (1010100)_{2} =(84)_{10}$ and $N= (1000011)_{2} =(67)_{10}$.</p>
+<ul class="de-pdf-list"><li><strong>Case 1 (</strong>$M\ge N$<strong>): Compute </strong>$M-N$ 2's complement of <code class="de-code-chip">1000011</code> = <code class="de-code-chip">0111100 + 1</code> = <code class="de-code-chip">0111101 .</code> Add: <code class="de-code-chip">1010100 + 0111101 = 1 0010001</code>. End carry = <code class="de-code-chip">1</code> $\rightarrow$ discard carry $\rightarrow$ <strong>Answer: </strong>$+(0010001)_{2} =+17$.</li><li><strong>Case 2 (</strong>$M< N$<strong>): Compute </strong>$N-M$ 2's complement of <code class="de-code-chip">1010100</code> = <code class="de-code-chip">0101011 + 1</code> = <code class="de-code-chip">0101100 .</code> Add: <code class="de-code-chip">1000011 + 0101100 = 1101111</code> (end carry = <code class="de-code-chip">0</code>). No carry $\rightarrow$ take 2's complement of <code class="de-code-chip">1101111</code> (<code class="de-code-chip">0010001</code>) and prefix <code class="de-code-chip">-</code> $\rightarrow$ <strong>Answer: </strong>$-(0010001)_{2} =-17$.</li></ul>
+<h4 class="de-subsec-heading">2.2 Unsigned Subtraction Using $(r -1)$'s Complement (1's and 9's Complement) &amp; End-Around Carry</h4>
+<p>When using $(r -1)$'s complement, the sum equals $M+ (r^{n}-r^{-m}-N) = (M-N) + r^{n}-r^{-m}$, which is short by $r^{-m}$ (or $1$ for integers) compared to $r$'s complement:</p>
+<p>1. Compute the $(r -1)$'s complement of $N$ and add it to $M$. 2. Inspect the end carry out of the MSD: <strong>Case 1 (</strong>$M\ge N$<strong>, End Carry </strong>$= 1$<strong>):</strong> An end carry occurs. Perform an <strong>end-around carry (EAC)</strong>: remove the carry from the MSD and <strong>add </strong> <code class="de-code-chip">1</code><strong> to the LSD</strong> of the sum. (Notice if $M= N$, $(r -1)$'s complement gives all $(r -1)$ digits like <code class="de-code-chip">1111111</code> with carry <code class="de-code-chip">0</code>, representing $-0$). <strong>Case 2 (</strong>$M< N$<strong>, End Carry </strong>$= 0$<strong>):</strong> No end carry occurs. Take the $(r -1)$<strong>'s complement of the sum</strong> and attach a <strong>minus</strong> <strong>sign</strong> (<code class="de-code-chip">-</code>).</p>
+<h5 class="de-gate-heading"><strong>Worked Decimal (9's Complement) Examples</strong></h5>
+<ul class="de-pdf-list"><li><strong>Case 1 (</strong>$M\ge N$<strong>): Compute </strong>$72532 -03250$ 9's complement of <code class="de-code-chip">03250</code> = <code class="de-code-chip">96749</code>. Add: $72532 + 96749 = 1 69281$. End carry = <code class="de-code-chip">1</code> $\rightarrow$ apply <strong>End-Around Carry</strong>: $69281 + 1 = +69282$.</li><li><strong>Case 2 (</strong>$M< N$<strong>): Compute </strong>$03250 -72532$ 9's complement of <code class="de-code-chip">72532</code> = <code class="de-code-chip">27467</code>. Add: $03250 + 27467 = 30717$ (carry = <code class="de-code-chip">0</code>). No carry $\rightarrow$ <code class="de-code-chip">-(9's comp of 30717)</code> = $-69282$.</li></ul>
+<h5 class="de-gate-heading"><strong>Worked Binary (1's Complement) Examples (7-bit Unsigned)</strong></h5>
+<p>Using $M= (1010100)_{2}$ and $N= (1000011)_{2}$:</p>
+<ul class="de-pdf-list"><li><strong>Case 1 (</strong>$M\ge N$<strong>): Compute </strong>$M-N$ 1's complement of <code class="de-code-chip">1000011</code> = <code class="de-code-chip">0111100 .</code> Add: <code class="de-code-chip">1010100 + 0111100 = 1 0010000</code>. End carry = <code class="de-code-chip">1</code> $\rightarrow$ <strong>End-Around Carry</strong>: <code class="de-code-chip">0010000 + 1</code> = $+(0010001)_{2} =+17$.</li><li><strong>Case 2 (</strong>$M< N$<strong>): Compute </strong>$N-M$ 1's complement of <code class="de-code-chip">1010100</code> = <code class="de-code-chip">0101011 .</code> Add: <code class="de-code-chip">1000011 + 0101011 = 1101110</code> (carry = <code class="de-code-chip">0</code>). No carry $\rightarrow$ <code class="de-code-chip">-(1's comp of 1101110)</code> = <code class="de-code-chip">-(0010001)_2 = -17</code>.</li></ul>
+<h4 class="de-subsec-heading">2.3 Carry vs. Overflow Rules Summary</h4>
+<p>Confusing <strong>carry-out</strong> with <strong>overflow</strong> is one of the most common hardware design mistakes:</p>
+<ul class="de-pdf-list"><li><strong>Unsigned Addition (</strong>$M+ N$<strong>):</strong> Overflow happens <strong>if and only if Carry-Out (</strong>$C_{out}$<strong>) = </strong> <code class="de-code-chip">1</code> (sum $\ge 2^{n}$, exceeding the $n$-bit capacity).</li><li><strong>Unsigned Subtraction via </strong>$r$<strong>'s Complement (</strong>$M-N$<strong>):</strong> A carry-out of <code class="de-code-chip">1</code> means <strong>NO underflow</strong> ($M\ge N$, positive result); a carry-out of <code class="de-code-chip">0</code> means $M< N$ (result borrowed / negative). Here, borrow is $\overline{C_{out}}$.</li><li><strong>Signed 2's Complement Addition/Subtraction:</strong> Carry-out is <strong>NOT</strong> overflow! Overflow occurs if and only if adding two numbers of the <strong>same sign</strong> produces a sum of the <strong>opposite sign</strong>, equivalently detected by $V= C_{in,MSB} \oplus C_{out,MSB}$ (Section 3.3).</li></ul>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

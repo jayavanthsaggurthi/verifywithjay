@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12.1 SystemVerilog Assertions (SVA) | verifywithjay</title>
+  <meta name="description" content="In (a ##[1:4] b) |-&gt; c , if b remains high for 3 cycles, every match spawns a separate consequent thread checking c —causing unexpected failures after the first handshake! Wrap ant">
+  <meta name="keywords" content="SystemVerilog, SystemVerilog Assertions (SVA), 12.1 SystemVerilog Assertions (SVA), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_12/sv_u12_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="12.1 SystemVerilog Assertions (SVA) | verifywithjay">
+    <meta property="og:description" content="In (a ##[1:4] b) |-&gt; c , if b remains high for 3 cycles, every match spawns a separate consequent thread checking c —causing unexpected failures after the first handshake! Wrap ant">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_12/sv_u12_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="SystemVerilog Assertions (SVA)">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="12.1 SystemVerilog Assertions (SVA) | verifywithjay">
+    <meta name="twitter:description" content="In (a ##[1:4] b) |-&gt; c , if b remains high for 3 cycles, every match spawns a separate consequent thread checking c —causing unexpected failures after the first handshake! Wrap ant">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "12.1 SystemVerilog Assertions (SVA)",
+  "description": "In (a ##[1:4] b) |-> c , if b remains high for 3 cycles, every match spawns a separate consequent thread checking c —causing unexpected failures after the first handshake! Wrap ant",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_12/sv_u12_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, SystemVerilog Assertions (SVA), 12.1 SystemVerilog Assertions (SVA), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog Assertions (SVA)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">12.1 SystemVerilog Assertions (SVA)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 12
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          12.1 SystemVerilog Assertions (SVA)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          In (a ##[1:4] b) |-&gt; c , if b remains high for 3 cycles, every match spawns a separate consequent thread checking c —causing unexpected failures after the first handshake! Wrap ant
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> SystemVerilog Assertions (SVA)</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-12">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Module 12</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">SystemVerilog Assertions (SVA)</h3>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Assertion Variant</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Syntax</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Evaluation Timing &amp; Glitch Immunity</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">Simple Immediate</td><td class="p-2.5 font-mono text-xs">assert (expr) else ...;</td><td class="p-2.5">Procedural only; executes immediately in Active/Reactive. Vulnerable to combinational zero-time delta glitches.</td></tr>
+<tr class="bg-indigo-50/40 dark:bg-indigo-950/20"><td class="p-2.5 font-semibold">Observed Deferred</td><td class="p-2.5 font-mono text-xs">assert #0 (expr) else ...;</td><td class="p-2.5">Procedural; flushes prior queued checks in the current process if re-triggered in same slot, reporting only final settled Observed state (glitch-free).</td></tr>
+<tr><td class="p-2.5 font-semibold">Final Deferred</td><td class="p-2.5 font-mono text-xs">assert final (expr) else ...;</td><td class="p-2.5">Procedural; postpones check all the way to read-only Postponed region (immune even to Reactive-to-Active delta loops).</td></tr>
+<tr class="bg-indigo-50/40 dark:bg-indigo-950/20"><td class="p-2.5 font-semibold">Concurrent</td><td class="p-2.5 font-mono text-xs">assert property (p);</td><td class="p-2.5">Clocked temporal checks: samples in Preponed, evaluates in Observed, runs action blocks in Reactive.</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<li><strong>Cycle Delays &amp; Repetitions:</strong> <code class="font-mono text-xs">##N</code>, <code class="font-mono text-xs">##[m:n]</code>, <code class="font-mono text-xs">##[m:$]</code>; consecutive repetition (<code class="font-mono text-xs">a[*n]</code>, <code class="font-mono text-xs">a[*m:n]</code>, <code class="font-mono text-xs">a[+] = a[*1:$]</code>, <code class="font-mono text-xs">a[*] = a[*0:$]</code>); goto repetition (<code class="font-mono text-xs">a[-&gt;n]</code> — completes immediately on the exact cycle of the <code class="font-mono text-xs">n</code>-th hit); non-consecutive repetition (<code class="font-mono text-xs">a[=n]</code> — allows zero or more <code class="font-mono text-xs">!a</code> trailing cycles after the <code class="font-mono text-xs">n</code>-th hit before finishing).</li>
+<li><strong>Sequence Composition:</strong> <code class="font-mono text-xs">s1 and s2</code> (both match, same start, possibly different ends), <code class="font-mono text-xs">s1 intersect s2</code> (both match with identical start AND end cycle), <code class="font-mono text-xs">s1 or s2</code>, <code class="font-mono text-xs">s1 within s2</code>, <code class="font-mono text-xs">b throughout s</code>, and <code class="font-mono text-xs">first_match(s)</code>.</li>
+<li><strong>Property Implication &amp; Control:</strong> Overlapping (<code class="font-mono text-xs">|-&gt;</code> consequent starts on exact cycle antecedent finishes) vs. non-overlapping (<code class="font-mono text-xs">|=&gt;</code> consequent starts next cycle, equivalent to <code class="font-mono text-xs">|-&gt; ##1</code>); asynchronous abort <code class="font-mono text-xs">disable iff (rst)</code> (evaluates raw unsampled signal!); <code class="font-mono text-xs">strong(seq)</code> (unfinished thread at end of sim FAILS) vs. <code class="font-mono text-xs">weak(seq)</code> (unfinished passes).</li>
+<li><strong>Sampled Value Functions (Preponed values):</strong> <code class="font-mono text-xs">$sampled(x)</code>, <code class="font-mono text-xs">$rose(x)</code>, <code class="font-mono text-xs">$fell(x)</code>, <code class="font-mono text-xs">$stable(x)</code>, <code class="font-mono text-xs">$changed(x)</code>, and <code class="font-mono text-xs">$past(x, N)</code>.</li>
+</ul>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">12.4 Pitfall: Unfiltered Multi-Match Antecedents &amp; Vacuous Pass Illusion</div>
+<p class="text-amber-800 dark:text-amber-200/90">In <code class="font-mono text-xs">(a ##[1:4] b) |-&gt; c</code>, if <code class="font-mono text-xs">b</code> remains high for 3 cycles, every match spawns a separate consequent thread checking <code class="font-mono text-xs">c</code>—causing unexpected failures after the first handshake! Wrap antecedents with <code class="font-mono text-xs">first_match(a ##[1:4] b)</code> so only the earliest match triggers the consequent. Always pair assertions with <code class="font-mono text-xs">cover property</code> to catch dead antecedents.</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">12.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod12_sva_demo;
+  <span class="typ">logic</span> clk = <span class="num">0</span>, rst_n = <span class="num">0</span>, req = <span class="num">0</span>, ack = <span class="num">0</span>, a = <span class="num">1'b1</span>, b = <span class="num">1'b1</span>;
+  <span class="kw">always</span> #<span class="num">5</span> clk = ~clk;
+
+  <span class="cmt">// 1. Observed Deferred immediate check inside always_comb (glitch-free)</span>
+  <span class="kw">always_comb assert</span> #<span class="num">0</span> (!(req &amp;&amp; !rst_n)) <span class="kw">else</span> <span class="sys">$error</span>(<span class="str">"Req active in reset!"</span>);
+
+  <span class="cmt">// 2. Concurrent property with Preponed sampling, disable iff, strong sequence</span>
+  <span class="kw">property</span> p_handshake;
+    @(<span class="kw">posedge</span> clk) <span class="kw">disable iff</span> (!rst_n)
+      <span class="sys">$rose</span>(req) |-&gt; <span class="kw">strong</span>(##[<span class="num">1:3</span>] ack ##<span class="num">1</span> !ack);
+  <span class="kw">endproperty</span>
+
+  ap_hs: <span class="kw">assert property</span> (p_handshake)
+    <span class="kw">else</span> <span class="sys">$error</span>(<span class="str">"T=%0t Handshake failed!"</span>, <span class="sys">$time</span>);
+  cp_hs: <span class="kw">cover property</span> (p_handshake);
+
+  <span class="cmt">// 3. Distinguish goto [-&gt;2] vs non-consecutive [=2]</span>
+  <span class="kw">property</span> p_goto; @(<span class="kw">posedge</span> clk) <span class="sys">$rose</span>(a) |-&gt; b[-&gt;<span class="num">2</span>] ##<span class="num">1</span> !b; <span class="kw">endproperty</span>
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    #<span class="num">6</span> rst_n = <span class="num">1</span>;
+    @(<span class="kw">negedge</span> clk) req = <span class="num">1</span>;
+    @(<span class="kw">negedge</span> clk) req = <span class="num">0</span>; ack = <span class="num">1</span>; <span class="cmt">// ack arrives 1 cycle after $rose(req)</span>
+    @(<span class="kw">negedge</span> clk) ack = <span class="num">0</span>;          <span class="cmt">// !ack follows immediately -&gt; PASS &amp; COVERED</span>
+    @(<span class="kw">posedge</span> clk); #<span class="num">1</span> <span class="sys">$finish</span>;
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output: Zero errors; cp_hs covered at T=25</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 12 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-indigo-50/90 to-blue-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-indigo-200/80 dark:border-indigo-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-indigo-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">Instant Knowledge Check 12</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">SystemVerilog Assertions (SVA)</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-slate-700 hover:bg-indigo-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q12.1: Why is <code class="font-mono text-xs">assert #0 (expr)</code> preferred over a simple <code class="font-mono text-xs">assert (expr)</code> inside an <code class="font-mono text-xs">always_comb</code> block?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A12.1:</strong> Combinational blocks may re-evaluate several times across delta cycles within the same time slot as signals settle. Simple <code class="font-mono">assert</code> fires false errors on transient glitches, whereas deferred <code class="font-mono">assert #0</code> flushes pending checks in the same process and reports only the settled Observed-region outcome.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q12.2: Contrast non-consecutive repetition <code class="font-mono text-xs">a[=2] ##1 b</code> vs. goto repetition <code class="font-mono text-xs">a[-&gt;2] ##1 b</code>.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A12.2:</strong> <code class="font-mono">a[-&gt;2] ##1 b</code> matches immediately on the 2nd occurrence of <code class="font-mono">a</code>, requiring <code class="font-mono">b</code> strictly on the very next cycle. <code class="font-mono">a[=2] ##1 b</code> allows arbitrary <code class="font-mono">!a</code> trailing cycles after the 2nd <code class="font-mono">a</code> before <code class="font-mono">b</code> arrives (equivalent to <code class="font-mono">a[-&gt;2] ##1 !a[*0:$] ##1 b</code>).
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q12.3: What happens in <code class="font-mono text-xs">assert property (@(posedge clk) req |-&gt; ##1 ack);</code> if <code class="font-mono text-xs">req</code> stays <code class="font-mono text-xs">0</code> for the entire simulation?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A12.3:</strong> It reports <strong>vacuous success</strong> (no errors), giving false confidence unless you add a <code class="font-mono">cover property</code> verifying <code class="font-mono">req</code> actually asserted.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q12.4: How does <code class="font-mono text-xs">strong(seq)</code> differ from <code class="font-mono text-xs">weak(seq)</code> if simulation hits <code class="font-mono text-xs">$finish</code> while a multi-cycle sequence is half-completed?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A12.4:</strong> An incomplete <code class="font-mono">weak</code> sequence passes silently at simulation end, whereas an incomplete <code class="font-mono">strong</code> sequence flags a failure.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q12.5: Is the reset signal inside <code class="font-mono text-xs">disable iff (!rst_n)</code> sampled in the Preponed region or evaluated asynchronously?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A12.5:</strong> Evaluated asynchronously using current unsampled signal values so reset aborts in-flight assertions immediately without waiting for the next clock edge.
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

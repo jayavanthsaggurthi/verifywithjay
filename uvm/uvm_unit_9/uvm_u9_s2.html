@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.2 Randomizing Field Values &amp; Predefined Test Sequences | verifywithjay</title>
+  <meta name="description" content="Built-in hardware reset, bit-bash, access, and memory verification sequences + UVM_NO_REG_TESTS opt-outs.">
+  <meta name="keywords" content="UVM Architecture, Predefined RAL Sequences &amp; Register Verification, 9.2 Randomizing Field Values &amp; Predefined Test Sequences, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_9/uvm_u9_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="9.2 Randomizing Field Values &amp; Predefined Test Sequences | verifywithjay">
+    <meta property="og:description" content="Built-in hardware reset, bit-bash, access, and memory verification sequences + UVM_NO_REG_TESTS opt-outs.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_9/uvm_u9_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="Predefined RAL Sequences & Register Verification">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.2 Randomizing Field Values &amp; Predefined Test Sequences | verifywithjay">
+    <meta name="twitter:description" content="Built-in hardware reset, bit-bash, access, and memory verification sequences + UVM_NO_REG_TESTS opt-outs.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "9.2 Randomizing Field Values & Predefined Test Sequences",
+  "description": "Built-in hardware reset, bit-bash, access, and memory verification sequences + UVM_NO_REG_TESTS opt-outs.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_9/uvm_u9_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, Predefined RAL Sequences & Register Verification, 9.2 Randomizing Field Values & Predefined Test Sequences, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">Predefined RAL Sequences &amp; Register Verification</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">9.2 Randomizing Field Values &amp; Predefined Test Sequences</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 9
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          9.2 Randomizing Field Values &amp; Predefined Test Sequences
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Built-in hardware reset, bit-bash, access, and memory verification sequences + UVM_NO_REG_TESTS opt-outs.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> Predefined RAL Sequences &amp; Register Verification</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Unit 9.2 · Predefined RAL Sequences</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Built-In Self-Test Register &amp; Memory Verification Sequences</h3>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      
+            <p>UVM ships with battle-tested built-in register sequences that verify every non-volatile register across an entire chip with almost zero test writing effort.</p>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4"><table class="w-full border-collapse"><thead><tr><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Built-In RAL Sequence</th><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Verification Objective</th></tr></thead><tbody><tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>uvm_reg_hw_reset_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Verifies power-on / hardware reset values of every register against specification reset defaults.</td></tr><tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>uvm_reg_bit_bash_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Walks <code>1</code>s and <code>0</code>s across every bit of every register respecting <code>RW</code> vs <code>RO</code> policies.</td></tr><tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>uvm_reg_access_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Writes via Frontdoor and peeks via Backdoor (and pokes Backdoor / reads Frontdoor) to validate address decoding.</td></tr><tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>uvm_mem_walk_seq</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Writes unique address-dependent patterns across entire memories to catch aliasing/stuck address lines.</td></tr></tbody></table></div>
+            <div class="code-tabs-wrapper space-y-2 my-4">
+  <div class="flex items-center justify-between gap-2 bg-slate-800 px-3.5 py-2 rounded-t-xl border border-b-0 border-slate-700">
+    <span class="text-xs font-mono font-semibold text-rose-300">reg_bit_bash_test.sv — Launching Built-In Bit-Bash &amp; Skipping Volatile Regs</span>
+    <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
+  </div>
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="cmt">// Opt-out soft/reset registers (like clock-disable or soft-reset triggers) in env build/connect:</span>
+<span <span class="kw">class</span>="typ">uvm_resource_db</span>#(<span class="kw">bit</span>)::set({"REG::", reg_model.SOFT_RST.get_full_name()}, "NO_REG_BIT_BASH_TEST", <span <span class="kw">class</span>="num">1</span>, <span class="kw">this</span>);
+
+<span class="cmt">// Run built-in sequence inside test::run_phase:</span>
+uvm_reg_bit_bash_seq bash_seq = uvm_reg_bit_bash_seq::type_id::create("bash_seq");
+bash_seq.model = env.reg_model;
+bash_seq.start(<span class="kw">null</span>); <span class="cmt">// Runs on reg_model.default_map's configured sequencer</span></code></pre>
+</div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-950 dark:text-amber-200 my-4">
+  <strong>DV &amp; UVM Pitfall:</strong> Always exclude self-clearing reset triggers, clock-gating registers, and interrupt masks using <code>&quot;NO_REG_BIT_BASH_TEST&quot;</code> or <code>&quot;NO_REG_HW_RESET_TEST&quot;</code> before running built-in RAL sequences so the test doesn't accidentally kill the DUT clock mid-test!
+</div>
+          
+    </div>
+  </div>
+  <aside class="knowledge-check-sidebar bg-gradient-to-b from-rose-50/90 to-orange-50/60 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-rose-200/80 dark:border-rose-900/60 shadow-sm p-5 space-y-3.5">
+    <div class="flex items-start justify-between gap-2 border-b border-rose-200/70 dark:border-slate-800 pb-3">
+      <div>
+        <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-600 text-white">Instant Knowledge Check</span>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Built-In Self-Test Register &amp; Memory Verification Sequences</h4>
+      </div>
+      <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-slate-700 shrink-0">Show All</button>
+    </div>
+    <div class="space-y-2.5 text-xs">
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-rose-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Why do built-in RAL sequences pass null to seq.start(null)?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-rose-700 dark:text-rose-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-rose-700 dark:text-rose-400">Answer:</strong> Register sequences extend <code>uvm_reg_sequence</code>, inspect <code>model</code>'s default map, and automatically submit adapter-translated bus sequences onto <code>map.get_sequencer()</code>.</div>
+      </div>
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-rose-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">What does uvm_reg_access_seq require on the register model?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-rose-700 dark:text-rose-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-rose-700 dark:text-rose-400">Answer:</strong> Full HDL backdoor paths (<code>add_hdl_path_slice</code>) configured cleanly, because it cross-checks frontdoor bus transactions against backdoor peek/poke access.</div>
+      </div></div>
+  </aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

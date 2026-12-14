@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3) | verifywithjay</title>
+  <meta name="description" content="Answer: Unsigned Carry-Out ( $C_{out}$ ): Signals unsigned overflow when adding two unsigned $n$-bit integers exceeds $2^{n}-1$ (e.g., $200 + 100 = 300 &gt; 255$). During unsigned...">
+  <meta name="keywords" content="Digital Electronics, VLSI Digital Design &amp; Verification Interview Q&amp;A Bank, Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_8/digital_u8_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3) | verifywithjay">
+    <meta property="og:description" content="Answer: Unsigned Carry-Out ( $C_{out}$ ): Signals unsigned overflow when adding two unsigned $n$-bit integers exceeds $2^{n}-1$ (e.g., $200 + 100 = 300 &gt; 255$). During unsigned...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_8/digital_u8_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="VLSI Digital Design & Verification Interview Q&A Bank">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3) | verifywithjay">
+    <meta name="twitter:description" content="Answer: Unsigned Carry-Out ( $C_{out}$ ): Signals unsigned overflow when adding two unsigned $n$-bit integers exceeds $2^{n}-1$ (e.g., $200 + 100 = 300 &gt; 255$). During unsigned...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Group A: Number Systems, Arithmetic & Codes (Unit 1 & Unit 3)",
+  "description": "Answer: Unsigned Carry-Out ( $C_{out}$ ): Signals unsigned overflow when adding two unsigned $n$-bit integers exceeds $2^{n}-1$ (e.g., $200 + 100 = 300 > 255$). During unsigned...",
+  "url": "https://verifywithjay.in/digital/digital_unit_8/digital_u8_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, VLSI Digital Design & Verification Interview Q&A Bank, Group A: Number Systems, Arithmetic & Codes (Unit 1 & Unit 3), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">VLSI Digital Design &amp; Verification Interview Q&amp;A Bank</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 8
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Answer: Unsigned Carry-Out ( $C_{out}$ ): Signals unsigned overflow when adding two unsigned $n$-bit integers exceeds $2^{n}-1$ (e.g., $200 + 100 = 300 &gt; 255$). During unsigned...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> VLSI Digital Design &amp; Verification Interview Q&amp;A Bank</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout" style="margin-bottom:18px"><p>This curated bank of <strong>30 high-yield VLSI RTL, Static Timing Analysis (STA), and Digital Verification interview</strong> <strong>questions</strong> bridges foundational textbook theory with real silicon sign-off engineering—complete with timing equations, metastability physics, hazard proofs, and inline diagrams.</p></div>
+<h3 class="de-sec-heading">Group A: Number Systems, Arithmetic &amp; Codes (Unit 1 &amp; Unit 3)</h3>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q1. What is the difference between Unsigned Carry-Out and Signed 2's Complement Overflow, and how does hardware detect both in one gate?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>Unsigned Carry-Out (</strong>$C_{out}$<strong>):</strong> Signals unsigned overflow when adding two unsigned $n$-bit integers exceeds $2^{n}-1$ (e.g., $200 + 100 = 300 > 255$). During unsigned 2's complement subtraction ($A -B= A +\overline{B}+1$), $C_{out} =1$ means $A \ge B$ (valid positive result), while $C_{out} =0$ means a borrow occurred ($A < B$).</li><li><strong>Signed 2's Complement Overflow (</strong>$V$<strong>):</strong> In signed arithmetic (range $[-2^{n-1}, +2^{n-1}-1]$), $C_{out}$ is routinely <code class="de-code-chip">1</code> during completely valid additions like <code class="de-code-chip">(-1) + (+2) = +1</code>. Signed overflow happens <strong>only when adding two operands of</strong> <strong>the same sign yields a result of the opposite sign</strong>. Hardware detects it with a single 2-input XOR gate comparing the carry entering the MSB sign bit ($C_{n-1}$) and the carry leaving the MSB ($C_{n}$):</li></ul>
+<div class="de-formula-block">$$V= C_{n-1} \oplus C_{n}$$</div>
+<p>Why? Two positives (<code class="de-code-chip">0 + 0</code>) have $C_{n} =0$; flipping the sign bit to <code class="de-code-chip">1</code> requires $C_{n-1} =1\Longrightarrow V= 1 \oplus 0 = 1$. Two negatives (<code class="de-code-chip">1 + 1</code>) have $C_{n} =1$; flipping the sign bit to <code class="de-code-chip">0</code> requires $C_{n-1} =0\Longrightarrow V= 0 \oplus 1 = 1$.</p>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q2. Why is taking the 2's complement of $-128$ (<code class="de-code-chip">1000_0000</code> ) in 8-bit arithmetic anomalous, and why do CPUs prefer 2's complement over 1's complement and Signed-Magnitude?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li>In 8-bit 2's complement, the representable range is $[-128, +127]$ (<code class="de-code-chip">1000_0000</code> to <code class="de-code-chip">0111_1111</code>). Applying negate (<code class="de-code-chip">~x</code> <code class="de-code-chip">+ 1</code>) to <code class="de-code-chip">-128</code> (<code class="de-code-chip">1000_0000</code>) produces <code class="de-code-chip">0111_1111 + 1 = 1000_0000</code> ($-128$ again!), because <code class="de-code-chip">+128</code><strong> does not exist in</strong> <strong>8 bits</strong> (<code class="de-code-chip">C_in=1, C_out=0</code> $\Longrightarrow V= 1$ overflow!).</li><li><strong>Why 2's complement wins in VLSI:</strong> 1. <strong>Unique Zero:</strong> Only <code class="de-code-chip">0000...0</code> exists (no <code class="de-code-chip">-0</code> edge cases in branch equal checks). 2. <strong>Unified Adder/Subtractor Hardware:</strong> Same binary adder computes both signed and unsigned addition and $A +$ $\overline{B}+1$ subtraction with <strong>zero end-around carry</strong> latency (1's complement requires a slow second pass to add the end-around carry back to the LSB).</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q3. Why does a 4-bit Ripple Carry Adder scale poorly to 64 bits, and what is the practical trade-off limiting a pure flat 64-bit Carry Look-Ahead (CLA) adder?</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>RCA Bottleneck:</strong> Carry $C_{i}$ passes serially through 2 logic levels per stage ($2n = 128$ sequential gate delays for 64 bits), violating GHz clock budgets ($O(n)$ delay).</li><li><strong>Pure Flat CLA Bottleneck:</strong> While CLA reduces carry delay to constant 2 levels ($O(1)$ logic depth), the carry equation for bit $k$ needs an <strong>AND gate with </strong>$k + 1$<strong> inputs</strong> and an <strong>OR gate with </strong>$k + 1$<strong> inputs</strong>. At bit 63, a 65-input NAND/NOR gate exhibits colossal input capacitance, series transistor stack resistance, and terrible RC delay.</li><li><strong>Real Silicon Solution:</strong> Combine both! Use <strong>4-bit CLA sub-blocks</strong> exporting Group Propagate ($P_{G}$) and Group Generate ($G_{G}$) into a <strong>hierarchical second-level CLA tree</strong> (or logarithmic parallel-prefix adders like <strong>Kogge-Stone</strong> / <strong>Brent-Kung</strong> achieving $O(log_{2}n)$ depth with bounded fan-in $\le 2$).</li></ul>
+</div>
+<div class="de-qa-item">
+<h4 class="de-subsec-heading">Q4. Explain why Excess-3 and 2421 are called "self-complementing" codes, and why Gray Code is mandatory for multi-bit Clock Domain Crossing (CDC) FIFO pointers.</h4>
+<p><strong>Answer:</strong></p>
+<ul class="de-pdf-list"><li><strong>Self-Complementing Codes:</strong> A code is self-complementing if taking the <strong>bitwise 1's complement</strong> of digit $d$'s 4-bit code yields the code for its <strong>9's complement (</strong>$9 -d$<strong>)</strong>. For example, in Excess-3, <code class="de-code-chip">2</code> is <code class="de-code-chip">0101</code>; inverting bits gives <code class="de-code-chip">1010</code>, which equals <code class="de-code-chip">7 + 3 = 10</code> (the Excess-3 code for $9 -2 = 7$). In 2421, <code class="de-code-chip">2</code> (<code class="de-code-chip">0010</code>) inverts to <code class="de-code-chip">1101</code> ($2 + 4 + 0 + 1 = 7$).</li><li><strong>Gray Code in Async CDC FIFOs:</strong> A binary counter crossing <code class="de-code-chip">0111 → 1000</code> switches <strong>4 bits simultaneously</strong>. Across unrelated clock domains, wire skew means the receiving 2-FF synchronizer can capture a mixed vector like <code class="de-code-chip">1111</code> or <code class="de-code-chip">0000</code>, causing false FIFO full/empty flags or pointer corruption. <strong>Gray Code guarantees Hamming distance </strong>$= 1$ between consecutive counts (<code class="de-code-chip">0100 → 1100</code>), so even if sampled during transition, the receiver latches <em>either</em> the exact old count <em>or</em> the exact new count—never a corrupted bogus pointer.</li></ul>
+</div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

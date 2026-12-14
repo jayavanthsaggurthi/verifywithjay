@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normative &amp; Informative Annexes (Annex A – Annex C) | verifywithjay</title>
+  <meta name="description" content="Core vs. library-internal compliance index, package directory structure, and migration guidelines from pre-IEEE UVM 1.1d/1.2 to IEEE Std 1800.2.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 Normative &amp; Informative Annexes (Annexes A–C), Normative &amp; Informative Annexes (Annex A – Annex C), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_17/uvm_u17_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Normative &amp; Informative Annexes (Annex A – Annex C) | verifywithjay">
+    <meta property="og:description" content="Core vs. library-internal compliance index, package directory structure, and migration guidelines from pre-IEEE UVM 1.1d/1.2 to IEEE Std 1800.2.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_17/uvm_u17_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 Normative & Informative Annexes (Annexes A–C)">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Normative &amp; Informative Annexes (Annex A – Annex C) | verifywithjay">
+    <meta name="twitter:description" content="Core vs. library-internal compliance index, package directory structure, and migration guidelines from pre-IEEE UVM 1.1d/1.2 to IEEE Std 1800.2.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Normative & Informative Annexes (Annex A – Annex C)",
+  "description": "Core vs. library-internal compliance index, package directory structure, and migration guidelines from pre-IEEE UVM 1.1d/1.2 to IEEE Std 1800.2.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_17/uvm_u17_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 Normative & Informative Annexes (Annexes A–C), Normative & Informative Annexes (Annex A – Annex C), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 Normative &amp; Informative Annexes (Annexes A–C)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Normative &amp; Informative Annexes (Annex A – Annex C)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 17
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Normative &amp; Informative Annexes (Annex A – Annex C)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Core vs. library-internal compliance index, package directory structure, and migration guidelines from pre-IEEE UVM 1.1d/1.2 to IEEE Std 1800.2.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 Normative &amp; Informative Annexes (Annexes A–C)</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Annexes A – C · Compliance &amp; Migration · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Normative &amp; Informative Annexes (Annex A – Annex C)</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Core vs. library-internal compliance index, package directory structure, and migration guidelines from pre-IEEE UVM 1.1d/1.2 to IEEE Std 1800.2.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="annex-a"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">Annex A</span><span>Annex A — Core vs. Library-Internal API Index (Normative)</span></h4><p>Annex A serves as the authoritative normative contract defining the exact boundary between <strong>public standardized APIs</strong> and <strong>library-internal implementation artifacts</strong>. Every class, virtual method signature, enumeration type, global routine, and macro listed in Annex A must be faithfully provided by any compliant IEEE 1800.2 simulator library. Conversely, any identifier prefixed with <code>m_</code> (or absent from Annex A) is explicitly non-normative; portable VIP must never access <code>m_sequencer</code> internals or <code>m_uvm_*</code> fields directly where public accessors such as <code>get_sequencer()</code> exist.</p></div><div class="uvm-subtopic-block" id="annex-b"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">Annex B</span><span>Annex B — UVM Package Source Structure (Informative)</span></h4><p>The reference source tree is compiled as a single unified SystemVerilog package (<code>uvm_pkg.sv</code>) including <code>uvm_macros.svh</code> and partitioned into clear functional subdirectories:</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4"><table class="w-full border-collapse">
+  <thead><tr><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Directory</th><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Included Subsystems</th></tr></thead>
+  <tbody>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>src/base/</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Core base classes (<code>uvm_object</code>, <code>uvm_component</code>, <code>uvm_factory</code>, <code>uvm_phase</code>, <code>uvm_objection</code>, reporting, policies, pools, recording, <code>uvm_coreservice_t</code>)</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>src/tlm1/</code> &amp; <code>src/tlm2/</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">TLM-1 ports/exports/imps/FIFOs, analysis ports, sequencer connections, TLM-2.0 generic payload, sockets, and timing quantum utilities</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>src/comps/</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Standard structural verification components (<code>uvm_test</code>, <code>uvm_env</code>, <code>uvm_agent</code>, <code>uvm_driver</code>, <code>uvm_monitor</code>, <code>uvm_scoreboard</code>, <code>uvm_subscriber</code>, comparators)</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>src/seq/</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Sequence items, abstract sequences, sequencers (pull &amp; push), arbitration, and <code>uvm_sequence_library</code></td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>src/reg/</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Register Abstraction Layer: blocks, registers, fields, memories, virtual registers, maps, adapters, predictors, backdoors, and built-in test sequences</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>src/dpi/</code> &amp; <code>src/macros/</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">C/DPI backdoor HDL access &amp; regex engines alongside all preprocessor macro definitions (<code>uvm_macros.svh</code>)</td></tr>
+  </tbody>
+</table></div></div><div class="uvm-subtopic-block" id="annex-c"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">Annex C</span><span>Annex C — Glossary &amp; Migration Notes (UVM 1.1d/1.2 to IEEE 1800.2)</span></h4><p>Migrating legacy Accellera UVM 1.1d/1.2 environments to strict IEEE Std 1800.2 compliance centers on replacing deprecated shortcuts and adapting to tightened object/policy abstractions:</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4"><table class="w-full border-collapse">
+  <thead><tr><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">Legacy UVM 1.1d / 1.2 Construct</th><th class="px-3 py-2 text-left text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">IEEE Std 1800.2 Replacement / Behavioral Change</th></tr></thead>
+  <tbody>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>set_config_int</code> / <code>_string</code> / <code>_object</code> &amp; <code>get_config_*</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Removed; use strongly-typed <code>uvm_config_db#(T)::set()</code> / <code>get()</code>.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>`uvm_sequence_utils</code> / <code>`uvm_sequencer_utils</code></td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Removed; register sequences with <code>`uvm_object_utils</code> and sequencers with <code>`uvm_component_utils</code>.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Instantiating <code>uvm_sequence_base</code> or <code>uvm_sequence#()</code> directly</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Now <code>virtual</code> (abstract) classes; subclass them or use <code>uvm_compat_proxy_sequence</code> during migration.</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Direct access to <code>uvm_printer_knobs</code> / <code>uvm_packer</code> raw bit order</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Use standardized policy accessor methods and <code>uvm_copier</code> / <code>uvm_field_op</code> (or <code>uvm_compat_packer</code> for bit-exact legacy streams).</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>uvm_test_done.raise_objection()</code> global objection</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Deprecated; raise/drop objections on the active phase parameter (<code>phase.raise_objection(this)</code>).</td></tr>
+    <tr><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top"><code>starting_phase</code> direct property assignment</td><td class="px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 align-top">Use <code>set_starting_phase()</code> / <code>get_starting_phase()</code> and <code>set_automatic_phase_objection(1)</code>.</td></tr>
+  </tbody>
+</table></div></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

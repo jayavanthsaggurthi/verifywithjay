@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.1 Event Scheduling Semantics &amp; Simulation Regions | verifywithjay</title>
+  <meta name="description" content="SystemVerilog executes discrete-event simulation across a sequence of advancing time slots. Within any single time slot T , the IEEE 1800 scheduler partitions events into an ordere">
+  <meta name="keywords" content="SystemVerilog, Event Scheduling &amp; 17 Simulation Regions, 1.1 Event Scheduling Semantics &amp; Simulation Regions, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_1/sv_u1_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="1.1 Event Scheduling Semantics &amp; Simulation Regions | verifywithjay">
+    <meta property="og:description" content="SystemVerilog executes discrete-event simulation across a sequence of advancing time slots. Within any single time slot T , the IEEE 1800 scheduler partitions events into an ordere">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_1/sv_u1_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Event Scheduling & 17 Simulation Regions">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1.1 Event Scheduling Semantics &amp; Simulation Regions | verifywithjay">
+    <meta name="twitter:description" content="SystemVerilog executes discrete-event simulation across a sequence of advancing time slots. Within any single time slot T , the IEEE 1800 scheduler partitions events into an ordere">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "1.1 Event Scheduling Semantics & Simulation Regions",
+  "description": "SystemVerilog executes discrete-event simulation across a sequence of advancing time slots. Within any single time slot T , the IEEE 1800 scheduler partitions events into an ordere",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_1/sv_u1_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Event Scheduling & 17 Simulation Regions, 1.1 Event Scheduling Semantics & Simulation Regions, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Event Scheduling &amp; 17 Simulation Regions</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">1.1 Event Scheduling Semantics &amp; Simulation Regions</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          1.1 Event Scheduling Semantics &amp; Simulation Regions
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          SystemVerilog executes discrete-event simulation across a sequence of advancing time slots. Within any single time slot T , the IEEE 1800 scheduler partitions events into an ordere
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Event Scheduling &amp; 17 Simulation Regions</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-1">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+<div>
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 01</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Event Scheduling Semantics &amp; Simulation Regions</h3>
+</div>
+</div>
+<div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">1.1 Detailed Theoretical Explanation &amp; All 17 Simulation Regions</h4>
+<p>SystemVerilog executes discrete-event simulation across a sequence of advancing time slots. Within any single time slot <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">T</code>, the IEEE 1800 scheduler partitions events into an ordered stratified event queue consisting of <strong>17 distinct simulation regions</strong>. All events scheduled inside a region execute until that region drains before advancing to the next region, while feedback loops from later regions back to earlier regions inside the same time slot form zero-time <strong>delta cycles</strong>.</p>
+<p>At a high level, every time slot is organized into two symmetric iterative loops—the <strong>Active region set</strong> (design RTL in <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">module</code> and <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">interface</code> blocks) and the <strong>Reactive region set</strong> (testbench code in <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">program</code> blocks and SVA pass/fail action blocks)—bridged by the <strong>Observed</strong> assertion-evaluation set and bracketed by <strong>Preponed</strong> (entry) and <strong>Postponed</strong> (read-only exit).</p>
+</div>
+<!-- 17 Simulation Regions Table -->
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700 w-10">#</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700 w-36">Region</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700 w-36">Region Group</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Exact Events Executed</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr class="bg-indigo-50/50 dark:bg-indigo-950/20"><td class="p-2.5 font-mono font-bold">1</td><td class="p-2.5 font-mono font-semibold text-indigo-700 dark:text-indigo-300">Preponed</td><td class="p-2.5">Time-slot entry</td><td class="p-2.5">Executes once per time slot before any net or variable changes; captures stable pre-clock values for concurrent assertions (<code class="font-mono text-xs">$sampled</code>) and <code class="font-mono text-xs">#1step</code> clocking inputs.</td></tr>
+<tr><td class="p-2.5 font-mono">2</td><td class="p-2.5 font-mono">Pre-Active</td><td class="p-2.5">Active set (PLI)</td><td class="p-2.5">VPI/PLI callback region immediately prior to Active evaluation.</td></tr>
+<tr class="bg-blue-50/50 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-bold">3</td><td class="p-2.5 font-mono font-semibold text-blue-700 dark:text-blue-300">Active</td><td class="p-2.5">Active set</td><td class="p-2.5">Blocking assignments (<code class="font-mono text-xs">=</code>), continuous assignments (<code class="font-mono text-xs">assign</code>), RHS evaluation of nonblocking assignments (<code class="font-mono text-xs">&lt;=</code>), primitive evaluations, and <code class="font-mono text-xs">$display</code> in design blocks.</td></tr>
+<tr><td class="p-2.5 font-mono">4</td><td class="p-2.5 font-mono font-semibold">Inactive</td><td class="p-2.5">Active set</td><td class="p-2.5">Explicit zero-delay (<code class="font-mono text-xs">#0</code>) blocking procedural statements scheduled from the Active region.</td></tr>
+<tr><td class="p-2.5 font-mono">5</td><td class="p-2.5 font-mono">Pre-NBA</td><td class="p-2.5">Active set (PLI)</td><td class="p-2.5">VPI/PLI callback region executed right before nonblocking assignment LHS updates.</td></tr>
+<tr class="bg-emerald-50/50 dark:bg-emerald-950/20"><td class="p-2.5 font-mono font-bold">6</td><td class="p-2.5 font-mono font-semibold text-emerald-700 dark:text-emerald-300">NBA</td><td class="p-2.5">Active set</td><td class="p-2.5">LHS updates of nonblocking assignments (<code class="font-mono text-xs">&lt;=</code>) scheduled during Active/Inactive. If an NBA update triggers sensitive design processes, the scheduler loops back to Active (delta cycle).</td></tr>
+<tr><td class="p-2.5 font-mono">7</td><td class="p-2.5 font-mono">Post-NBA</td><td class="p-2.5">Active set (PLI)</td><td class="p-2.5">VPI/PLI callback region immediately following NBA updates.</td></tr>
+<tr><td class="p-2.5 font-mono">8</td><td class="p-2.5 font-mono">Pre-Observed</td><td class="p-2.5">Observed set (PLI)</td><td class="p-2.5">VPI/PLI callback region immediately prior to concurrent assertion evaluation.</td></tr>
+<tr class="bg-amber-50/50 dark:bg-amber-950/20"><td class="p-2.5 font-mono font-bold">9</td><td class="p-2.5 font-mono font-semibold text-amber-700 dark:text-amber-300">Observed</td><td class="p-2.5">Observed set</td><td class="p-2.5">Evaluation of concurrent SVA property expressions using Preponed values, plus final settled evaluation of deferred immediate assertions (<code class="font-mono text-xs">assert #0</code>). Loops back to Active if RTL events are scheduled.</td></tr>
+<tr><td class="p-2.5 font-mono">10</td><td class="p-2.5 font-mono">Post-Observed</td><td class="p-2.5">Observed set (PLI)</td><td class="p-2.5">VPI/PLI callback region following Observed assertion evaluation.</td></tr>
+<tr class="bg-purple-50/50 dark:bg-purple-950/20"><td class="p-2.5 font-mono font-bold">11</td><td class="p-2.5 font-mono font-semibold text-purple-700 dark:text-purple-300">Reactive</td><td class="p-2.5">Reactive set</td><td class="p-2.5">Blocking assignments, procedural control flow, and assertion pass/fail action blocks originating from <code class="font-mono text-xs">program</code> blocks and Reactive checkers.</td></tr>
+<tr><td class="p-2.5 font-mono">12</td><td class="p-2.5 font-mono">Re-Inactive</td><td class="p-2.5">Reactive set</td><td class="p-2.5">Explicit zero-delay (<code class="font-mono text-xs">#0</code>) blocking statements scheduled from the Reactive region.</td></tr>
+<tr><td class="p-2.5 font-mono">13</td><td class="p-2.5 font-mono">Pre-Re-NBA</td><td class="p-2.5">Reactive set (PLI)</td><td class="p-2.5">VPI/PLI callback region prior to Reactive nonblocking updates.</td></tr>
+<tr class="bg-emerald-50/50 dark:bg-emerald-950/20"><td class="p-2.5 font-mono font-bold">14</td><td class="p-2.5 font-mono font-semibold text-emerald-700 dark:text-emerald-300">Re-NBA</td><td class="p-2.5">Reactive set</td><td class="p-2.5">LHS updates of nonblocking assignments originating in <code class="font-mono text-xs">program</code> blocks and clocking block outputs (<code class="font-mono text-xs">cb.sig &lt;= val</code> with <code class="font-mono text-xs">output #0</code>). Loops back to Active or Reactive as triggered.</td></tr>
+<tr><td class="p-2.5 font-mono">15</td><td class="p-2.5 font-mono">Post-Re-NBA</td><td class="p-2.5">Reactive set (PLI)</td><td class="p-2.5">VPI/PLI callback region following Re-NBA updates.</td></tr>
+<tr><td class="p-2.5 font-mono">16</td><td class="p-2.5 font-mono">Pre-Postponed</td><td class="p-2.5">Time-slot exit (PLI)</td><td class="p-2.5">VPI/PLI callback region before final read-only observation.</td></tr>
+<tr class="bg-teal-50/60 dark:bg-teal-950/25"><td class="p-2.5 font-mono font-bold">17</td><td class="p-2.5 font-mono font-semibold text-teal-700 dark:text-teal-300">Postponed</td><td class="p-2.5">Time-slot exit</td><td class="p-2.5">Strictly read-only region executing <code class="font-mono text-xs">$strobe</code>, <code class="font-mono text-xs">$monitor</code>, and <code class="font-mono text-xs">assert final</code> action blocks after all delta cycles settle; scheduling new value writes here is illegal.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- Figure 1.1: Inline SVG Diagram -->
+<figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4">
+<svg aria-label="Figure 1.1: SystemVerilog Stratified Event Queue" class="w-full h-auto" role="img" viewbox="0 0 880 510">
+<defs>
+<marker id="arr-blue" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"></path></marker>
+<marker id="arr-purple" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"></path></marker>
+<marker id="arr-green" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"></path></marker>
+<marker id="arr-red" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"></path></marker>
+</defs>
+<text class="dark:fill-blue-300" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="15" font-weight="800" text-anchor="middle" x="440" y="24">SystemVerilog Stratified Event Queue — 17 Simulation Regions &amp; Delta-Cycle Loops</text>
+<text fill="#64748b" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="440" y="42">Single Simulation Time Slot T (IEEE 1800 Deterministic Region Ordering)</text>
+<!-- 1. Preponed -->
+<rect fill="#e0e7ff" height="44" rx="8" stroke="#4f46e5" stroke-width="1.5" width="460" x="210" y="54"></rect>
+<text fill="#1e1b4b" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="440" y="73">1. Preponed Region (Time-Slot Entry)</text>
+<text fill="#3730a3" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle" x="440" y="89">Samples stable pre-clock values for SVA (<code>$sampled</code>) &amp; #1step clocking inputs</text>
+<line marker-end="url(#arr-blue)" stroke="#2563eb" stroke-width="2" x1="440" x2="440" y1="98" y2="116"></line>
+<!-- Active Region Set Container -->
+<rect fill="#eff6ff" height="252" rx="12" stroke="#3b82f6" stroke-width="1.5" width="375" x="35" y="118"></rect>
+<text fill="#1d4ed8" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" x="222" y="138">ACTIVE REGION SET (Design / RTL &amp; Interfaces)</text>
+<rect fill="#dbeafe" height="28" rx="6" stroke="#60a5fa" width="295" x="55" y="148"></rect>
+<text fill="#1e3a8a" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="202" y="166">2. Pre-Active (PLI Callback)</text>
+<rect fill="#bfdbfe" height="36" rx="6" stroke="#2563eb" stroke-width="1.5" width="295" x="55" y="184"></rect>
+<text fill="#1e3a8a" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="202" y="200">3. Active</text>
+<text fill="#1e40af" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" x="202" y="214">=, assign, RHS of &lt;=, <code>$display</code></text>
+<rect fill="#dbeafe" height="28" rx="6" stroke="#60a5fa" width="295" x="55" y="228"></rect>
+<text fill="#1e3a8a" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="202" y="246">4. Inactive (#0 blocking delays)</text>
+<rect fill="#e2e8f0" height="24" rx="6" stroke="#94a3b8" width="295" x="55" y="264"></rect>
+<text fill="#334155" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="202" y="280">5. Pre-NBA (PLI Callback)</text>
+<rect fill="#bbf7d0" height="36" rx="6" stroke="#16a34a" stroke-width="1.5" width="295" x="55" y="295"></rect>
+<text fill="#14532d" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="202" y="311">6. NBA</text>
+<text fill="#166534" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle" x="202" y="325">LHS updates of &lt;= (loops back to Active!)</text>
+<rect fill="#e2e8f0" height="24" rx="6" stroke="#94a3b8" width="295" x="55" y="338"></rect>
+<text fill="#334155" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="202" y="354">7. Post-NBA (PLI Callback)</text>
+<!-- Active Delta Loop Arrow -->
+<path d="M 350 313 L 385 313 L 385 202 L 354 202" fill="none" marker-end="url(#arr-green)" stroke="#059669" stroke-width="2"></path>
+<text fill="#059669" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" transform="rotate(-90 392 262)" x="392" y="262">Delta Loop</text>
+<!-- Reactive Region Set Container -->
+<rect fill="#f5f3ff" height="252" rx="12" stroke="#8b5cf6" stroke-width="1.5" width="375" x="470" y="118"></rect>
+<text fill="#6d28d9" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" x="657" y="138">REACTIVE REGION SET (Program / Testbench)</text>
+<rect fill="#ede9fe" height="36" rx="6" stroke="#7c3aed" stroke-width="1.5" width="295" x="490" y="148"></rect>
+<text fill="#4c1d95" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="637" y="164">11. Reactive</text>
+<text fill="#5b21b6" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle" x="637" y="178">program code &amp; SVA pass/fail action blocks</text>
+<rect fill="#f3e8ff" height="28" rx="6" stroke="#a855f7" width="295" x="490" y="192"></rect>
+<text fill="#581c87" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="637" y="210">12. Re-Inactive (#0 delays in Reactive)</text>
+<rect fill="#e2e8f0" height="24" rx="6" stroke="#94a3b8" width="295" x="490" y="228"></rect>
+<text fill="#334155" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="637" y="244">13. Pre-Re-NBA (PLI Callback)</text>
+<rect fill="#bbf7d0" height="38" rx="6" stroke="#16a34a" stroke-width="1.5" width="295" x="490" y="260"></rect>
+<text fill="#14532d" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="637" y="276">14. Re-NBA</text>
+<text fill="#166534" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle" x="637" y="290">Clocking output #0 drives &amp; TB &lt;= updates</text>
+<rect fill="#e2e8f0" height="24" rx="6" stroke="#94a3b8" width="295" x="490" y="306"></rect>
+<text fill="#334155" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="637" y="322">15. Post-Re-NBA (PLI Callback)</text>
+<!-- Reactive Loop -->
+<path d="M 785 279 L 818 279 L 818 166 L 789 166" fill="none" marker-end="url(#arr-purple)" stroke="#7c3aed" stroke-width="2"></path>
+<!-- TB Drives DUT Feedback Arrow -->
+<line marker-end="url(#arr-red)" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="2" x1="470" x2="414" y1="245" y2="245"></line>
+<text fill="#dc2626" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="440" y="236">TB Drives</text>
+<text fill="#dc2626" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="440" y="258">DUT Loop</text>
+<!-- Observed Region Set -->
+<rect fill="#fef3c7" height="50" rx="8" stroke="#d97706" stroke-width="1.5" width="580" x="150" y="388"></rect>
+<text fill="#92400e" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" x="440" y="407">OBSERVED REGION SET (Glitch-Free Assertion Evaluation)</text>
+<text fill="#78350f" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="440" y="424">8. Pre-Observed (PLI) → 9. Observed (SVA Property Eval + Deferred assert #0) → 10. Post-Observed (PLI)</text>
+<path d="M 222 370 L 222 386" fill="none" marker-end="url(#arr-blue)" stroke="#2563eb" stroke-width="2"></path>
+<path d="M 730 413 L 760 413 L 760 373" fill="none" marker-end="url(#arr-purple)" stroke="#7c3aed" stroke-width="2"></path>
+<!-- Postponed Region -->
+<rect fill="#dcfce7" height="46" rx="8" stroke="#15803d" stroke-width="1.5" width="670" x="105" y="452"></rect>
+<text fill="#14532d" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" x="440" y="471">16. Pre-Postponed (PLI) → 17. Postponed Region (Time-Slot Exit — Strictly Read-Only)</text>
+<text fill="#166534" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="440" y="487">Executes <code>$strobe</code>, <code>$monitor</code>, assert final; zero writes permitted → Advance Time to Next Slot</text>
+<line marker-end="url(#arr-green)" stroke="#15803d" stroke-width="2" x1="440" x2="440" y1="438" y2="450"></line>
+</svg>
+<figcaption class="text-xs text-center text-slate-500 dark:text-slate-400 mt-2 font-medium">Figure 1.1: IEEE 1800 Stratified Event Queue showing all 17 simulation regions and Active/Reactive delta-cycle feedback loops.</figcaption>
+</figure>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">1.2 Hardware &amp; Verification Purpose</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Physical hardware registers update simultaneously on clock edges, whereas software simulators execute sequentially on host CPUs. Separating Preponed, Active, NBA, Observed, Reactive, Re-NBA, and Postponed guarantees race-free RTL state updates, glitch-free assertions, and deterministic testbench-to-DUT synchronization.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">1.3 Exact Simulation &amp; Determinism Semantics</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Within any single region (e.g., two <code class="font-mono text-xs">always_ff</code> blocks inside Active), thread interleaving order is arbitrary. Determinism is enforced strictly <em>between</em> regions: Active+Inactive drain completely before NBA commits LHS updates. Once Observed evaluates SVA and Reactive/Re-NBA drives DUT pins, the scheduler loops back to Active before closing in Postponed.</p>
+</div>
+</div>
+<!-- Pitfall Callout -->
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">1.4 Pros, Cons &amp; Pitfall: Misusing #0 Delays and <code>$display</code> vs. <code>$strobe</code> vs. <code>$monitor</code> Timing</div>
+<p class="text-amber-800 dark:text-amber-200/90">Inserting <code class="font-mono text-xs">#0</code> to patch a race merely moves execution from Active to Inactive and breaks immediately if another process also uses <code class="font-mono text-xs">#0</code>. Similarly, calling <code class="font-mono text-xs">$display</code> right after a nonblocking update <code class="font-mono text-xs">b &lt;= 1;</code> prints the pre-NBA value of <code class="font-mono text-xs">b</code> because <code class="font-mono text-xs">$display</code> executes in Active, whereas <code class="font-mono text-xs">$strobe</code> and <code class="font-mono text-xs">$monitor</code> wait until Postponed when all NBA/Re-NBA updates have settled.</p>
+</div>
+<!-- Code Example -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">1.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod1_sched_demo;
+  <span class="typ">logic</span> a = <span class="num">1'b0</span>, b = <span class="num">1'b0</span>, c = <span class="num">1'b0</span>;
+
+  <span class="cmt">// Monitor runs once at end of each changed time slot in Postponed</span>
+  <span class="kw">initial</span> <span class="sys">$monitor</span>(<span class="str">"T=%0t [Postponed/$monitor] a=%0b b=%0b c=%0b"</span>, <span class="sys">$time</span>, a, b, c);
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    <span class="sys">$strobe</span> (<span class="str">"T=%0t [Postponed/$strobe ] a=%0b b=%0b c=%0b"</span>, <span class="sys">$time</span>, a, b, c);
+    a  = <span class="num">1'b1</span>;  <span class="cmt">// Active: LHS updates immediately</span>
+    b &lt;= <span class="num">1'b1</span>;  <span class="cmt">// Active evaluates RHS; NBA updates LHS later</span>
+    #<span class="num">0</span> c = <span class="num">1'b1</span>; <span class="cmt">// Inactive: runs after Active finishes, before NBA</span>
+
+    <span class="cmt">// Runs in Active immediately before Inactive (#0) and NBA (&lt;=)</span>
+    <span class="sys">$display</span>(<span class="str">"T=%0t [Active/$display   ] a=%0b b=%0b c=%0b"</span>, <span class="sys">$time</span>, a, b, c);
+  <span class="kw">end</span>
+
+  <span class="cmt">// Expected Simulation Output:</span>
+  <span class="cmt">// T=0 [Active/$display   ] a=1 b=0 c=0</span>
+  <span class="cmt">// T=0 [Postponed/$strobe ] a=1 b=1 c=1</span>
+  <span class="cmt">// T=0 [Postponed/$monitor] a=1 b=1 c=1</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 1 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 1</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Event Scheduling &amp; Simulation Regions</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q1.1: Two flip-flops sample each other on the same rising clock edge (<code class="font-mono text-xs">always_ff @(posedge clk)</code>). Which assignment style guarantees both observe pre-edge values regardless of Active-region thread scheduling?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A1.1:</strong> Nonblocking assignments (<code class="font-mono">&lt;=</code>). All RHS expressions evaluate in the Active region before any LHS commits in the NBA region, so both flip-flops sample their pre-edge values deterministically.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q1.2: Arrange the exact execution order of these four statements executed sequentially in an Active-region <code class="font-mono text-xs">initial</code> block at <code class="font-mono text-xs">T=0</code>: <code class="font-mono text-xs">#0 x=1;</code>, <code class="font-mono text-xs">y&lt;=1;</code>, <code class="font-mono text-xs">z=1;</code>, and <code class="font-mono text-xs">$strobe(x,y,z);</code>.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A1.2:</strong> 1) <code class="font-mono">z=1;</code> (Active) &amp; RHS of <code class="font-mono">y&lt;=1;</code> evaluated → 2) <code class="font-mono">#0 x=1;</code> (Inactive) → 3) <code class="font-mono">y&lt;=1;</code> LHS committed (NBA) → 4) <code class="font-mono">$strobe(...)</code> (Postponed).
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q1.3: In what simulation region does <code class="font-mono text-xs">#1step</code> clocking input sampling occur, and why does it prevent race conditions with <code class="font-mono text-xs">always_ff</code> updates?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A1.3:</strong> Preponed region. It executes at time-slot entry strictly before Active or NBA updates occur, capturing clean pre-clock DUT outputs before any clock-edge register transitions begin.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q1.4: Why is inserting <code class="font-mono text-xs">#0</code> discouraged as a race-condition fix in SystemVerilog RTL and verification environments?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A1.4:</strong> <code class="font-mono">#0</code> only pushes execution from Active to Inactive. If multiple modules or testbench processes independently insert <code class="font-mono">#0</code>, they collide inside Inactive with the exact same nondeterministic scheduling order.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q1.5: What happens if an <code class="font-mono text-xs">always_ff</code> triggers a combinational fanout loop (<code class="font-mono text-xs">assign a=~b; assign b=~a;</code>) during delta cycles?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A1.5:</strong> The Active-region event loop repeatedly schedules itself at zero simulation time (infinite delta-cycle loop), hanging the simulator at the current timestamp without advancing simulation time.
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

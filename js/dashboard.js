@@ -28,15 +28,25 @@ class Dashboard {
       quizAnswers: {},
       quizFinished: false,
       user: null,
-      loginMode: 'password'
+      loginMode: 'otp'
     };
 
-    this.curriculum = window.CURRICULUM || window.DEFAULT_CURRICULUM || { tracks: [] };
     this.interviewData = window.INTERVIEW_PREP_DATA || [];
     this.quizBank = window.QUIZ_BANK || {};
-    this.SUPABASE_URL = 'https://hipzqnhjkztvtmqpzqya.supabase.co';
-    this.SUPABASE_ANON_KEY = 'sb_publishable_KbqOPt3okmoQ_kjiMIZVCw_uqzdA6vh';
+
+    // Load config from external config file (injected at build time)
+    const config = window.VWJ_CONFIG || {};
+    this.SUPABASE_URL = config.SUPABASE_URL || '';
+    this.SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY || '';
+    this.API_BASE_URL = config.API_BASE_URL || '';
+    this.ENABLE_AUTH = config.ENABLE_AUTH !== false;
+    this.SITE_NAME = config.SITE_NAME || 'verifywithjay';
+    this.SITE_URL = config.SITE_URL || 'https://verifywithjay.in';
+    this.CONTACT_EMAIL = config.CONTACT_EMAIL || 'verifywithjay@gmail.com';
+
     this._supabaseClient = null;
+    this._modalCloseTimers = new WeakMap();
+    try { localStorage.removeItem('vwj_local_accounts'); } catch {}
     this._usedQuestionKeys = new Set();
     this._pendingExitAction = null;
     this._bypassExitGuard = false;
@@ -49,7 +59,96 @@ class Dashboard {
     this.regTimer = null;
     this.state.user = this._loadUser();
 
+    // Initialize immediately, curriculum loads async
     this._init();
+  }
+
+  async _loadData() {
+    const base = window.VWJ_BASE_PREFIX || './';
+    const isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+
+    if (!isFileProtocol) {
+      try {
+        // Load all data files in parallel over HTTP(S)
+        const [curriculumRes, quizBankRes, interviewRes] = await Promise.all([
+          fetch(`${base}data/curriculum.json`),
+          fetch(`${base}data/quiz-bank.json`),
+          fetch(`${base}data/interview-prep.json`),
+        ]);
+
+        if (curriculumRes.ok) {
+          this.curriculum = await curriculumRes.json();
+          window.CURRICULUM = this.curriculum;
+        } else {
+          throw new Error('Curriculum not found');
+        }
+
+        if (quizBankRes.ok) {
+          this.quizBank = await quizBankRes.json();
+        } else {
+          this.quizBank = window.QUIZ_BANK || {};
+        }
+
+        if (interviewRes.ok) {
+          this.interviewData = await interviewRes.json();
+        } else {
+          this.interviewData = window.INTERVIEW_PREP_DATA || [];
+        }
+        this._onCurriculumLoaded();
+        return;
+      } catch (e) {
+        console.warn('Could not load data from JSON, falling back to embedded:', e);
+      }
+    }
+
+    // Fallback for file:// protocol or offline/embedded mode
+    this.curriculum = window.CURRICULUM || window.DEFAULT_CURRICULUM || { tracks: [] };
+    this.quizBank = window.QUIZ_BANK || {};
+    this.interviewData = window.INTERVIEW_PREP_DATA || [];
+    this._onCurriculumLoaded();
+  }
+
+  _onCurriculumLoaded() {
+    this._checkAuth();
+
+    // Use curriculum module for rendering if available
+    if (typeof renderSidebarNav === 'function') {
+      renderSidebarNav(
+        this.state.openSubjects,
+        this.state.openTopics,
+        this.state.view,
+        this.state.trackId,
+        (trackId) => this.toggleSubject(trackId),
+        (topicId, trackId) => this.toggleTopic(topicId, trackId),
+        (trackId) => this.openSyllabus(trackId),
+        (trackId, topicId, subtopicId) => window.getTopicHref ? window.getTopicHref(trackId, topicId, subtopicId) : `index.html#learn/${trackId}/${topicId}/${subtopicId}`
+      );
+    } else {
+      this._renderSidebarNav();
+    }
+
+    if (typeof renderOverviewTracks === 'function') {
+      renderOverviewTracks((trackId) => this.openSyllabus(trackId));
+    } else {
+      this._renderOverviewTracks();
+    }
+
+    // Deep linking via hash
+    const hash = window.location.hash;
+    if (hash) {
+      if (hash.startsWith('#syllabus/')) {
+        this.openSyllabus(hash.replace('#syllabus/', ''));
+      } else if (hash.startsWith('#interview')) {
+        this.openInterviewPrep();
+      } else if (hash.startsWith('#quiz')) {
+        this.openQuizArena();
+      } else if (hash.startsWith('#learn/')) {
+        const parts = hash.split('/');
+        if (parts[1] && parts[2]) {
+          this.openSubtopic(parts[1], parts[2], parts[3]);
+        }
+      }
+    }
   }
 
   _init() {
@@ -77,25 +176,30 @@ class Dashboard {
       return;
     }
 
-    this._checkAuth();
-    this._renderSidebarNav();
-    this._renderOverviewTracks();
+    // Load all data asynchronously
+    this._loadData();
+  }
 
-    // Deep linking via hash
-    const hash = window.location.hash;
-    if (hash) {
-      if (hash.startsWith('#syllabus/')) {
-        this.openSyllabus(hash.replace('#syllabus/', ''));
-      } else if (hash.startsWith('#interview')) {
-        this.openInterviewPrep();
-      } else if (hash.startsWith('#quiz')) {
-        this.openQuizArena();
-      } else if (hash.startsWith('#learn/')) {
-        const parts = hash.split('/');
-        if (parts[1] && parts[2]) {
-          this.openSubtopic(parts[1], parts[2], parts[3]);
-        }
-      }
+  // Enhanced renderMath with proper KaTeX configuration
+  _renderMath(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        throwOnError: false,
+        // Fix for $ symbols appearing - ensure proper rendering
+        macros: {},
+        strict: false,
+        trust: true,
+      });
+    } catch (e) {
+      console.warn('KaTeX render note:', e);
     }
   }
 
@@ -194,70 +298,175 @@ class Dashboard {
   }
 
   _recordAndGateTopic(subtopicId) {
-    if (!subtopicId) return;
+    if (!subtopicId) return true;
+    const FREE_TOPIC_LIMIT = 3;
     const viewed = this._getViewedTopics();
-    if (!viewed.includes(subtopicId)) {
+    const alreadyViewed = viewed.includes(subtopicId);
+
+    if (this.state.user) {
+      if (!alreadyViewed) {
+        viewed.push(subtopicId);
+        try {
+          localStorage.setItem('vwj_viewed_topics', JSON.stringify(viewed));
+        } catch {}
+      }
+      this._authMandatory = false;
+      this.dismissAuthModal(true);
+      this._updateUserUI();
+      return true;
+    }
+
+    if (!alreadyViewed && viewed.length >= FREE_TOPIC_LIMIT) {
+      // Guest has already completed/viewed 3 free topics -> gate 4th+ new topic
+      this.openAuthModal(true, 0);
+      return false;
+    }
+
+    if (!alreadyViewed) {
       viewed.push(subtopicId);
       try {
         localStorage.setItem('vwj_viewed_topics', JSON.stringify(viewed));
       } catch {}
     }
 
-    if (this.state.user) {
-      this._authMandatory = false;
-      this.dismissAuthModal(true);
+    // Do not show the login popup repeatedly while exploring the 3 free topics
+    this._authMandatory = false;
+    const authModal = document.getElementById('auth-modal');
+    if (authModal) authModal.style.display = 'none';
+    document.body.classList.remove('auth-locked');
+
+    if (!localStorage.getItem('vwj_guest_notice_seen')) {
+      try {
+        localStorage.setItem('vwj_guest_notice_seen', '1');
+        localStorage.setItem('vwj_guest_joined', '1');
+      } catch {}
       this._updateUserUI();
+      this.openGuestLimitModal();
+    }
+    return true;
+  }
+
+  _showModalSmooth(modal) {
+    if (!modal) return;
+    if (this._modalCloseTimers) {
+      const pending = this._modalCloseTimers.get(modal);
+      if (pending) {
+        clearTimeout(pending);
+        this._modalCloseTimers.delete(modal);
+      }
+    }
+    const prefersReduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    modal.classList.remove('is-closing');
+    modal.style.display = 'flex';
+    if (prefersReduced) {
+      modal.classList.add('is-open');
       return;
     }
+    modal.classList.remove('is-open');
+    void modal.offsetWidth;
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+  }
 
-    const count = viewed.length;
-    if (count <= 1) {
-      // Entry topic is completely open (no auth modal)
-      this._authMandatory = false;
-      const authModal = document.getElementById('auth-modal');
-      if (authModal) authModal.style.display = 'none';
-      document.body.classList.remove('auth-locked');
-    } else if (count <= 4) {
-      // Topics #2, #3, #4: show dismissible optional sign-in prompt
-      this.openAuthModal(false, 5 - count);
-    } else {
-      // Topic #5+: mandatory sign-in gate until authenticated
-      this.openAuthModal(true, 0);
+  _hideModalSmooth(modal, immediate = false) {
+    if (!modal || modal.style.display === 'none') return;
+    if (this._modalCloseTimers) {
+      const pending = this._modalCloseTimers.get(modal);
+      if (pending) {
+        clearTimeout(pending);
+        this._modalCloseTimers.delete(modal);
+      }
     }
+    const prefersReduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (immediate || prefersReduced) {
+      modal.classList.remove('is-open', 'is-closing');
+      modal.style.display = 'none';
+      return;
+    }
+    modal.classList.remove('is-open');
+    modal.classList.add('is-closing');
+    const t = setTimeout(() => {
+      modal.classList.remove('is-closing');
+      modal.style.display = 'none';
+      if (this._modalCloseTimers) this._modalCloseTimers.delete(modal);
+    }, 340);
+    if (this._modalCloseTimers) this._modalCloseTimers.set(modal, t);
   }
 
   openAuthModal(mandatory = false, remaining = null) {
     const authModal = document.getElementById('auth-modal');
     if (!authModal) return;
     this._authMandatory = Boolean(mandatory);
+    const backBtn = document.getElementById('btn-auth-back');
     const closeBtn = document.getElementById('btn-auth-close');
     const guestBtn = document.getElementById('btn-auth-guest');
     const subEl = document.getElementById('auth-modal-subtitle');
 
+    if (backBtn) backBtn.style.display = 'inline-flex';
+    if (closeBtn) closeBtn.style.display = 'inline-flex';
+
     if (mandatory) {
-      if (closeBtn) closeBtn.style.display = 'none';
       if (guestBtn) guestBtn.style.display = 'none';
-      if (subEl) subEl.innerText = 'Free preview limit reached (4 topics viewed). Sign in with Google, GitHub, or Email to unlock all remaining topics.';
+      if (subEl) subEl.innerText = 'Free preview limit reached (3 topics viewed). Sign in to unlock all remaining topics.';
       document.body.classList.add('auth-locked');
     } else {
-      if (closeBtn) closeBtn.style.display = 'inline-flex';
       if (guestBtn) {
         guestBtn.style.display = 'inline-block';
         guestBtn.innerText = typeof remaining === 'number' && remaining > 0
           ? `Continue as Guest (${remaining} free topic${remaining === 1 ? '' : 's'} remaining)`
           : 'Continue as Guest';
       }
-      if (subEl) subEl.innerText = 'Sign in or create a free account to track your verification progress';
+      if (subEl) subEl.innerText = 'Sign in or create a free account';
       document.body.classList.remove('auth-locked');
     }
-    authModal.style.display = 'flex';
+    this._showModalSmooth(authModal);
   }
 
   dismissAuthModal(force = false) {
     if (this._authMandatory && !this.state.user && !force) return;
     const authModal = document.getElementById('auth-modal');
-    if (authModal) authModal.style.display = 'none';
+    this._hideModalSmooth(authModal, false);
     document.body.classList.remove('auth-locked');
+  }
+
+  closeAuthBack() {
+    const wasMandatory = this._authMandatory;
+    this.dismissAuthModal(true);
+    if (wasMandatory && !this.state.user && this.state.view === 'learn') {
+      if (this.state.trackId) {
+        this.openSyllabus(this.state.trackId);
+      } else {
+        this.goHome();
+      }
+    }
+  }
+
+  joinAsGuest() {
+    try {
+      localStorage.setItem('vwj_guest_joined', '1');
+      localStorage.setItem('vwj_guest_notice_seen', '1');
+    } catch {}
+    this.dismissAuthModal(true);
+    this._updateUserUI();
+    setTimeout(() => this.openGuestLimitModal(), 180);
+  }
+
+  openGuestLimitModal() {
+    const modal = document.getElementById('guest-limit-modal');
+    if (!modal) return;
+    const viewed = this._getViewedTopics();
+    const remaining = Math.max(0, 3 - viewed.length);
+    const badgeEl = document.getElementById('guest-limit-badge');
+    if (badgeEl) {
+      badgeEl.textContent = remaining === 3
+        ? '3 of 3 Free Topics Available'
+        : `${remaining} of 3 Free Topic${remaining === 1 ? '' : 's'} Remaining`;
+    }
+    this._showModalSmooth(modal);
+  }
+
+  closeGuestLimitModal() {
+    const modal = document.getElementById('guest-limit-modal');
+    this._hideModalSmooth(modal, false);
   }
 
   _checkAuth() {
@@ -269,11 +478,11 @@ class Dashboard {
       this._updateUserUI();
       return;
     }
-    // Unauthenticated users can freely browse dashboard & entry topic; gate only activates after viewing topics >= 2
+    // Guests can browse dashboard & up to 3 free topics without repeated login popups
     const viewed = this._getViewedTopics();
     if (this.state.subtopicId) {
       this._recordAndGateTopic(this.state.subtopicId);
-    } else if (viewed.length >= 5) {
+    } else if (viewed.length >= 3) {
       this._authMandatory = false;
       if (authModal) authModal.style.display = 'none';
     } else {
@@ -306,7 +515,8 @@ class Dashboard {
 
       // Avatar photo update
       if (this.state.user.photo) {
-        const imgTag = `<img src="${this.state.user.photo}" alt="${this.state.user.name}" class="user-avatar-img">`;
+        const safeName = window.escapeAttr ? window.escapeAttr(this.state.user.name) : this.state.user.name.replace(/"/g, '&quot;');
+        const imgTag = `<img src="${this.state.user.photo}" alt="${safeName}" class="user-avatar-img">`;
         if (drawerAvatarCircle) drawerAvatarCircle.innerHTML = imgTag;
         if (topAvatarCircle) topAvatarCircle.innerHTML = imgTag;
         if (btnRemovePhoto) btnRemovePhoto.style.display = 'inline-block';
@@ -320,7 +530,8 @@ class Dashboard {
         if (btnRemovePhoto) btnRemovePhoto.style.display = 'none';
       }
     } else {
-      if (topName) topName.innerText = 'Sign In';
+      const isGuest = localStorage.getItem('vwj_guest_joined') === '1';
+      if (topName) topName.innerText = isGuest ? 'Guest' : 'Sign In';
       if (drawerName) drawerName.innerText = 'Guest';
       if (drawerBadge) drawerBadge.innerText = 'Not Signed In';
     }
@@ -396,11 +607,17 @@ class Dashboard {
       tabReg.classList.remove('active');
       formLogin.style.display = 'block';
       formReg.style.display = 'none';
+      formLogin.classList.remove('vwj-view-enter');
+      void formLogin.offsetWidth;
+      formLogin.classList.add('vwj-view-enter');
     } else {
       tabReg.classList.add('active');
       tabLogin.classList.remove('active');
       formLogin.style.display = 'none';
       formReg.style.display = 'block';
+      formReg.classList.remove('vwj-view-enter');
+      void formReg.offsetWidth;
+      formReg.classList.add('vwj-view-enter');
     }
   }
 
@@ -422,22 +639,9 @@ class Dashboard {
     }
   }
 
-  async _sha256(text) {
-    if (window.crypto && window.crypto.subtle) {
-      const msgBuffer = new TextEncoder().encode(text);
-      const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    let hash = 0;
-    for (let i = 0; i < text.length; i++) {
-      hash = ((hash << 5) - hash) + text.charCodeAt(i);
-      hash |= 0;
-    }
-    return Math.abs(hash).toString(16);
-  }
-
   _apiBase() {
+    // Use configured API base URL, or fallback to same-origin
+    if (this.API_BASE_URL) return this.API_BASE_URL;
     return (window.location && window.location.protocol && window.location.protocol.startsWith('http'))
       ? ''
       : 'http://localhost:3000';
@@ -463,10 +667,10 @@ class Dashboard {
       el.style.color = ok ? '#16A34A' : 'var(--text-muted)';
       el.style.fontWeight = ok ? '700' : '400';
     };
-    setItem('pw-chk-lower', /[a-z]/.test(v), 'Lowercase (a–z)');
-    setItem('pw-chk-upper', /[A-Z]/.test(v), 'Uppercase (A–Z)');
+    setItem('pw-chk-lower', /[a-z]/.test(v), 'Lower (a–z)');
+    setItem('pw-chk-upper', /[A-Z]/.test(v), 'Upper (A–Z)');
     setItem('pw-chk-digit', /[0-9]/.test(v), 'Number (0–9)');
-    setItem('pw-chk-spec', /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(v), 'Special (!@#$...)');
+    setItem('pw-chk-spec', /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(v), 'Symbol (!@#)');
   }
 
   showAuthAlert(msg, type = 'error') {
@@ -489,7 +693,13 @@ class Dashboard {
 
   _getSupabase() {
     if (this._supabaseClient) return this._supabaseClient;
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
+    const hasValidCreds = Boolean(
+      this.SUPABASE_URL &&
+      this.SUPABASE_ANON_KEY &&
+      !this.SUPABASE_URL.includes('your-project') &&
+      !this.SUPABASE_ANON_KEY.includes('your-anon-key')
+    );
+    if (hasValidCreds && window.supabase && typeof window.supabase.createClient === 'function') {
       try {
         this._supabaseClient = window.supabase.createClient(this.SUPABASE_URL, this.SUPABASE_ANON_KEY);
       } catch (e) {
@@ -510,7 +720,7 @@ class Dashboard {
     const host = (window.location && window.location.hostname) || '';
     return (host === 'localhost' || host === '127.0.0.1')
       ? (window.location.origin + '/')
-      : 'https://verifywithjay.in/';
+      : this.SITE_URL;
   }
 
   _hydrateSupabaseUser(sbUser, authMethod = 'Supabase') {
@@ -563,7 +773,7 @@ class Dashboard {
     this.clearAuthAlert();
     const sb = this._getSupabase();
     if (!sb) {
-      this.showAuthAlert('Supabase SDK is not loaded. Check your internet connection and reload.', 'error');
+      this.showAuthAlert(`${provider === 'github' ? 'GitHub' : 'Google'} OAuth requires Supabase credentials (SUPABASE_URL & SUPABASE_ANON_KEY). Or authenticate with Email OTP below.`, 'warning');
       return;
     }
     const gBtn = document.getElementById('btn-oauth-google');
@@ -637,12 +847,12 @@ class Dashboard {
 
     if (btn) {
       btn.disabled = false;
-      btn.innerText = 'Send OTP to Email';
+      btn.innerText = 'Send OTP';
     }
     this.showAuthAlert(
       sbError && sbError.message
-        ? `Supabase OTP Error: ${sbError.message}`
-        : 'Unable to send Email OTP. Check your connection or sign in with Google / GitHub.',
+        ? `Unable to send OTP: ${sbError.message}`
+        : 'Email OTP service is unavailable right now. Ensure Supabase Auth or SMTP backend is configured.',
       'error'
     );
   }
@@ -710,12 +920,12 @@ class Dashboard {
 
     if (reqBtn) {
       reqBtn.disabled = false;
-      reqBtn.innerText = 'Send OTP to Email';
+      reqBtn.innerText = 'Send OTP';
     }
     this.showAuthAlert(
       sbError && sbError.message
-        ? `Supabase OTP Error: ${sbError.message}`
-        : 'Unable to send Email OTP. Check your connection or sign in with Google / GitHub.',
+        ? `Unable to send OTP: ${sbError.message}`
+        : 'Email OTP service is unavailable right now. Ensure Supabase Auth or SMTP backend is configured.',
       'error'
     );
   }
@@ -733,22 +943,15 @@ class Dashboard {
       banner.style.display = 'block';
       banner.innerHTML = isSmtpDelivered
         ? `<div style="display:flex;align-items:center;gap:10px">
-             <span style="font-size:1.35rem">✅</span>
-             <div style="line-height:1.45">
-               <strong style="color:#15803D">Verification Code Sent!</strong><br>
-               <span style="font-size:0.75rem;color:var(--text-secondary)">
-                 A 6-digit OTP has been sent to <strong>${this._esc(contact)}</strong>. Enter the code from your inbox/spam below (valid 5 minutes).
-               </span>
+             <span style="font-size:1.15rem">✅</span>
+             <div style="line-height:1.4">
+               <strong style="color:#15803D;font-size:0.78rem">OTP Sent!</strong>
+               <span style="font-size:0.73rem;color:var(--text-secondary)"> Check <strong>${this._esc(contact)}</strong> (valid 5m).</span>
              </div>
            </div>`
-        : `<div style="display:flex;align-items:flex-start;gap:10px">
-             <span style="font-size:1.35rem">📩</span>
-             <div style="line-height:1.45;flex:1">
-               <strong style="color:#2563EB">OTP Dispatched for ${this._esc(contact)}</strong><br>
-               <span style="font-size:0.74rem;color:var(--text-secondary)">
-                 Check your email inbox/spam folder (or server SMTP configuration if testing locally). Enter the 6-digit verification code below.
-               </span>
-             </div>
+        : `<div style="display:flex;align-items:center;gap:8px">
+             <span style="font-size:1.1rem">📩</span>
+             <span style="font-size:0.73rem;color:var(--text-secondary)">OTP dispatched for <strong>${this._esc(contact)}</strong>. Enter 6-digit code from your email below.</span>
            </div>`;
     }
 
@@ -762,26 +965,26 @@ class Dashboard {
     let secondsLeft = 60;
     if (btn) {
       btn.disabled = true;
-      btn.innerText = `Resend in ${secondsLeft}s`;
+      btn.innerText = `Resend (${secondsLeft}s)`;
     }
     const timerBadge = timerId ? document.getElementById(timerId) : null;
-    if (timerBadge) timerBadge.innerText = 'Valid for 5 mins';
+    if (timerBadge) timerBadge.innerText = 'Valid 5m';
 
     clearInterval(this._resendInterval);
     this._resendInterval = setInterval(() => {
       secondsLeft--;
       if (btn) {
         if (secondsLeft > 0) {
-          btn.innerText = `Resend in ${secondsLeft}s`;
+          btn.innerText = `Resend (${secondsLeft}s)`;
         } else {
           clearInterval(this._resendInterval);
           btn.disabled = false;
-          btn.innerText = 'Resend Verification Code';
+          btn.innerText = 'Resend OTP';
         }
       }
     }, 1000);
 
-    this.showToast(`Verification code requested for ${contact}.`, 'success');
+    this.showToast(`Verification code sent to ${contact}. Check your email.`, 'success');
   }
 
   async handleLogin(e) {
@@ -834,7 +1037,7 @@ class Dashboard {
             body: JSON.stringify({ email, code: enteredOtp })
           });
           const data = await res.json();
-          if (data && data.ok) verifiedUser = { local: true };
+          if (data && data.ok) verifiedUser = { viaServer: true, name: (data.user && data.user.name) || email.split('@')[0] };
         } catch {}
       }
 
@@ -845,25 +1048,18 @@ class Dashboard {
         return;
       }
 
-      if (!verifiedUser.local) {
+      if (!verifiedUser.viaServer) {
         this._hydrateSupabaseUser(verifiedUser, 'Supabase Email OTP');
         this.showToast(`Verified & Signed in! Welcome, ${this.state.user.name}.`, 'success');
         return;
       }
 
-      if (email === 'verifywithjay@gmail.com') {
-        this.state.user = {
-          name: 'Saggurthi Jayavanth',
-          email: 'verifywithjay@gmail.com',
-          role: 'user'
-        };
-      } else {
-        this.state.user = {
-          name: email.split('@')[0],
-          email,
-          role: 'user'
-        };
-      }
+      this.state.user = {
+        name: verifiedUser.name || email.split('@')[0],
+        email,
+        role: email === 'verifywithjay@gmail.com' ? 'admin' : 'user',
+        provider: 'Email OTP'
+      };
 
       const savedPhoto = this._getSavedPhoto(this.state.user);
       if (savedPhoto) this.state.user.photo = savedPhoto;
@@ -923,7 +1119,12 @@ class Dashboard {
     }
 
     if (btn) { btn.disabled = false; btn.innerText = 'Sign In'; }
-    this.showAuthAlert(sbLoginErr ? `Sign In Failed: ${sbLoginErr}` : 'Sign In Failed: Invalid email or password.', 'error');
+    this.showAuthAlert(
+      sbLoginErr
+        ? `Sign In Failed: ${sbLoginErr}`
+        : 'Unable to sign in with password. Use Email OTP, Google, or GitHub above.',
+      'error'
+    );
   }
 
   async handleRegisterSubmit(e) {
@@ -989,37 +1190,51 @@ class Dashboard {
           body: JSON.stringify({ email, code: enteredOtp })
         });
         const data = await res.json();
-        if (data && data.ok) verifiedUser = { local: true };
+        if (data && data.ok) {
+          verifiedUser = { viaServer: true };
+          try {
+            await fetch(`${this._apiBase()}/api/auth/register`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, password: pass })
+            });
+          } catch {}
+        }
       } catch {}
     }
 
-    if (btn) { btn.disabled = false; btn.innerText = 'Verify OTP & Register'; }
+    if (btn) { btn.disabled = false; btn.innerText = 'Verify & Register'; }
 
     if (!verifiedUser) {
       this.showAuthAlert(sbErrMsg ? `OTP Verification Failed: ${sbErrMsg}` : 'Invalid or expired 6-digit OTP.', 'error');
       return;
     }
 
-    this.state.user = {
-      name,
-      email,
-      photo: this._getSavedPhoto({ email }),
-      role: 'user'
-    };
-    localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
+    if (!verifiedUser.viaServer) {
+      this._hydrateSupabaseUser(verifiedUser, 'Supabase Email OTP');
+    } else {
+      this.state.user = {
+        name,
+        email,
+        photo: this._getSavedPhoto({ email }),
+        role: email === 'verifywithjay@gmail.com' ? 'admin' : 'user',
+        provider: 'Email OTP'
+      };
+      localStorage.setItem('vwj_user', JSON.stringify(this.state.user));
+      this._checkAuth();
+    }
 
-    this._checkAuth();
-    this.showToast(`Account verified & created! Welcome, ${name}.`, 'success');
+    this.showToast(`Account created & signed in! Welcome, ${name}.`, 'success');
   }
 
   openFeedbackModal() {
     const m = document.getElementById('feedback-modal');
-    if (m) m.style.display = 'flex';
+    this._showModalSmooth(m);
   }
 
   closeFeedbackModal() {
     const m = document.getElementById('feedback-modal');
-    if (m) m.style.display = 'none';
+    this._hideModalSmooth(m, false);
   }
 
   async submitFeedback(e) {
@@ -1167,19 +1382,19 @@ class Dashboard {
     const msgEl = document.getElementById('quiz-exit-msg');
     if (msgEl && message) msgEl.textContent = message;
     const modal = document.getElementById('quiz-exit-modal');
-    if (modal) modal.style.display = 'flex';
+    this._showModalSmooth(modal);
   }
 
   cancelQuizExit() {
     const modal = document.getElementById('quiz-exit-modal');
-    if (modal) modal.style.display = 'none';
+    this._hideModalSmooth(modal, false);
     this._pendingExitAction = null;
     this._resumeQuizTimer();
   }
 
   confirmQuizExit() {
     const modal = document.getElementById('quiz-exit-modal');
-    if (modal) modal.style.display = 'none';
+    this._hideModalSmooth(modal, true);
     this._clearQuizTimer();
     this._activeTimerCfg = null;
     const fn = this._pendingExitAction;
@@ -1230,6 +1445,42 @@ class Dashboard {
   }
 
   /* ═══════════════ NAVIGATION & SIDEBAR (3-TIER ACCORDION) ═══════════════ */
+  _scrollMainToTop() {
+    const mainEl = document.querySelector('.main-content');
+    if (mainEl && typeof mainEl.scrollTo === 'function') {
+      mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  _transitionToView(targetViewId, renderFn) {
+    const viewIds = ['view-overview', 'view-syllabus', 'view-learn', 'view-interview', 'view-quiz'];
+    const targetEl = document.getElementById(targetViewId);
+    const prefersReduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const applySwap = (useCssAnim) => {
+      viewIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = id === targetViewId ? 'block' : 'none';
+        if (id !== targetViewId) el.classList.remove('vwj-view-enter');
+      });
+      if (typeof renderFn === 'function') renderFn();
+      if (useCssAnim && targetEl && !prefersReduced) {
+        targetEl.classList.remove('vwj-view-enter');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('vwj-view-enter');
+      }
+      this._scrollMainToTop();
+    };
+
+    if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+      document.startViewTransition(() => applySwap(false));
+    } else {
+      applySwap(true);
+    }
+  }
+
   goHome() {
     if (!document.getElementById('view-overview')) {
       window.location.href = (window.VWJ_BASE_PREFIX || '') + 'index.html';
@@ -1244,26 +1495,54 @@ class Dashboard {
       this.state.trackId = null;
       this.state.topicId = null;
       this.state.subtopicId = null;
-      window.location.hash = '';
+      if (window.location.hash) window.location.hash = '';
 
-      document.getElementById('view-overview').style.display = 'block';
-      document.getElementById('view-syllabus').style.display = 'none';
-      document.getElementById('view-learn').style.display = 'none';
-      document.getElementById('view-interview').style.display = 'none';
-      document.getElementById('view-quiz').style.display = 'none';
-
-      this._renderSidebarNav();
-      this._renderOverviewTracks();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this._transitionToView('view-overview', () => {
+        this._renderSidebarNav();
+        this._renderOverviewTracks();
+      });
     }, 'Are you sure you want to leave the quiz and return to Dashboard?');
   }
 
   _bindGlobalEvents() {
+    window.addEventListener('pageshow', () => {
+      document.body.classList.remove('vwj-nav-leaving');
+    });
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash;
-      if (!hash) this.goHome();
+      if (!hash) {
+        if (this.state.view !== 'overview') this.goHome();
+      } else if (hash.startsWith('#syllabus/')) {
+        const id = hash.replace('#syllabus/', '');
+        if (this.state.view !== 'syllabus' || this.state.trackId !== id) this.openSyllabus(id);
+      } else if (hash.startsWith('#interview')) {
+        if (this.state.view !== 'interview') this.openInterviewPrep();
+      } else if (hash.startsWith('#quiz')) {
+        if (this.state.view !== 'quiz') this.openQuizArena();
+      } else if (hash.startsWith('#learn/')) {
+        const parts = hash.split('/');
+        if (parts[1] && parts[2] && (this.state.view !== 'learn' || this.state.subtopicId !== parts[3])) {
+          this.openSubtopic(parts[1], parts[2], parts[3]);
+        }
+      }
     });
     document.addEventListener('click', (e) => {
+      const link = e.target.closest && e.target.closest('a[href]');
+      if (
+        link &&
+        !e.defaultPrevented &&
+        !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+        link.target !== '_blank' &&
+        !('onpagereveal' in window)
+      ) {
+        const href = link.getAttribute('href') || '';
+        if (href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('http')) {
+          e.preventDefault();
+          document.body.classList.add('vwj-nav-leaving');
+          setTimeout(() => { window.location.href = link.href; }, 260);
+          return;
+        }
+      }
       const searchBox = document.querySelector('.topbar-search');
       const dropdown = document.getElementById('topbar-search-dropdown');
       if (dropdown && searchBox && !searchBox.contains(e.target)) {
@@ -1282,6 +1561,18 @@ class Dashboard {
       const layout = document.getElementById('dashboard-layout') || document.querySelector('.dashboard-layout');
       if (layout) layout.classList.add('sidebar-collapsed');
     }
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const guestModal = document.getElementById('guest-limit-modal');
+      if (guestModal && guestModal.style.display === 'flex') {
+        this.closeGuestLimitModal();
+        return;
+      }
+      const authModal = document.getElementById('auth-modal');
+      if (authModal && authModal.style.display === 'flex') {
+        this.closeAuthBack();
+      }
+    });
   }
 
   toggleCompactSearch(forceState) {
@@ -1369,7 +1660,7 @@ class Dashboard {
                   const subHref = window.getTopicHref ? window.getTopicHref(track.id, topic.id, sub.id) : `${base}index.html#learn/${track.id}/${topic.id}/${sub.id}`;
                   return `
                   <a href="${subHref}" class="sidebar-subtopic-link ${active ? 'active-sub' : ''}"
-                     onclick="event.stopPropagation();">
+                     onclick="event.stopPropagation(); if(document.getElementById('view-learn')){ event.preventDefault(); window.dash.openSubtopic('${track.id}', '${topic.id}', '${sub.id}'); }">
                     <span style="font-size:0.75rem">${done ? '✓' : '•'}</span>
                     <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub.title}</span>
                   </a>
@@ -1419,19 +1710,14 @@ class Dashboard {
       this.state.view = 'syllabus';
       this.state.trackId = trackId;
       this.state.openSubjects.add(trackId);
-      window.location.hash = `#syllabus/${trackId}`;
+      const targetHash = `#syllabus/${trackId}`;
+      if (window.location.hash !== targetHash) window.location.hash = targetHash;
 
-      document.getElementById('view-overview').style.display = 'none';
-      document.getElementById('view-learn').style.display = 'none';
-      document.getElementById('view-interview').style.display = 'none';
-      document.getElementById('view-quiz').style.display = 'none';
+      this._transitionToView('view-syllabus', () => {
+        const sylEl = document.getElementById('view-syllabus');
+        const prog = this._getTrackProgress(track.id);
 
-      const sylEl = document.getElementById('view-syllabus');
-      sylEl.style.display = 'block';
-
-    const prog = this._getTrackProgress(track.id);
-
-    sylEl.innerHTML = `
+        sylEl.innerHTML = `
     <div class="syllabus-header-card fade-in" style="background:${track.colorLight};border:1px solid ${track.colorBorder};border-radius:var(--r-2xl);padding:22px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
         <button onclick="window.dash.goHome()" class="topbar-btn" style="padding:7px 14px;font-size:0.78rem;font-weight:700" title="Back to Dashboard">
@@ -1458,7 +1744,8 @@ class Dashboard {
             const isDone = this._isComplete(track.id, sub.id);
             const subHref = window.getTopicHref ? window.getTopicHref(track.id, top.id, sub.id) : `index.html#learn/${track.id}/${top.id}/${sub.id}`;
             return `
-            <a href="${subHref}" class="subtopic-vertical-item" style="text-decoration:none">
+            <a href="${subHref}" class="subtopic-vertical-item" style="text-decoration:none"
+               onclick="if(document.getElementById('view-learn')){ event.preventDefault(); window.dash.openSubtopic('${track.id}', '${top.id}', '${sub.id}'); }">
               <div style="display:flex;align-items:center;gap:12px">
                 <span style="font-size:0.74rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:${isDone ? '#10B981' : 'var(--text-muted)'}">
                   ${sIdx+1 < 10 ? '0' + (sIdx+1) : sIdx+1}
@@ -1479,8 +1766,8 @@ class Dashboard {
     </div>
     `;
 
-    this._renderSidebarNav();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+        this._renderSidebarNav();
+      });
     }, 'Are you sure you want to leave the active quiz and open the syllabus?');
   }
 
@@ -1498,6 +1785,10 @@ class Dashboard {
       const topic = track.topics.find(top => top.id === topicId) || track.topics[0];
       const subtopic = topic.subtopics.find(s => s.id === subtopicId) || topic.subtopics[0];
 
+      if (!this._recordAndGateTopic(subtopic.id)) {
+        return;
+      }
+
       this.state.view = 'learn';
       this.state.trackId = trackId;
       this.state.topicId = topic.id;
@@ -1505,20 +1796,13 @@ class Dashboard {
       this.state.openSubjects.add(trackId);
       this.state.openTopics.add(topic.id);
 
-      window.location.hash = `#learn/${trackId}/${topic.id}/${subtopic.id}`;
+      const targetHash = `#learn/${trackId}/${topic.id}/${subtopic.id}`;
+      if (window.location.hash !== targetHash) window.location.hash = targetHash;
 
-      document.getElementById('view-overview').style.display = 'none';
-      document.getElementById('view-syllabus').style.display = 'none';
-      document.getElementById('view-interview').style.display = 'none';
-      document.getElementById('view-quiz').style.display = 'none';
-
-      const learnEl = document.getElementById('view-learn');
-      learnEl.style.display = 'block';
-
-      this._renderLearnView(track, topic, subtopic);
-      this._renderSidebarNav();
-      this._recordAndGateTopic(subtopic.id);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this._transitionToView('view-learn', () => {
+        this._renderLearnView(track, topic, subtopic);
+        this._renderSidebarNav();
+      });
     }, 'Are you sure you want to leave the active quiz and open this lesson?');
   }
 
@@ -1637,7 +1921,8 @@ class Dashboard {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px">
         <div>
           ${prevItem ? `
-          <a href="${window.getTopicHref ? window.getTopicHref(track.id, prevItem.topic.id, prevItem.subtopic.id) : `#learn/${track.id}/${prevItem.topic.id}/${prevItem.subtopic.id}`}" class="topbar-btn" style="text-decoration:none">
+          <a href="${window.getTopicHref ? window.getTopicHref(track.id, prevItem.topic.id, prevItem.subtopic.id) : `#learn/${track.id}/${prevItem.topic.id}/${prevItem.subtopic.id}`}" class="topbar-btn" style="text-decoration:none"
+             onclick="if(document.getElementById('view-learn')){ event.preventDefault(); window.dash.openSubtopic('${track.id}', '${prevItem.topic.id}', '${prevItem.subtopic.id}'); }">
             ← Previous: ${prevItem.subtopic.title}
           </a>
           ` : `
@@ -1652,7 +1937,8 @@ class Dashboard {
             <span>Mark Lesson Completed ✓</span>
           </button>
           ${nextItem ? `
-          <a href="${window.getTopicHref ? window.getTopicHref(track.id, nextItem.topic.id, nextItem.subtopic.id) : `#learn/${track.id}/${nextItem.topic.id}/${nextItem.subtopic.id}`}" class="topbar-btn" style="text-decoration:none">
+          <a href="${window.getTopicHref ? window.getTopicHref(track.id, nextItem.topic.id, nextItem.subtopic.id) : `#learn/${track.id}/${nextItem.topic.id}/${nextItem.subtopic.id}`}" class="topbar-btn" style="text-decoration:none"
+             onclick="if(document.getElementById('view-learn')){ event.preventDefault(); window.dash.openSubtopic('${track.id}', '${nextItem.topic.id}', '${nextItem.subtopic.id}'); }">
             Next: ${nextItem.subtopic.title} →
           </a>
           ` : ''}
@@ -1749,24 +2035,43 @@ class Dashboard {
         }
       });
     });
+
+    rootEl.querySelectorAll('.de-diagram-card img').forEach(img => {
+      img.setAttribute('title', 'Click to expand diagram');
+      img.addEventListener('click', () => this._openDiagramLightbox(img));
+    });
   }
 
-  _renderMath(el) {
-    if (!el || typeof window.renderMathInElement !== 'function') return;
-    try {
-      window.renderMathInElement(el, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '$', right: '$', display: false },
-          { left: '\\(', right: '\\)', display: false }
-        ],
-        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-        throwOnError: false
+  _openDiagramLightbox(imgEl) {
+    if (!imgEl || !imgEl.src) return;
+    let lb = document.getElementById('vwj-diagram-lightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'vwj-diagram-lightbox';
+      lb.className = 'vwj-diagram-lightbox';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.innerHTML = '<img alt="Expanded diagram" />';
+      lb.addEventListener('click', () => this._closeDiagramLightbox());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') this._closeDiagramLightbox();
       });
-    } catch (e) {
-      console.warn('KaTeX render note:', e);
+      document.body.appendChild(lb);
     }
+    const lbImg = lb.querySelector('img');
+    lbImg.src = imgEl.src;
+    lbImg.alt = imgEl.alt || 'Expanded diagram';
+    lb.style.display = 'flex';
+    requestAnimationFrame(() => lb.classList.add('is-open'));
+  }
+
+  _closeDiagramLightbox() {
+    const lb = document.getElementById('vwj-diagram-lightbox');
+    if (!lb) return;
+    lb.classList.remove('is-open');
+    setTimeout(() => {
+      if (!lb.classList.contains('is-open')) lb.style.display = 'none';
+    }, 400);
   }
 
   switchVerilogStyle(style) {
@@ -1793,19 +2098,12 @@ class Dashboard {
       this._clearQuizTimer();
       this._activeTimerCfg = null;
       this.state.view = 'interview';
-      window.location.hash = '#interview';
+      if (window.location.hash !== '#interview') window.location.hash = '#interview';
 
-      document.getElementById('view-overview').style.display = 'none';
-      document.getElementById('view-syllabus').style.display = 'none';
-      document.getElementById('view-learn').style.display = 'none';
-      document.getElementById('view-quiz').style.display = 'none';
-
-      const intEl = document.getElementById('view-interview');
-      intEl.style.display = 'block';
-
-      this._renderInterviewView();
-      this._renderSidebarNav();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this._transitionToView('view-interview', () => {
+        this._renderInterviewView();
+        this._renderSidebarNav();
+      });
     }, 'Are you sure you want to leave the active quiz and open Interview Preparation?');
   }
 
@@ -1992,15 +2290,7 @@ class Dashboard {
     this._clearQuizTimer();
     this._activeTimerCfg = null;
     this.state.view = 'quiz';
-    window.location.hash = '#quiz';
-
-    document.getElementById('view-overview').style.display = 'none';
-    document.getElementById('view-syllabus').style.display = 'none';
-    document.getElementById('view-learn').style.display = 'none';
-    document.getElementById('view-interview').style.display = 'none';
-
-    const qEl = document.getElementById('view-quiz');
-    qEl.style.display = 'block';
+    if (window.location.hash !== '#quiz') window.location.hash = '#quiz';
 
     this.state.quizFinished = false;
     this.state.quizReviewMode = false;
@@ -2009,9 +2299,10 @@ class Dashboard {
     this.state.quizQuestionIndex = 0;
     this._getActiveSubjectQuestions(true);
 
-    this._renderQuizArena();
-    this._renderSidebarNav();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this._transitionToView('view-quiz', () => {
+      this._renderQuizArena();
+      this._renderSidebarNav();
+    });
   }
 
   _renderQuizArena() {
@@ -2137,10 +2428,9 @@ class Dashboard {
 
     const currentQ = questions[this.state.quizQuestionIndex] || { q: 'No questions found in this set.', opts: [], ans: 0, exp: '' };
     const selectedOpt = this.state.quizAnswers[this.state.quizQuestionIndex];
-    const currentOpts = currentQ.opts || currentQ.options || [];
 
     container.innerHTML = `
-    <div class="quiz-arena-layout fade-in">
+    <div class="quiz-arena-layout fade-in" id="quiz-arena-shell">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
         <div style="display:flex;align-items:center;gap:10px">
           <button onclick="window.dash.goHome()" class="topbar-btn" style="padding:6px 14px;font-size:0.75rem">
@@ -2151,7 +2441,7 @@ class Dashboard {
           </span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border);padding:5px 14px;border-radius:99px">
+          <div id="quiz-attempted-badge" style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border);padding:5px 14px;border-radius:99px">
             Attempted: ${attemptedCount} / ${totalQuestions}
           </div>
           <div style="font-size:0.78rem;font-weight:600;color:var(--text-muted);background:var(--bg-card);border:1px solid var(--border);padding:5px 12px;border-radius:99px">
@@ -2203,7 +2493,7 @@ class Dashboard {
         </div>
         ` : ''}
         <div style="margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:0.78rem;font-weight:700;color:var(--text-secondary)">
+          <span id="quiz-q-counter" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary)">
             Question ${this.state.quizQuestionIndex + 1} of ${totalQuestions}
           </span>
           <button class="topbar-btn primary" style="padding:6px 14px;font-size:0.76rem;font-weight:700" onclick="window.dash.finishQuizNow()">
@@ -2216,36 +2506,22 @@ class Dashboard {
       <div class="quiz-arena-split">
         <div class="quiz-instant-card" id="quiz-active-card">
           <div class="quiz-instant-top">
-            <div class="quiz-instant-brand">
+            <div class="quiz-instant-brand" id="quiz-instant-topic">
               <span style="color:#2563EB;font-size:1.1rem">❓</span>
               <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}${currentQ.diff ? ' · ' + this._esc(currentQ.diff) : ''}</span>
             </div>
-            <span class="quiz-instant-badge">1 MARK · Q${this.state.quizQuestionIndex + 1}</span>
+            <span class="quiz-instant-badge" id="quiz-instant-badge">1 MARK · Q${this.state.quizQuestionIndex + 1}</span>
           </div>
 
-          <div class="quiz-instant-question">
-            ${this._formatQuestionHtml(currentQ.q)}
-          </div>
-
-          <div class="quiz-options-list">
-            ${currentOpts.map((opt, optIdx) => {
-              const letter = String.fromCharCode(65 + optIdx);
-              const isSel = selectedOpt === optIdx;
-              return `
-              <div class="quiz-option-row ${isSel ? 'selected' : ''}"
-                   onclick="window.dash.selectQuizOption(${optIdx})">
-                <span class="quiz-opt-letter">${letter})</span>
-                <span class="quiz-opt-text">${this._formatInlineText(opt)}</span>
-              </div>
-              `;
-            }).join('')}
+          <div id="quiz-question-stage" class="quiz-q-stage-enter">
+            ${this._renderQuizQuestionStageHtml(currentQ, selectedOpt)}
           </div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px">
-            <button class="topbar-btn" onclick="window.dash.prevQuizQuestion()" ${this.state.quizQuestionIndex === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed"' : ''}>
+            <button id="quiz-prev-btn" class="topbar-btn" onclick="window.dash.prevQuizQuestion()" ${this.state.quizQuestionIndex === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed"' : ''}>
               ← Previous Question
             </button>
-            <button class="topbar-btn primary" onclick="window.dash.nextQuizQuestion()">
+            <button id="quiz-next-btn" class="topbar-btn primary" onclick="window.dash.nextQuizQuestion()">
               ${this.state.quizQuestionIndex + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score 🏆'}
             </button>
           </div>
@@ -2257,9 +2533,9 @@ class Dashboard {
             <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em">
               Navigator (${totalQuestions} Qs)
             </span>
-            <span style="font-size:0.72rem;font-weight:700;color:#2563EB">${attemptedCount}/${totalQuestions}</span>
+            <span id="quiz-nav-count" style="font-size:0.72rem;font-weight:700;color:#2563EB">${attemptedCount}/${totalQuestions}</span>
           </div>
-          <div class="quiz-nav-grid">
+          <div class="quiz-nav-grid" id="quiz-nav-grid">
             ${questions.map((qItem, idx) => {
               const ans = this.state.quizAnswers[idx];
               let statusCls = idx === this.state.quizQuestionIndex ? 'current' : '';
@@ -2276,6 +2552,115 @@ class Dashboard {
     `;
 
     this._renderMath(container);
+  }
+
+  _renderQuizQuestionStageHtml(currentQ, selectedOpt) {
+    const currentOpts = currentQ.opts || currentQ.options || [];
+    return `
+      <div class="quiz-instant-question">
+        ${this._formatQuestionHtml(currentQ.q)}
+      </div>
+      <div class="quiz-options-list">
+        ${currentOpts.map((opt, optIdx) => {
+          const letter = String.fromCharCode(65 + optIdx);
+          const isSel = selectedOpt === optIdx;
+          return `
+          <div class="quiz-option-row ${isSel ? 'selected' : ''}"
+               onclick="window.dash.selectQuizOption(${optIdx})">
+            <span class="quiz-opt-letter">${letter})</span>
+            <span class="quiz-opt-text">${this._formatInlineText(opt)}</span>
+          </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  _updateSubjectQuizQuestionOnly() {
+    const stage = document.getElementById('quiz-question-stage');
+    const shell = document.getElementById('quiz-arena-shell');
+    if (!stage || !shell || this.state.quizFinished || this.state.quizCategory !== 'subject') {
+      this._renderQuizArena();
+      return;
+    }
+
+    const { questions } = this._getActiveSubjectQuestions(false);
+    const totalQuestions = questions.length;
+    if (this.state.quizQuestionIndex >= totalQuestions) this.state.quizQuestionIndex = 0;
+    const qIdx = this.state.quizQuestionIndex;
+    const currentQ = questions[qIdx] || { q: 'No questions found in this set.', opts: [], ans: 0, exp: '' };
+    const selectedOpt = this.state.quizAnswers[qIdx];
+    const attemptedCount = Object.keys(this.state.quizAnswers).length;
+
+    const topicEl = document.getElementById('quiz-instant-topic');
+    if (topicEl) {
+      topicEl.innerHTML = `
+        <span style="color:#2563EB;font-size:1.1rem">❓</span>
+        <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}${currentQ.diff ? ' · ' + this._esc(currentQ.diff) : ''}</span>
+      `;
+    }
+    const badgeEl = document.getElementById('quiz-instant-badge');
+    if (badgeEl) badgeEl.textContent = `1 MARK · Q${qIdx + 1}`;
+
+    const counterEl = document.getElementById('quiz-q-counter');
+    if (counterEl) counterEl.textContent = `Question ${qIdx + 1} of ${totalQuestions}`;
+
+    const attemptedEl = document.getElementById('quiz-attempted-badge');
+    if (attemptedEl) attemptedEl.textContent = `Attempted: ${attemptedCount} / ${totalQuestions}`;
+
+    const navCountEl = document.getElementById('quiz-nav-count');
+    if (navCountEl) navCountEl.textContent = `${attemptedCount}/${totalQuestions}`;
+
+    const prevBtn = document.getElementById('quiz-prev-btn');
+    if (prevBtn) {
+      prevBtn.disabled = qIdx === 0;
+      prevBtn.style.opacity = qIdx === 0 ? '0.45' : '';
+      prevBtn.style.cursor = qIdx === 0 ? 'not-allowed' : '';
+    }
+    const nextBtn = document.getElementById('quiz-next-btn');
+    if (nextBtn) {
+      nextBtn.textContent = qIdx + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score 🏆';
+    }
+
+    const pills = shell.querySelectorAll('#quiz-nav-grid .quiz-qnav-pill');
+    pills.forEach((pill, i) => {
+      pill.classList.toggle('current', i === qIdx);
+      pill.classList.toggle('attempted', this.state.quizAnswers[i] !== undefined);
+    });
+
+    stage.classList.remove('quiz-q-stage-enter');
+    stage.innerHTML = this._renderQuizQuestionStageHtml(currentQ, selectedOpt);
+    void stage.offsetWidth;
+    stage.classList.add('quiz-q-stage-enter');
+    this._renderMath(stage);
+  }
+
+  _updateSubjectQuizSelectionOnly(optIndex) {
+    const stage = document.getElementById('quiz-question-stage');
+    const shell = document.getElementById('quiz-arena-shell');
+    if (!stage || !shell) {
+      this._renderQuizArena();
+      return;
+    }
+
+    stage.querySelectorAll('.quiz-option-row').forEach((row, i) => {
+      row.classList.toggle('selected', i === optIndex);
+    });
+
+    const { questions } = this._getActiveSubjectQuestions(false);
+    const totalQuestions = questions.length;
+    const attemptedCount = Object.keys(this.state.quizAnswers).length;
+
+    const attemptedEl = document.getElementById('quiz-attempted-badge');
+    if (attemptedEl) attemptedEl.textContent = `Attempted: ${attemptedCount} / ${totalQuestions}`;
+
+    const navCountEl = document.getElementById('quiz-nav-count');
+    if (navCountEl) navCountEl.textContent = `${attemptedCount}/${totalQuestions}`;
+
+    const pills = shell.querySelectorAll('#quiz-nav-grid .quiz-qnav-pill');
+    if (pills[this.state.quizQuestionIndex]) {
+      pills[this.state.quizQuestionIndex].classList.add('attempted');
+    }
   }
 
   switchQuizSubject(subjectKey, selectEl) {
@@ -2314,13 +2699,13 @@ class Dashboard {
   jumpQuizQuestion(qIdx) {
     this.state.quizQuestionIndex = qIdx;
     this.state.quizFinished = false;
-    this._renderQuizArena();
+    this._updateSubjectQuizQuestionOnly();
   }
 
   prevQuizQuestion() {
     if (this.state.quizQuestionIndex > 0) {
       this.state.quizQuestionIndex--;
-      this._renderQuizArena();
+      this._updateSubjectQuizQuestionOnly();
     }
   }
 
@@ -2339,7 +2724,7 @@ class Dashboard {
       if (this.state.quizAnswers[i] === ansIdx) score++;
     }
     this.state.quizScore = score;
-    this._renderQuizArena();
+    this._updateSubjectQuizSelectionOnly(optIndex);
   }
 
   nextQuizQuestion() {
@@ -2348,7 +2733,7 @@ class Dashboard {
 
     if (this.state.quizQuestionIndex + 1 < totalQuestions) {
       this.state.quizQuestionIndex++;
-      this._renderQuizArena();
+      this._updateSubjectQuizQuestionOnly();
     } else {
       this.state.quizFinished = true;
       this._renderQuizArena();
@@ -2443,12 +2828,18 @@ class Dashboard {
 
   _esc(str) {
     if (str === null || str === undefined) return '';
-    return String(str)
+    // Use centralized sanitize utility for consistent escaping
+    return window.escapeHTML ? window.escapeHTML(str) : String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  _sanitizeHTML(html) {
+    // Sanitize HTML content for safe innerHTML insertion
+    return window.sanitizeHTML ? window.sanitizeHTML(html) : this._esc(html);
   }
 
   _formatInlineText(text) {
@@ -2576,6 +2967,25 @@ class Dashboard {
     const bodyEl = document.getElementById('portal-modal-body');
     if (!modal || !titleEl || !subEl || !bodyEl) return;
 
+    // Use ROADMAP_DATA for roadmap and careers sections if available
+    if (section === 'roadmap' && window.ROADMAP_DATA) {
+      const roadmapHtml = this._generateRoadmapHtml(window.ROADMAP_DATA);
+      titleEl.textContent = 'Semiconductor & VLSI Career Roadmap';
+      subEl.textContent = 'Semiconductor & VLSI Industry Taxonomy, Specializations & Step-by-Step Verification Path';
+      bodyEl.innerHTML = roadmapHtml;
+      this._showModalSmooth(modal);
+      return;
+    }
+
+    if (section === 'careers' && window.ROADMAP_DATA) {
+      const careersHtml = this._generateCareersHtml(window.ROADMAP_DATA);
+      titleEl.textContent = 'Semiconductor & Design Verification Careers';
+      subEl.textContent = 'Key Industry Roles, Target Employers, and Core Evaluation Skills';
+      bodyEl.innerHTML = careersHtml;
+      this._showModalSmooth(modal);
+      return;
+    }
+
     const CONTENT = {
       about: {
         title: 'About verifywithjay',
@@ -2694,12 +3104,136 @@ class Dashboard {
     titleEl.textContent = data.title;
     subEl.textContent = data.sub;
     bodyEl.innerHTML = data.html;
-    modal.style.display = 'flex';
+    this._showModalSmooth(modal);
+  }
+
+  _generateRoadmapHtml(roadmapData) {
+    return `
+      <div class="roadmap-container">
+        ${roadmapData.map(stage => `
+          <div class="roadmap-stage">
+            <div class="roadmap-stage-header">
+              <div class="roadmap-stage-number">${stage.number}</div>
+              <div class="roadmap-stage-info">
+                <span class="roadmap-stage-badge">${stage.badge}</span>
+                <h3 class="roadmap-stage-title">${stage.title}</h3>
+                <p class="roadmap-stage-subtitle">${stage.subtitle}</p>
+                <span class="roadmap-stage-duration">${stage.duration}</span>
+              </div>
+            </div>
+            <p class="roadmap-stage-description">${stage.description}</p>
+            <div class="roadmap-highlights">
+              ${stage.highlights.map(h => `<span class="roadmap-highlight">${h}</span>`).join('')}
+            </div>
+            <div class="roadmap-modules">
+              ${stage.modules.map(m => `
+                <div class="roadmap-module">
+                  <div class="roadmap-module-title">${m.title}</div>
+                  <div class="roadmap-module-detail">${m.detail}</div>
+                </div>
+              `).join('')}
+            </div>
+            ${stage.codeSnippet ? `
+              <div class="roadmap-code-snippet">
+                <pre>${this._esc(stage.codeSnippet)}</pre>
+              </div>
+            ` : ''}
+            ${stage.interviewQuestion ? `
+              <div class="roadmap-interview-question">
+                <div class="roadmap-interview-q-label">Sample Interview Question</div>
+                <div class="roadmap-interview-q">${stage.interviewQuestion.q}</div>
+                <div class="roadmap-interview-a">${stage.interviewQuestion.a}</div>
+              </div>
+            ` : ''}
+            ${stage.project ? `
+              <div class="roadmap-project">
+                <div class="roadmap-project-label">Capstone Project</div>
+                <div class="roadmap-project-title">${stage.project}</div>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  _generateCareersHtml(roadmapData) {
+    // Extract career info from roadmap data
+    const roles = [
+      {
+        title: 'ASIC Design Verification (DV) Engineer',
+        desc: 'Owns block-level and SoC testplans, SystemVerilog/UVM environments, constrained-random stimulus, SVA checkers, functional/code coverage closure, and regression debug.',
+        skills: ['SystemVerilog', 'UVM', 'SVA', 'Coverage', 'Debug']
+      },
+      {
+        title: 'RTL Design Engineer',
+        desc: 'Micro-architecture specification, pipelining, low-power clock/power gating, CDC checks, and lint-clean synthesizable Verilog/SystemVerilog.',
+        skills: ['Verilog', 'SystemVerilog', 'CDC', 'Synthesis', 'Low Power']
+      },
+      {
+        title: 'Formal & Emulation Verification Engineer',
+        desc: 'Property-based formal proofs (SVA model checking) and hardware-accelerated SoC bring-up on FPGA/emulators.',
+        skills: ['SVA', 'Formal', 'FPGA', 'Emulation', 'Model Checking']
+      },
+      {
+        title: 'Physical Design / STA / DFT Engineer',
+        desc: 'Timing closure, floorplanning, clock-tree synthesis, scan chains, and tapeout sign-off checks.',
+        skills: ['STA', 'Floorplanning', 'CTS', 'DFT', 'Sign-off']
+      }
+    ];
+
+    const employers = [
+      { category: 'Product & Fabless Leaders', companies: ['NVIDIA', 'Apple', 'AMD', 'Qualcomm', 'Intel', 'Broadcom', 'Texas Instruments', 'MediaTek', 'Samsung'] },
+      { category: 'EDA & IP Leaders', companies: ['Synopsys', 'Cadence Design Systems', 'Siemens EDA', 'Arm'] },
+      { category: 'Engineering Services & Foundries', companies: ['HCLTech', 'Wipro VLSI', 'TCS', 'Infosys', 'L&T Technology Services', 'TSMC'] }
+    ];
+
+    return `
+      <h3>Target VLSI Career Tracks</h3>
+      <div class="roadmap-container" style="margin-bottom: 24px;">
+        ${roles.map(role => `
+          <div class="roadmap-stage">
+            <div class="roadmap-stage-header">
+              <div class="roadmap-stage-number" style="background: linear-gradient(135deg, var(--color-vl) 0%, var(--color-sv) 100%);">💼</div>
+              <div class="roadmap-stage-info">
+                <h3 class="roadmap-stage-title">${role.title}</h3>
+                <p class="roadmap-stage-description">${role.desc}</p>
+                <div class="roadmap-highlights">
+                  ${role.skills.map(s => `<span class="roadmap-highlight">${s}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="margin-top: 32px;">Major Semiconductor Employers &amp; EDA Leaders</h3>
+      <div class="roadmap-container">
+        ${employers.map(emp => `
+          <div class="roadmap-stage">
+            <div class="roadmap-stage-header">
+              <div class="roadmap-stage-number" style="background: linear-gradient(135deg, var(--accent-gold) 0%, var(--color-uvm) 100%);">🏢</div>
+              <div class="roadmap-stage-info">
+                <h3 class="roadmap-stage-title">${emp.category}</h3>
+                <div class="roadmap-highlights" style="flex-wrap: wrap;">
+                  ${emp.companies.map(c => `<span class="roadmap-highlight">${c}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="margin-top: 32px;">How verifywithjay Prepares You for Technical Interviews</h3>
+      <div class="roadmap-stage">
+        <p class="roadmap-stage-description">Practice across <strong>Interview Preparation</strong> scenarios and all three <strong>Quiz Arena</strong> modes (Subject-Wise, Rapid Round, and Triple-Round Challenge) to build speed in trace output analysis, protocol edge cases, and LRM fundamentals.</p>
+      </div>
+    `;
   }
 
   closePortalModal() {
     const modal = document.getElementById('portal-info-modal');
-    if (modal) modal.style.display = 'none';
+    this._hideModalSmooth(modal, false);
   }
 
   showToast(msg, type = 'success') {
@@ -2895,18 +3429,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const q = rState.qs[rState.idx];
     const rOpts = q.opts || q.options || [];
     const savedSel = rState.answers[rState.idx];
-    box.innerHTML = `
-      <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <span style="font-weight:700;font-size:0.85rem;color:var(--text-secondary)">Question ${rState.idx + 1} / ${rState.qs.length} · ${this._esc(q.topic || 'General')}</span>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span id="rapidTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${startSecs}s</span>
-            <button type="button" class="topbar-btn" style="padding:4px 10px;font-size:0.74rem;color:#DC2626"
-                    onclick="window.dash.exitRapidRound()">
-              Quit Quiz
-            </button>
-          </div>
-        </div>
+    const stageHtml = `
         <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px;color:var(--text-primary)">${this._formatQuestionHtml(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
           ${rOpts.map((opt, oi) => `
@@ -2914,16 +3437,49 @@ window.addEventListener('DOMContentLoaded', () => {
               <input type="radio" name="rapidOpt" value="${oi}" ${savedSel === oi ? 'checked' : ''} onchange="window.dash.saveRapidSelection(${oi})">
               <span>${this._formatInlineText(opt)}</span>
             </label>`).join('')}
-        </div>
-        <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap">
-          <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#7C3AED;color:white;border:none;cursor:pointer"
-                  onclick="window.dash.submitRapidAnswer(false)">
-            ${rState.idx + 1 < rState.qs.length ? 'Submit & Next →' : 'Submit & View Analysis'}
-          </button>
-        </div>
-      </div>`;
+        </div>`;
 
-    this._renderMath(box);
+    const existingCard = document.getElementById('rapid-special-card');
+    if (existingCard && box.contains(existingCard)) {
+      const hdr = document.getElementById('rapid-q-header');
+      if (hdr) hdr.textContent = `Question ${rState.idx + 1} / ${rState.qs.length} · ${q.topic || 'General'}`;
+      const badge = document.getElementById('rapidTimerBadge');
+      if (badge) badge.textContent = `${startSecs}s`;
+      const subBtn = document.getElementById('rapid-submit-btn');
+      if (subBtn) subBtn.textContent = rState.idx + 1 < rState.qs.length ? 'Submit & Next →' : 'Submit & View Analysis';
+      const rStage = document.getElementById('rapid-q-stage');
+      if (rStage) {
+        rStage.classList.remove('quiz-q-stage-enter');
+        rStage.innerHTML = stageHtml;
+        void rStage.offsetWidth;
+        rStage.classList.add('quiz-q-stage-enter');
+        this._renderMath(rStage);
+      }
+    } else {
+      box.innerHTML = `
+        <div id="rapid-special-card" class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <span id="rapid-q-header" style="font-weight:700;font-size:0.85rem;color:var(--text-secondary)">Question ${rState.idx + 1} / ${rState.qs.length} · ${this._esc(q.topic || 'General')}</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="rapidTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${startSecs}s</span>
+              <button type="button" class="topbar-btn" style="padding:4px 10px;font-size:0.74rem;color:#DC2626"
+                      onclick="window.dash.exitRapidRound()">
+                Quit Quiz
+              </button>
+            </div>
+          </div>
+          <div id="rapid-q-stage" class="quiz-q-stage-enter">
+            ${stageHtml}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap">
+            <button id="rapid-submit-btn" style="padding:10px 22px;border-radius:8px;font-weight:700;background:#7C3AED;color:white;border:none;cursor:pointer"
+                    onclick="window.dash.submitRapidAnswer(false)">
+              ${rState.idx + 1 < rState.qs.length ? 'Submit & Next →' : 'Submit & View Analysis'}
+            </button>
+          </div>
+        </div>`;
+      this._renderMath(box);
+    }
     if (!this._timerPaused) {
       this._startTimer(startSecs, (rem) => {
         rState.remSecs = rem;
@@ -3053,18 +3609,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const q = tState.qs[tState.qIdx];
     const tOpts = q.opts || q.options || [];
     const savedSel = tState.roundAnswers[tState.qIdx];
-    box.innerHTML = `
-      <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <span style="font-weight:700;font-size:0.88rem;color:#059669">Round ${cfg.round} · Question ${tState.qIdx + 1} / ${cfg.count} · Cut-off: ${cfg.cutoff}</span>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span id="tripleTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${startSecs}s</span>
-            <button type="button" class="topbar-btn" style="padding:4px 10px;font-size:0.74rem;color:#DC2626"
-                    onclick="window.dash.exitTripleRound()">
-              Quit Quiz
-            </button>
-          </div>
-        </div>
+    const tStageHtml = `
         <div style="font-size:0.98rem;font-weight:600;margin-bottom:16px;color:var(--text-primary)">${this._formatQuestionHtml(q.q)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
           ${tOpts.map((opt, oi) => `
@@ -3072,16 +3617,49 @@ window.addEventListener('DOMContentLoaded', () => {
               <input type="radio" name="tripleOpt" value="${oi}" ${savedSel === oi ? 'checked' : ''} onchange="window.dash.saveTripleSelection(${oi})">
               <span>${this._formatInlineText(opt)}</span>
             </label>`).join('')}
-        </div>
-        <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap">
-          <button style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer"
-                  onclick="window.dash.submitTripleAnswer(false)">
-            ${tState.qIdx + 1 < cfg.count ? 'Submit & Next →' : 'Submit Round ' + cfg.round}
-          </button>
-        </div>
-      </div>`;
+        </div>`;
 
-    this._renderMath(box);
+    const existingTCard = document.getElementById('triple-special-card');
+    if (existingTCard && box.contains(existingTCard)) {
+      const hdr = document.getElementById('triple-q-header');
+      if (hdr) hdr.textContent = `Round ${cfg.round} · Question ${tState.qIdx + 1} / ${cfg.count} · Cut-off: ${cfg.cutoff}`;
+      const badge = document.getElementById('tripleTimerBadge');
+      if (badge) badge.textContent = `${startSecs}s`;
+      const subBtn = document.getElementById('triple-submit-btn');
+      if (subBtn) subBtn.textContent = tState.qIdx + 1 < cfg.count ? 'Submit & Next →' : `Submit Round ${cfg.round}`;
+      const tStage = document.getElementById('triple-q-stage');
+      if (tStage) {
+        tStage.classList.remove('quiz-q-stage-enter');
+        tStage.innerHTML = tStageHtml;
+        void tStage.offsetWidth;
+        tStage.classList.add('quiz-q-stage-enter');
+        this._renderMath(tStage);
+      }
+    } else {
+      box.innerHTML = `
+        <div id="triple-special-card" class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:26px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <span id="triple-q-header" style="font-weight:700;font-size:0.88rem;color:#059669">Round ${cfg.round} · Question ${tState.qIdx + 1} / ${cfg.count} · Cut-off: ${cfg.cutoff}</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="tripleTimerBadge" style="font-weight:800;font-size:0.95rem;color:#DC2626;background:#FEE2E2;padding:4px 12px;border-radius:99px">${startSecs}s</span>
+              <button type="button" class="topbar-btn" style="padding:4px 10px;font-size:0.74rem;color:#DC2626"
+                      onclick="window.dash.exitTripleRound()">
+                Quit Quiz
+              </button>
+            </div>
+          </div>
+          <div id="triple-q-stage" class="quiz-q-stage-enter">
+            ${tStageHtml}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap">
+            <button id="triple-submit-btn" style="padding:10px 22px;border-radius:8px;font-weight:700;background:#059669;color:white;border:none;cursor:pointer"
+                    onclick="window.dash.submitTripleAnswer(false)">
+              ${tState.qIdx + 1 < cfg.count ? 'Submit & Next →' : 'Submit Round ' + cfg.round}
+            </button>
+          </div>
+        </div>`;
+      this._renderMath(box);
+    }
     if (!this._timerPaused) {
       this._startTimer(startSecs, (rem) => {
         tState.remSecs = rem;

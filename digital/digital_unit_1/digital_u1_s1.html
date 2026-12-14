@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Number Systems and Base Conversions | verifywithjay</title>
+  <meta name="description" content="Any positional number $N$ in base (or radix ) $r$ with $n$ integer digits and $m$ fractional digits is written as a sequence of symbols around a radix point : $$N_{r}...">
+  <meta name="keywords" content="Digital Electronics, Number Systems, Complements &amp; Binary Codes, 1. Number Systems and Base Conversions, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="1. Number Systems and Base Conversions | verifywithjay">
+    <meta property="og:description" content="Any positional number $N$ in base (or radix ) $r$ with $n$ integer digits and $m$ fractional digits is written as a sequence of symbols around a radix point : $$N_{r}...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Number Systems, Complements & Binary Codes">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1. Number Systems and Base Conversions | verifywithjay">
+    <meta name="twitter:description" content="Any positional number $N$ in base (or radix ) $r$ with $n$ integer digits and $m$ fractional digits is written as a sequence of symbols around a radix point : $$N_{r}...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "1. Number Systems and Base Conversions",
+  "description": "Any positional number $N$ in base (or radix ) $r$ with $n$ integer digits and $m$ fractional digits is written as a sequence of symbols around a radix point : $$N_{r}...",
+  "url": "https://verifywithjay.in/digital/digital_unit_1/digital_u1_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Number Systems, Complements & Binary Codes, 1. Number Systems and Base Conversions, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Number Systems, Complements &amp; Binary Codes</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">1. Number Systems and Base Conversions</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          1. Number Systems and Base Conversions
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Any positional number $N$ in base (or radix ) $r$ with $n$ integer digits and $m$ fractional digits is written as a sequence of symbols around a radix point : $$N_{r}...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Number Systems, Complements &amp; Binary Codes</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout" style="margin-bottom:18px"><p>Digital systems represent and process all quantities—integers, fractions, text characters, instructions, and control states—using discrete voltage levels mapped to binary digits (<strong>bits</strong>). Mastering how numbers are encoded across radices, subtracted using complement hardware, signed to preserve negative magnitudes, and formatted into error-resilient codes is the bedrock of VLSI arithmetic and datapath design.</p></div>
+<h3 class="de-sec-heading">1. Number Systems and Base Conversions</h3>
+<h4 class="de-subsec-heading">1.1 Positional Number System Fundamentals</h4>
+<p>Any positional number $N$ in base (or <strong>radix</strong>) $r$ with $n$ integer digits and $m$ fractional digits is written as a sequence of symbols around a <strong>radix point</strong>:</p>
+<div class="de-formula-block">$$N_{r} =(d_{n-1}d_{n-2}\dots d_{1}d_{0}. d_{-1}d_{-2}\dots d_{-m})_{r}$$</div>
+<p>Its exact decimal value is computed by <strong>positional polynomial expansion</strong>, multiplying each digit $d_{i} \in \{0, 1, \dots , r -1\}$ by its positional weight $r^{i}$:</p>
+<div class="de-formula-block">$$V (N_{r}) =\sum_{i=-m}^{n-1} d_{i} \cdot r^{i}=d_{n-1}r^{n-1}+\cdots + d_{1}r^{1}+d_{0}r^{0}+d_{-1}r^{-1}+\cdots + d_{-m}r^{-m}$$</div>
+<ul class="de-pdf-list"><li>The leftmost digit $d_{n-1}$ carries the largest weight and is the <strong>Most Significant Digit (MSD)</strong> (or <strong>MSB</strong> in binary).</li><li>The rightmost digit $d_{-m}$ carries the smallest weight and is the <strong>Least Significant Digit (LSD)</strong> (or <strong>LSB</strong> in binary).</li></ul>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Number System</strong></th><th><strong>Radix (</strong>$r$<strong>)</strong></th><th><strong>Allowed Digit Set</strong></th><th><strong>Positional Weights (around radix point)</strong></th><th><strong>Primary Digital / VLSI Role</strong></th></tr></thead><tbody><tr><td><strong>Binary</strong></td><td>$2$</td><td>$\{0, 1\}$</td><td>$\dots , 8, 4, 2, 1 .\frac{1}{2},\frac{1}{4},\frac{1}{8}, \dots$</td><td>Physical hardware switching levels (CMOS<br><code class="de-code-chip">VDD</code> / <code class="de-code-chip">GND</code>)</td></tr><tr><td><strong>Octal</strong></td><td>$8$</td><td>$\{0, 1, 2, 3, 4, 5, 6, 7\}$</td><td>$\dots , 512, 64, 8, 1 .\frac{1}{8},\frac{1}{64}, \dots$</td><td>Compact 3-bit shorthand (Unix<br>permissions, legacy ISA opcodes)</td></tr><tr><td><strong>Decimal</strong></td><td>$10$</td><td>$\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$</td><td>$\dots , 1000, 100, 10, 1 . 0.1, 0.01, \dots$</td><td>Human I/O, financial &amp; decimal floating-<br>point units</td></tr><tr><td><strong>Hexadecimal</strong></td><td>$16$</td><td>$\{0-9, A, B, C, D, E, F\}$</td><td>$\dots , 4096, 256, 16, 1 .\frac{1}{16},\frac{1}{256}, \dots$</td><td>Compact 4-bit nibble shorthand for<br>32/64-bit buses &amp; memory maps</td></tr></tbody></table></div>
+<div class="de-callout"><p><strong>Hexadecimal Digit Reference:</strong> $A = 10$, $B = 11$, $C = 12$, $D = 13$, $E = 14$, $F = 15$.</p></div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p002_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">1.2 Conversions from Any Base $r$ to Decimal (Base 10)</h4>
+<p>Sum every digit multiplied by $r^{i}$ for both the integer and fractional parts.</p>
+<h5 class="de-gate-heading"><strong>Example A: Binary to Decimal — Convert </strong>$(11010.101)_{2}$<strong> to Decimal</strong></h5>
+<div class="de-formula-block">$$(11010.101)_{2}= (1 \times 2^{4}) + (1 \times 2^{3}) + (0 \times 2^{2}) + (1 \times 2^{1}) + (0 \times 2^{0}) + (1 \times 2^{-1}) + (0 \times 2^{-2}) + (1 \times 2^{-3})$$</div>
+<div class="de-formula-block">$$= 16 + 8 + 0 + 2 + 0 + 0.5 + 0 + 0.125$$</div>
+<div class="de-formula-block">$$= (26.625)_{10}$$</div>
+<h5 class="de-gate-heading"><strong>Example B: Octal to Decimal — Convert </strong>$(347.24)_{8}$<strong> to Decimal</strong></h5>
+<div class="de-formula-block">$$(347.24)_{8}= (3 \times 8^{2}) + (4 \times 8^{1}) + (7 \times 8^{0}) + (2 \times 8^{-1}) + (4 \times 8^{-2})$$</div>
+<div class="de-formula-block">$$= 3(64) + 4(8) + 7(1) +\frac{2}{8}+\frac{4}{64}$$</div>
+<div class="de-formula-block">$$= 192 + 32 + 7 + 0.25 + 0.0625$$</div>
+<div class="de-formula-block">$$= (231.3125)_{10}$$</div>
+<h5 class="de-gate-heading"><strong>Example C: Hexadecimal to Decimal — Convert </strong>$(2AE.48)_{16}$<strong> to Decimal</strong></h5>
+<p>Substitute $A = 10$ and $E = 14$:</p>
+<div class="de-formula-block">$$(2AE.48)_{16}= (2 \times 16^{2}) + (10 \times 16^{1}) + (14 \times 16^{0}) + (4 \times 16^{-1}) + (8 \times 16^{-2})$$</div>
+<div class="de-formula-block">$$= 512 + 160 + 14 +\frac{4}{16}+\frac{8}{256}$$</div>
+<div class="de-formula-block">$$= 686 + 0.25 + 0.03125$$</div>
+<div class="de-formula-block">$$= (686.28125)_{10}$$</div>
+<h4 class="de-subsec-heading">1.3 Conversions from Decimal (Base 10) to Any Base $r$</h4>
+<p>Split the decimal number at the decimal point and convert the two parts independently:</p>
+<p>1. <strong>Integer Part (Successive Division by </strong>$r$<strong>):</strong> Repeatedly divide the integer quotient by $r$ and record each remainder until the quotient reaches $0$. Read the remainders from <strong>last to first</strong> (bottom to top) to form MSD $\rightarrow$ LSD. 2. <strong>Fractional Part (Successive Multiplication by </strong>$r$<strong>):</strong> Repeatedly multiply only the fractional portion by $r$, extract the generated integer part as the next fractional digit, and discard that integer before the next step. Stop when the remaining fraction becomes $0$ or desired precision is reached. Read the extracted integers from <strong>first to last</strong> (top to bottom).</p>
+<h5 class="de-gate-heading"><strong>Example D: Decimal to Binary — Convert </strong>$(41.6875)_{10}$<strong> to Binary</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Step (Integer Part: </strong>$\div 2$<strong>)</strong></th><th><strong>Quotient</strong></th><th><strong>Remainder (</strong>$d_{i}$<strong>)</strong></th><th><strong>Step (Fraction Part: </strong>$\times 2$<strong>)</strong></th><th><strong>Product</strong></th><th><strong>Integer Extracted (</strong>$d_{-i}$<strong>)</strong></th><th><strong>Remaining Fraction</strong></th></tr></thead><tbody><tr><td>$41 \div 2$</td><td>$20$</td><td><code class="de-code-chip">1</code> (LSB)</td><td>$0.6875 \times 2$</td><td>$1.3750$</td><td><code class="de-code-chip">1</code> ($2^{-1}$)</td><td>$0.3750$</td></tr><tr><td>$20 \div 2$</td><td>$10$</td><td><code class="de-code-chip">0</code></td><td>$0.3750 \times 2$</td><td>$0.7500$</td><td><code class="de-code-chip">0</code> ($2^{-2}$)</td><td>$0.7500$</td></tr><tr><td>$10 \div 2$</td><td>$5$</td><td><code class="de-code-chip">0</code></td><td>$0.7500 \times 2$</td><td>$1.5000$</td><td><code class="de-code-chip">1</code> ($2^{-3}$)</td><td>$0.5000$</td></tr><tr><td>$5 \div 2$</td><td>$2$</td><td><code class="de-code-chip">1</code></td><td>$0.5000 \times 2$</td><td>$1.0000$</td><td><code class="de-code-chip">1</code> ($2^{-4}$)</td><td>$0.0000$ (stop)</td></tr><tr><td>$2 \div 2$</td><td>$1$</td><td><code class="de-code-chip">0</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>$1 \div 2$</td><td>$0$</td><td><code class="de-code-chip">1</code> (MSB)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>Reading integer remainders bottom-to-top gives <code class="de-code-chip">101001</code>, and reading extracted fraction integers top-to-bottom gives <code class="de-code-chip">.1011</code>:</p>
+<div class="de-formula-block">$$(41.6875)_{10} =(101001.1011)_{2}$$</div>
+<h5 class="de-gate-heading"><strong>Example E: Decimal to Octal — Convert </strong>$(153.513)_{10}$<strong> to Octal (to 4 fractional octal digits)</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Step (Integer Part: </strong>$\div 8$<strong>)</strong></th><th><strong>Quotient</strong></th><th><strong>Remainder</strong></th><th><strong>Step (Fraction Part: </strong>$\times 8$<strong>)</strong></th><th><strong>Product</strong></th><th><strong>Integer Extracted</strong></th><th><strong>Remaining Fraction</strong></th></tr></thead><tbody><tr><td>$153 \div 8$</td><td>$19$</td><td><code class="de-code-chip">1</code> (LSD)</td><td>$0.513 \times 8$</td><td>$4.104$</td><td><code class="de-code-chip">4</code> ($8^{-1}$)</td><td>$0.104$</td></tr><tr><td>$19 \div 8$</td><td>$2$</td><td><code class="de-code-chip">3</code></td><td>$0.104 \times 8$</td><td>$0.832$</td><td><code class="de-code-chip">0</code> ($8^{-2}$)</td><td>$0.832$</td></tr><tr><td>$2 \div 8$</td><td>$0$</td><td><code class="de-code-chip">2</code> (MSD)</td><td>$0.832 \times 8$</td><td>$6.656$</td><td><code class="de-code-chip">6</code> ($8^{-3}$)</td><td>$0.656$</td></tr><tr><td>—</td><td>—</td><td>—</td><td>$0.656 \times 8$</td><td>$5.248$</td><td><code class="de-code-chip">5</code> ($8^{-4}$)</td><td>$0.248$</td></tr></tbody></table></div>
+<p>Reading bottom-up for integer and top-down for fraction yields a non-terminating octal fraction:</p>
+<div class="de-formula-block">$$(153.513)_{10} \approx (231.4065 \dots )_{8}$$</div>
+<h5 class="de-gate-heading"><strong>Example F: Decimal to Hexadecimal — Convert </strong>$(682.375)_{10}$<strong> to Hexadecimal</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Step (Integer Part: </strong>$\div 16$<strong>)</strong></th><th><strong>Quotient</strong></th><th><strong>Remainder</strong></th><th><strong>Hex Digit</strong></th><th><strong>Step (Fraction Part: </strong>$\times 16$<strong>)</strong></th><th><strong>Product</strong></th><th><strong>Hex Digit Extracted</strong></th></tr></thead><tbody><tr><td>$682 \div 16$</td><td>$42$</td><td>$10$</td><td><code class="de-code-chip">A</code> (LSD)</td><td>$0.375 \times 16$</td><td>$6.000$</td><td><code class="de-code-chip">6</code> ($16^{-1}$)</td></tr><tr><td>$42 \div 16$</td><td>$2$</td><td>$10$</td><td><code class="de-code-chip">A</code></td><td>—</td><td>—</td><td>—</td></tr><tr><td>$2 \div 16$</td><td>$0$</td><td>$2$</td><td><code class="de-code-chip">2</code> (MSD)</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<div class="de-formula-block">$$(682.375)_{10} =(2AA.6)_{16}$$</div>
+<h4 class="de-subsec-heading">1.4 Direct Binary $\leftrightarrow$ Octal $\leftrightarrow$ Hexadecimal Bit-Grouping</h4>
+<p>Because $8 = 2^{3}$ and $16 = 2^{4}$, conversions among Binary, Octal, and Hexadecimal require <strong>zero arithmetic</strong>—only grouping bits outward from the radix point:</p>
+<ul class="de-pdf-list"><li><strong>Binary </strong>$\leftrightarrow$<strong> Octal:</strong> Group bits in <strong>3-bit triplets</strong>. Pad with leading <code class="de-code-chip">0</code>s on the far left (integer MSB end) and trailing <code class="de-code-chip">0</code>s on the far right (fractional LSB end) so every group has exactly 3 bits.</li><li><strong>Binary </strong>$\leftrightarrow$<strong> Hexadecimal:</strong> Group bits in <strong>4-bit nibbles</strong>. Pad with leading <code class="de-code-chip">0</code>s on the left and trailing <code class="de-code-chip">0</code>s on the right to complete 4-bit nibbles.</li><li><strong>Octal </strong>$\leftrightarrow$<strong> Hexadecimal:</strong> Expand each octal digit to 3 bits to reach binary, then regroup into 4-bit nibbles around the radix point to read hexadecimal (and vice versa).</li></ul>
+<h5 class="de-gate-heading"><strong>Example G: Convert </strong>$(101101110.10111)_{2}$<strong> to Octal and Hexadecimal</strong></h5>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p004_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>Example H: Octal to Hexadecimal Bridge — Convert </strong>$(674.35)_{8}$<strong> to Hexadecimal</strong></h5>
+<p>1. <strong>Expand each octal digit to 3 bits:</strong> $(674.35)_{8} =(110 111 100 . 011 101)_{2}$. 2. <strong>Regroup into 4-bit nibbles from the radix point (padding edges with red </strong> <code class="de-code-chip">0</code><strong>s):</strong> <code class="de-code-chip">0001</code> <code class="de-code-chip">1011</code> <code class="de-code-chip">1100</code> <code class="de-code-chip">.</code> <code class="de-code-chip">0111</code> <code class="de-code-chip">0100</code></p>
+<p>3. <strong>Map nibbles to Hexadecimal:</strong> $(1BC.74)_{16}$.</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

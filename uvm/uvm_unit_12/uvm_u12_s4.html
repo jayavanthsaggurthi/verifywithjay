@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 10: Synchronization Classes | verifywithjay</title>
+  <meta name="description" content="Distributed end-of-phase consensus via objections, drain-time semantics, heartbeat liveness monitors, payload events, and multi-process barriers.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing &amp; Sync (Clauses 7–11), Clause 10: Synchronization Classes, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_12/uvm_u12_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 10: Synchronization Classes | verifywithjay">
+    <meta property="og:description" content="Distributed end-of-phase consensus via objections, drain-time semantics, heartbeat liveness monitors, payload events, and multi-process barriers.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_12/uvm_u12_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11)">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 10: Synchronization Classes | verifywithjay">
+    <meta name="twitter:description" content="Distributed end-of-phase consensus via objections, drain-time semantics, heartbeat liveness monitors, payload events, and multi-process barriers.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 10: Synchronization Classes",
+  "description": "Distributed end-of-phase consensus via objections, drain-time semantics, heartbeat liveness monitors, payload events, and multi-process barriers.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_12/uvm_u12_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 10: Synchronization Classes, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 Recording, Factory, Phasing &amp; Sync (Clauses 7–11)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 10: Synchronization Classes</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 12
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 10: Synchronization Classes
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Distributed end-of-phase consensus via objections, drain-time semantics, heartbeat liveness monitors, payload events, and multi-process barriers.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 Recording, Factory, Phasing &amp; Sync (Clauses 7–11)</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 10 · Concurrency · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 10: Synchronization Classes</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Distributed end-of-phase consensus via objections, drain-time semantics, heartbeat liveness monitors, payload events, and multi-process barriers.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c10-objection"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">10.1</span><span>Objection Mechanism (uvm_objection)</span></h4><p>Because task-based phases run concurrently across scores of independent components and sequences, no single component holds global knowledge of when the DUT has finished processing stimulus. <strong><code>uvm_objection</code></strong> solves this via a distributed hierarchical voting counter attached to each task phase (obtained via <code>phase.get_objection()</code>).</p>
+<p>When a test or active sequence starts critical work, it calls <code>phase.raise_objection(this, "reason", count)</code>; when finished, it calls <code>phase.drop_objection(this, "reason", count)</code>. Every raise and drop propagates upward along the <code>uvm_component</code> hierarchy to <code>uvm_top</code>, maintaining both a local <em>source count</em> and a hierarchical <em>total count</em>. The phase remains alive as long as the total objection count at <code>uvm_top</code> exceeds zero. Crucially, drivers and passive monitors should almost never raise objections inside infinite <code>forever</code> loops—if they do, the simulation never ends; instead, tests, virtual sequences, and optionally scoreboards (while expecting pending responses) manage objections.</p>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_10_objection_and_sync.png" alt="Objection Consensus, Heartbeat, Events, Barriers and Containers" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 10 — Distributed Objection Propagation, Drain Time, Heartbeat Watchdog, Events, Barriers, and Containers</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c10-drain-time"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">10.2</span><span>Drain Time &amp; Objection Callbacks</span></h4><p>Even after a sequence drops its final objection upon issuing the last bus write, pipelined DUTs often require additional clock cycles for internal FIFOs or read completions to propagate to egress pins. Calling <code>phase.phase_done.set_drain_time(this, delay)</code> schedules a non-blocking grace timer when the component's total objection count hits zero. If another component raises an objection during that drain window, the timer aborts cleanly; otherwise, once all drain timers expire, <code>all_dropped()</code> fires and the phase advances.</p>
+<p>Users can also attach <code>uvm_objection_callback</code> hooks (<code>raised()</code>, <code>dropped()</code>, <code>all_dropped()</code>) or invoke <code>display_objections()</code> / <code>+UVM_OBJECTION_TRACE</code> to debug hung simulations caused by an un-dropped objection.</p></div><div class="uvm-subtopic-block" id="c10-heartbeat"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">10.3</span><span>Heartbeat Monitor (uvm_heartbeat)</span></h4><p>A testbench can hang silently even while an objection remains raised (e.g., a driver deadlocks waiting for a DUT ready signal that never asserts, while the global timeout takes milliseconds to trip). <strong><code>uvm_heartbeat</code></strong> acts as a periodic liveness watchdog: it monitors objection activity on a list of registered components synchronized to a recurring <code>uvm_event</code> heartbeat window.</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><code>UVM_ALL_ACTIVE</code>: Every registered component must raise or drop an objection within each heartbeat window.</li>
+  <li><code>UVM_ONE_ACTIVE</code>: At least one registered component must show objection activity per window.</li>
+  <li><code>UVM_ANY_ACTIVE</code>: Checks activity only if at least one component has been active (or detects complete stall).</li>
+</ul>
+<p>If the window expires without meeting the selected mode, <code>uvm_heartbeat</code> immediately flags a <code>UVM_FATAL</code> error identifying the stalled component(s).</p></div><div class="uvm-subtopic-block" id="c10-events-barriers"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">10.4</span><span>Events &amp; Barriers (uvm_event &amp; uvm_barrier)</span></h4><p>Raw SystemVerilog <code>event</code> variables are not classes (cannot be passed cleanly through <code>uvm_config_db</code> or carry data payloads) and suffer from edge-trigger race hazards. UVM provides object-oriented replacements:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_event #(T)</code>:</strong> Wraps an event inside a class supporting persistent triggered state (<code>is_on()</code>, <code>reset()</code>), typed payload delivery (<code>trigger(data)</code> / <code>wait_trigger_data(data)</code>), waiter counting (<code>get_num_waiters()</code>), and pre/post trigger interception via <code>uvm_event_callback</code>.</li>
+  <li><strong><code>uvm_barrier</code>:</strong> Implements an N-way process rendezvous. After setting <code>set_threshold(N)</code>, the first <code>N-1</code> processes calling <code>wait_for()</code> suspend; the arrival of the <code>N</code>-th process wakes all suspended processes simultaneously. Supporting <code>set_auto_reset()</code> allows cyclic multi-agent phase alignment (e.g., synchronizing four DMA channels before launching simultaneous bursts).</li>
+</ul></div><div class="uvm-subtopic-block" id="c10-pools"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">10.5</span><span>Event &amp; Barrier Pools (uvm_event_pool &amp; uvm_barrier_pool)</span></h4><p><strong><code>uvm_event_pool</code></strong> and <strong><code>uvm_barrier_pool</code></strong> are specializations of <code>uvm_object_string_pool #(T)</code> that enable loosely coupled components (like a sequence and an unrelated scoreboard) to share named events or barriers without holding direct component references. Calling <code>uvm_event_pool::get_global_pool().get("reset_done")</code> atomically creates (if absent) and returns the shared handle indexed by string key.</p></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

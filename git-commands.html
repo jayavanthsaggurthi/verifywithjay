@@ -57,6 +57,12 @@ pre, code, kbd, samp { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regul
 body:not(.dark-theme) pre, body:not(.dark-theme) code { background: transparent !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
 body:not(.dark-theme) pre { border: 1px solid #CBD5E1 !important; border-radius: 8px; padding: 12px 14px; }
 </style>
+<style id="vwj-page-transition">
+@view-transition { navigation: auto; }
+@keyframes vwjDocEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+body { animation: vwjDocEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { body { animation: none !important; } }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-200 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/50 dark:selection:text-blue-200">
 

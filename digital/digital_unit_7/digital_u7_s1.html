@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Shift Registers (All 5 Architectures Standalone) | verifywithjay</title>
+  <meta name="description" content="A Shift Register is a chain of $n$ edge-triggered D Flip-Flops sharing a common clock ( CLK ) so that on each active clock edge, stored bits advance one stage downstream ($Q_{i}...">
+  <meta name="keywords" content="Digital Electronics, Shift Registers, Counters, Memory &amp; Programmable Logic, 1. Shift Registers (All 5 Architectures Standalone), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_7/digital_u7_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="1. Shift Registers (All 5 Architectures Standalone) | verifywithjay">
+    <meta property="og:description" content="A Shift Register is a chain of $n$ edge-triggered D Flip-Flops sharing a common clock ( CLK ) so that on each active clock edge, stored bits advance one stage downstream ($Q_{i}...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_7/digital_u7_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Shift Registers, Counters, Memory & Programmable Logic">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1. Shift Registers (All 5 Architectures Standalone) | verifywithjay">
+    <meta name="twitter:description" content="A Shift Register is a chain of $n$ edge-triggered D Flip-Flops sharing a common clock ( CLK ) so that on each active clock edge, stored bits advance one stage downstream ($Q_{i}...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "1. Shift Registers (All 5 Architectures Standalone)",
+  "description": "A Shift Register is a chain of $n$ edge-triggered D Flip-Flops sharing a common clock ( CLK ) so that on each active clock edge, stored bits advance one stage downstream ($Q_{i}...",
+  "url": "https://verifywithjay.in/digital/digital_unit_7/digital_u7_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Shift Registers, Counters, Memory & Programmable Logic, 1. Shift Registers (All 5 Architectures Standalone), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Shift Registers, Counters, Memory &amp; Programmable Logic</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">1. Shift Registers (All 5 Architectures Standalone)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 7
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          1. Shift Registers (All 5 Architectures Standalone)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          A Shift Register is a chain of $n$ edge-triggered D Flip-Flops sharing a common clock ( CLK ) so that on each active clock edge, stored bits advance one stage downstream ($Q_{i}...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Shift Registers, Counters, Memory &amp; Programmable Logic</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout"><p><strong>Deep Intuition — Universal Shift Register Mode Control:</strong> By wiring a 4:1 MUX in front of every D flip-flop in a 4-stage chain, one 2-bit select bus turns the exact same four flip-flops into four hardware machines: <code>Hold</code> (loop own Q back), <code>Shift Right</code> (take neighbor Q<sub>i+1</sub>), <code>Shift Left</code> (take Q<sub>i-1</sub>), or <code>Parallel Load</code> (snap external data bus simultaneously at posedge clock).</p></div>
+<div class="de-callout" style="margin-bottom:18px"><p>Registers store and transport multi-bit binary words, counters step through deterministic state sequences for timing and addressing, and memory/PLD arrays provide dense storage and reconfigurable combinational/sequential hardware. Every shift register, counter variant, memory subsystem, error-correction code, and programmable device below is presented individually with complete tables, derivations, and inline SVG diagrams.</p></div>
+<h3 class="de-sec-heading">1. Shift Registers (All 5 Architectures Standalone)</h3>
+<p>A <strong>Shift Register</strong> is a chain of $n$ edge-triggered D Flip-Flops sharing a common clock (<code class="de-code-chip">CLK</code>) so that on each active clock edge, stored bits advance one stage downstream ($Q_{i} \rightarrow Q_{i+1}$). Variants differ strictly by how bits enter (<strong>Serial vs. Parallel</strong>) and exit (<strong>Serial vs. Parallel</strong>).</p>
+<h4 class="de-subsec-heading">1.1 Serial-In Serial-Out (SISO) Shift Register</h4>
+<h5 class="de-gate-heading"><strong>Theory &amp; Hardware Role</strong></h5>
+<p>A <strong>4-Bit SISO Shift Register</strong> loads 1 bit per clock cycle into <code class="de-code-chip">FF3</code> (leftmost/first stage) and shifts the word serially right across <code class="de-code-chip">FF3 → FF2 → FF1 → FF0</code>, emerging 1 bit at a time at <code class="de-code-chip">Serial_Out</code> after $n = 4$ clock edges.</p>
+<ul class="de-pdf-list"><li><strong>Latency:</strong> Needs $n$<strong> clock cycles</strong> to load a full $n$-bit word, and $n -1$<strong> additional shift cycles</strong> to completely clock all bits out serially.</li><li><strong>VLSI Applications:</strong> Pure programmable cycle delay pipelines, FIFO delay taps, and bit-serial DSP filters with minimum I/O pin count (just 1 input pin + 1 output pin).</li></ul>
+<h5 class="de-gate-heading"><strong>Logic Diagram &amp; Timing Table (Loading Word </strong> <code class="de-code-chip">1011</code><strong> LSB-First)</strong></h5>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p084_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Clock Cycle</strong></th><th><code class="de-code-chip">Serial_In</code></th><th>$Q_{3}$</th><th>$Q_{2}$</th><th>$Q_{1}$</th><th>$Q_{0}$<strong> (</strong><code class="de-code-chip">Serial_Out )</code></th></tr></thead><tbody><tr><td>Initial (Reset)</td><td>—</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><strong>Edge 1</strong></td><td><code class="de-code-chip">1</code> (LSB)</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><strong>Edge 2</strong></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><strong>Edge 3</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><strong>Edge 4</strong></td><td><code class="de-code-chip">1</code> (MSB)</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code> (LSB exits!)</td></tr></tbody></table></div>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Clock Cycle</strong></th><th><code class="de-code-chip">Serial_In</code></th><th>$Q_{3}$</th><th>$Q_{2}$</th><th>$Q_{1}$</th><th><code class="de-code-chip">Q0 ( Serial_Out</code><strong>)</strong></th></tr></thead><tbody><tr><td><strong>Edge 5</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><strong>Edge 6</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><strong>Edge 7</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code> (MSB exits!)</td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">1.2 Serial-In Parallel-Out (SIPO) Shift Register</h4>
+<h5 class="de-gate-heading"><strong>Theory &amp; Hardware Role</strong></h5>
+<p>A <strong>4-Bit SIPO Shift Register</strong> receives data serially bit-by-bit on <code class="de-code-chip">Serial_In</code> over $n = 4$ clock edges, while exposing <strong>every</strong> <strong>flip-flop output (</strong>$Q_{3}, Q_{2}, Q_{1}, Q_{0}$<strong>) simultaneously in parallel</strong> on separate output pins.</p>
+<ul class="de-pdf-list"><li><strong>VLSI Applications:</strong> High-speed SerDes receivers (PCIe/USB deserializers converting high-rate serial lanes into wide parallel processor words), UART RX data assembly, and GPIO LED shift expanders (<code class="de-code-chip">74HC595</code>).</li></ul>
+<h5 class="de-gate-heading"><strong>Logic Diagram &amp; Timing Waveform (Serial Frame </strong> <code class="de-code-chip">1 0 1 1</code><strong>)</strong></h5>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p085_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Cycle (Word </strong> <code class="de-code-chip">1011</code><strong>, LSB </strong> <code class="de-code-chip">1</code><strong> first)</strong></th><th><code class="de-code-chip">Serial_In</code></th><th><strong>Parallel Word </strong>$[Q3Q2Q1Q0]$</th><th><strong>Status</strong></th></tr></thead><tbody><tr><td>Initial</td><td>—</td><td><code class="de-code-chip">0000</code></td><td>Cleared</td></tr><tr><td><strong>CLK 1</strong></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1000</code></td><td>Shifting</td></tr><tr><td><strong>CLK 2</strong></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1100</code></td><td>Shifting</td></tr><tr><td><strong>CLK 3</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0110</code></td><td>Shifting</td></tr><tr><td><strong>CLK 4</strong></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1011</code></td><td><strong>Full 4-bit word valid in parallel!</strong></td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">1.3 Parallel-In Serial-Out (PISO) Shift Register</h4>
+<h5 class="de-gate-heading"><strong>Theory &amp; Hardware Role</strong></h5>
+<p>A <strong>4-Bit PISO Shift Register</strong> loads all 4 input bits ($B_{3}, B_{2}, B_{1}, B_{0}$) simultaneously in <strong>1 clock cycle</strong> when <code class="de-code-chip">Load/Shift' = 1</code>, and then shifts them serially out on <code class="de-code-chip">Q0</code> over subsequent clock edges when <code class="de-code-chip">Load/Shift' = 0</code>. A 2:1 MUX (or AND-OR selector) precedes each stage $D_{i} =\overline{Shift}\cdot B_{i} +Shift \cdot Q_{i+1}$.</p>
+<ul class="de-pdf-list"><li><strong>VLSI Applications:</strong> SerDes serializers (parallel-to-serial transmitters), SPI/UART TX shift buffers, and JTAG scan-chain capture-and-shift boundary cells (<code class="de-code-chip">Capture-DR</code> $\rightarrow$ <code class="de-code-chip">Shift-DR</code>).</li></ul>
+<h5 class="de-gate-heading"><strong>Mode Table &amp; Gate-Level Logic Diagram</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Control </strong>$Shift/Load$</th><th><strong>Next Input </strong>$D_{3}$</th><th><strong>Next Input </strong>$D_{2}$</th><th><strong>Next Input </strong>$D_{1}$</th><th><strong>Next Input </strong>$D_{0}$</th><th><strong>Operation</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code> (<strong>Parallel Load</strong>)</td><td>$B_{3}$</td><td>$B_{2}$</td><td>$B_{1}$</td><td>$B_{0}$</td><td>Loads $B[3 : 0]$ simultaneously on next<br><code class="de-code-chip">↑CLK</code></td></tr><tr><td><code class="de-code-chip">1</code> (<strong>Serial Shift</strong>)</td><td><code class="de-code-chip">Serial_In</code> (or<br><code class="de-code-chip">0</code>)</td><td>$Q_{3}$</td><td>$Q_{2}$</td><td>$Q_{1}$</td><td>Shifts right 1 bit per <code class="de-code-chip">↑CLK</code> out of $Q0$</td></tr></tbody></table></div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p086_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">1.4 Parallel-In Parallel-Out (PIPO) Register</h4>
+<h5 class="de-gate-heading"><strong>Theory &amp; Hardware Role</strong></h5>
+<p>A <strong>4-Bit PIPO Register</strong> loads all four input lines ($D_{3}-D_{0}$) simultaneously on a single clock edge (when <code class="de-code-chip">Load = 1</code>) and presents all four stored outputs ($Q_{3}-Q_{0}$) continuously in parallel with <strong>zero shift latency (</strong>$1$<strong> cycle total)</strong>.</p>
+<ul class="de-pdf-list"><li><strong>VLSI Applications:</strong> CPU pipeline stage registers (<code class="de-code-chip">IF/ID</code>, <code class="de-code-chip">ID/EX</code>), general-purpose register-file words, and memory- mapped configuration/CSR registers.</li></ul>
+<h5 class="de-gate-heading"><strong>Logic Diagram &amp; Function Table</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Clock Edge</strong></th><th><strong>Parallel Input </strong>$[I_{3}I_{2}I_{1}I_{0}]$</th><th><strong>Parallel Output </strong>$[Q_{3}Q_{2}Q_{1}Q_{0}]$</th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code>, <code class="de-code-chip">1</code>, <code class="de-code-chip">↓</code></td><td><code class="de-code-chip">XXXX</code></td><td>Hold previous $[Q_{3}Q_{2}Q_{1}Q_{0}]$</td></tr><tr><td><code class="de-code-chip">↑</code> (with <code class="de-code-chip">Load=1</code>)</td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1011</code> immediately after $t_{clk-q}$</td></tr></tbody></table></div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p086_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">1.5 4-Bit Bidirectional / Universal Shift Register</h4>
+<h5 class="de-gate-heading"><strong>Theory &amp; Hardware Role</strong></h5>
+<p>A <strong>Universal Shift Register</strong> supports all four data-movement modes under a 2-bit <strong>Mode Control (</strong>$S_{1}, S_{0}$<strong>)</strong> by placing a <strong>4:1</strong> <strong>Multiplexer</strong> directly ahead of every D Flip-Flop (<code class="de-code-chip">FF3</code>–<code class="de-code-chip">FF0</code>). It unifies SISO, SIPO, PISO, PIPO, and arithmetic/logical left/right shifting in one multi-function module.</p>
+<h5 class="de-gate-heading"><strong>Mode Control Table (</strong>$S_{1}, S_{0}$<strong>)</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$S_{1}$</th><th>$S_{0}$</th><th><strong>Selected MUX Input (</strong>$D_{i}$<strong>)</strong></th><th><strong>Next State </strong>$Q[3 : 0]^{+}$</th><th><strong>Operation</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>Channel <code class="de-code-chip">0</code>: $Q_{i}$</td><td>$[Q_{3}Q_{2}Q_{1}Q_{0}]$</td><td><strong>Hold</strong> (Inhibit clock changes)</td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>Channel <code class="de-code-chip">1</code>: $Q_{i+1}$ (with <code class="de-code-chip">SR_in</code> $\rightarrow Q_{3}$)</td><td>$[SR_in,Q_{3},Q_{2},Q_{1}]$</td><td><strong>Shift Right</strong> (Divide by 2)</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>Channel <code class="de-code-chip">2</code>: $Q_{i-1}$ (with <code class="de-code-chip">SL_in</code> $\rightarrow Q_{0}$)</td><td>$[Q_{2},Q_{1},Q_{0},SL_in]$</td><td><strong>Shift Left</strong> (Multiply by 2)</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>Channel <code class="de-code-chip">3</code>: $I_{i}$</td><td>$[I_{3},I_{2},I_{1},I_{0}]$</td><td><strong>Parallel Load</strong></td></tr></tbody></table></div>
+<h5 class="de-gate-heading"><strong>Logic Diagram (4:1 MUX + D-FF Architecture)</strong></h5>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p087_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+
+<div class="vwj-sim-slot" data-sim="shift_reg_lab"></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

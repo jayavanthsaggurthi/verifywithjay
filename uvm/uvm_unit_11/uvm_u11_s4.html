@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 4: UVM Architectural Overview | verifywithjay</title>
+  <meta name="description" content="How tests, environments, agents, TLM channels, factory overrides, and configuration databases assemble into a scalable, reusable verification architecture.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 Foundations &amp; Base Infrastructure (Clauses 1–6), Clause 4: UVM Architectural Overview, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_11/uvm_u11_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 4: UVM Architectural Overview | verifywithjay">
+    <meta property="og:description" content="How tests, environments, agents, TLM channels, factory overrides, and configuration databases assemble into a scalable, reusable verification architecture.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_11/uvm_u11_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6)">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 4: UVM Architectural Overview | verifywithjay">
+    <meta name="twitter:description" content="How tests, environments, agents, TLM channels, factory overrides, and configuration databases assemble into a scalable, reusable verification architecture.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 4: UVM Architectural Overview",
+  "description": "How tests, environments, agents, TLM channels, factory overrides, and configuration databases assemble into a scalable, reusable verification architecture.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_11/uvm_u11_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6), Clause 4: UVM Architectural Overview, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 Foundations &amp; Base Infrastructure (Clauses 1–6)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 4: UVM Architectural Overview</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 11
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 4: UVM Architectural Overview
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          How tests, environments, agents, TLM channels, factory overrides, and configuration databases assemble into a scalable, reusable verification architecture.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 Foundations &amp; Base Infrastructure (Clauses 1–6)</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 4 · Architecture · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 4: UVM Architectural Overview</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">How tests, environments, agents, TLM channels, factory overrides, and configuration databases assemble into a scalable, reusable verification architecture.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c4-topology"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">4.1</span><span>Testbench Topology &amp; Component Hierarchy</span></h4><p>A UVM testbench is organized as a rooted tree of <code>uvm_component</code> nodes anchored at the singleton <code>uvm_root</code> (<code>uvm_top</code>). Unlike ad-hoc testbenches where modules instantiate one another statically at compile time, UVM constructs its component tree dynamically during <code>build_phase()</code>. This runtime construction enables each test to reshape topology without editing underlying environment code.</p>
+<p>At the top of user code sits <code>uvm_test</code>, which embodies a specific verification scenario: it establishes configuration knobs via <code>uvm_config_db</code>, registers factory overrides to inject modified transactions or error-injecting drivers, instantiates one or more <code>uvm_env</code> containers, and launches top-level virtual sequences. Inside <code>uvm_env</code>, protocol-specific <code>uvm_agent</code>s wrap individual DUT interfaces alongside cross-cutting infrastructure: scoreboards, functional coverage subscribers, register models (<code>uvm_reg_block</code>), and virtual sequencers.</p>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_02_uvm_testbench_topology.png" alt="Canonical UVM Testbench Topology and Dataflow Planes" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 2 — Canonical UVM Testbench Topology Showing Component Tree, Stimulus Path, and Analysis Broadcast</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c4-tlm-flow"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">4.2</span><span>Transaction-Level Modeling (TLM) Flow</span></h4><p>UVM partitions verification dataflow into two orthogonal planes: the <strong>Stimulus Plane</strong> and the <strong>Observation/Checking Plane</strong>.</p>
+<p>In the stimulus plane, sequences generate abstract transaction objects (<em>what</em> should happen) and pass them through a <code>uvm_sequencer</code> to a <code>uvm_driver</code> over a pull-based TLM handshake (<code>seq_item_port</code> ↔ <code>seq_item_export</code>). Only the driver knows the cycle-by-cycle pin protocol required to serialize that transaction onto the virtual interface.</p>
+<p>In the observation plane, the <code>uvm_monitor</code> samples the physical pins independently—never trusting what the driver <em>intended</em> to send—and reconstructs observed transactions. These transactions are broadcast via a one-to-many <code>uvm_analysis_port</code> to any number of downstream consumers: scoreboards, reference models, coverage collectors, and RAL predictors. Decoupling observation from generation ensures the monitor and scoreboard remain 100% valid even when the interface becomes driven by internal RTL logic in passive mode.</p></div><div class="uvm-subtopic-block" id="c4-reuse"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">4.3</span><span>Reuse &amp; Configurability Mechanisms</span></h4><p>Four foundational mechanisms collaborate to make UVM environments reusable without source modification:</p>
+<ol class="list-decimal pl-5 space-y-1.5">
+  <li><strong>The UVM Factory (Clause 8):</strong> Replaces direct constructor calls (<code>new()</code>) with <code>type_id::create()</code>, allowing any test to substitute derived components or transactions globally or along specific hierarchical paths.</li>
+  <li><strong>Configuration &amp; Resource Databases (Clause 13):</strong> Provide top-down hierarchical parameter injection (virtual interfaces, active/passive modes, protocol timing knobs, address widths) with deterministic ancestor-wins precedence.</li>
+  <li><strong>Callbacks (Clause 21):</strong> Expose predefined hook points inside drivers, monitors, and register fields so tests can inject protocol perturbations or corner-case delays non-intrusively.</li>
+  <li><strong>Synchronized Phasing &amp; Objections (Clauses 9–10):</strong> Coordinate elaboration, simulation, reset recovery, and clean end-of-test draining across independently authored VIPs without hardcoded <code>#delay</code> waits.</li>
+</ol></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

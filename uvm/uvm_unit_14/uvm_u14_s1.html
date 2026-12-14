@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 16: Policy Classes | verifywithjay</title>
+  <meta name="description" content="Extensible Strategy Pattern classes (uvm_policy base) separating data modeling from printing, comparison, bit-packing, deep copying, and recording.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 Policy Classes (Clause 16), Clause 16: Policy Classes, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_14/uvm_u14_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 16: Policy Classes | verifywithjay">
+    <meta property="og:description" content="Extensible Strategy Pattern classes (uvm_policy base) separating data modeling from printing, comparison, bit-packing, deep copying, and recording.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_14/uvm_u14_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 Policy Classes (Clause 16)">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 16: Policy Classes | verifywithjay">
+    <meta name="twitter:description" content="Extensible Strategy Pattern classes (uvm_policy base) separating data modeling from printing, comparison, bit-packing, deep copying, and recording.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 16: Policy Classes",
+  "description": "Extensible Strategy Pattern classes (uvm_policy base) separating data modeling from printing, comparison, bit-packing, deep copying, and recording.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_14/uvm_u14_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 Policy Classes (Clause 16), Clause 16: Policy Classes, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 Policy Classes (Clause 16)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 16: Policy Classes</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 14
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 16: Policy Classes
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Extensible Strategy Pattern classes (uvm_policy base) separating data modeling from printing, comparison, bit-packing, deep copying, and recording.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 Policy Classes (Clause 16)</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 16 · Strategy Pattern · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 16: Policy Classes</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Extensible Strategy Pattern classes (uvm_policy base) separating data modeling from printing, comparison, bit-packing, deep copying, and recording.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c16-printer"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">16.1</span><span>Printer Policies (uvm_printer, Table, Tree &amp; Line Printers)</span></h4><p>In IEEE Std 1800.2, all policy engines inherit from <strong><code>uvm_policy</code></strong>, which provides shared active-object cycle detection (<code>push_active_object</code> / <code>pop_active_object</code>) and user extension hooks (<code>set_extension</code> / <code>get_extension</code>). The <strong><code>uvm_printer</code></strong> family formats object trees without modifying user transaction classes:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_table_printer</code>:</strong> Renders aligned ASCII columns (Name, Type, Size, Value) ideal for inspecting flat or shallow packets.</li>
+  <li><strong><code>uvm_tree_printer</code>:</strong> Renders nested hierarchical indentation showing parent–child object trees clearly.</li>
+  <li><strong><code>uvm_line_printer</code>:</strong> Compact single-line representation ideal for dense log correlation or grep filtering.</li>
+</ul>
+<p>Formatting knobs (now organized via accessors in IEEE 1800.2 rather than legacy public knob structs) govern maximum recursion depth, radix formatting, header/footer inclusion, and array element truncation.</p>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_17_policy_classes.png" alt="UVM Policy Class Architecture (Strategy Pattern)" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 17 — UVM Policy Class Hierarchy Under uvm_policy and Default Singleton Integration via uvm_coreservice_t</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c16-comparer"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">16.2</span><span>Comparer Policy (uvm_comparer)</span></h4><p><strong><code>uvm_comparer</code></strong> encapsulates comparison semantics passed to <code>obj.compare(rhs, comparer)</code>: threshold of allowed miscompares before aborting (<code>set_show_max()</code>), severity of mismatch diagnostics (<code>UVM_INFO</code>/<code>ERROR</code>), recursion policy (<code>UVM_DEEP</code>, <code>UVM_SHALLOW</code>, <code>UVM_REFERENCE</code>), physical vs. abstract field checking (<code>check_type</code>), and accumulated mismatch counters (<code>get_result()</code>, <code>get_miscompares()</code>).</p></div><div class="uvm-subtopic-block" id="c16-packer"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">16.3</span><span>Packer Policy (uvm_packer)</span></h4><p><strong><code>uvm_packer</code></strong> controls bit-level serialization and deserialization: endianness (<code>set_big_endian()</code> vs. little-endian byte ordering), optional metadata prefixes (<code>set_use_metadata()</code> to encode null-object markers and dynamic array lengths inside the packed stream), and vector extraction (<code>get_packed_bits()</code>, <code>get_packed_bytes()</code>, <code>get_packed_ints()</code>).</p>
+<div class="uvm-callout uvm-callout-compat">
+  <strong class="uvm-callout-title">IEEE 1800.2 Packer Note</strong>
+  IEEE Std 1800.2 reworked <code>uvm_packer</code> internals and stream bit ordering compared to Accellera UVM 1.2. While round-trip <code>pack()</code> followed by <code>unpack()</code> within the same standard version is guaranteed consistent, testbenches relying on exact legacy bit positions should use <code>uvm_compat_packer</code> from <code>uvm_compat_pkg</code>.
+</div></div><div class="uvm-subtopic-block" id="c16-copier"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">16.4</span><span>Copier Policy (uvm_copier) &amp; Recorder Integration</span></h4><p>Newly formalized as a first-class policy in IEEE Std 1800.2, <strong><code>uvm_copier</code></strong> governs <code>uvm_object::copy()</code> and <code>do_copy()</code> recursion. Through <code>copy_object()</code> and <code>object_copied()</code>, it tracks source-to-destination object mappings across a deep copy graph so shared sub-objects preserve aliasing cleanly and cyclic object graphs never trigger stack-overflow infinite recursion. Rounding out the five policy subclasses under <code>uvm_policy</code> is <code>uvm_recorder</code> (detailed in Clause 7), which shares the exact same extension and cycle-protection infrastructure.</p></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

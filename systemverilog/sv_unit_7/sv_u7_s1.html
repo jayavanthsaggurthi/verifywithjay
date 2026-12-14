@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7.1 Processes &amp; Inter-Process Synchronization | verifywithjay</title>
+  <meta name="description" content="Writing for (int i=0; i&lt;4; i++) fork work(i); join_none fails because the loop finishes ( i=4 ) before any child starts—all four threads call work(4) ! Correct Fix: Copy the loop v">
+  <meta name="keywords" content="SystemVerilog, Processes &amp; Inter-Process Synchronization (IPC), 7.1 Processes &amp; Inter-Process Synchronization, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_7/sv_u7_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="7.1 Processes &amp; Inter-Process Synchronization | verifywithjay">
+    <meta property="og:description" content="Writing for (int i=0; i&lt;4; i++) fork work(i); join_none fails because the loop finishes ( i=4 ) before any child starts—all four threads call work(4) ! Correct Fix: Copy the loop v">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_7/sv_u7_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Processes & Inter-Process Synchronization (IPC)">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="7.1 Processes &amp; Inter-Process Synchronization | verifywithjay">
+    <meta name="twitter:description" content="Writing for (int i=0; i&lt;4; i++) fork work(i); join_none fails because the loop finishes ( i=4 ) before any child starts—all four threads call work(4) ! Correct Fix: Copy the loop v">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "7.1 Processes & Inter-Process Synchronization",
+  "description": "Writing for (int i=0; i<4; i++) fork work(i); join_none fails because the loop finishes ( i=4 ) before any child starts—all four threads call work(4) ! Correct Fix: Copy the loop v",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_7/sv_u7_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Processes & Inter-Process Synchronization (IPC), 7.1 Processes & Inter-Process Synchronization, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Processes &amp; Inter-Process Synchronization (IPC)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">7.1 Processes &amp; Inter-Process Synchronization</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 7
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          7.1 Processes &amp; Inter-Process Synchronization
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Writing for (int i=0; i&lt;4; i++) fork work(i); join_none fails because the loop finishes ( i=4 ) before any child starts—all four threads call work(4) ! Correct Fix: Copy the loop v
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Processes &amp; Inter-Process Synchronization (IPC)</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-7">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 07</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Processes &amp; Inter-Process Synchronization</h3>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Fork Construct</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Parent Thread Resumes When...</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Standard Verification Application</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-mono font-semibold">fork ... join</td><td class="p-2.5">All child threads finish.</td><td class="p-2.5">Parallel stimulus streams that must complete before next phase.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">fork ... join_any</td><td class="p-2.5">Any one child thread finishes (others keep running).</td><td class="p-2.5">Timeout watchdogs racing transaction completion against a timer.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-mono font-semibold">fork ... join_none</td><td class="p-2.5">Immediately (children wait until parent blocks/yields).</td><td class="p-2.5">Launching background drivers, monitors, scoreboards, and responders.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">Thread Control &amp; Synchronization Mechanisms</h4>
+<ul class="list-disc pl-5 space-y-1.5">
+<li><strong><code class="font-mono text-xs">wait fork</code> &amp; Scoped <code class="font-mono text-xs">disable fork</code>:</strong> <code class="font-mono text-xs">wait fork;</code> suspends the parent until all child descendants complete. <code class="font-mono text-xs">disable fork;</code> kills every active child thread descending from the calling process—so always enclose a <code class="font-mono text-xs">fork...join_any</code> + <code class="font-mono text-xs">disable fork</code> inside an outer <code class="font-mono text-xs">fork begin ... end join</code> guard block.</li>
+<li><strong><code class="font-mono text-xs">process</code> Class:</strong> Each spawned thread receives a process handle via <code class="font-mono text-xs">process::self()</code> supporting <code class="font-mono text-xs">status()</code> (<code class="font-mono text-xs">RUNNING, WAITING, SUSPENDED, FINISHED, KILLED</code>), <code class="font-mono text-xs">kill()</code>, <code class="font-mono text-xs">await()</code>, <code class="font-mono text-xs">suspend()</code>, and <code class="font-mono text-xs">resume()</code>.</li>
+<li><strong><code class="font-mono text-xs">event</code>:</strong> Zero-data sync handle triggered via blocking <code class="font-mono text-xs">-&gt;e</code> (immediate in current region) or nonblocking <code class="font-mono text-xs">-&gt;&gt;e</code> (scheduled in NBA/Re-NBA). Awaited via edge-sensitive <code class="font-mono text-xs">@(e)</code> or persistent level-sensitive <code class="font-mono text-xs">wait(e.triggered)</code> (stays true for the remainder of the time slot).</li>
+<li><strong><code class="font-mono text-xs">semaphore</code> &amp; <code class="font-mono text-xs">mailbox</code>:</strong> <code class="font-mono text-xs">semaphore</code> is a key bucket created via <code class="font-mono text-xs">new(keys)</code> with <code class="font-mono text-xs">get(n)</code>, <code class="font-mono text-xs">try_get(n)</code>, and <code class="font-mono text-xs">put(n)</code>. <code class="font-mono text-xs">mailbox #(T)</code> is a thread-safe FIFO channel offering <code class="font-mono text-xs">put()/get()/peek()</code>, <code class="font-mono text-xs">try_put()/try_get()/try_peek()</code>, and <code class="font-mono text-xs">num()</code>.</li>
+</ul>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">7.4 Pitfall: Loop Variable Capture Bug in fork...join_none</div>
+<p class="text-amber-800 dark:text-amber-200/90">Writing <code class="font-mono text-xs">for (int i=0; i&lt;4; i++) fork work(i); join_none</code> fails because the loop finishes (<code class="font-mono text-xs">i=4</code>) before any child starts—all four threads call <code class="font-mono text-xs">work(4)</code>! <strong>Correct Fix:</strong> Copy the loop variable into an <code class="font-mono text-xs">automatic</code> local inside the loop body before <code class="font-mono text-xs">fork</code>: <code class="font-mono text-xs">for (int i=0; i&lt;4; i++) begin automatic int idx = i; fork work(idx); join_none end</code>.</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">7.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod7_sync_demo;
+  <span class="typ">event</span>          done_ev;
+  <span class="typ">semaphore</span>      sem = <span class="kw">new</span>(<span class="num">1</span>);
+  <span class="typ">mailbox</span> #(<span class="typ">int</span>) mbx = <span class="kw">new</span>(<span class="num">2</span>);
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    <span class="cmt">// 1. Safe loop variable capture with fork...join_none</span>
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) <span class="kw">begin</span>
+      <span class="kw">automatic</span> <span class="typ">int</span> lane = i;
+      <span class="kw">fork</span>
+        <span class="kw">begin</span> #<span class="num">1</span>; <span class="sys">$display</span>(<span class="str">"Lane=%0d active"</span>, lane); <span class="kw">end</span>
+      <span class="kw">join_none</span>
+    <span class="kw">end</span>
+    <span class="kw">wait fork</span>;
+
+    <span class="cmt">// 2. Scoped fork...join_any + disable fork guard</span>
+    <span class="kw">fork</span> <span class="kw">begin</span>
+      <span class="kw">fork</span>
+        <span class="kw">begin</span> #<span class="num">5</span>; -&gt;done_ev; <span class="kw">end</span>               <span class="cmt">// Completes first</span>
+        <span class="kw">begin</span> #<span class="num">50</span>; <span class="sys">$display</span>(<span class="str">"TIMEOUT!"</span>); <span class="kw">end</span>
+      <span class="kw">join_any</span>
+      <span class="kw">disable fork</span>;                            <span class="cmt">// Kills only the timeout above</span>
+    <span class="kw">end</span> <span class="kw">join</span>
+
+    <span class="cmt">// 3. Same-slot event race prevention via .triggered</span>
+    <span class="kw">wait</span> (done_ev.triggered);
+    sem.get(<span class="num">1</span>); mbx.put(<span class="num">42</span>); sem.put(<span class="num">1</span>);
+
+    <span class="kw">begin</span>
+      <span class="typ">int</span> v; mbx.get(v);
+      <span class="sys">$display</span>(<span class="str">"T=%0t Synced value=%0d"</span>, <span class="sys">$time</span>, v);
+    <span class="kw">end</span>
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output (Lanes may interleave at T=1):</span>
+  <span class="cmt">// Lane=0 active / Lane=1 active / Lane=2 active</span>
+  <span class="cmt">// T=6 Synced value=42</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 7 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 7</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Processes &amp; Inter-Process Synchronization</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q7.1: Thread A may trigger <code class="font-mono text-xs">-&gt;done</code> before Thread B executes its wait in the exact same simulation time slot. Which wait mechanism guarantees Thread B still proceeds cleanly?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A7.1:</strong> <code class="font-mono">wait (done.triggered)</code>. Because <code class="font-mono">done.triggered</code> stays true for the entire remaining duration of the time slot once triggered, Thread B catches it even if <code class="font-mono">-&gt;done</code> fired earlier in the same slot.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q7.2: Why does <code class="font-mono text-xs">for (int i = 0; i &lt; 3; i++) fork $display(i); join_none</code> print <code class="font-mono text-xs">3, 3, 3</code>, and how do you fix it?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A7.2:</strong> <code class="font-mono">join_none</code> children do not start until the parent yields or finishes, by which time the loop has terminated with <code class="font-mono">i == 3</code>. Fix by capturing into an <code class="font-mono">automatic</code> local inside the loop before <code class="font-mono">fork</code> (<code class="font-mono">automatic int k = i;</code>).
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q7.3: What happens if you call <code class="font-mono text-xs">disable fork;</code> inside a task that previously spawned a background monitor earlier in the same task?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A7.3:</strong> <code class="font-mono">disable fork</code> kills <strong>all</strong> active child threads spawned by the calling process—including the earlier background monitor! Isolate timeout watchdogs inside a wrapper <code class="font-mono">fork begin fork ... join_any disable fork; end join</code>.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q7.4: Does a SystemVerilog <code class="font-mono text-xs">semaphore</code> prevent Thread B from calling <code class="font-mono text-xs">put(1)</code> on a key acquired by Thread A?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A7.4:</strong> No. Semaphores are pure key counters without thread-ownership enforcement; any thread can call <code class="font-mono">put()</code> regardless of which thread called <code class="font-mono">get()</code>.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q7.5: Compare <code class="font-mono text-xs">mbx.peek(x)</code> vs. <code class="font-mono text-xs">mbx.get(x)</code> on a parameterized <code class="font-mono text-xs">mailbox #(txn)</code>.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A7.5:</strong> <code class="font-mono">get(x)</code> removes the front item from the FIFO mailbox (blocking if empty), whereas <code class="font-mono">peek(x)</code> copies the front item without removing it from the mailbox.
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

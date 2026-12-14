@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Binary Codes | verifywithjay</title>
+  <meta name="description" content="Digital interfaces frequently encode decimal digits, sequences, text characters, or transmission frames using specialized bit patterns rather than pure binary integers.">
+  <meta name="keywords" content="Digital Electronics, Number Systems, Complements &amp; Binary Codes, 4. Binary Codes, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="4. Binary Codes | verifywithjay">
+    <meta property="og:description" content="Digital interfaces frequently encode decimal digits, sequences, text characters, or transmission frames using specialized bit patterns rather than pure binary integers.">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Number Systems, Complements & Binary Codes">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4. Binary Codes | verifywithjay">
+    <meta name="twitter:description" content="Digital interfaces frequently encode decimal digits, sequences, text characters, or transmission frames using specialized bit patterns rather than pure binary integers.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "4. Binary Codes",
+  "description": "Digital interfaces frequently encode decimal digits, sequences, text characters, or transmission frames using specialized bit patterns rather than pure binary integers.",
+  "url": "https://verifywithjay.in/digital/digital_unit_1/digital_u1_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Number Systems, Complements & Binary Codes, 4. Binary Codes, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Number Systems, Complements &amp; Binary Codes</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">4. Binary Codes</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          4. Binary Codes
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Digital interfaces frequently encode decimal digits, sequences, text characters, or transmission frames using specialized bit patterns rather than pure binary integers.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Number Systems, Complements &amp; Binary Codes</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">4. Binary Codes</h3>
+<p>Digital interfaces frequently encode decimal digits, sequences, text characters, or transmission frames using specialized bit patterns rather than pure binary integers.</p>
+<h4 class="de-subsec-heading">4.1 BCD (8421 Code) &amp; BCD Addition (<code class="de-code-chip">+6</code> Correction)</h4>
+<p><strong>Binary-Coded Decimal (BCD 8421)</strong> represents each decimal digit $0-9$ individually with a 4-bit binary nibble whose positional weights are <strong>8, 4, 2, 1</strong>.</p>
+<ul class="de-pdf-list"><li>Valid 4-bit codes are <code class="de-code-chip">0000</code> ($0$) through <code class="de-code-chip">1001</code> ($9$).</li><li>The remaining six 4-bit combinations <code class="de-code-chip">1010</code><strong> (</strong>$10$<strong>) through </strong> <code class="de-code-chip">1111</code><strong> (</strong>$15$<strong>)</strong> are <strong>unused / invalid</strong> in BCD.</li><li>Converting decimal $185$ to BCD takes 12 bits (<code class="de-code-chip">0001 1000 0101</code>), whereas pure binary needs only 8 bits (<code class="de-code-chip">10111001</code>), trading storage density for instant base-10 display and zero rounding error in decimal finance.</li></ul>
+<h5 class="de-gate-heading"><strong>Why BCD Addition Requires a </strong> <code class="de-code-chip">+6</code><strong> (</strong><code class="de-code-chip">0110</code><strong>) Correction</strong></h5>
+<p>Adding two valid BCD digits plus an incoming carry can produce a binary sum from $0$ to $19$ (<code class="de-code-chip">00000</code> to <code class="de-code-chip">10011</code>). Because 4 bits hold $16$ states before wrapping, while decimal wraps after $10$ states, there is a <strong>gap of </strong>$16 -10 = 6$<strong> invalid states</strong>. Adding <code class="de-code-chip">0110</code><strong> (</strong> $+6$<strong>)</strong> skips over the 6 forbidden codes and naturally propagates a carry of <code class="de-code-chip">1</code> (worth $10$ in decimal!) into the next BCD digit.</p>
+<p><strong>BCD Correction Rule:</strong> Let the raw 4-bit binary sum be $Z_{8}Z_{4}Z_{2}Z_{1}$ with carry-out $K$:</p>
+<ul class="de-pdf-list"><li>Add <code class="de-code-chip">0110</code><strong> (</strong>$+6$<strong>)</strong> to the 4-bit nibble whenever the raw sum exceeds $9$, which occurs if: 1. $K= 1$ (raw sum is $16-19$), <strong>OR</strong> 2. $Z_{8}Z_{4} =1$ (raw sum is $12-15$), <strong>OR</strong> 3. $Z_{8}Z_{2} =1$ (raw sum is $10-11$).</li><li>Therefore, the exact BCD carry / correction trigger Boolean equation is:</li></ul>
+<div class="de-formula-block">$$C_{out} =K + Z_{8}Z_{4} +Z_{8}Z_{2}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p010_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>Worked Multi-Digit BCD Addition Example: </strong>$184 + 576 = 760$</h5>
+<ul class="de-pdf-list"><li><strong>Units Digit (</strong>$4 + 6$<strong>):</strong> <code class="de-code-chip">0100 + 0110 = 1010</code> ($10 > 9\Longrightarrow C= 1$). Add <code class="de-code-chip">0110</code>: <code class="de-code-chip">1010 + 0110 = (1) 0000</code> $\rightarrow$ Units BCD = <code class="de-code-chip">0000</code> ($0$), Carry = <code class="de-code-chip">1</code>.</li><li><strong>Tens Digit (</strong>$1_{carry} +8 + 7$<strong>):</strong> <code class="de-code-chip">0001 + 1000 + 0111 = (1) 0000</code> ($K= 1\Longrightarrow C= 1$). Add <code class="de-code-chip">0110</code>: <code class="de-code-chip">0000 + 0110 = 0110</code> $\rightarrow$ Tens BCD = <code class="de-code-chip">0110</code> ($6$), Carry = <code class="de-code-chip">1</code> (ignore carry from stage-2 adder, since $C= 1$ already forwards the decimal carry).</li><li><strong>Hundreds Digit (</strong>$1_{carry} +1 + 5$<strong>):</strong> <code class="de-code-chip">0001 + 0001 + 0101 = 0111</code> ($\le 9\Longrightarrow C= 0$, no <code class="de-code-chip">+6</code>). Hundreds BCD = <code class="de-code-chip">0111</code> ($7$).</li><li><strong>Final BCD Result:</strong> <code class="de-code-chip">0111 0110 0000</code> $= (760)_{10}$.</li></ul>
+<h4 class="de-subsec-heading">4.2 Self-Complementing Codes: Excess-3 and 2421</h4>
+<p>A decimal code is <strong>self-complementing</strong> if the <strong>9's complement</strong> of any decimal digit $d$ (which is $9 -d$) is obtained directly by taking the <strong>1's complement</strong> (bitwise inversion) of $d$'s 4-bit codeword. This simplifies decimal subtraction in legacy calculators and BCD ALUs.</p>
+<ul class="de-pdf-list"><li><strong>Excess-3 (XS-3) Code:</strong> Formed by adding $(0011)_{2}$ ($+3$) to each 8421 BCD digit. It is an <strong>unweighted</strong> code, is <strong>self-</strong> <strong>complementing</strong>, and avoids the all-zeros (<code class="de-code-chip">0000</code>) and all-ones (<code class="de-code-chip">1111</code>) patterns, helping detect dead open/short transmission lines.</li><li><strong>2421 Code:</strong> A <strong>weighted</strong> code with positional weights <strong>2, 4, 2, 1</strong>. Assigning <code class="de-code-chip">0000</code>–<code class="de-code-chip">0100</code> to digits $0-4$ and their bitwise complements <code class="de-code-chip">1011</code>–<code class="de-code-chip">1111</code> to digits $5-9$ preserves exact self-complementing symmetry.</li></ul>
+<h4 class="de-subsec-heading">4.3 Gray Code (Reflected Binary Code)</h4>
+<p><strong>Gray Code</strong> is an <strong>unweighted</strong>, <strong>unit-distance (cyclic)</strong> binary code in which <strong>any two successive integers—and the wrap-around</strong> <strong>from the maximum count back to zero—differ in exactly one bit</strong> (Hamming distance $= 1$).</p>
+<ul class="de-pdf-list"><li><strong>Why Hardware Needs Gray Code:</strong> During multi-bit transitions in pure binary (e.g., <code class="de-code-chip">0111</code> $\rightarrow$ <code class="de-code-chip">1000</code>, $7 \rightarrow 8$), tiny skew differences among wires cause transient glitch states (<code class="de-code-chip">1111</code>, <code class="de-code-chip">0000</code>, etc.) to be sampled before all bits settle. In Gray code (<code class="de-code-chip">0100</code> $\rightarrow$ <code class="de-code-chip">1100</code>), only <strong>one bit toggles</strong>, completely eliminating multi-bit race glitches.</li><li><strong>Real VLSI Applications:</strong> 1. <strong>Asynchronous FIFO Pointers (Clock Domain Crossing / CDC):</strong> Read and write pointers crossing unrelated clock domains via 2-FF synchronizers are converted to Gray code first so a simultaneous clock sample sees at most the old value or the new value—never a corrupted intermediate address. 2. <strong>Optical/Mechanical Shaft &amp; Rotary Encoders:</strong> Prevents bogus angular readings on optical disk sector boundaries.</li></ul>
+<h5 class="de-gate-heading"><strong>Binary </strong>$\leftrightarrow$<strong> Gray Conversion Equations (</strong>$n$<strong> bits, </strong>$b_{n-1}\dots b_{0}$<strong> and </strong>$g_{n-1}\dots g_{0}$<strong>)</strong></h5>
+<ul class="de-pdf-list"><li><strong>Binary to Gray:</strong> $g_{n-1} =b_{n-1}$, and for $i = n -2 \dots 0$:</li></ul>
+<div class="de-formula-block">$$g_{i} =b_{i+1} \oplus b_{i}$$</div>
+<ul class="de-pdf-list"><li><strong>Gray to Binary:</strong> $b_{n-1} =g_{n-1}$, and for $i = n -2 \dots 0$:</li></ul>
+<div class="de-formula-block">$$b_{i} =b_{i+1} \oplus g_{i}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p011_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">4.4 Complete Comparison Table: BCD (8421), 2421, Excess-3, and 4-Bit Gray Code</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Decimal</strong></th><th><strong>BCD (8421)</strong></th><th><strong>2421 Code</strong></th><th><strong>Excess-3 Code</strong></th><th><strong>4-Bit Gray Code (</strong>$G_{3}G_{2}G_{1}G_{0}$<strong>)</strong></th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0000</code></td></tr><tr><td>$1$</td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0001</code></td></tr><tr><td>$2$</td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">0011</code></td></tr><tr><td>$3$</td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0110</code></td><td><code class="de-code-chip">0010</code></td></tr><tr><td>$4$</td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0111</code></td><td><code class="de-code-chip">0110</code></td></tr><tr><td>$5$</td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1000</code></td><td><code class="de-code-chip">0111</code></td></tr><tr><td>$6$</td><td><code class="de-code-chip">0110</code></td><td><code class="de-code-chip">1100</code></td><td><code class="de-code-chip">1001</code></td><td><code class="de-code-chip">0101</code></td></tr><tr><td>$7$</td><td><code class="de-code-chip">0111</code></td><td><code class="de-code-chip">1101</code></td><td><code class="de-code-chip">1010</code></td><td><code class="de-code-chip">0100</code></td></tr><tr><td>$8$</td><td><code class="de-code-chip">1000</code></td><td><code class="de-code-chip">1110</code></td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1100</code></td></tr><tr><td>$9$</td><td><code class="de-code-chip">1001</code></td><td><code class="de-code-chip">1111</code></td><td><code class="de-code-chip">1100</code></td><td><code class="de-code-chip">1101</code></td></tr></tbody></table></div>
+<p><em>(Note: 4-bit Gray code continues for decimals </em>$10-15$<em> as </em> <code class="de-code-chip">1111</code><em>, </em> <code class="de-code-chip">1110</code><em>, </em> <code class="de-code-chip">1010</code><em>, </em> <code class="de-code-chip">1011</code><em>, </em> <code class="de-code-chip">1001</code><em>, </em> <code class="de-code-chip">1000</code><em>.)</em></p>
+<h4 class="de-subsec-heading">4.5 ASCII Character Code (7-Bit Alphanumeric Standard)</h4>
+<p>The <strong>American Standard Code for Information Interchange (ASCII)</strong> encodes text characters using <strong>7 bits</strong> ($b_{6}b_{5}b_{4}b_{3}b_{2}b_{1}b_{0}$), giving $2^{7}=128$ distinct code points (<code class="de-code-chip">0x00</code> to <code class="de-code-chip">0x7F</code>):</p>
+<ul class="de-pdf-list"><li><strong>94 Printable Graphic Characters</strong> (<code class="de-code-chip">0x21</code>–<code class="de-code-chip">0x7E</code>): 26 uppercase letters (<code class="de-code-chip">A</code>–<code class="de-code-chip">Z</code>), 26 lowercase letters (<code class="de-code-chip">a</code>–<code class="de-code-chip">z</code>), 10 digits (<code class="de-code-chip">0</code>– <code class="de-code-chip">9</code>), and 32 punctuation/math symbols.</li><li><strong>1 Space Character</strong> (<code class="de-code-chip">SP</code>, <code class="de-code-chip">0x20</code>), yielding 95 printable symbols total.</li><li><strong>33 Non-Printable Control Characters</strong>: <code class="de-code-chip">0x00</code>–<code class="de-code-chip">0x1F</code> (32 control codes such as <code class="de-code-chip">NUL</code>, <code class="de-code-chip">LF</code>, <code class="de-code-chip">CR</code>, <code class="de-code-chip">ESC</code>) plus <code class="de-code-chip">0x7F</code> (<code class="de-code-chip">DEL</code>).</li></ul>
+<p><strong>Smart Hardware Bit Properties in ASCII:</strong></p>
+<p>1. <strong>Digits </strong><code class="de-code-chip">'0'</code><strong>–</strong><code class="de-code-chip">'9'</code><strong> (</strong><code class="de-code-chip">0x30</code><strong>–</strong><code class="de-code-chip">0x39</code><strong>):</strong> Upper 3 bits are fixed at <code class="de-code-chip">011</code>, while the lower 4 bits equal the exact <strong>BCD (8421)</strong> digit (<code class="de-code-chip">0000</code>–<code class="de-code-chip">1001</code>), making ASCII-to-BCD conversion a trivial mask (<code class="de-code-chip">&amp; 0x0F</code>). 2. <strong>Case Folding (</strong><code class="de-code-chip">'A'</code><strong>–</strong><code class="de-code-chip">'Z'</code><strong> vs </strong><code class="de-code-chip">'a'</code><strong>–</strong><code class="de-code-chip">'z'</code><strong>):</strong> Uppercase letters (<code class="de-code-chip">0x41</code>–<code class="de-code-chip">0x5A</code>, <code class="de-code-chip">100xxxx</code>) and lowercase letters (<code class="de-code-chip">0x61</code>–<code class="de-code-chip">0x7A ,</code> <code class="de-code-chip">110xxxx</code>) differ <strong>strictly in bit </strong>$b_{5}$<strong> (</strong><code class="de-code-chip">0x20</code><strong>)</strong>. Toggling <code class="de-code-chip">b_5</code> converts case in a single inverter or bit-clear/bit-set instruction (<code class="de-code-chip">'A'</code> <code class="de-code-chip">= 1000001</code>, <code class="de-code-chip">'a' = 1100001</code>).</p>
+<h4 class="de-subsec-heading">4.6 Error-Detecting Parity Bits</h4>
+<p>Electrical noise, cosmic-ray bit flips, or crosstalk on long buses/memories can corrupt transmitted bits. The simplest hardware integrity check appends <strong>one extra redundant parity bit (</strong>$P$<strong>)</strong> to an $m$-bit data word so that the entire $(m + 1)$-bit frame satisfies a fixed parity invariant:</p>
+<ul class="de-pdf-list"><li><strong>Even Parity:</strong> Choose $P_{even}$ so that the <strong>total number of </strong> <code class="de-code-chip">1</code><strong>s</strong> in the transmitted frame (message + $P$) is <strong>even</strong>:</li></ul>
+<div class="de-formula-block">$$P_{even}=d_{m-1} \oplus d_{m-2} \oplus \cdots \oplus d_{1} \oplus d_{0}$$</div>
+<ul class="de-pdf-list"><li><strong>Odd Parity:</strong> Choose $P_{odd}$ so that the <strong>total number of </strong> <code class="de-code-chip">1</code><strong>s</strong> in the transmitted frame is <strong>odd</strong>:</li></ul>
+<div class="de-formula-block">$$P_{odd} =\overline{d_{m-1} \oplus d_{m-2} \oplus \cdots \oplus d_{1} \oplus d_{0}}$$</div>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>7-Bit ASCII Character </strong><code class="de-code-chip">'A'</code></th><th><strong>Binary Data (</strong><code class="de-code-chip">1000001</code><strong>, two </strong> <code class="de-code-chip">1</code><strong>s)</strong></th><th><strong>8-Bit Frame with Even Parity</strong></th><th><strong>8-Bit Frame with Odd Parity</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">'A'</code> ($0x41$)</td><td><code class="de-code-chip">1000001</code></td><td><code class="de-code-chip">0</code> <code class="de-code-chip">1000001</code> (total <code class="de-code-chip">1</code>s = 2, even)</td><td><code class="de-code-chip">1</code> <code class="de-code-chip">1000001</code> (total <code class="de-code-chip">1</code>s = 3, odd)</td></tr><tr><td><code class="de-code-chip">'C'</code> ($0x43$)</td><td><code class="de-code-chip">1000011</code> (three <code class="de-code-chip">1</code>s)</td><td><code class="de-code-chip">1</code> <code class="de-code-chip">1000011</code> (total <code class="de-code-chip">1</code>s = 4, even)</td><td><code class="de-code-chip">0</code> <code class="de-code-chip">1000011</code> (total <code class="de-code-chip">1</code>s = 3, odd)</td></tr></tbody></table></div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p012_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<p><strong>Capabilities &amp; Hardware Limitations:</strong></p>
+<ul class="de-pdf-list"><li><strong>Detects:</strong> All <strong>1-bit errors</strong> (and any odd number of errors: 3, 5, ...).</li><li><strong>Misses:</strong> Any <strong>even number of errors</strong> (2, 4, ...), because flipping two bits leaves total parity unchanged.</li><li><strong>Cannot Correct:</strong> Parity only flags <em>that</em> an error happened, not <em>which</em> bit flipped. Multi-bit correction requires <strong>Hamming SEC-</strong> <strong>DED</strong> codes (covered in Unit 7).</li></ul>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

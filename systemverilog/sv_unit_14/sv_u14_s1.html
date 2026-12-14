@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14.1 Master SystemVerilog Cheat Sheet (All 14 Domains) | verifywithjay</title>
+  <meta name="description" content="Comprehensive quick-reference cards covering Scheduling, Data Types, Arrays, OOP, CRV, Coverage, SVA &amp; Hierarchy.">
+  <meta name="keywords" content="SystemVerilog, Master SystemVerilog Quick-Reference Cheat Sheet, 14.1 Master SystemVerilog Cheat Sheet (All 14 Domains), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_14/sv_u14_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="14.1 Master SystemVerilog Cheat Sheet (All 14 Domains) | verifywithjay">
+    <meta property="og:description" content="Comprehensive quick-reference cards covering Scheduling, Data Types, Arrays, OOP, CRV, Coverage, SVA &amp; Hierarchy.">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_14/sv_u14_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Master SystemVerilog Quick-Reference Cheat Sheet">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="14.1 Master SystemVerilog Cheat Sheet (All 14 Domains) | verifywithjay">
+    <meta name="twitter:description" content="Comprehensive quick-reference cards covering Scheduling, Data Types, Arrays, OOP, CRV, Coverage, SVA &amp; Hierarchy.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "14.1 Master SystemVerilog Cheat Sheet (All 14 Domains)",
+  "description": "Comprehensive quick-reference cards covering Scheduling, Data Types, Arrays, OOP, CRV, Coverage, SVA & Hierarchy.",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_14/sv_u14_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Master SystemVerilog Quick-Reference Cheat Sheet, 14.1 Master SystemVerilog Cheat Sheet (All 14 Domains), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Master SystemVerilog Quick-Reference Cheat Sheet</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">14.1 Master SystemVerilog Cheat Sheet (All 14 Domains)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 14
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          14.1 Master SystemVerilog Cheat Sheet (All 14 Domains)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Comprehensive quick-reference cards covering Scheduling, Data Types, Arrays, OOP, CRV, Coverage, SVA &amp; Hierarchy.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Master SystemVerilog Quick-Reference Cheat Sheet</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="scroll-mt-24 pt-4 pb-12 border-b-2 border-slate-200 dark:border-slate-800 space-y-8" id="part-2">
+<div class="border-l-4 border-amber-500 pl-4 py-1">
+<div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Part II · High-Density Exam &amp; Lab Reference</div>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Master SystemVerilog Quick-Reference Cheat Sheet (All 14 Core Domains)</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 text-xs">
+<!-- Domain 1 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">1. Event Scheduling &amp; Simulation Regions</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Region Group</th><th class="p-1.5">Key Role</th><th class="p-1.5">Key Examples</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-semibold">Preponed</td><td class="p-1.5">Sample pre-clock</td><td class="p-1.5">SVA, <code class="font-mono">#1step</code></td></tr>
+<tr><td class="p-1.5 font-semibold">Active/NBA</td><td class="p-1.5">Eval RTL, commit flops</td><td class="p-1.5"><code class="font-mono">=</code>, <code class="font-mono">assign</code>, <code class="font-mono">&lt;=</code></td></tr>
+<tr><td class="p-1.5 font-semibold">Observed</td><td class="p-1.5">Glitch-free SVA</td><td class="p-1.5">Concurrent SVA, <code class="font-mono">#0</code></td></tr>
+<tr><td class="p-1.5 font-semibold">Reactive/Post</td><td class="p-1.5">TB &amp; read-only</td><td class="p-1.5"><code class="font-mono">program</code>, <code class="font-mono">$strobe</code></td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Stratified event queue executes ordered regions per time slot with zero-time delta loops.</li>
+<li>Nonblocking <code class="font-mono">&lt;=</code> evaluates RHS in Active and updates LHS in NBA → race-free flops.</li>
+<li><code class="font-mono">$display</code> prints in Active; <code class="font-mono">$strobe / $monitor</code> execute in Postponed after updates settle.</li>
+</ul>
+</div>
+<!-- Domain 2 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">2. Data Types: 2-State, 4-State, Nets &amp; Specials</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Type</th><th class="p-1.5">State</th><th class="p-1.5">Width / Sign / Init</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">logic</td><td class="p-1.5">4-state var</td><td class="p-1.5">1-bit, unsigned, <code class="font-mono">'x</code></td></tr>
+<tr><td class="p-1.5 font-mono">integer</td><td class="p-1.5">4-state var</td><td class="p-1.5">32-bit, signed, <code class="font-mono">'x</code></td></tr>
+<tr><td class="p-1.5 font-mono">bit</td><td class="p-1.5">2-state var</td><td class="p-1.5">1-bit, unsigned, <code class="font-mono">'0</code></td></tr>
+<tr><td class="p-1.5 font-mono">int</td><td class="p-1.5">2-state var</td><td class="p-1.5">32-bit, signed, <code class="font-mono">0</code></td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>4-state: <code class="font-mono">0,1,x,z</code>; 2-state: <code class="font-mono">0,1</code> (silently coerces <code class="font-mono">x/z → 0</code>).</li>
+<li>Variable stores last write (<code class="font-mono">logic</code> = single driver); net (<code class="font-mono">wire/tri/wand/wor</code>) resolves multiple drivers; <code class="font-mono">uwire</code> forbids multi-drivers.</li>
+<li>Mixed signed/unsigned expressions promote entirely to unsigned.</li>
+</ul>
+</div>
+<!-- Domain 3 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">3. User-Defined Types: Enums, Structs &amp; Unions</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Variant</th><th class="p-1.5">Key Property</th><th class="p-1.5">Primary Use</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-semibold">Unpacked struct</td><td class="p-1.5">Flexible types</td><td class="p-1.5">Verification records</td></tr>
+<tr><td class="p-1.5 font-semibold">Packed struct</td><td class="p-1.5">Contiguous bits</td><td class="p-1.5">Bus headers, RTL regs</td></tr>
+<tr><td class="p-1.5 font-semibold">Packed union</td><td class="p-1.5">Equal width overlay</td><td class="p-1.5">Zero-cost decode</td></tr>
+<tr><td class="p-1.5 font-semibold">Tagged union</td><td class="p-1.5">Tag bits, type-safe</td><td class="p-1.5">Polymorphic data</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li><code class="font-mono">enum</code> base type defaults to 2-state <code class="font-mono">int</code>; RTL FSMs must declare 4-state (e.g., <code class="font-mono">enum logic [1:0]</code>).</li>
+<li>Static cast <code class="font-mono">state_e'(x)</code> skips bounds check; <code class="font-mono">$cast(s, x)</code> validates at runtime.</li>
+<li><code class="font-mono">union soft packed</code> permits unequal member widths aligned to LSB.</li>
+</ul>
+</div>
+<!-- Domain 4 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">4. Arrays &amp; Aggregate Data Structures</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Array Kind</th><th class="p-1.5">Sizing</th><th class="p-1.5">Key Behavior</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-semibold">Packed fixed</td><td class="p-1.5">Compile-time</td><td class="p-1.5">Bit-sliceable, synth</td></tr>
+<tr><td class="p-1.5 font-semibold">Unpacked fixed</td><td class="p-1.5">Compile-time</td><td class="p-1.5">Element access, <code class="font-mono">'{...}</code></td></tr>
+<tr><td class="p-1.5 font-semibold">Dynamic (<code class="font-mono">d[]</code>)</td><td class="p-1.5">Runtime <code class="font-mono">new[N]</code></td><td class="p-1.5">Resizable storage</td></tr>
+<tr><td class="p-1.5 font-semibold">Assoc / Queue</td><td class="p-1.5">Sparse / deque</td><td class="p-1.5">64-bit mem / FIFO (<code class="font-mono">$</code>)</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Out-of-bounds read returns type default (<code class="font-mono">'x/'0</code>); OOB write is ignored.</li>
+<li><code class="font-mono">sum()</code> returns element bit width; cast 1-bit arrays via <code class="font-mono">with (int'(item))</code>.</li>
+<li>Prefer typed associative keys (<code class="font-mono">aa[int]</code>) over wildcard (<code class="font-mono">aa[*]</code>) for <code class="font-mono">foreach</code>/CRV.</li>
+</ul>
+</div>
+<!-- Domain 5 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">5. Procedural Blocks, Assignments &amp; Qualifiers</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Block</th><th class="p-1.5">Intent</th><th class="p-1.5">Key Rule</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">initial</td><td class="p-1.5">One-shot</td><td class="p-1.5">Runs once at time 0</td></tr>
+<tr><td class="p-1.5 font-mono">always</td><td class="p-1.5">General legacy</td><td class="p-1.5">Explicit <code class="font-mono">@(...)</code> sensitivity</td></tr>
+<tr><td class="p-1.5 font-mono">always_comb</td><td class="p-1.5">Combinational</td><td class="p-1.5">Auto-sensitive + <code class="font-mono">T=0</code>; no delays</td></tr>
+<tr><td class="p-1.5 font-mono">always_ff</td><td class="p-1.5">Sequential flops</td><td class="p-1.5">Edge-sensitive, single driver</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li><code class="font-mono">always_latch</code> marks intentional latches; <code class="font-mono">final</code> runs zero-time at <code class="font-mono">$finish</code>.</li>
+<li><code class="font-mono">unique / unique0 / priority</code> replace dangerous pragmas with runtime checks.</li>
+<li><code class="font-mono">case inside</code> treats RHS <code class="font-mono">x/z/?</code> as wildcards asymmetrically; never mask LHS <code class="font-mono">x</code> with <code class="font-mono">casex</code>.</li>
+</ul>
+</div>
+<!-- Domain 6 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">6. Subroutines: Tasks, Functions &amp; Lifetimes</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Kind</th><th class="p-1.5">Time Behavior</th><th class="p-1.5">Usage</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">function</td><td class="p-1.5">Zero-time only</td><td class="p-1.5">Pure comb &amp; expressions</td></tr>
+<tr><td class="p-1.5 font-mono">task</td><td class="p-1.5">May consume time</td><td class="p-1.5">Bus handshakes, protocols</td></tr>
+<tr><td class="p-1.5 font-mono">void function</td><td class="p-1.5">Zero-time, no return</td><td class="p-1.5">Safer than zero-time tasks</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li><code class="font-mono">static</code> locals initialize once at <code class="font-mono">T=0</code>; <code class="font-mono">automatic</code> allocates fresh stack per call.</li>
+<li><code class="font-mono">ref / const ref</code> give zero-copy aliasing and strictly require <code class="font-mono">automatic</code> subroutines.</li>
+<li>Argument direction and type are sticky across comma lists—repeat explicitly when changing.</li>
+</ul>
+</div>
+<!-- Domain 7 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">7. Processes, Fork-Joins &amp; Synchronization</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Fork Variant</th><th class="p-1.5">Parent Waits Until...</th><th class="p-1.5">Typical Use</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">fork...join</td><td class="p-1.5">All children finish</td><td class="p-1.5">Parallel synchronized phases</td></tr>
+<tr><td class="p-1.5 font-mono">fork...join_any</td><td class="p-1.5">First child finishes</td><td class="p-1.5">Timeout watchdog vs completion</td></tr>
+<tr><td class="p-1.5 font-mono">fork...join_none</td><td class="p-1.5">Never (immediate)</td><td class="p-1.5">Background monitors &amp; agents</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li><code class="font-mono">-&gt;e</code> vs. <code class="font-mono">@(e)</code> races; use <code class="font-mono">wait(e.triggered)</code> to catch same-slot triggers safely.</li>
+<li><code class="font-mono">semaphore</code> get/put share keys; <code class="font-mono">mailbox #(T)</code> put/get/peek pass data.</li>
+<li><strong>Loop Capture Fix:</strong> Copy loop index into <code class="font-mono">automatic int k = i;</code> before <code class="font-mono">fork...join_none</code>!</li>
+</ul>
+</div>
+<!-- Domain 8 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">8. Interfaces, Modports, Clocking &amp; Program</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Construct</th><th class="p-1.5">Region</th><th class="p-1.5">Key Trait</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">module</td><td class="p-1.5">Active</td><td class="p-1.5">RTL, <code class="font-mono">always_*</code>, continuous assigns</td></tr>
+<tr><td class="p-1.5 font-mono">interface</td><td class="p-1.5">Active / Clocking</td><td class="p-1.5">Bundles signals, modports, tasks</td></tr>
+<tr><td class="p-1.5 font-mono">program</td><td class="p-1.5">Reactive</td><td class="p-1.5">TB threads, forbids <code class="font-mono">always</code></td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Clocking <code class="font-mono">input #1step</code> samples in Preponed; <code class="font-mono">output #0</code> drives in Re-NBA.</li>
+<li><code class="font-mono">virtual interface</code> lets dynamic classes access static hardware pins.</li>
+<li>Never mix clocking block drives (<code class="font-mono">cb.sig &lt;=</code>) with raw interface drives (<code class="font-mono">vif.sig =</code>).</li>
+</ul>
+</div>
+<!-- Domain 9 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">9. OOP, Polymorphism, Copies &amp; Casting</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Operation</th><th class="p-1.5">New Obj?</th><th class="p-1.5">Nested Handle Fields</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5">Handle assign (<code class="font-mono">h2=h1</code>)</td><td class="p-1.5">No (aliased)</td><td class="p-1.5">Shared references</td></tr>
+<tr><td class="p-1.5">Shallow (<code class="font-mono">new h1</code>)</td><td class="p-1.5">Yes</td><td class="p-1.5">Nested handles STILL shared</td></tr>
+<tr><td class="p-1.5">Deep (<code class="font-mono">deep_copy</code>)</td><td class="p-1.5">Yes</td><td class="p-1.5">Nested handles cloned</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Class variable is a heap handle; <code class="font-mono">new()</code> allocates object; GC frees unreferenced objects.</li>
+<li>Non-virtual calls use handle type; <code class="font-mono">virtual</code> calls dispatch dynamically by heap object type.</li>
+<li>Upcast is implicit; downcast requires runtime <code class="font-mono">$cast(d, b)</code>. <code class="font-mono">interface class</code> enables multiple <code class="font-mono">implements</code>.</li>
+</ul>
+</div>
+<!-- Domain 10 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">10. Constrained Random Verification (CRV)</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Random Kind</th><th class="p-1.5">Behavior</th><th class="p-1.5">Primary Use</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">rand</td><td class="p-1.5">Uniform, repeats OK</td><td class="p-1.5">General transaction fields</td></tr>
+<tr><td class="p-1.5 font-mono">randc</td><td class="p-1.5">Cyclic, no repeats</td><td class="p-1.5">IDs, small exhaustive ranges</td></tr>
+<tr><td class="p-1.5 font-mono">std::randomize</td><td class="p-1.5">Standalone variable</td><td class="p-1.5">Procedural locals &amp; TB solve</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Lifecycle order: <code class="font-mono">pre_randomize()</code> → solver → <code class="font-mono">post_randomize()</code> (only on success).</li>
+<li><code class="font-mono">soft</code> sets defaults; inline <code class="font-mono">randomize() with {}</code> overrides per call (use <code class="font-mono">local::x</code>).</li>
+<li><code class="font-mono">solve A before B</code> alters probability distribution only, never legal set; check <code class="font-mono">randomize()</code> return!</li>
+</ul>
+</div>
+<!-- Domain 11 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">11. Functional Coverage Essentials</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Bin Kind</th><th class="p-1.5">In Score?</th><th class="p-1.5">Extra Behavior</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">ignore_bins</td><td class="p-1.5">Excluded</td><td class="p-1.5">Hits discarded silently</td></tr>
+<tr><td class="p-1.5 font-mono">illegal_bins</td><td class="p-1.5">Excluded</td><td class="p-1.5">Hit triggers runtime error</td></tr>
+<tr><td class="p-1.5 font-mono">default bin</td><td class="p-1.5">Excluded</td><td class="p-1.5">Collects unbinned hits</td></tr>
+<tr><td class="p-1.5">Vector / Auto</td><td class="p-1.5">Included</td><td class="p-1.5"><code class="font-mono">[]</code> per value; <code class="font-mono">[N]</code> split</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li><code class="font-mono">covergroup</code> must be instantiated with <code class="font-mono">new()</code> before <code class="font-mono">sample()</code>.</li>
+<li><code class="font-mono">option</code> is per-instance (<code class="font-mono">per_instance = 1</code>); <code class="font-mono">type_option</code> is shared across type.</li>
+<li>Wide auto-bins create coarse buckets—always define explicit boundary &amp; corner bins.</li>
+</ul>
+</div>
+<!-- Domain 12 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">12. SystemVerilog Assertions (SVA)</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Assertion Kind</th><th class="p-1.5">Evaluated</th><th class="p-1.5">Glitch Immunity</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5">Immediate <code class="font-mono">assert</code></td><td class="p-1.5">Active/Reactive</td><td class="p-1.5">Glitch-prone in comb</td></tr>
+<tr><td class="p-1.5">Deferred <code class="font-mono">assert #0</code></td><td class="p-1.5">Observed slot end</td><td class="p-1.5">Glitch-free within slot</td></tr>
+<tr><td class="p-1.5">Concurrent <code class="font-mono">property</code></td><td class="p-1.5">Preponed/Observed</td><td class="p-1.5">Race-free multi-cycle</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li><code class="font-mono">a[-&gt;n]</code> finishes immediately on <code class="font-mono">n</code>-th hit; <code class="font-mono">a[=n]</code> permits trailing <code class="font-mono">!a</code> cycles.</li>
+<li>Implication (<code class="font-mono">|-&gt;</code>, <code class="font-mono">|=&gt;</code>) passes vacuously when antecedent false—pair with <code class="font-mono">cover property</code>.</li>
+<li>Unfinished <code class="font-mono">strong(seq)</code> fails at simulation end; <code class="font-mono">weak(seq)</code> passes.</li>
+</ul>
+</div>
+<!-- Domain 13 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">13. Parameters, Generate, Packages &amp; Hierarchy</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Construct</th><th class="p-1.5">Overridable?</th><th class="p-1.5">Purpose</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5 font-mono">parameter</td><td class="p-1.5">Yes at inst</td><td class="p-1.5">Public config constants</td></tr>
+<tr><td class="p-1.5 font-mono">localparam</td><td class="p-1.5">No (derived)</td><td class="p-1.5">Internal widths (<code class="font-mono">$clog2</code>)</td></tr>
+<tr><td class="p-1.5 font-mono">parameter type</td><td class="p-1.5">Yes</td><td class="p-1.5">Type-parameterized modules</td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Prefer named overrides <code class="font-mono">#(.W(16))</code>; avoid positional overrides and deprecated <code class="font-mono">defparam</code>.</li>
+<li>Label every <code class="font-mono">generate for/if/case</code> block for predictable paths; unrolled at elaboration.</li>
+<li>Wrap shared types in <code class="font-mono">package</code> (avoids <code class="font-mono">$unit</code> mismatch); wildcard imports need <code class="font-mono">export p::*;</code> to chain.</li>
+</ul>
+</div>
+<!-- Domain 14 -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-2.5">
+<h3 class="font-bold text-sm text-blue-700 dark:text-blue-400">14. Layered SV Testbench &amp; AMBA APB Protocol</h3>
+<table class="w-full text-left border border-slate-200 dark:border-slate-700">
+<thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-1.5">Component</th><th class="p-1.5">Kind</th><th class="p-1.5">Core Responsibility</th></tr></thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr><td class="p-1.5">Txn / Gen</td><td class="p-1.5">Class</td><td class="p-1.5">Randomizes <code class="font-mono">apb_txn</code> → <code class="font-mono">gen2drv</code></td></tr>
+<tr><td class="p-1.5">Drv / Mon</td><td class="p-1.5">Class</td><td class="p-1.5">Drives <code class="font-mono">drv_cb</code> / samples <code class="font-mono">mon_cb</code></td></tr>
+<tr><td class="p-1.5">Scb / Cov</td><td class="p-1.5">Class</td><td class="p-1.5">Checks vs <code class="font-mono">ref_mem</code> / <code class="font-mono">sample()</code></td></tr>
+</tbody>
+</table>
+<ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+<li>Monitor MUST passively observe DUT interface pins—never trust Driver intentions.</li>
+<li>APB transfer: SETUP (<code class="font-mono">psel=1, penable=0</code>, 1 cyc) → ACCESS (<code class="font-mono">penable=1</code>) held until <code class="font-mono">pready=1</code>.</li>
+<li><code class="font-mono">env.run()</code> forks components with <code class="font-mono">join_none</code>, waits drain, and prints PASS/FAIL + coverage.</li>
+</ul>
+</div>
+</div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

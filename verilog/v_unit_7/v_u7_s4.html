@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR) | verifywithjay</title>
+  <meta name="description" content="Full AMBA APB3 subsystem: Master Bridge sequences IDLE -&gt; SETUP (1 cycle) -&gt; ACCESS (held until PREADY=1), communicating with a 4-register APB3 Slave supporting configurable wait s">
+  <meta name="keywords" content="Verilog HDL, Finite State Machines &amp; Complete AMBA APB3 System, Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_7/v_u7_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR) | verifywithjay">
+    <meta property="og:description" content="Full AMBA APB3 subsystem: Master Bridge sequences IDLE -&gt; SETUP (1 cycle) -&gt; ACCESS (held until PREADY=1), communicating with a 4-register APB3 Slave supporting configurable wait s">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_7/v_u7_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Finite State Machines & Complete AMBA APB3 System">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR) | verifywithjay">
+    <meta name="twitter:description" content="Full AMBA APB3 subsystem: Master Bridge sequences IDLE -&gt; SETUP (1 cycle) -&gt; ACCESS (held until PREADY=1), communicating with a 4-register APB3 Slave supporting configurable wait s">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Circuits 40 & 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR)",
+  "description": "Full AMBA APB3 subsystem: Master Bridge sequences IDLE -> SETUP (1 cycle) -> ACCESS (held until PREADY=1), communicating with a 4-register APB3 Slave supporting configurable wait s",
+  "url": "https://verifywithjay.in/verilog/v_unit_7/v_u7_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Finite State Machines & Complete AMBA APB3 System, Circuits 40 & 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Finite State Machines &amp; Complete AMBA APB3 System</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 7
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Full AMBA APB3 subsystem: Master Bridge sequences IDLE -&gt; SETUP (1 cycle) -&gt; ACCESS (held until PREADY=1), communicating with a 4-register APB3 Slave supporting configurable wait s
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Finite State Machines &amp; Complete AMBA APB3 System</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container pt-2 pb-6">
+      <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Circuits 40 &amp; 41</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR)</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">Full AMBA APB3 subsystem: Master Bridge sequences IDLE -> SETUP (1 cycle) -> ACCESS (held until PREADY=1), communicating with a 4-register APB3 Slave supporting configurable wait states (wait_cfg) and PSLVERR on unmapped offsets.</p>
+        <figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4"><svg viewBox="0 0 820 195" class="w-full h-auto"><text x="410" y="18" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">AMBA APB Protocol FSM &amp; Wait-State Transfer Waveform</text><rect x="25" y="34" width="340" height="148" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><text x="195" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">APB State Machine</text><rect x="42" y="68" width="115" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="99" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">IDLE (00)</text><text x="99" y="99" text-anchor="middle" font-size="8.5" fill="#475569">PSEL=0, PEN=0</text><rect x="225" y="68" width="120" height="38" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="285" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">SETUP (01)</text><text x="285" y="99" text-anchor="middle" font-size="8.5" fill="#78350f">PSEL=1, PEN=0</text><rect x="225" y="132" width="120" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="285" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">ACCESS (10)</text><text x="285" y="163" text-anchor="middle" font-size="8.5" fill="#166534">PSEL=1, PEN=1</text><line x1="157" y1="87" x2="221" y2="87" stroke="#2563eb" stroke-width="1.8" marker-end="url(#v-arr)"/><text x="189" y="81" text-anchor="middle" font-size="9" font-weight="700">req</text><line x1="285" y1="106" x2="285" y2="128" stroke="#2563eb" stroke-width="1.8" marker-end="url(#v-arr)"/><text x="310" y="121" font-size="9">1 cyc</text><polyline points="225,151 99,151 99,110" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#v-arr)"/><text x="160" y="165" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">PREADY &amp; !req</text><rect x="385" y="34" width="415" height="148" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><text x="592" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Transfer With 1 Wait State</text><g font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700"><text x="455" y="82" text-anchor="end" fill="#1d4ed8">PSEL</text><text x="455" y="110" text-anchor="end" fill="#2563eb">PENABLE</text><text x="455" y="138" text-anchor="end" fill="#15803d">PREADY</text><text x="455" y="166" text-anchor="end" fill="#dc2626">done</text></g><polyline points="465,86 520,86 520,68 720,68 720,86 780,86" fill="none" stroke="#1d4ed8" stroke-width="2"/><polyline points="465,114 585,114 585,96 720,96 720,114 780,114" fill="none" stroke="#2563eb" stroke-width="2"/><polyline points="465,142 655,142 655,124 720,124 720,142 780,142" fill="none" stroke="#15803d" stroke-width="2"/><polyline points="465,170 720,170 720,152 780,152" fill="none" stroke="#dc2626" stroke-width="2"/><g font-size="8.5" font-weight="700" fill="#475569"><text x="492" y="64" text-anchor="middle">IDLE</text><text x="552" y="64" text-anchor="middle">SETUP</text><text x="620" y="64" text-anchor="middle">ACC(W)</text><text x="688" y="64" text-anchor="middle">ACC*</text><text x="750" y="64" text-anchor="middle">IDLE</text></g></svg></figure>
+        <div class="p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 font-mono text-xs sm:text-sm text-blue-900 dark:text-blue-200"><span class="font-bold uppercase text-[11px] tracking-wider text-blue-600 dark:text-blue-400 mr-2">Output Expression:</span>psel = (state==SETUP)|(state==ACCESS)  |  penable = (state==ACCESS)  |  pready = penable & (wait_cnt >= wait_cfg)  |  pslverr = pready & ~addr_ok</div>
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+          <strong>DV &amp; Synthesis Pitfall:</strong> AMBA APB Protocol Rules: 1) SETUP (PSEL=1, PENABLE=0) lasts strictly 1 cycle. 2) Hold PADDR, PWRITE, and PWDATA completely stable across all ACCESS wait cycles until PREADY=1.
+        </div>
+        <div class="code-tabs-wrapper space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs" data-tab="struct">1. Structural</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="df">2. Dataflow</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="beh">3. Behavioral</button>
+              <button type="button" class="style-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300" data-tab="tb">4. Testbench</button>
+            </div>
+            <button type="button" class="copy-active-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Copy Code</button>
+          </div>
+          <pre class="v-code tab-panel bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="struct"><code>module apb_slave_unit_struct (
+  input  wire       pclk, presetn,
+  input  wire       psel, penable, pwrite,
+  input  wire [3:0] paddr,
+  input  wire [7:0] pwdata,
+  input  wire [1:0] wait_cfg,
+  output reg  [7:0] prdata,
+  output wire       pready, pslverr
+);
+  reg [7:0] reg_bank [0:3];
+  reg [1:0] wait_cnt;
+  wire addr_ok   = (paddr == 4'h0) || (paddr == 4'h4) || (paddr == 4'h8) || (paddr == 4'hC);
+  wire access_en = psel &amp; penable;
+
+  assign pready  = access_en &amp; (wait_cnt &gt;= wait_cfg);
+  assign pslverr = access_en &amp; pready &amp; ~addr_ok;
+
+  always @(posedge pclk or negedge presetn) begin
+    if (!presetn) begin
+      reg_bank[0] &lt;= 8'h00; reg_bank[1] &lt;= 8'h00;
+      reg_bank[2] &lt;= 8'h00; reg_bank[3] &lt;= 8'h00;
+      prdata &lt;= 8'h00; wait_cnt &lt;= 2'd0;
+    end else begin
+      if (psel &amp;&amp; !penable) begin
+        wait_cnt &lt;= 2'd0;
+        if (!pwrite &amp;&amp; addr_ok) prdata &lt;= reg_bank[paddr[3:2]];
+      end else if (access_en) begin
+        if (wait_cnt &lt; wait_cfg) wait_cnt &lt;= wait_cnt + 2'd1;
+        else if (pwrite &amp;&amp; addr_ok) reg_bank[paddr[3:2]] &lt;= pwdata;
+      end
+    end
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="df"><code>module apb_system_df (
+  input  wire       pclk, presetn, req, wr_in,
+  input  wire [3:0] addr_in,
+  input  wire [7:0] wdata_in,
+  input  wire [1:0] wait_cfg,
+  output reg  [7:0] rdata_out,
+  output reg        xfer_done, xfer_err
+);
+  parameter [1:0] IDLE = 2'b00, SETUP = 2'b01, ACCESS = 2'b10;
+  reg [1:0] state, wait_cnt; reg [3:0] paddr; reg pwrite; reg [7:0] pwdata;
+  reg [7:0] reg_bank [0:3];
+
+  wire psel    = (state == SETUP) | (state == ACCESS);
+  wire penable = (state == ACCESS);
+  wire addr_ok = (paddr == 4'h0) | (paddr == 4'h4) | (paddr == 4'h8) | (paddr == 4'hC);
+  wire pready  = penable &amp; (wait_cnt &gt;= wait_cfg);
+  wire pslverr = penable &amp; pready &amp; ~addr_ok;
+
+  wire [1:0] next_state =
+    (state == IDLE)   ? (req ? SETUP : IDLE) :
+    (state == SETUP)  ? ACCESS :
+    (state == ACCESS) ? (!pready ? ACCESS : (req ? SETUP : IDLE)) : IDLE;
+
+  always @(posedge pclk or negedge presetn) begin
+    if (!presetn) begin
+      state &lt;= IDLE; wait_cnt &lt;= 2'd0; paddr &lt;= 4'd0; pwrite &lt;= 1'b0; pwdata &lt;= 8'd0;
+      rdata_out &lt;= 8'd0; xfer_done &lt;= 1'b0; xfer_err &lt;= 1'b0;
+      reg_bank[0] &lt;= 0; reg_bank[1] &lt;= 0; reg_bank[2] &lt;= 0; reg_bank[3] &lt;= 0;
+    end else begin
+      state &lt;= next_state;
+      xfer_done &lt;= (state == ACCESS) &amp; pready;
+      if ((state == IDLE &amp;&amp; req) || (state == ACCESS &amp;&amp; pready &amp;&amp; req)) begin
+        paddr &lt;= addr_in; pwrite &lt;= wr_in; pwdata &lt;= wdata_in;
+      end
+      if (state == SETUP) wait_cnt &lt;= 2'd0;
+      else if (state == ACCESS &amp;&amp; wait_cnt &lt; wait_cfg) wait_cnt &lt;= wait_cnt + 2'd1;
+      if (state == ACCESS &amp;&amp; pready) begin
+        xfer_err &lt;= pslverr;
+        if (pwrite &amp;&amp; addr_ok)  reg_bank[paddr[3:2]] &lt;= pwdata;
+        if (!pwrite &amp;&amp; addr_ok) rdata_out &lt;= reg_bank[paddr[3:2]];
+      end
+    end
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="beh"><code>module apb_system_beh (
+  input  wire       pclk, presetn, req, wr_in,
+  input  wire [3:0] addr_in,
+  input  wire [7:0] wdata_in,
+  input  wire [1:0] wait_cfg,
+  output reg  [7:0] rdata_out,
+  output reg        xfer_done, xfer_err
+);
+  parameter [1:0] IDLE = 2'b00, SETUP = 2'b01, ACCESS = 2'b10;
+  reg [1:0] state, next_state, wait_cnt;
+  reg [3:0] paddr; reg pwrite; reg [7:0] pwdata;
+  reg [7:0] reg_bank [0:3];
+  reg pready, pslverr, addr_ok;
+
+  always @(state or req or wait_cnt or wait_cfg or paddr) begin
+    addr_ok = (paddr == 4'h0 || paddr == 4'h4 || paddr == 4'h8 || paddr == 4'hC);
+    pready  = (state == ACCESS) &amp;&amp; (wait_cnt &gt;= wait_cfg);
+    pslverr = pready &amp;&amp; !addr_ok;
+    case (state)
+      IDLE:   next_state = req ? SETUP : IDLE;
+      SETUP:  next_state = ACCESS;
+      ACCESS: next_state = !pready ? ACCESS : (req ? SETUP : IDLE);
+      default: next_state = IDLE;
+    endcase
+  end
+
+  always @(posedge pclk or negedge presetn) begin
+    if (!presetn) begin
+      state &lt;= IDLE; wait_cnt &lt;= 2'd0; paddr &lt;= 4'd0; pwrite &lt;= 1'b0; pwdata &lt;= 8'd0;
+      rdata_out &lt;= 8'd0; xfer_done &lt;= 1'b0; xfer_err &lt;= 1'b0;
+      reg_bank[0] &lt;= 0; reg_bank[1] &lt;= 0; reg_bank[2] &lt;= 0; reg_bank[3] &lt;= 0;
+    end else begin
+      state &lt;= next_state; xfer_done &lt;= 1'b0;
+      if ((state == IDLE &amp;&amp; req) || (state == ACCESS &amp;&amp; pready &amp;&amp; req)) begin
+        paddr &lt;= addr_in; pwrite &lt;= wr_in; pwdata &lt;= wdata_in;
+      end
+      if (state == SETUP) wait_cnt &lt;= 2'd0;
+      else if (state == ACCESS &amp;&amp; !pready) wait_cnt &lt;= wait_cnt + 2'd1;
+      if (state == ACCESS &amp;&amp; pready) begin
+        xfer_done &lt;= 1'b1; xfer_err &lt;= pslverr;
+        if (pwrite &amp;&amp; addr_ok)  reg_bank[paddr[3:2]] &lt;= pwdata;
+        if (!pwrite &amp;&amp; addr_ok) rdata_out &lt;= reg_bank[paddr[3:2]];
+      end
+    end
+  end
+endmodule</code></pre>
+          <pre class="v-code tab-panel hidden bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800" data-panel="tb"><code>`timescale 1ns/1ps
+module stimulus_apb_system;
+  reg pclk, presetn, req, wr_in; reg [3:0] addr_in; reg [7:0] wdata_in; reg [1:0] wait_cfg;
+  wire [7:0] r_d, r_b; wire dn_d, dn_b, er_d, er_b; integer errors;
+  apb_system_df  u_d (pclk, presetn, req, wr_in, addr_in, wdata_in, wait_cfg, r_d, dn_d, er_d);
+  apb_system_beh u_b (pclk, presetn, req, wr_in, addr_in, wdata_in, wait_cfg, r_b, dn_b, er_b);
+  initial begin pclk = 0; forever #5 pclk = ~pclk; end
+  task apb_txn(input is_wr, input [3:0] addr, input [7:0] wd, input [1:0] w, input [7:0] erd, input eerr);
+  begin
+    @(negedge pclk); req = 1; wr_in = is_wr; addr_in = addr; wdata_in = wd; wait_cfg = w;
+    @(posedge pclk); @(negedge pclk); req = 0;
+    while (!dn_d) begin @(posedge pclk); #1; end
+    if (dn_b !== 1'b1 || er_d !== eerr || er_b !== eerr) errors = errors + 1;
+    if (!is_wr &amp;&amp; !eerr &amp;&amp; (r_d !== erd || r_b !== erd)) errors = errors + 1;
+  end
+  endtask
+  initial begin
+    errors = 0; presetn = 0; req = 0; repeat (2) @(posedge pclk);
+    @(negedge pclk); presetn = 1;
+    apb_txn(1'b1, 4'h0, 8'hA5, 2'd0, 8'h00, 1'b0); // Zero-wait write
+    apb_txn(1'b0, 4'h0, 8'h00, 2'd0, 8'hA5, 1'b0); // Readback 0xA5
+    apb_txn(1'b1, 4'h8, 8'h5A, 2'd2, 8'h00, 1'b0); // 2-wait-state write
+    apb_txn(1'b0, 4'h8, 8'h00, 2'd1, 8'h5A, 1'b0); // 1-wait-state readback
+    apb_txn(1'b1, 4'h2, 8'hFF, 2'd0, 8'h00, 1'b1); // Unmapped addr -&gt; PSLVERR=1
+    $display("AMBA APB System Test Complete: errors=%0d", errors);
+    $finish;
+  end
+endmodule</code></pre>
+        </div>
+      </div>
+
+      <aside class="knowledge-check-sidebar bg-gradient-to-b from-emerald-50/90 to-teal-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-200/80 dark:border-emerald-900/60 shadow-sm p-5 space-y-3.5">
+        <div class="flex items-start justify-between gap-2 border-b border-emerald-200/70 dark:border-slate-800 pb-3">
+          <div>
+            <span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white">Instant Knowledge Check</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Circuits 40 &amp; 41: Complete AMBA APB3 System (Master Bridge + Slave Regfile + Wait States + PSLVERR)</h4>
+          </div>
+          <button type="button" class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 shrink-0">Show All</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-emerald-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Q41.1: On what exact clock edge condition must an AMBA APB Master capture PRDATA and PSLVERR?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">Answer:</strong> Strictly on the rising edge of PCLK when PSEL == 1, PENABLE == 1, and PREADY == 1.</div>
+      </div>
+      <div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-emerald-100 dark:border-slate-800">
+        <p class="font-semibold text-slate-800 dark:text-slate-100">Q41.2: How many clock cycles does the APB SETUP phase (PSEL=1, PENABLE=0) last?</p>
+        <button type="button" class="reveal-btn mt-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Reveal Answer ▾</button>
+        <div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">Answer:</strong> Always strictly 1 clock cycle, regardless of PREADY.</div>
+      </div></div>
+      </aside>
+    </section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

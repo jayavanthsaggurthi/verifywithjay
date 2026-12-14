@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.1 Arrays &amp; Aggregate Data Structures | verifywithjay</title>
+  <meta name="description" content="Array dimensions placed to the left of the identifier are packed (stored contiguously as a vector), while dimensions to the right are unpacked (elements stored independently). Unpa">
+  <meta name="keywords" content="SystemVerilog, Arrays &amp; Aggregate Data Structures, 4.1 Arrays &amp; Aggregate Data Structures, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_4/sv_u4_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="4.1 Arrays &amp; Aggregate Data Structures | verifywithjay">
+    <meta property="og:description" content="Array dimensions placed to the left of the identifier are packed (stored contiguously as a vector), while dimensions to the right are unpacked (elements stored independently). Unpa">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_4/sv_u4_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Arrays & Aggregate Data Structures">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.1 Arrays &amp; Aggregate Data Structures | verifywithjay">
+    <meta name="twitter:description" content="Array dimensions placed to the left of the identifier are packed (stored contiguously as a vector), while dimensions to the right are unpacked (elements stored independently). Unpa">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "4.1 Arrays & Aggregate Data Structures",
+  "description": "Array dimensions placed to the left of the identifier are packed (stored contiguously as a vector), while dimensions to the right are unpacked (elements stored independently). Unpa",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_4/sv_u4_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Arrays & Aggregate Data Structures, 4.1 Arrays & Aggregate Data Structures, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Arrays &amp; Aggregate Data Structures</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">4.1 Arrays &amp; Aggregate Data Structures</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 4
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          4.1 Arrays &amp; Aggregate Data Structures
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Array dimensions placed to the left of the identifier are packed (stored contiguously as a vector), while dimensions to the right are unpacked (elements stored independently). Unpa
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Arrays &amp; Aggregate Data Structures</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-4">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 04</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Arrays &amp; Aggregate Data Structures</h3>
+</div>
+<div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">4.1 Detailed Theoretical Explanation &amp; All Variants</h4>
+<p>Array dimensions placed to the <strong>left</strong> of the identifier are <strong>packed</strong> (stored contiguously as a vector), while dimensions to the <strong>right</strong> are <strong>unpacked</strong> (elements stored independently). Unpacked arrays subdivide into Fixed, Dynamic, Associative, and Queues.</p>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Array Category</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Declaration Syntax</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Allocation &amp; Layout</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Built-In Methods &amp; Key Properties</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">Packed Fixed Array</td><td class="p-2.5 font-mono text-xs">logic [3:0][7:0] bus;</td><td class="p-2.5">Compile-time contiguous bits</td><td class="p-2.5">Bit-sliceable, arithmetic-capable, synthesizable into RTL.</td></tr>
+<tr><td class="p-2.5 font-semibold">Unpacked Fixed Array</td><td class="p-2.5 font-mono text-xs">int a[8]; or int a[0:7];</td><td class="p-2.5">Compile-time fixed element count</td><td class="p-2.5">Supports array assignment patterns <code class="font-mono text-xs">'{1,2,...}</code>, partial slicing if contiguous.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">Dynamic Array</td><td class="p-2.5 font-mono text-xs">int d[];</td><td class="p-2.5">Runtime heap block via <code class="font-mono text-xs">new[N]</code></td><td class="p-2.5"><code class="font-mono text-xs">new[N](old)</code> (resize preserving old items), <code class="font-mono text-xs">size()</code>, <code class="font-mono text-xs">delete()</code>.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">Associative Array</td><td class="p-2.5 font-mono text-xs">int aa[bit [63:0]]; or aa[*]</td><td class="p-2.5">Sparse hash/tree; allocated on write</td><td class="p-2.5"><code class="font-mono text-xs">exists(k)</code>, <code class="font-mono text-xs">first(k)</code>, <code class="font-mono text-xs">last(k)</code>, <code class="font-mono text-xs">next(k)</code>, <code class="font-mono text-xs">prev(k)</code>, <code class="font-mono text-xs">num()</code>, <code class="font-mono text-xs">delete(k)</code>.</td></tr>
+<tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2.5 font-semibold">Queue (Unbounded / Bounded)</td><td class="p-2.5 font-mono text-xs">int <code>q[$]</code>; or int q[$:15];</td><td class="p-2.5">Runtime doubly-linked deque</td><td class="p-2.5"><code class="font-mono text-xs">push_front</code>, <code class="font-mono text-xs">push_back</code>, <code class="font-mono text-xs">pop_front</code>, <code class="font-mono text-xs">pop_back</code>, <code class="font-mono text-xs">insert(i,v)</code>, <code class="font-mono text-xs">delete(i)</code>, <code class="font-mono text-xs">size()</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm space-y-1.5">
+<div class="font-bold text-slate-900 dark:text-white">Array Manipulation Methods (using <code class="font-mono text-xs">with (item ...)</code> clauses):</div>
+<ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+<li><strong>Locator methods (always return a queue!):</strong> <code class="font-mono text-xs">find()</code>, <code class="font-mono text-xs">find_index()</code>, <code class="font-mono text-xs">find_first()</code>, <code class="font-mono text-xs">find_first_index()</code>, <code class="font-mono text-xs">find_last()</code>, <code class="font-mono text-xs">find_last_index()</code>, <code class="font-mono text-xs">min()</code>, <code class="font-mono text-xs">max()</code>, <code class="font-mono text-xs">unique()</code>, <code class="font-mono text-xs">unique_index()</code>.</li>
+<li><strong>Reduction methods (return scalar):</strong> <code class="font-mono text-xs">sum()</code>, <code class="font-mono text-xs">product()</code>, <code class="font-mono text-xs">and()</code>, <code class="font-mono text-xs">or()</code>, <code class="font-mono text-xs">xor()</code>.</li>
+<li><strong>Ordering methods (in-place):</strong> <code class="font-mono text-xs">reverse()</code>, <code class="font-mono text-xs">sort()</code>, <code class="font-mono text-xs">rsort()</code>, <code class="font-mono text-xs">shuffle()</code>.</li>
+</ul>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">4.2 Hardware &amp; Verification Purpose</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Packed fixed arrays model register files and multi-lane RTL buses. Dynamic arrays hold randomized variable-length packets/bursts. Associative arrays allow scoreboards and reference memories to verify full 64-bit address spaces using megabytes instead of terabytes of host RAM. Queues form zero-overhead scoreboards and transaction FIFOs.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+<h4 class="font-bold text-slate-900 dark:text-white mb-1.5">4.3 Exact Simulation &amp; Elaboration Semantics</h4>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">Out-of-bounds reads on fixed, dynamic, or queue arrays return the element type's default value (<code class="font-mono text-xs">'x</code> for 4-state, <code class="font-mono text-xs">'0</code> for 2-state); out-of-bounds writes are silently dropped. Reading an unwritten key in an associative array returns the default value and warns (unless initialized via <code class="font-mono text-xs">aa = '{default: 0};</code>). Wildcard associative arrays (<code class="font-mono text-xs">aa[*]</code>) do not work with <code class="font-mono text-xs">foreach</code> or CRV constraints.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">4.4 Pitfall: sum() Bit-Width Overflow on 1-Bit Arrays &amp; Bounded Queue Indexing</div>
+<p class="text-amber-800 dark:text-amber-200/90">Calling <code class="font-mono text-xs">bits_arr.sum()</code> on a <code class="font-mono text-xs">bit arr[16]</code> performs all additions at 1-bit precision, returning the parity (<code class="font-mono text-xs">0</code> or <code class="font-mono text-xs">1</code>) instead of the population count! Always cast inside <code class="font-mono text-xs">with</code>: <code class="font-mono text-xs">bits_arr.sum() with (int'(item))</code>. Note also that <code class="font-mono text-xs">int q[$:7]</code> has a max index of <code class="font-mono text-xs">7</code> (<strong>8 elements</strong> total), not 7 elements.</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">4.5 Complete Unified Code Example &amp; Expected Output</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod4_arrays_demo;
+  <span class="typ">bit</span>        flags[<span class="num">4</span>] = '{<span class="num">1'b1</span>, <span class="num">1'b1</span>, <span class="num">1'b1</span>, <span class="num">1'b0</span>};
+  <span class="typ">bit</span> [<span class="num">31:0</span>] ref_mem [<span class="typ">bit</span> [<span class="num">63:0</span>]]; <span class="cmt">// Sparse 64-bit associative memory</span>
+  <span class="typ">int</span>        dyn[];
+  <span class="typ">int</span>        q[$:<span class="num">2</span>];               <span class="cmt">// Bounded queue: indices 0..2 (3 items max)</span>
+  <span class="typ">int</span>        res[$];
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    dyn = <span class="kw">new</span>[<span class="num">3</span>]('{<span class="num">10</span>, <span class="num">40</span>, <span class="num">25</span>});
+    dyn.rsort();                  <span class="cmt">// Descending: '{40, 25, 10}</span>
+    res = dyn.find(x) <span class="kw">with</span> (x &gt; <span class="num">15</span>);
+
+    ref_mem[<span class="num">64'hDEAD_BEEF_0000_0004</span>] = <span class="num">32'hCAFE_1234</span>;
+    q.push_back(<span class="num">1</span>); q.push_back(<span class="num">2</span>); q.push_back(<span class="num">3</span>);
+
+    <span class="sys">$display</span>(<span class="str">"Buggy sum=%0d | Casted sum=%0d"</span>,
+             flags.sum(), flags.sum() <span class="kw">with</span> (<span class="typ">int</span>'(item)));
+    <span class="sys">$display</span>(<span class="str">"Found=%p SparseHit=%0b Val=0x%0h Q=%p"</span>,
+             res, ref_mem.exists(<span class="num">64'hDEAD_BEEF_0000_0004</span>),
+             ref_mem[<span class="num">64'hDEAD_BEEF_0000_0004</span>], q);
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output:</span>
+  <span class="cmt">// Buggy sum=1 | Casted sum=3</span>
+  <span class="cmt">// Found='{40, 25} SparseHit=1 Val=0xcafe1234 Q='{1, 2, 3}</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 4 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 4</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Arrays &amp; Aggregate Data Structures</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 hover:bg-blue-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q4.1: A verification reference model must store data at only a few scattered locations inside a 64-bit address space. Which container avoids allocating storage for every possible address?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A4.1:</strong> Associative array (e.g., <code class="font-mono">bit [31:0] mem[bit [63:0]];</code>). It dynamically allocates hash/tree entries only for keys explicitly written.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q4.2: What does <code class="font-mono text-xs">flags.sum()</code> evaluate to if <code class="font-mono text-xs">bit flags[5] = '{1,1,1,1,0};</code>, and how do you fix it?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A4.2:</strong> It returns <code class="font-mono">0</code> (4 ones modulo 2 at 1-bit element width). Fix it by casting each element width: <code class="font-mono">flags.sum() with (int'(item))</code>, which returns <code class="font-mono">4</code>.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q4.3: Why do verification engineers prefer explicit key types (<code class="font-mono text-xs">int mem[bit [31:0]];</code>) over wildcard associative arrays (<code class="font-mono text-xs">int mem[*];</code>)?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A4.3:</strong> Wildcard associative arrays (<code class="font-mono">[*]</code>) cannot be iterated using <code class="font-mono">foreach</code>, cannot participate in randomization constraints, and sacrifice compile-time key type checking.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q4.4: How many maximum elements can a bounded queue declared as <code class="font-mono text-xs">int q[$:15];</code> hold, and what happens on an overflowing <code class="font-mono text-xs">q.push_front(99)</code>?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A4.4:</strong> <code class="font-mono">$</code> starts at index <code class="font-mono">0</code>, so <code class="font-mono">[$:15]</code> holds up to 16 elements (indices <code class="font-mono">0..15</code>). When full, <code class="font-mono">q.push_front(99)</code> emits a warning and discards the overflow element from the back of the queue.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q4.5: What return type does <code class="font-mono text-xs">arr.min()</code> produce when invoked on an unpacked array?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A4.5:</strong> A queue containing the minimum element(s) (or an empty queue if the source array is empty).
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

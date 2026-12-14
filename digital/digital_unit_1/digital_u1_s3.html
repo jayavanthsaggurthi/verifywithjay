@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Signed Binary Numbers &amp; Signed Overflow Detection | verifywithjay</title>
+  <meta name="description" content="Physical memory only stores 0 s and 1 s—there is no dedicated - symbol wire. By convention, the leftmost bit ( MSB ) acts as the sign bit : 0 indicates positive ($+$), and 1...">
+  <meta name="keywords" content="Digital Electronics, Number Systems, Complements &amp; Binary Codes, 3. Signed Binary Numbers &amp; Signed Overflow Detection, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s3.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="3. Signed Binary Numbers &amp; Signed Overflow Detection | verifywithjay">
+    <meta property="og:description" content="Physical memory only stores 0 s and 1 s—there is no dedicated - symbol wire. By convention, the leftmost bit ( MSB ) acts as the sign bit : 0 indicates positive ($+$), and 1...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_1/digital_u1_s3.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Number Systems, Complements & Binary Codes">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3. Signed Binary Numbers &amp; Signed Overflow Detection | verifywithjay">
+    <meta name="twitter:description" content="Physical memory only stores 0 s and 1 s—there is no dedicated - symbol wire. By convention, the leftmost bit ( MSB ) acts as the sign bit : 0 indicates positive ($+$), and 1...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "3. Signed Binary Numbers & Signed Overflow Detection",
+  "description": "Physical memory only stores 0 s and 1 s—there is no dedicated - symbol wire. By convention, the leftmost bit ( MSB ) acts as the sign bit : 0 indicates positive ($+$), and 1...",
+  "url": "https://verifywithjay.in/digital/digital_unit_1/digital_u1_s3.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Number Systems, Complements & Binary Codes, 3. Signed Binary Numbers & Signed Overflow Detection, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Number Systems, Complements &amp; Binary Codes</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">3. Signed Binary Numbers &amp; Signed Overflow Detection</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 1
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          3. Signed Binary Numbers &amp; Signed Overflow Detection
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Physical memory only stores 0 s and 1 s—there is no dedicated - symbol wire. By convention, the leftmost bit ( MSB ) acts as the sign bit : 0 indicates positive ($+$), and 1...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Number Systems, Complements &amp; Binary Codes</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">3. Signed Binary Numbers &amp; Signed Overflow Detection</h3>
+<p>Physical memory only stores <code class="de-code-chip">0</code>s and <code class="de-code-chip">1</code>s—there is no dedicated <code class="de-code-chip">-</code> symbol wire. By convention, the leftmost bit (<strong>MSB</strong>) acts as the <strong>sign bit</strong>: <code class="de-code-chip">0</code> indicates positive ($+$), and <code class="de-code-chip">1</code> indicates negative ($-$). Negative values are represented in three ways:</p>
+<p>1. <strong>Signed-Magnitude:</strong> MSB stores the sign (<code class="de-code-chip">0</code> or <code class="de-code-chip">1</code>), and the remaining $n -1$ bits store the positive magnitude. Simple for human reading and floating-point mantissas, but requires separate comparator/subtractor logic and suffers from <strong>two zeros</strong> (<code class="de-code-chip">+0</code> and <code class="de-code-chip">-0</code>). 2. <strong>Signed 1's Complement:</strong> Negative numbers are formed by inverting every bit of the corresponding positive binary number. Addition works with end-around carry, but <strong>two zeros</strong> still exist (<code class="de-code-chip">0000</code> for $+0$ and <code class="de-code-chip">1111</code> for $-0$). 3. <strong>Signed 2's Complement:</strong> Negative numbers are formed by taking the 2's complement of the positive magnitude. Has a <strong>unique zero</strong> (<code class="de-code-chip">0000</code>), requires <strong>no end-around carry</strong>, adds signed values using identical unsigned adder hardware, and offers one extra negative value ($-2^{n-1}$). Used universally in modern CPUs and DSPs.</p>
+<h4 class="de-subsec-heading">3.1 Complete 4-Bit Signed Representation Comparison ($n = 4$)</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Decimal</strong></th><th><strong>Signed-Magnitude</strong></th><th><strong>Signed 1's Complement</strong></th><th><strong>Signed 2's Complement</strong></th></tr></thead><tbody><tr><td>$+7$</td><td><code class="de-code-chip">0111</code></td><td><code class="de-code-chip">0111</code></td><td><code class="de-code-chip">0111</code></td></tr><tr><td>$+6$</td><td><code class="de-code-chip">0110</code></td><td><code class="de-code-chip">0110</code></td><td><code class="de-code-chip">0110</code></td></tr><tr><td>$+5$</td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">0101</code></td></tr><tr><td>$+4$</td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0100</code></td></tr><tr><td>$+3$</td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0011</code></td></tr><tr><td>$+2$</td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0010</code></td></tr><tr><td>$+1$</td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0001</code></td></tr><tr><td>$+0$</td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">0000</code></td></tr><tr><td>$-0$</td><td><code class="de-code-chip">1000</code></td><td><code class="de-code-chip">1111</code></td><td><em>does not exist</em></td></tr><tr><td>$-1$</td><td><code class="de-code-chip">1001</code></td><td><code class="de-code-chip">1110</code></td><td><code class="de-code-chip">1111</code></td></tr><tr><td>$-2$</td><td><code class="de-code-chip">1010</code></td><td><code class="de-code-chip">1101</code></td><td><code class="de-code-chip">1110</code></td></tr><tr><td>$-3$</td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1100</code></td><td><code class="de-code-chip">1101</code></td></tr><tr><td>$-4$</td><td><code class="de-code-chip">1100</code></td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1100</code></td></tr><tr><td>$-5$</td><td><code class="de-code-chip">1101</code></td><td><code class="de-code-chip">1010</code></td><td><code class="de-code-chip">1011</code></td></tr><tr><td>$-6$</td><td><code class="de-code-chip">1110</code></td><td><code class="de-code-chip">1001</code></td><td><code class="de-code-chip">1010</code></td></tr><tr><td>$-7$</td><td><code class="de-code-chip">1111</code></td><td><code class="de-code-chip">1000</code></td><td><code class="de-code-chip">1001</code></td></tr><tr><td>$-8$</td><td><em>out of range</em></td><td><em>out of range</em></td><td><code class="de-code-chip">1000</code></td></tr></tbody></table></div>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Representation (</strong>$n$<strong> bits)</strong></th><th><strong>Representable Range</strong></th><th><strong>Zero Codes</strong></th><th><strong>Hardware Subtraction Cost</strong></th></tr></thead><tbody><tr><td><strong>Signed-Magnitude</strong></td><td>$[-(2^{n-1}-1),+(2^{n-1}-1)]$</td><td>2</td><td>High (sign compare + adder/subtractor + sign fix)</td></tr><tr><td><strong>1's Complement</strong></td><td>$[-(2^{n-1}-1),+(2^{n-1}-1)]$</td><td>2</td><td>Moderate (adder + inverter + end-around carry)</td></tr><tr><td><strong>2's Complement</strong></td><td>$[-2^{n-1},+(2^{n-1}-1)]$</td><td><strong>1</strong></td><td><strong>Lowest</strong> (adder + controlled XOR inverter, $C_{0} =1$)</td></tr></tbody></table></div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p008_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">3.2 Signed 2's Complement Addition &amp; Subtraction Rules</h4>
+<p>In 2's complement arithmetic, <strong>the exact same binary adder handles signed addition and subtraction without examining the</strong> <strong>sign bits separately</strong>:</p>
+<ul class="de-pdf-list"><li><strong>Addition:</strong> Add all bits including the sign bits. Any carry out of the sign bit is <strong>discarded</strong>.</li><li><strong>Subtraction (</strong>$A -B$<strong>):</strong> Take the 2's complement of $B$ (including its sign bit) and add to $A$. Discard any carry out of the sign bit.</li></ul>
+<h5 class="de-gate-heading"><strong>Worked 8-Bit Signed Arithmetic Examples</strong></h5>
+<p>Using 8-bit 2's complement: $+6 = 00000110$, $-6 = 11111010$, $+13 = 00001101$, $-13 = 11110011$.</p>
+<p>1. <code class="de-code-chip">(+6) + (+13)</code><strong>:</strong> <code class="de-code-chip">00000110 + 00001101 = 00010011</code> ($+19$) 2. <code class="de-code-chip">(-6) + (+13)</code><strong>:</strong> <code class="de-code-chip">11111010 + 00001101 = (1) 00000111</code> $discard carry$ <code class="de-code-chip">00000111</code> ($+7$) 3. <code class="de-code-chip">(+6) + (-13)</code><strong>:</strong> <code class="de-code-chip">00000110 + 11110011 = 11111001</code> ($-7$, since 2's comp of <code class="de-code-chip">11111001</code> is <code class="de-code-chip">00000111 = 7</code>) 4. <code class="de-code-chip">(-6) + (-13)</code><strong>:</strong> <code class="de-code-chip">11111010 + 11110011 = (1) 11101101</code> $discard carry$ <code class="de-code-chip">11101101</code> ($-19$)</p>
+<h4 class="de-subsec-heading">3.3 Signed Arithmetic Overflow Detection</h4>
+<p>In an $n$-bit 2's complement datapath (range $[-2^{n-1}, +2^{n-1}-1]$):</p>
+<ul class="de-pdf-list"><li>Adding a positive number and a negative number can <strong>never</strong> overflow (the magnitude strictly shrinks toward zero).</li><li><strong>Overflow occurs only when both operands have the SAME sign, yet the computed sum has the OPPOSITE sign</strong>:</li></ul>
+<div class="de-formula-block">$$V= A_{n-1}B_{n-1}\overline{S_{n-1}}+\overline{A_{n-1}}\overline{B_{n-1}}S_{n-1}$$</div>
+<ul class="de-pdf-list"><li><strong>Single-Gate Hardware Optimization (</strong>$V= C_{n-1} \oplus C_{n}$<strong>):</strong> Checking the carry entering the sign bit ($C_{n-1}$) and the carry leaving the sign bit ($C_{n}$) collapses the 3-variable check into a <strong>single 2-input XOR gate</strong>:</li></ul>
+<div class="de-formula-block">$$V= C_{in,MSB} \oplus C_{out,MSB}$$</div>
+<p>Why? If both operands are positive ($0 + 0$), $C_{out} =0$, so a sign flip to $1$ happens only if $C_{in} =1$ ($V= 1 \oplus 0 = 1$). If both operands are negative ($1 + 1$), $C_{out} =1$, so a sign flip to $0$ happens only if $C_{in} =0$ ($V= 0 \oplus 1 = 1$).</p>
+<h5 class="de-gate-heading"><strong>Worked 8-Bit Overflow Cases (Range: </strong>$[-128, +127]$<strong>)</strong></h5>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th></th><th><strong>Expression</strong></th><th><strong>Binary Addition (8-Bit)</strong></th><th></th><th></th><th></th><th><strong>Carry into MSB (</strong>$C_{7}$<strong>)</strong></th><th><strong>Carry out of MSB (</strong>$C_{8}$<strong>)</strong></th><th><strong>Overflow </strong>$V= C_{7} \oplus C_{8}$</th><th><strong>Verdict</strong></th></tr></thead><tbody><tr><td></td><td>$(+70) +$</td><td></td><td><code class="de-code-chip">01000110 + 01010000 =</code></td><td></td><td></td><td></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><strong>Overflow</strong> (<br>$+150 > +127)$</td></tr><tr><td></td><td><code class="de-code-chip">(+80)</code></td><td><code class="de-code-chip">10010110</code> ($-106$)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>$(-70) +$</td><td><code class="de-code-chip">10111010 + 10110000 = (1)</code></td><td></td><td></td><td></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><strong>Overflow</strong> (<br>$-150 < -128)$</td></tr><tr><td></td><td><code class="de-code-chip">(−80)</code></td><td><code class="de-code-chip">01101010</code> ($+106$)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>$(-20) +$</td><td><code class="de-code-chip">11101100 + 11100010 = (1)</code></td><td></td><td></td><td></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><strong>Valid</strong> ($-50$ fits;<br>ignore carry <code class="de-code-chip">1</code>)</td></tr><tr><td></td><td><code class="de-code-chip">(−30)</code></td><td></td><td><code class="de-code-chip">11001110</code></td><td>$(-50)$</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

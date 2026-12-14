@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.2 Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis | verifywithjay</title>
+  <meta name="description" content="Q9.1: Why does an Integrated Clock Gating (ICG) cell include scan_enable OR-ed with en ?">
+  <meta name="keywords" content="Verilog HDL, Tasks, Functions, Timing Checks, UDPs &amp; Synthesis, 4.2 Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_4/v_u4_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="4.2 Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis | verifywithjay">
+    <meta property="og:description" content="Q9.1: Why does an Integrated Clock Gating (ICG) cell include scan_enable OR-ed with en ?">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_4/v_u4_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Tasks, Functions, Timing Checks, UDPs & Synthesis">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.2 Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis | verifywithjay">
+    <meta name="twitter:description" content="Q9.1: Why does an Integrated Clock Gating (ICG) cell include scan_enable OR-ed with en ?">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "4.2 Timing Checks, Switch-Level, UDPs, PLI & Logic Synthesis",
+  "description": "Q9.1: Why does an Integrated Clock Gating (ICG) cell include scan_enable OR-ed with en ?",
+  "url": "https://verifywithjay.in/verilog/v_unit_4/v_u4_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Tasks, Functions, Timing Checks, UDPs & Synthesis, 4.2 Timing Checks, Switch-Level, UDPs, PLI & Logic Synthesis, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Tasks, Functions, Timing Checks, UDPs &amp; Synthesis</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">4.2 Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 4
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          4.2 Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Q9.1: Why does an Integrated Clock Gating (ICG) cell include scan_enable OR-ed with en ?
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Tasks, Functions, Timing Checks, UDPs &amp; Synthesis</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" data-toc-group="Part 1: Core Modules (1–9)" data-toc-label="Module 9: Timing, UDPs, PLI &amp; Synthesis" id="mod-9">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Module 09</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Timing Checks, Switch-Level, UDPs, PLI &amp; Logic Synthesis</h3>
+</div>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<li><strong><code class="font-mono text-xs">specify</code> Blocks &amp; SDF Back-Annotation:</strong> Model pin-to-pin path delays (<code class="font-mono text-xs">=&gt;</code> parallel, <code class="font-mono text-xs">*&gt;</code> full) and timing checks (<code class="font-mono text-xs">$setup, $hold, $setuphold, $width</code>) overwritten by <code class="font-mono text-xs">$sdf_annotate</code> after P&amp;R.</li>
+<li><strong>Switch-Level &amp; UDPs:</strong> Transistor primitives (<code class="font-mono text-xs">nmos, pmos, cmos, tranif1</code>) and User-Defined Primitives (<code class="font-mono text-xs">primitive...endprimitive</code>, scalar output first, scalar inputs only, no <code class="font-mono text-xs">z</code>).</li>
+<li><strong>Glitch-Free Integrated Clock Gating (ICG):</strong> Never gate clocks with a raw <code class="font-mono text-xs">assign gclk = clk &amp; en;</code> (clips clock pulses when <code class="font-mono text-xs">en</code> toggles while <code class="font-mono text-xs">clk=1</code>). Latch <code class="font-mono text-xs">en | scan_enable</code> on active-low <code class="font-mono text-xs">clk=0</code> before the AND gate.</li>
+<li><strong>Top 5 Synthesis vs. Simulation Mismatches:</strong> (1) Incomplete combinational sensitivity lists, (2) <code class="font-mono text-xs">#delay</code> in RTL assignments, (3) Relying on <code class="font-mono text-xs">initial</code> blocks instead of hardware reset, (4) Multiple <code class="font-mono text-xs">always</code> blocks writing one <code class="font-mono text-xs">reg</code>, and (5) <code class="font-mono text-xs">casex</code> masking runtime <code class="font-mono text-xs">x</code> states.</li>
+</ul>
+<!-- Inline SVG: Naive Clock Gate vs Safe ICG -->
+<figure class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4">
+<svg aria-label="Naive Clock Gate vs Safe Latched ICG" class="w-full h-auto" role="img" viewbox="0 0 820 175">
+<rect fill="#fef2f2" height="145" rx="10" stroke="#dc2626" stroke-width="1.5" width="350" x="20" y="15"></rect>
+<text fill="#991b1b" font-size="11.5" font-weight="800" text-anchor="middle" x="195" y="36">BUG: Naive Combinational Clock Gate</text>
+<text fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="11" x="65" y="72">en</text>
+<text fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="11" x="65" y="108">clk</text>
+<line stroke="#1e3a8a" stroke-width="2" x1="90" x2="145" y1="68" y2="68"></line>
+<line stroke="#1e3a8a" stroke-width="2" x1="90" x2="145" y1="104" y2="104"></line>
+<rect fill="#fee2e2" height="62" rx="8" stroke="#dc2626" stroke-width="1.5" width="85" x="145" y="54"></rect>
+<text fill="#7f1d1d" font-size="12" font-weight="800" text-anchor="middle" x="187" y="83">AND</text>
+<text fill="#991b1b" font-size="9.5" text-anchor="middle" x="187" y="99">clk &amp; en</text>
+<line stroke="#dc2626" stroke-width="2" x1="230" x2="275" y1="86" y2="86"></line>
+<text fill="#dc2626" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" x="282" y="90">gclk (GLITCH!)</text>
+<text fill="#7f1d1d" font-size="9.5" text-anchor="middle" x="195" y="142">If en toggles while clk=1, output clips clock!</text>
+<rect fill="#f0fdf4" height="145" rx="10" stroke="#16a34a" stroke-width="1.5" width="390" x="410" y="15"></rect>
+<text fill="#14532d" font-size="11.5" font-weight="800" text-anchor="middle" x="605" y="36">SAFE: Active-Low Latch ICG + DFT</text>
+<text fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="10" x="425" y="72">en | scan_en</text>
+<line stroke="#166534" stroke-width="2" x1="505" x2="535" y1="68" y2="68"></line>
+<rect fill="#dcfce7" height="44" rx="7" stroke="#16a34a" stroke-width="1.5" width="90" x="535" y="50"></rect>
+<text fill="#14532d" font-size="11" font-weight="700" text-anchor="middle" x="580" y="70">D-Latch</text>
+<text fill="#166534" font-size="9" text-anchor="middle" x="580" y="84">Active clk=0</text>
+<line stroke="#166534" stroke-width="2" x1="625" x2="665" y1="72" y2="72"></line>
+<text fill="#1e293b" font-family="JetBrains Mono, monospace" font-size="11" x="465" y="114">clk</text>
+<line stroke="#166534" stroke-width="2" x1="495" x2="665" y1="110" y2="110"></line>
+<line stroke="#166534" stroke-width="2" x1="580" x2="580" y1="110" y2="94"></line>
+<rect fill="#dcfce7" height="62" rx="8" stroke="#16a34a" stroke-width="1.5" width="70" x="665" y="58"></rect>
+<text fill="#14532d" font-size="12" font-weight="800" text-anchor="middle" x="700" y="93">AND</text>
+<line stroke="#166534" stroke-width="2" x1="735" x2="762" y1="90" y2="90"></line>
+<text fill="#14532d" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x="767" y="94">gclk</text>
+<text fill="#166534" font-size="9.5" text-anchor="middle" x="605" y="142">en_q stable while clk=1 → glitch-free gated clock</text>
+</svg>
+</figure>
+</div>
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-blue-50/90 to-indigo-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-200/80 dark:border-blue-900/60 shadow-sm p-5 space-y-3.5">
+<div class="flex items-start justify-between gap-2 border-b border-blue-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-blue-600 text-white">Instant Knowledge Check 9</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Timing, UDPs &amp; Synthesis Pitfalls</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-2.5 text-xs">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.1: Why does an Integrated Clock Gating (ICG) cell include <code class="font-mono">scan_enable</code> OR-ed with <code class="font-mono">en</code>?</p>
+<button class="reveal-btn mt-1.5 font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">A9.1:</strong> During ATPG scan shift, <code class="font-mono">en</code> may be <code class="font-mono">0</code>, which would shut off the gated clock and block scan chains from shifting unless bypassed by <code class="font-mono">scan_enable</code>.</div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3 border border-blue-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.2: Why are <code class="font-mono">// synopsys full_case</code> and <code class="font-mono">parallel_case</code> called "the evil twins"?</p>
+<button class="reveal-btn mt-1.5 font-semibold text-blue-600 dark:text-blue-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300"><strong class="text-emerald-700 dark:text-emerald-400">A9.2:</strong> Simulators ignore comments while synthesis tools alter logic based on them—causing severe pre-synthesis RTL vs. post-synthesis gate mismatches on unlisted or overlapping cases.</div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

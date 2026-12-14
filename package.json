@@ -1,7 +1,55 @@
 {
+  "name": "verifywithjay",
+  "version": "2.0.0",
+  "description": "Next-generation ASIC Design Verification educational platform",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run extract:all && npm run generate:static && vite build",
+    "preview": "vite preview",
+    "extract:curriculum": "node scripts/extract-curriculum-json.cjs",
+    "extract:quiz-bank": "node scripts/extract-quiz-bank-json.cjs",
+    "extract:interview-prep": "node scripts/extract-interview-prep-json.cjs",
+    "extract:all": "npm run extract:curriculum && npm run extract:quiz-bank && npm run extract:interview-prep",
+    "generate:static": "node scripts/generate-static-pages.cjs",
+    "generate:all": "npm run extract:all && npm run generate:static",
+    "lint": "eslint js/**/*.js",
+    "format": "prettier --write \"**/*.{js,json,css,html,md}\"",
+    "check:security": "node scripts/security-check.cjs"
+  },
+  "keywords": [
+    "asic",
+    "verification",
+    "vlsi",
+    "digital-electronics",
+    "verilog",
+    "systemverilog",
+    "uvm",
+    "education"
+  ],
+  "author": "Saggurthi Jayavanth <verifywithjay@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://verifywithjay.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jayavanthsaggurthi/verifywithjay"
+  },
+  "bugs": {
+    "url": "https://github.com/jayavanthsaggurthi/verifywithjay/issues"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.0",
+    "@eslint/js": "^8.56.0",
+    "globals": "^15.0.0"
+  },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.2",
+    "@supabase/supabase-js": "^2.39.0",
     "katex": "^0.19.1",
     "nodemailer": "^10.6.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

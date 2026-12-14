@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clause 15: Sequence &amp; Sequencer Classes | verifywithjay</title>
+  <meta name="description" content="Dynamic stimulus modeling: sequence items, sequence lifecycle, sequencer–driver handshake, arbitration, locking/grabbing, virtual sequences, sequence libraries, and layered stacks.">
+  <meta name="keywords" content="UVM Architecture, IEEE 1800.2 TLM, Config DB, Components &amp; Sequences (Clauses 12–15), Clause 15: Sequence &amp; Sequencer Classes, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/uvm/uvm_unit_13/uvm_u13_s4.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="Clause 15: Sequence &amp; Sequencer Classes | verifywithjay">
+    <meta property="og:description" content="Dynamic stimulus modeling: sequence items, sequence lifecycle, sequencer–driver handshake, arbitration, locking/grabbing, virtual sequences, sequence libraries, and layered stacks.">
+    <meta property="og:url" content="https://verifywithjay.in/uvm/uvm_unit_13/uvm_u13_s4.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="UVM Architecture">
+    <meta property="article:tag" content="IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15)">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clause 15: Sequence &amp; Sequencer Classes | verifywithjay">
+    <meta name="twitter:description" content="Dynamic stimulus modeling: sequence items, sequence lifecycle, sequencer–driver handshake, arbitration, locking/grabbing, virtual sequences, sequence libraries, and layered stacks.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clause 15: Sequence & Sequencer Classes",
+  "description": "Dynamic stimulus modeling: sequence items, sequence lifecycle, sequencer–driver handshake, arbitration, locking/grabbing, virtual sequences, sequence libraries, and layered stacks.",
+  "url": "https://verifywithjay.in/uvm/uvm_unit_13/uvm_u13_s4.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "UVM Architecture",
+  "keywords": "UVM Architecture, IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15), Clause 15: Sequence & Sequencer Classes, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "UVM Architecture - verifywithjay",
+    "description": "IEEE Std 1800.2 / UVM 1.2 Complete Architecture Guide (Units 1–10): Factory, Phasing, TLM, Sequences, RAL & UBus VIP",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">UVM Architecture</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/uvm" style="color:var(--text-muted);text-decoration:none;">IEEE 1800.2 TLM, Config DB, Components &amp; Sequences (Clauses 12–15)</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">Clause 15: Sequence &amp; Sequencer Classes</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:99px;font-size:0.75rem;font-weight:700;color:#E11D48;">
+          Unit 13
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          Clause 15: Sequence &amp; Sequencer Classes
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Dynamic stimulus modeling: sequence items, sequence lifecycle, sequencer–driver handshake, arbitration, locking/grabbing, virtual sequences, sequence libraries, and layered stacks.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> UVM Architecture</span>
+          <span>📖 <strong>Unit:</strong> IEEE 1800.2 TLM, Config DB, Components &amp; Sequences (Clauses 12–15)</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col pt-2 pb-6">
+  <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
+    <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Clause 15 · Stimulus Engine · IEEE Std 1800.2</span>
+      <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-white">Clause 15: Sequence &amp; Sequencer Classes</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Dynamic stimulus modeling: sequence items, sequence lifecycle, sequencer–driver handshake, arbitration, locking/grabbing, virtual sequences, sequence libraries, and layered stacks.</p>
+    </div>
+    <div class="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <div class="uvm-subtopic-block" id="c15-items-seqs"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.1</span><span>Sequence Items &amp; Sequences (uvm_sequence_item &amp; uvm_sequence)</span></h4><p>Unlike components, sequences are <strong>transient objects</strong> (<code>uvm_object &rarr; uvm_transaction &rarr; uvm_sequence_item &rarr; uvm_sequence_base &rarr; uvm_sequence #(REQ, RSP)</code>) created dynamically during simulation whenever stimulus is needed:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><strong><code>uvm_sequence_item</code>:</strong> Models an atomic protocol transaction carrying randomizable fields (<code>rand</code>), SystemVerilog <code>constraint</code> blocks, sequence metadata (<code>get_sequence_id()</code>, <code>get_transaction_id()</code>, parent sequencer handle <code>m_sequencer</code>), and item context depth.</li>
+  <li><strong><code>uvm_sequence #(REQ, RSP)</code>:</strong> Implements procedural stimulus orchestration inside its virtual <code>body()</code> task, surrounded by automated lifecycle hooks: <code>pre_start()</code> &rarr; <code>pre_body()</code> &rarr; <code>body()</code> &rarr; <code>post_body()</code> &rarr; <code>post_start()</code> (note: child sequences started via <code>start_item</code>/<code>finish_item</code> or sub-sequences invoked with <code>call_pre_post=0</code> skip <code>pre_body</code>/<code>post_body</code>). In IEEE 1800.2, <code>uvm_sequence_base</code> and <code>uvm_sequence#()</code> are formally <code>virtual</code> (abstract) classes—only concrete user subclasses may be instantiated.</li>
+</ul></div><div class="uvm-subtopic-block" id="c15-handshake"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.2</span><span>Sequencers &amp; Driver Handshake (uvm_sequencer)</span></h4><p>The <code>uvm_sequencer #(REQ, RSP)</code> (inheriting from <code>uvm_sequencer_base</code> and <code>uvm_sequencer_param_base</code>) acts as a multi-producer, single-consumer traffic controller bridging dynamic sequences and the static <code>uvm_driver</code>. The canonical pull handshake relies on <strong>late randomization</strong>—randomizing an item <em>only after</em> the driver signals readiness so constraints can sample live DUT state:</p>
+<ol class="list-decimal pl-5 space-y-1.5">
+  <li>Sequence calls <code>start_item(req)</code>, which calls <code>wait_for_grant()</code> and blocks until the driver requests work and the sequencer's arbitrator selects this sequence.</li>
+  <li>Driver calls <code>seq_item_port.get_next_item(req)</code> (or <code>try_next_item</code> / <code>get</code>), signaling readiness to the sequencer.</li>
+  <li>Now granted the bus slot, the sequence runs <code>req.randomize() with {...}</code> and calls <code>finish_item(req)</code> (<code>send_request()</code> + <code>wait_for_item_done()</code>).</li>
+  <li>The sequencer delivers the handle to the driver, which drives the DUT pins and finally invokes <code>seq_item_port.item_done(rsp)</code> (optionally returning a response object or using <code>put_response(rsp)</code> when pipelined drivers overlap requests).</li>
+</ol>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_15_sequence_driver_handshake.png" alt="Sequence-Sequencer-Driver Handshake and Arbitration Lifecycle" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 15 — Complete Sequence–Sequencer–Driver Pull Handshake, Late Randomization, Response Return, and Arbitration Modes</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c15-macros-apis"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.3</span><span>Sequence Execution Macros &amp; APIs</span></h4><p>Sequences can execute transactions either via explicit procedural calls (<code>start_item()</code> / <code>randomize()</code> / <code>finish_item()</code>) or via shorthand macros (<code>`uvm_do</code>, <code>`uvm_do_with</code>, <code>`uvm_create</code>, <code>`uvm_send</code>, <code>`uvm_rand_send_with</code>). Explicit <code>start_item</code>/<code>finish_item</code> is widely preferred in production testbenches because it exposes exact control over factory creation, inline constraint failure handling, and transaction timing, whereas <code>`uvm_do</code> silently wraps creation, arbitration, randomization, and execution in one macro.</p>
+<p>Note also <code>get_response(rsp)</code> (matching responses by <code>transaction_id</code> when <code>use_response_handler(1)</code> is off, or asynchronous <code>response_handler(rsp)</code> callback when nonblocking pipelined response collection is required).</p></div><div class="uvm-subtopic-block" id="c15-arb-lock"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.4</span><span>Arbitration, Locking &amp; Priority</span></h4><p>When multiple sequences run concurrently on the same sequencer (e.g., background traffic + interrupt handler), the sequencer arbitrates grants using one of six modes set via <code>set_arbitration()</code>:</p>
+<ul class="list-disc pl-5 space-y-1.5">
+  <li><code>UVM_SEQ_ARB_FIFO</code> (default): Grants in strict request arrival order (ignoring priority).</li>
+  <li><code>UVM_SEQ_ARB_WEIGHTED</code>: Weighted random selection proportional to each sequence's integer priority.</li>
+  <li><code>UVM_SEQ_ARB_RANDOM</code>: Uniform random selection across eligible sequences.</li>
+  <li><code>UVM_SEQ_ARB_STRICT_FIFO</code> / <code>UVM_SEQ_ARB_STRICT_RANDOM</code>: Always selects from the highest-priority ready group (breaking ties via FIFO or random).</li>
+  <li><code>UVM_SEQ_ARB_USER</code>: Delegates selection to a user-overridden <code>user_priority_arbitration()</code> method.</li>
+</ul>
+<p>For atomic multi-beat transactions that must not be interleaved, a sequence calls <strong><code>lock()</code></strong> (waits politely in the arbitration queue until granted exclusive access) or <strong><code>grab()</code></strong> (preempts to the very front of the queue immediately, ideal for urgent error/interrupt recovery), releasing ownership via <code>unlock()</code> or <code>ungrab()</code>.</p></div><div class="uvm-subtopic-block" id="c15-virtual-lib"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.5</span><span>Virtual Sequences &amp; Sequence Libraries (uvm_sequence_library)</span></h4><p><strong>Virtual Sequences</strong> coordinate stimulus across multiple heterogeneous interfaces (for example, configuring DMA registers via an APB sequencer, triggering traffic on an AXI sequencer, and waiting on an interrupt monitor). A virtual sequence executes either on a <code>null</code> sequencer (holding direct target sequencer handles inside itself or a configuration object) or on a lightweight <code>uvm_virtual_sequencer</code> (a sequencer with no connected driver) accessed via the type-safe <code>`uvm_declare_p_sequencer</code> macro.</p>
+<p><strong><code>uvm_sequence_library #(REQ, RSP)</code></strong> is itself a sequence that manages a pool of registered candidate sequence types and executes <code>min_random_count</code> to <code>max_random_count</code> iterations automatically using one of four selection policies: <code>UVM_SEQ_LIB_RAND</code> (random), <code>UVM_SEQ_LIB_RANDC</code> (random cyclic without repeats until exhausted), <code>UVM_SEQ_LIB_ITEM</code> (single item generation), or <code>UVM_SEQ_LIB_USER</code> (custom <code>select_sequence()</code>).</p>
+<figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
+  <img src="assets/uvm_diagrams/fig_16_virtual_and_layered_sequences.png" alt="Virtual Sequences, Sequence Libraries and Layered Protocol Stacks" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 16 — Multi-Agent Virtual Sequences, uvm_sequence_library Selection Modes, and Layered Translating Sequences</figcaption>
+</figure></div><div class="uvm-subtopic-block" id="c15-layered"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.6</span><span>Layered &amp; Translating Sequences</span></h4><p>Complex protocols such as PCIe, USB, Ethernet, or NVMe are naturally layered (Application &rarr; Transaction &rarr; Data Link &rarr; Physical). Rather than cramming all abstraction layers into one monolithic driver, UVM stacks multiple sequencer pairs: upper-layer sequences generate high-level packets onto an upper sequencer, while a long-lived <strong>translating sequence</strong> runs on the lower sequencer, pulling upper items (via <code>upper_seqr.get_next_item()</code>), fragmenting or encapsulating them into lower-layer frames, and executing them via <code>start_item()</code>/<code>finish_item()</code> down toward the physical driver.</p></div>
+    </div>
+  </div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/uvm" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to UVM Architecture Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

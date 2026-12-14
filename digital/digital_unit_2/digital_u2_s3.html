@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Universal Gate &amp; 2:1 Multiplexer Realizations | verifywithjay</title>
+  <meta name="description" content="A building block is functionally complete (universal) if any Boolean function—meaning NOT , AND , and OR —can be constructed solely from copies of that block. Both 2-input NAND ,...">
+  <meta name="keywords" content="Digital Electronics, Boolean Algebra, Karnaugh Maps &amp; Universal Realizations, 3. Universal Gate &amp; 2:1 Multiplexer Realizations, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_2/digital_u2_s3.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="3. Universal Gate &amp; 2:1 Multiplexer Realizations | verifywithjay">
+    <meta property="og:description" content="A building block is functionally complete (universal) if any Boolean function—meaning NOT , AND , and OR —can be constructed solely from copies of that block. Both 2-input NAND ,...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_2/digital_u2_s3.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Boolean Algebra, Karnaugh Maps & Universal Realizations">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3. Universal Gate &amp; 2:1 Multiplexer Realizations | verifywithjay">
+    <meta name="twitter:description" content="A building block is functionally complete (universal) if any Boolean function—meaning NOT , AND , and OR —can be constructed solely from copies of that block. Both 2-input NAND ,...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "3. Universal Gate & 2:1 Multiplexer Realizations",
+  "description": "A building block is functionally complete (universal) if any Boolean function—meaning NOT , AND , and OR —can be constructed solely from copies of that block. Both 2-input NAND ,...",
+  "url": "https://verifywithjay.in/digital/digital_unit_2/digital_u2_s3.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Boolean Algebra, Karnaugh Maps & Universal Realizations, 3. Universal Gate & 2:1 Multiplexer Realizations, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Boolean Algebra, Karnaugh Maps &amp; Universal Realizations</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">3. Universal Gate &amp; 2:1 Multiplexer Realizations</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 2
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          3. Universal Gate &amp; 2:1 Multiplexer Realizations
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          A building block is functionally complete (universal) if any Boolean function—meaning NOT , AND , and OR —can be constructed solely from copies of that block. Both 2-input NAND ,...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Boolean Algebra, Karnaugh Maps &amp; Universal Realizations</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">3. Universal Gate &amp; 2:1 Multiplexer Realizations</h3>
+<p>A building block is <strong>functionally complete (universal)</strong> if any Boolean function—meaning <code class="de-code-chip">NOT</code>, <code class="de-code-chip">AND</code>, and <code class="de-code-chip">OR</code>—can be constructed solely from copies of that block. Both <strong>2-input NAND</strong>, <strong>2-input NOR</strong>, and the <strong>2:1 Multiplexer</strong> (given logic <code class="de-code-chip">0</code> and <code class="de-code-chip">1</code> rails) are functionally complete.</p>
+<h4 class="de-subsec-heading">Summary Table: Exact Resource Counts</h4>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Target Logic Function</strong></th><th><strong>Boolean Definition</strong></th><th><strong>2-Input NAND Gates</strong></th><th><strong>2-Input NOR Gates</strong></th><th><strong>2:1 MUX (Pure </strong> <code class="de-code-chip">A, B, 0, 1</code><strong> only)</strong></th><th><strong>2:1 MUX (If </strong>$\overline{B}$<strong> rail exists)</strong></th></tr></thead><tbody><tr><td><strong>NOT</strong> ($Y=\overline{A}$)</td><td>$A^{'}$</td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td></tr><tr><td><code class="de-code-chip">AND (Y= AB)</code></td><td><code class="de-code-chip">A ⋅B</code></td><td><code class="de-code-chip">2</code></td><td><code class="de-code-chip">3</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><strong>OR</strong> ($Y= A + B$)</td><td>$A + B$</td><td><strong>3</strong></td><td><strong>2</strong></td><td><strong>1</strong></td><td><strong>1</strong></td></tr><tr><td><code class="de-code-chip">NAND (Y=</code>$\overline{AB}$<code class="de-code-chip">)</code></td><td><code class="de-code-chip">(AB)′</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">4</code></td><td><code class="de-code-chip">2</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><strong>NOR</strong> ($Y=\overline{A + B}$)</td><td>$(A + B)^{'}$</td><td><strong>4</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>1</strong></td></tr><tr><td><code class="de-code-chip">XOR (Y= A ⊕B)</code></td><td><code class="de-code-chip">A B′ +AB′</code></td><td><code class="de-code-chip">4</code></td><td><code class="de-code-chip">5</code></td><td><code class="de-code-chip">2</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><strong>XNOR</strong> ($Y= A \odot B$)</td><td>$A B^{''}+AB$</td><td><strong>5</strong></td><td><strong>4</strong></td><td><strong>2</strong></td><td><strong>1</strong></td></tr></tbody></table></div>
+<div class="de-callout"><p>Notice the <strong>exact duality</strong> between NAND and NOR counts: <code class="de-code-chip">(AND ↔ OR)</code> swaps <code class="de-code-chip">2 ↔ 3</code>, <code class="de-code-chip">(NAND ↔ NOR)</code> swaps <code class="de-code-chip">1 ↔ 4</code>, and <code class="de-code-chip">(XOR ↔ XNOR)</code> swaps <code class="de-code-chip">4 ↔ 5</code>!</p></div>
+<h4 class="de-subsec-heading">3.1 Realizing All 7 Logic Gates Using Only 2-Input NAND Gates</h4>
+<h5 class="de-gate-heading"><strong>1. NOT Gate Using NAND (1 NAND Gate)</strong></h5>
+<p>Tie both inputs together (or tie the spare input to logic <code class="de-code-chip">1</code>):</p>
+<div class="de-formula-block">$$Y=\overline{A \cdot A}=\overline{A}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p017_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>2. AND Gate Using NAND (2 NAND Gates)</strong></h5>
+<p>Invert the output of a 2-input NAND gate with a second NAND inverter:</p>
+<div class="de-formula-block">$$Y=\overline{(\overline{A \cdot B}) \cdot (\overline{A \cdot B})}=AB$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p017_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>3. OR Gate Using NAND (3 NAND Gates)</strong></h5>
+<p>Invert both inputs with NAND inverters and feed them into a third NAND (<code class="de-code-chip">bubble-OR</code> via De Morgan's law):</p>
+<div class="de-formula-block">$$Y=\overline{\overline{A}\cdot\overline{B}}=A + B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p017_2.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>4. NAND Gate Using NAND (1 NAND Gate — Native Primitive)</strong></h5>
+<div class="de-formula-block">$$Y=\overline{A \cdot B}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p018_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>5. NOR Gate Using NAND (4 NAND Gates)</strong></h5>
+<p>Add one NAND inverter to the output of the 3-gate NAND OR circuit:</p>
+<div class="de-formula-block">$$Y=\overline{(\overline{\overline{A}\cdot\overline{B}})}=\overline{A + B}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p018_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>6. XOR Gate Using NAND (Minimal 4 NAND Gates)</strong></h5>
+<p>Share the common term $G_{1} =\overline{AB}$:</p>
+<div class="de-formula-block">$$G_{2} =\overline{A \cdot G_{1}}=\overline{A(\overline{AB})}=\overline{\overline{AB}},G_{3} =\overline{B \cdot G_{1}}=\overline{\overline{A}B}$$</div>
+<div class="de-formula-block">$$Y=\overline{G_{2} \cdot G_{3}}=A\overline{B}+\overline{A}B=A \oplus B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p018_2.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>7. XNOR Gate Using NAND (Minimal 5 NAND Gates)</strong></h5>
+<p>Invert the 4-gate NAND XOR output with a 5th NAND inverter:</p>
+<div class="de-formula-block">$$Y=\overline{A \oplus B}=A \odot B=\overline{A B}+AB$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p018_3.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">3.2 Realizing All 7 Logic Gates Using Only 2-Input NOR Gates</h4>
+<h5 class="de-gate-heading"><strong>1. NOT Gate Using NOR (1 NOR Gate)</strong></h5>
+<p>Tie both inputs together (or tie the spare input to logic <code class="de-code-chip">0</code>):</p>
+<div class="de-formula-block">$$Y=\overline{A + A}=\overline{A}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p019_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>2. OR Gate Using NOR (2 NOR Gates)</strong></h5>
+<p>Invert the output of a 2-input NOR gate with a second NOR inverter:</p>
+<div class="de-formula-block">$$Y=\overline{(\overline{A + B}) + (\overline{A + B})}=A + B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p019_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>3. AND Gate Using NOR (3 NOR Gates)</strong></h5>
+<p>Invert both inputs with NOR inverters and feed them into a third NOR (<code class="de-code-chip">bubble-AND</code> via De Morgan's law):</p>
+<div class="de-formula-block">$$Y=\overline{\overline{A}+\overline{B}}=A \cdot B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p019_2.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>4. NOR Gate Using NOR (1 NOR Gate — Native Primitive)</strong></h5>
+<div class="de-formula-block">$$Y=\overline{A + B}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p019_3.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>5. NAND Gate Using NOR (4 NOR Gates)</strong></h5>
+<p>Invert the output of the 3-gate NOR AND circuit using a 4th NOR inverter:</p>
+<div class="de-formula-block">$$Y=\overline{(\overline{\overline{A}+\overline{B}})}=\overline{AB}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p020_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>6. XNOR Gate Using NOR (Minimal 4 NOR Gates)</strong></h5>
+<p>Notice the exact dual of the 4-gate NAND XOR: here <strong>4 NOR gates naturally produce XNOR</strong>!</p>
+<div class="de-formula-block">$$G_{1} =\overline{A + B},G_{2} =\overline{A + G_{1}}=\overline{A}B,G_{3} =\overline{B + G_{1}}=\overline{AB}$$</div>
+<div class="de-formula-block">$$Y=\overline{G_{2} + G_{3}}=\overline{\overline{A}B + A\overline{B}}=\overline{A \oplus B}=A \odot B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p020_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>7. XOR Gate Using NOR (Minimal 5 NOR Gates)</strong></h5>
+<p>Invert the 4-gate NOR XNOR output with a 5th NOR inverter:</p>
+<div class="de-formula-block">$$Y=\overline{A \odot B}=A \oplus B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p020_2.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">3.3 Realizing All 7 Logic Gates Using Only 2:1 Multiplexers</h4>
+<p>A 2:1 Multiplexer implements <strong>Shannon's Expansion Theorem</strong> around its select pin $S$:</p>
+<div class="de-formula-block">$$Y=\overline{S}\cdot I_{0} +S \cdot I_{1}$$</div>
+<p>Using <strong>strictly 2:1 MUXes</strong> with only uncomplemented inputs $A, B$ and constants <code class="de-code-chip">0</code> (<code class="de-code-chip">GND</code>), <code class="de-code-chip">1</code> (<code class="de-code-chip">VDD</code>):</p>
+<h5 class="de-gate-heading"><strong>1. NOT Gate Using 2:1 MUX (1 MUX)</strong></h5>
+<p>Set $S= A$, $I_{0} =1$, $I_{1} =0\Longrightarrow Y=\overline{A}(1) +A(0) =\overline{A}$.</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p020_3.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>2. AND Gate Using 2:1 MUX (1 MUX)</strong></h5>
+<p>Set $S= A$, $I_{0} =0$, $I_{1} =B\Longrightarrow Y=\overline{A}(0) +A(B) = A \cdot B$.</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p021_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>3. OR Gate Using 2:1 MUX (1 MUX)</strong></h5>
+<p>Set $S= A$, $I_{0} =B$, $I_{1} =1\Longrightarrow Y=\overline{A}(B) +A(1) = A + B$.</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p021_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>4. NAND Gate Using 2:1 MUX (2 MUXes strictly; 1 MUX if </strong>$\overline{B}$<strong> available)</strong></h5>
+<p>MUX 1 computes $\overline{B}$($S= B, I_{0} =1, I_{1} =0$). MUX 2 selects between <code class="de-code-chip">1</code> and $\overline{B}$ via $S= A$:</p>
+<div class="de-formula-block">$$Y=\overline{A}(1) +A(\overline{B}) =\overline{A}+\overline{B}=\overline{AB}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p021_2.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>5. NOR Gate Using 2:1 MUX (2 MUXes strictly; 1 MUX if </strong>$\overline{B}$<strong> available)</strong></h5>
+<p>MUX 1 computes $\overline{B}$. MUX 2 selects between $\overline{B}$ and <code class="de-code-chip">0</code> via $S= A$:</p>
+<div class="de-formula-block">$$Y=\overline{A}(\overline{B}) +A(0) =\overline{AB}=\overline{A + B}$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p021_3.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>6. XOR Gate Using 2:1 MUX (2 MUXes strictly; 1 MUX if </strong>$\overline{B}$<strong> available)</strong></h5>
+<p>MUX 1 produces $\overline{B}$. MUX 2 selects $B$ when $A = 0$ and $\overline{B}$ when $A = 1$:</p>
+<div class="de-formula-block">$$Y=\overline{A}B +A\overline{B}=A \oplus B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p022_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h5 class="de-gate-heading"><strong>7. XNOR Gate Using 2:1 MUX (2 MUXes strictly; 1 MUX if </strong>$\overline{B}$<strong> available)</strong></h5>
+<p>Swap the data inputs of MUX 2 so it selects $\overline{B}$ when $A = 0$ and $B$ when $A = 1$:</p>
+<div class="de-formula-block">$$Y=\overline{AB}+AB= A \odot B$$</div>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p022_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

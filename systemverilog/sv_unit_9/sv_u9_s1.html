@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.1 Object-Oriented Programming (OOP) &amp; Polymorphism | verifywithjay</title>
+  <meta name="description" content="1) Never invoke an overridden virtual method from inside a base constructor new() : dynamic dispatch runs the derived override before the derived class&#39;s own properties or sub-hand">
+  <meta name="keywords" content="SystemVerilog, Object-Oriented Programming (OOP) &amp; Polymorphism, 9.1 Object-Oriented Programming (OOP) &amp; Polymorphism, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_9/sv_u9_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="9.1 Object-Oriented Programming (OOP) &amp; Polymorphism | verifywithjay">
+    <meta property="og:description" content="1) Never invoke an overridden virtual method from inside a base constructor new() : dynamic dispatch runs the derived override before the derived class&#39;s own properties or sub-hand">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_9/sv_u9_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="Object-Oriented Programming (OOP) & Polymorphism">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.1 Object-Oriented Programming (OOP) &amp; Polymorphism | verifywithjay">
+    <meta name="twitter:description" content="1) Never invoke an overridden virtual method from inside a base constructor new() : dynamic dispatch runs the derived override before the derived class&#39;s own properties or sub-hand">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "9.1 Object-Oriented Programming (OOP) & Polymorphism",
+  "description": "1) Never invoke an overridden virtual method from inside a base constructor new() : dynamic dispatch runs the derived override before the derived class's own properties or sub-hand",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_9/sv_u9_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, Object-Oriented Programming (OOP) & Polymorphism, 9.1 Object-Oriented Programming (OOP) & Polymorphism, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">Object-Oriented Programming (OOP) &amp; Polymorphism</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">9.1 Object-Oriented Programming (OOP) &amp; Polymorphism</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 9
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          9.1 Object-Oriented Programming (OOP) &amp; Polymorphism
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          1) Never invoke an overridden virtual method from inside a base constructor new() : dynamic dispatch runs the derived override before the derived class&#39;s own properties or sub-hand
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> Object-Oriented Programming (OOP) &amp; Polymorphism</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-12 border-b-2 border-slate-200 dark:border-slate-800" id="mod-9">
+<!-- LEFT: Main Topic Content -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 guide-main-col">
+<div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Module 09</span>
+<h3 class="text-xl sm:text-2xl font-extrabold mt-2 text-slate-900 dark:text-white">Object-Oriented Programming (OOP) &amp; Polymorphism</h3>
+</div>
+<div class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<h4 class="text-base font-bold text-slate-900 dark:text-white">9.1 Complete Breakdown of All 10 OOP Mechanisms</h4>
+<ol class="list-decimal pl-5 space-y-1.5">
+<li><strong>Classes, Objects, Handles, Constructors (<code class="font-mono text-xs">new</code>) &amp; <code class="font-mono text-xs">this</code>:</strong> Declaring <code class="font-mono text-xs">pkt p;</code> creates a handle initialized to <code class="font-mono text-xs">null</code>; calling <code class="font-mono text-xs">p = new();</code> allocates an object on the heap. <code class="font-mono text-xs">this</code> refers to the active instance inside non-static methods, and automatic garbage collection frees unreachable heap objects.</li>
+<li><strong>Encapsulation (<code class="font-mono text-xs">public, local, protected</code>):</strong> Members default to <code class="font-mono text-xs">public</code>. <code class="font-mono text-xs">local</code> hides members strictly inside the declaring class (subclasses cannot access them); <code class="font-mono text-xs">protected</code> exposes members to the declaring class and derived subclasses while hiding them from external callers.</li>
+<li><strong><code class="font-mono text-xs">static</code> Properties &amp; <code class="font-mono text-xs">static</code> Methods (<code class="font-mono text-xs">::</code>):</strong> Allocated once per class specialization and accessed via <code class="font-mono text-xs">ClassName::member</code>. Static methods lack a <code class="font-mono text-xs">this</code> handle, cannot access instance properties, and cannot be declared <code class="font-mono text-xs">virtual</code>.</li>
+<li><strong>Inheritance (<code class="font-mono text-xs">extends</code>), <code class="font-mono text-xs">super</code> &amp; Method Hiding vs. Overriding:</strong> Single inheritance via <code class="font-mono text-xs">class Child extends Parent;</code>. <code class="font-mono text-xs">super.new(args)</code> must be the first statement if the parent constructor takes arguments. Redefining a non-virtual method hides it statically by handle type; redefining a <code class="font-mono text-xs">virtual</code> method overrides it dynamically.</li>
+<li><strong>Polymorphism &amp; Dynamic Dispatch (<code class="font-mono text-xs">virtual</code> Methods):</strong> Calling a <code class="font-mono text-xs">virtual</code> method through a base-class handle dispatches at runtime via the heap object's actual type. Once declared <code class="font-mono text-xs">virtual</code> in a base class, matching subclass overrides stay implicitly virtual.</li>
+<li><strong>Abstract Classes (<code class="font-mono text-xs">virtual class</code>) &amp; <code class="font-mono text-xs">pure virtual</code> Methods:</strong> Incomplete base templates that cannot be constructed directly with <code class="font-mono text-xs">new()</code>. Concrete subclasses are forced by the compiler to implement all bodyless <code class="font-mono text-xs">pure virtual</code> prototypes.</li>
+<li><strong>Interface Classes (<code class="font-mono text-xs">interface class</code> &amp; <code class="font-mono text-xs">implements</code>):</strong> Circumvent single inheritance safely by defining pure behavioral contracts (containing only <code class="font-mono text-xs">pure virtual</code> methods, <code class="font-mono text-xs">typedef</code>s, and <code class="font-mono text-xs">parameter</code>s—never data members or constructors).</li>
+<li><strong>Handle Assignment vs. Shallow Copy (<code class="font-mono text-xs">new h1</code>) vs. Deep Copy (<code class="font-mono text-xs">deep_copy()</code>):</strong> Handle assignment aliases the same object; <code class="font-mono text-xs">new h1</code> clones top-level scalars/arrays without invoking <code class="font-mono text-xs">new()</code>, leaving nested class handles aliased; deep copy recursively constructs fresh clones of all nested objects.</li>
+<li><strong>Upcasting vs. Downcasting (<code class="font-mono text-xs">$cast</code>):</strong> Assigning derived → base (<code class="font-mono text-xs">b = d;</code>) is an implicit upcast (always safe). Assigning base → derived requires runtime-checked downcast <code class="font-mono text-xs">$cast(d, b)</code>.</li>
+<li><strong>Parameterized Classes, Forward Typedefs &amp; <code class="font-mono text-xs">extern</code> Methods:</strong> <code class="font-mono text-xs">class fifo #(type T=int, int DEPTH=8);</code> generates distinct types with independent static properties for every distinct specialization!</li>
+</ol>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+<table class="w-full text-left text-xs sm:text-sm border-collapse">
+<thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">
+<tr>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Comparison Aspect</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Handle Assignment (<code class="font-mono text-xs">h2 = h1</code>)</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Shallow Copy (<code class="font-mono text-xs">h2 = new h1</code>)</th>
+<th class="p-3 border-b border-slate-200 dark:border-slate-700">Deep Copy (<code class="font-mono text-xs">h2 = h1.deep_copy()</code>)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+<tr><td class="p-2.5 font-semibold">New Top-Level Object?</td><td class="p-2.5">No (both handles alias same object)</td><td class="p-2.5">Yes (built-in top-level copy)</td><td class="p-2.5">Yes (user-written clone method)</td></tr>
+<tr><td class="p-2.5 font-semibold">Top-Level Scalar / Array</td><td class="p-2.5">Shared (writes affect both)</td><td class="p-2.5">Independent copies</td><td class="p-2.5">Independent copies</td></tr>
+<tr class="bg-amber-50/40 dark:bg-amber-950/20"><td class="p-2.5 font-semibold">Nested Class-Handle Fields</td><td class="p-2.5">Shared reference</td><td class="p-2.5 font-semibold text-amber-700 dark:text-amber-300">Shared reference (nested sub-object aliased!)</td><td class="p-2.5 font-semibold text-emerald-700 dark:text-emerald-300">Independent (recursively cloned)</td></tr>
+<tr><td class="p-2.5 font-semibold">Constructor <code class="font-mono text-xs">new()</code> Called?</td><td class="p-2.5">No</td><td class="p-2.5">No (raw member-by-member copy)</td><td class="p-2.5">Yes (called explicitly inside method)</td></tr>
+<tr><td class="p-2.5 font-semibold">Mutating Nested Field via <code class="font-mono text-xs">h2</code></td><td class="p-2.5">Mutates <code class="font-mono text-xs">h1</code></td><td class="p-2.5 text-rose-600 dark:text-rose-400 font-semibold">Mutates h1!</td><td class="p-2.5 text-emerald-600 dark:text-emerald-400 font-semibold">Does NOT affect h1</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm space-y-1.5">
+<div class="font-bold text-amber-900 dark:text-amber-300">9.4 Pitfall: Calling a Virtual Method in a Constructor &amp; Shallow-Copy Mutation</div>
+<p class="text-amber-800 dark:text-amber-200/90">1) Never invoke an overridden <code class="font-mono text-xs">virtual</code> method from inside a base constructor <code class="font-mono text-xs">new()</code>: dynamic dispatch runs the derived override before the derived class's own properties or sub-handles have been constructed! 2) Putting a transaction directly into a mailbox without <code class="font-mono text-xs">deep_copy()</code> causes generator randomization to overwrite queued items.</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">9.5 Complete Unified Code Example (Mutation Proof + Polymorphism + Casting)</span>
+<button class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition" type="button">Copy Code</button>
+</div>
+<pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto border border-slate-800"><code><span class="kw">module</span> mod9_oop_demo;
+  <span class="kw">interface class</span> printable_ic;
+    <span class="kw">pure virtual function</span> <span class="typ">string</span> sprint();
+  <span class="kw">endclass</span>
+
+  <span class="kw">class</span> sub_hdr;
+    <span class="typ">int</span> tag;
+    <span class="kw">function</span> <span class="kw">new</span>(<span class="typ">int</span> t = <span class="num">0</span>); tag = t; <span class="kw">endfunction</span>
+    <span class="kw">function</span> sub_hdr deep_copy(); <span class="kw">return</span> <span class="kw">new</span>(<span class="kw">this</span>.tag); <span class="kw">endfunction</span>
+  <span class="kw">endclass</span>
+
+  <span class="kw">class</span> base_pkt #(<span class="kw">type</span> T = <span class="typ">int</span>) <span class="kw">implements</span> printable_ic;
+    <span class="kw">static</span> <span class="typ">int</span> created = <span class="num">0</span>;
+    <span class="typ">int</span>        addr;
+    sub_hdr    hdr;
+
+    <span class="kw">function</span> <span class="kw">new</span>(<span class="typ">int</span> a = <span class="num">0</span>, <span class="typ">int</span> t = <span class="num">0</span>);
+      created++; addr = a; hdr = <span class="kw">new</span>(t);
+    <span class="kw">endfunction</span>
+
+    <span class="kw">virtual function</span> base_pkt#(T) deep_copy();
+      base_pkt#(T) cp = <span class="kw">new</span>(<span class="kw">this</span>.addr, <span class="num">0</span>);
+      cp.hdr = <span class="kw">this</span>.hdr.deep_copy(); <span class="cmt">// Recursively clone nested handle!</span>
+      <span class="kw">return</span> cp;
+    <span class="kw">endfunction</span>
+
+    <span class="kw">virtual function</span> <span class="typ">string</span> sprint();
+      <span class="kw">return</span> <span class="sys">$sformatf</span>(<span class="str">"Base addr=0x%0h tag=%0d"</span>, addr, hdr.tag);
+    <span class="kw">endfunction</span>
+  <span class="kw">endclass</span>
+
+  <span class="kw">class</span> err_pkt #(<span class="kw">type</span> T = <span class="typ">int</span>) <span class="kw">extends</span> base_pkt#(T);
+    <span class="typ">bit</span> inject_err = <span class="num">1'b1</span>;
+    <span class="kw">function</span> <span class="kw">new</span>(<span class="typ">int</span> a = <span class="num">0</span>, <span class="typ">int</span> t = <span class="num">0</span>); <span class="kw">super</span>.<span class="kw">new</span>(a, t); <span class="kw">endfunction</span>
+    <span class="kw">virtual function</span> <span class="typ">string</span> sprint();
+      <span class="kw">return</span> {<span class="kw">super</span>.sprint(), <span class="str">" [ERR]"</span>};
+    <span class="kw">endfunction</span>
+  <span class="kw">endclass</span>
+
+  <span class="kw">initial</span> <span class="kw">begin</span>
+    base_pkt#(<span class="typ">int</span>) b_h, p_shallow, p_deep;
+    err_pkt#(<span class="typ">int</span>)  e_h = <span class="kw">new</span>(<span class="num">32'h10</span>, <span class="num">1</span>), cast_h;
+
+    <span class="cmt">// 1. Polymorphism + Upcast/Downcast</span>
+    b_h = e_h;
+    <span class="sys">$display</span>(<span class="str">"Poly: %s | Count=%0d"</span>, b_h.sprint(), base_pkt#(<span class="typ">int</span>)::created);
+    <span class="kw">if</span> (<span class="sys">$cast</span>(cast_h, b_h)) <span class="sys">$display</span>(<span class="str">"Downcast OK: err=%0b"</span>, cast_h.inject_err);
+
+    <span class="cmt">// 2. Shallow vs Deep Copy Mutation Proof</span>
+    p_shallow = <span class="kw">new</span> e_h;
+    p_shallow.addr    = <span class="num">32'h20</span>;
+    p_shallow.hdr.tag = <span class="num">99</span>; <span class="cmt">// Mutates e_h.hdr.tag too!</span>
+    <span class="sys">$display</span>(<span class="str">"After Shallow -&gt; e_h.addr=0x%0h e_h.hdr.tag=%0d (MUTATED!)"</span>,
+             e_h.addr, e_h.hdr.tag);
+
+    p_deep = e_h.deep_copy();
+    p_deep.hdr.tag = <span class="num">777</span>;   <span class="cmt">// Does NOT touch e_h.hdr.tag!</span>
+    <span class="sys">$display</span>(<span class="str">"After Deep    -&gt; e_h.hdr.tag=%0d (UNCHANGED!)"</span>, e_h.hdr.tag);
+  <span class="kw">end</span>
+  <span class="cmt">// Expected Output:</span>
+  <span class="cmt">// Poly: Base addr=0x10 tag=1 [ERR] | Count=1</span>
+  <span class="cmt">// Downcast OK: err=1</span>
+  <span class="cmt">// After Shallow -&gt; e_h.addr=0x10 e_h.hdr.tag=99 (MUTATED!)</span>
+  <span class="cmt">// After Deep    -&gt; e_h.hdr.tag=99 (UNCHANGED!)</span>
+<span class="kw">endmodule</span></code></pre>
+</div>
+</div>
+<!-- RIGHT: Instant Knowledge Check 9 -->
+<aside class="knowledge-check-sidebar bg-gradient-to-b from-indigo-50/90 to-blue-50/70 dark:from-slate-900 dark:to-slate-900 rounded-2xl border-2 border-indigo-200/80 dark:border-indigo-900/60 shadow-sm p-5 space-y-4">
+<div class="flex items-start justify-between gap-2 border-b border-indigo-200/70 dark:border-slate-800 pb-3">
+<div>
+<span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">Instant Knowledge Check 9</span>
+<h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">Object-Oriented Programming &amp; Polymorphism</h4>
+</div>
+<button class="toggle-unit-answers text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-slate-700 hover:bg-indigo-100 shrink-0" type="button">Show All</button>
+</div>
+<div class="space-y-3 text-xs sm:text-sm">
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.1: True or False: A base-class handle refers to a derived packet object. If the test calls an overridden method through the base handle and expects the derived implementation at runtime, the base declaration must mark the method <code class="font-mono text-xs">virtual</code>.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A9.1:</strong> True. Without <code class="font-mono">virtual</code> in the base class, SystemVerilog performs static compile-time dispatch using the handle's declared base type rather than the heap object's runtime type.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.2: Compare <code class="font-mono text-xs">h2 = h1;</code>, <code class="font-mono text-xs">h2 = new h1;</code>, and <code class="font-mono text-xs">h2 = h1.deep_copy();</code> when the class contains a nested sub-object handle.</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A9.2:</strong> <code class="font-mono">h2 = h1</code> creates no new object (both alias everything). <code class="font-mono">h2 = new h1</code> shallow-copies top-level scalars/arrays but still shares nested sub-object handles (mutating <code class="font-mono">h2.sub</code> corrupts <code class="font-mono">h1.sub</code>). <code class="font-mono">deep_copy()</code> allocates independent clones at every level.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.3: Do <code class="font-mono text-xs">fifo#(int)::count</code> and <code class="font-mono text-xs">fifo#(byte)::count</code> share the same <code class="font-mono text-xs">static int count</code> variable?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A9.3:</strong> No. Every distinct parameter specialization of a parameterized class generates an independent class type with its own separate static storage.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.4: Why does SystemVerilog allow an implicit upcast (<code class="font-mono text-xs">base = derived;</code>) while requiring <code class="font-mono text-xs">$cast(derived, base)</code> for a downcast?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A9.4:</strong> Every derived object guarantees it possesses all base-class properties/methods (safe upcast), whereas a base handle could point to a plain base object or a sibling subclass at runtime—requiring runtime type verification via <code class="font-mono">$cast</code>.
+              </div>
+</div>
+<div class="qa-item bg-white dark:bg-slate-950/80 rounded-xl p-3.5 border border-indigo-100 dark:border-slate-800">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Q9.5: How does an <code class="font-mono text-xs">interface class</code> safely achieve multiple inheritance without diamond-problem data ambiguity?</p>
+<button class="reveal-btn mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline" type="button">Reveal Answer ▾</button>
+<div class="answer-body mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed hidden">
+<strong class="text-emerald-700 dark:text-emerald-400">A9.5:</strong> An <code class="font-mono">interface class</code> may only contain <code class="font-mono">pure virtual</code> method prototypes, typedefs, and parameters—never data fields or constructors—so implementing multiple interface classes cannot duplicate or collide state.
+              </div>
+</div>
+</div>
+</aside>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Step-by-Step Karnaugh Map (K-Map) Methodology | verifywithjay</title>
+  <meta name="description" content="A Karnaugh Map (K-Map) is a geometric rearrangement of the truth table in which any two physically adjacent squares (horizontally, vertically, or wrapping across opposite edges)...">
+  <meta name="keywords" content="Digital Electronics, Boolean Algebra, Karnaugh Maps &amp; Universal Realizations, 2. Step-by-Step Karnaugh Map (K-Map) Methodology, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_2/digital_u2_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="2. Step-by-Step Karnaugh Map (K-Map) Methodology | verifywithjay">
+    <meta property="og:description" content="A Karnaugh Map (K-Map) is a geometric rearrangement of the truth table in which any two physically adjacent squares (horizontally, vertically, or wrapping across opposite edges)...">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_2/digital_u2_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Boolean Algebra, Karnaugh Maps & Universal Realizations">
+    <meta property="article:tag" content="Foundational">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2. Step-by-Step Karnaugh Map (K-Map) Methodology | verifywithjay">
+    <meta name="twitter:description" content="A Karnaugh Map (K-Map) is a geometric rearrangement of the truth table in which any two physically adjacent squares (horizontally, vertically, or wrapping across opposite edges)...">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "2. Step-by-Step Karnaugh Map (K-Map) Methodology",
+  "description": "A Karnaugh Map (K-Map) is a geometric rearrangement of the truth table in which any two physically adjacent squares (horizontally, vertically, or wrapping across opposite edges)...",
+  "url": "https://verifywithjay.in/digital/digital_unit_2/digital_u2_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Boolean Algebra, Karnaugh Maps & Universal Realizations, 2. Step-by-Step Karnaugh Map (K-Map) Methodology, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Boolean Algebra, Karnaugh Maps &amp; Universal Realizations</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">2. Step-by-Step Karnaugh Map (K-Map) Methodology</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 2
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          2. Step-by-Step Karnaugh Map (K-Map) Methodology
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          A Karnaugh Map (K-Map) is a geometric rearrangement of the truth table in which any two physically adjacent squares (horizontally, vertically, or wrapping across opposite edges)...
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Boolean Algebra, Karnaugh Maps &amp; Universal Realizations</span>
+          <span>📊 <strong>Level:</strong> Foundational</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <h3 class="de-sec-heading">2. Step-by-Step Karnaugh Map (K-Map) Methodology</h3>
+<p>A <strong>Karnaugh Map (K-Map)</strong> is a geometric rearrangement of the truth table in which <strong>any two physically adjacent squares (horizontally,</strong> <strong>vertically, or wrapping across opposite edges) differ in only one input variable</strong>. Applying $XY+ XY^{'}=X$ visually merges adjacent <code class="de-code-chip">1</code> squares into smaller-literal product terms.</p>
+<h4 class="de-subsec-heading">2.1 Gray-Code Ordering for 2-, 3-, and 4-Variable K-Maps</h4>
+<p>Row and column headers <strong>must follow 2-bit reflected Gray code (</strong><code class="de-code-chip">00</code><strong>, </strong> <code class="de-code-chip">01</code><strong>, </strong> <code class="de-code-chip">11</code><strong>, </strong> <code class="de-code-chip">10</code><strong>)</strong>—never binary order (<code class="de-code-chip">00, 01, 10, 11</code>)—so crossing any cell border changes exactly one bit. Because opposite edges (<code class="de-code-chip">00</code> $\leftrightarrow$ <code class="de-code-chip">10</code>) also differ by 1 bit, a 4-variable K-map acts topologically like a <strong>torus (donut)</strong> wrapping both left-to-right and top-to-bottom.</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p015_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<h4 class="de-subsec-heading">2.2 Grouping Rules, Prime Implicants (PI) &amp; Essential Prime Implicants (EPI)</h4>
+<p>1. <strong>Power-of-2 Rectangular Groups:</strong> Every group must be a horizontal/vertical/square rectangle (including edge wrap-around) containing $2^{k}$ <strong>cells (</strong>$1, 2, 4, 8, 16$<strong>)</strong>, never 3, 5, 6, etc., and never diagonal cells. In an $n$-variable map, a group of $2^{k}$ cells eliminates $k$<strong> variables</strong> and leaves a product term with $n -k$<strong> literals</strong>.</p>
+<p>2. <strong>Make Groups as Large as Possible:</strong> Larger groups eliminate more literals and yield simpler gates. 3. <strong>Prime Implicant (PI):</strong> A power-of-2 group of <code class="de-code-chip">1</code>s (and optional <code class="de-code-chip">X</code>s) that <strong>cannot be absorbed into any larger valid group</strong>. Every PI corresponds to a maximally reduced product term. 4. <strong>Essential Prime Implicant (EPI):</strong> A PI that covers <strong>at least one minterm (</strong><code class="de-code-chip">1</code><strong>) NOT covered by any other PI</strong>. Every EPI <strong>must</strong> appear in every minimal SOP expression. 5. <strong>Minimal Covering Procedure:</strong> Step 1: Identify <strong>all</strong> PIs on the K-map. Step 2: Select <strong>all EPIs</strong> first and mark the <code class="de-code-chip">1</code>s they cover. Step 3: Cover any remaining uncovered <code class="de-code-chip">1</code>s using the <strong>fewest/largest remaining PIs</strong>.</p>
+<h4 class="de-subsec-heading">2.3 Don't-Care (<code class="de-code-chip">X</code> ) Optimization, SOP vs. POS &amp; Worked Example</h4>
+<p><strong>Don't-Care Conditions (</strong><code class="de-code-chip">X</code><strong>):</strong> Input combinations guaranteed never to occur in valid operation (for example, <code class="de-code-chip">1010</code>–<code class="de-code-chip">1111</code> in BCD). You may treat an <code class="de-code-chip">X</code> as <code class="de-code-chip">1</code> whenever it enlarges a <code class="de-code-chip">1</code>-group (or <code class="de-code-chip">0</code> whenever it enlarges a <code class="de-code-chip">0</code>-group for POS), and leave unused <code class="de-code-chip">X</code>s uncovered so you do not generate useless gates.</p>
+<h5 class="de-gate-heading"><strong>Complete Worked 4-Variable Example: </strong>$F(A, B, C, D) =\sum m(1, 3, 7, 11, 15) +d(0, 2, 5)$</h5>
+<p>Let's derive <strong>both Minimal SOP</strong> and <strong>Minimal POS</strong> on the exact same function to contrast PI/EPI selection and <code class="de-code-chip">X</code> handling:</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p015_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<ul class="de-pdf-list"><li><strong>Minimal SOP Walkthrough (</strong><code class="de-code-chip">1</code><strong>s + useful </strong> <code class="de-code-chip">X</code><strong>s):</strong> 1. The <code class="de-code-chip">11</code> column ($m_{3}, m_{7}, m_{15}, m_{11}$) forms an <strong>EPI quad</strong> $\Longrightarrow CD$ (only quad covering $m_{11}, m_{15}$). 2. One <code class="de-code-chip">1</code> remains uncovered ($m_{1}$). It can merge with <code class="de-code-chip">X</code> cells in two equivalent ways:</li></ul>
+<ul class="de-pdf-list"><li>Using $m_{0}(X), m_{2}(X), m_{3}$ (top row <code class="de-code-chip">00</code>) $\Longrightarrow A B^{''}$.</li><li>Or using $m_{3}, m_{5}(X), m_{7}\Longrightarrow A D^{'}$.</li></ul>
+<p>3. <strong>Minimal SOP Result:</strong> $F_{SOP} =A B^{''}+CD$ (or equivalently $A D^{'} +CD$, costing only two 2-input ANDs + one 2-input OR).</p>
+<ul class="de-pdf-list"><li><strong>Minimal POS Walkthrough (</strong><code class="de-code-chip">0</code><strong>s + useful </strong> <code class="de-code-chip">X</code><strong>s):</strong> 1. Look at <code class="de-code-chip">0</code>s (<code class="de-code-chip">m4, m6, m8, m9, m10, m12, m14</code>).Notice how we need <strong>3 quads</strong> of <code class="de-code-chip">0</code>s to cover all seven zeros (even setting $m_{0} =0, m_{2} =$ $0, m_{5} =1$): $F^{'}=AC^{'}+BD^{'}+AD^{'}$ (wait: notice $A D^{''}$ using $m_{0}(X), m_{2}(X), m_{4}, m_{6}$ or $BD^{'}$ using $m_{4}, m_{6}, m_{12}, m_{14}$ both need $AC^{'}$ and $AD^{'}$ to cover $m_{8}, m_{9}, m_{10}, m_{14}$! Wait: if $m_{5}(X) =0$ instead of <code class="de-code-chip">1</code>, then $m_{4}, m_{5}(X), m_{12}, m_{13}$ gives $BC^{'}$, no that misses $m_{8}, m_{9}$!). Let's check: $F^{'}=AC^{'}+BD^{'}+AD^{'}$ covers <code class="de-code-chip">{8,9,12,13} U {4,6,12,14} U {8,10,12,14}</code> = all seven <code class="de-code-chip">0</code>s <code class="de-code-chip">{4,6,8,9,10,12,14}</code> and touches zero <code class="de-code-chip">1</code>s! 2. Complement $F^{'}$ via De Morgan's theorem:</li></ul>
+<div class="de-formula-block">$$F_{POS} =(AC^{'}+BD^{'}+AD )^{''}=(A^{'}+C)(B^{'}+D)(A^{'}+D)$$</div>
+<p><em>(Comparison: For this function, SOP needs 3 gates + inverters, while POS needs 4 gates—always compare both forms on exams!)</em></p>
+<h4 class="de-subsec-heading">2.4 Converting Any Two-Level Circuit to NAND-Only or NOR-Only via Bubble Pushing</h4>
+<p>Instead of memorizing messy formulas, use <strong>Graphic De Morgan Conversion ("Bubble Pushing")</strong>:</p>
+<ul class="de-pdf-list"><li><strong>NAND Equivalent Symbols:</strong> A NAND gate equals an <strong>AND followed by an output bubble</strong>, which by De Morgan's theorem also equals an <strong>OR with input bubbles</strong> (<code class="de-code-chip">invert-OR</code>).</li><li><strong>NOR Equivalent Symbols:</strong> A NOR gate equals an <strong>OR followed by an output bubble</strong>, which also equals an <strong>AND with input bubbles</strong> (<code class="de-code-chip">invert-AND</code>).</li></ul>
+<p><strong>Rule for Two-Level SOP </strong>$\rightarrow$<strong> All-NAND:</strong></p>
+<p>1. Start with a two-level <strong>AND </strong>$\rightarrow$<strong> OR</strong> diagram. 2. Put a bubble on the <strong>output</strong> of every Level-1 AND gate AND a matching bubble on every <strong>input</strong> of the Level-2 OR gate (two bubbles in series cancel: $(X^{'})^{'}=X$). 3. Recognize that Level-1 (<code class="de-code-chip">AND + out-bubble</code>) is a <strong>NAND gate</strong>, and Level-2 (<code class="de-code-chip">OR + in-bubbles</code>) is <strong>De Morgan's graphic symbol for a NAND</strong> <strong>gate</strong>! 4. <em>(If any single literal feeds straight into the Level-2 OR without passing through a Level-1 AND, complement that literal or pass it through a 1-</em> <em>input NAND inverter so every signal enters Level-2 with a compensating bubble.)</em></p>
+<p><strong>Rule for Two-Level POS </strong>$\rightarrow$<strong> All-NOR:</strong></p>
+<p>1. Start with a two-level <strong>OR </strong>$\rightarrow$<strong> AND</strong> diagram. 2. Put a bubble on the <strong>output</strong> of every Level-1 OR gate AND matching bubbles on every <strong>input</strong> of the Level-2 AND gate. 3. Both levels are now <strong>NOR gates</strong> (<code class="de-code-chip">OR + out-bubble</code> at Level 1, <code class="de-code-chip">AND + in-bubbles</code> at Level 2)!</p>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p016_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

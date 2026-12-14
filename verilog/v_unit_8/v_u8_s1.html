@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8.1 Top 30 Verilog &amp; RTL Verification Interview Questions | verifywithjay</title>
+  <meta name="description" content="Interactive Q&amp;As spanning Simulation Semantics, Blocking/NBA, Combinational/Sequential RTL, FSMs &amp; APB.">
+  <meta name="keywords" content="Verilog HDL, Top 30 Verilog &amp; RTL Verification Interview Q&amp;As, 8.1 Top 30 Verilog &amp; RTL Verification Interview Questions, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_8/v_u8_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="8.1 Top 30 Verilog &amp; RTL Verification Interview Questions | verifywithjay">
+    <meta property="og:description" content="Interactive Q&amp;As spanning Simulation Semantics, Blocking/NBA, Combinational/Sequential RTL, FSMs &amp; APB.">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_8/v_u8_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Top 30 Verilog & RTL Verification Interview Q&As">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="8.1 Top 30 Verilog &amp; RTL Verification Interview Questions | verifywithjay">
+    <meta name="twitter:description" content="Interactive Q&amp;As spanning Simulation Semantics, Blocking/NBA, Combinational/Sequential RTL, FSMs &amp; APB.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "8.1 Top 30 Verilog & RTL Verification Interview Questions",
+  "description": "Interactive Q&As spanning Simulation Semantics, Blocking/NBA, Combinational/Sequential RTL, FSMs & APB.",
+  "url": "https://verifywithjay.in/verilog/v_unit_8/v_u8_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Top 30 Verilog & RTL Verification Interview Q&As, 8.1 Top 30 Verilog & RTL Verification Interview Questions, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
+  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
+  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+</head>
+<body>
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Top 30 Verilog &amp; RTL Verification Interview Q&amp;As</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">8.1 Top 30 Verilog &amp; RTL Verification Interview Questions</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 8
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          8.1 Top 30 Verilog &amp; RTL Verification Interview Questions
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+          Interactive Q&amp;As spanning Simulation Semantics, Blocking/NBA, Combinational/Sequential RTL, FSMs &amp; APB.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Top 30 Verilog &amp; RTL Verification Interview Q&amp;As</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="space-y-5"><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Section 1: Language Fundamentals &amp; Simulation Semantics (Q1–Q7)</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q1. Continuous (assign) vs. Procedural (initial/always) assignments?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">assign drives nets continuously whenever any RHS operand toggles (infers combinational gates/MUXes). Procedural assignments inside initial/always store values into variables (reg/integer) when triggered by timing/event controls.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q2. Why use Non-Blocking (<=) for sequential logic and Blocking (=) for combinational logic?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed"><= evaluates all RHS expressions in Active first and commits all LHS updates simultaneously in NBA—eliminating clock-edge race conditions. = updates immediately, ensuring sequential intermediate variables inside combinational always @(*) evaluate in order.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q3. How do Verilog task and function differ, and why does automatic matter?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Functions execute in 0 time, take 1+ inputs, and return 1 value; tasks may consume time (#, @, wait) and have input/output/inout ports. Adding automatic allocates fresh stack storage per invocation for safe re-entrancy and recursion.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q4. Compare `define, parameter, localparam, and defparam.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">`define is a global text macro; parameter is a module-scoped overridable constant (#(...)); localparam is a non-overridable internal derived constant (<code>$clog2</code>); defparam is a deprecated hierarchical override.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q5. Explain Port Connection Rules, Unconnected Ports, and Width Mismatches.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Input/inout ports must be nets internally; output ports must connect to nets externally. Unconnected inputs float at 1'bz (injecting x); wider-to-narrower connections silently truncate upper MSBs.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q6. Compare == / != vs. === / !==, and case vs. casez vs. casex.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">== returns 1'bx on x/z operands, whereas ===/!== compare all 4 states bitwise and always return 0 or 1 (essential in scoreboards). casex treats incoming x bits as don't-cares, masking X-bugs; prefer casez.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q7. How do assign-deassign and force-release differ, and what is their precedence?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">assign/deassign applies only to reg variables; force/release applies to both nets and regs and strictly overrides procedural assign until release executes.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Section 2: Synthesizable RTL Design &amp; Hardware Inference (Q8–Q16)</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q8. Multiple assign statements to one wire vs. multiple procedural assignments to one reg?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Multiple assign statements create parallel drivers (contention x unless tri-state/wired net). Multiple procedural assignments in one always block follow last-write-wins without multi-driver hardware.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q9. How do if-else, nested ?:, and case synthesize into hardware?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Chained if-else and nested ?: build cascaded priority encoders; mutually exclusive case items synthesize into balanced parallel multiplexers.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q10. Flip-Flops vs. Latches (Time Borrowing) and Sync vs. Async Reset trade-offs?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Flip-flops are edge-triggered (clean STA/DFT); latches are level-sensitive and allow time borrowing across phases but complicate STA/DFT. Async reset clears immediately without a clock (needs reset synchronizer); sync reset is glitch-immune and sampled at posedge clk.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q11. Why do Unintended Latches occur in combinational vs. sequential always blocks?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Missing else/default in combinational always @(*) forces hardware to retain previous state via a D-latch. In sequential always @(posedge clk), missing else safely infers a clock-enable feedback MUX on the flip-flop.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q12. What are full_case and parallel_case directives ('evil twins')?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Synthesis pragmas ignored by simulators that suppress latches or priority logic in gates, creating fatal RTL-vs.-gate mismatches when unlisted or overlapping states occur.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q13. Compare Mealy vs. Moore FSMs and Binary vs. One-Hot Encoding.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Moore outputs depend only on state (glitch-free, 1-cycle latency); Mealy depends on state + inputs (same-cycle response, passes input glitches). Binary uses ceil(log2 N) FFs; One-Hot uses N FFs for faster Fmax.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q14. How does an Incomplete Sensitivity List cause Pre- vs. Post-Synthesis mismatches?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Simulation freezes when omitted signals toggle, whereas synthesis ignores sensitivity lists and builds full combinational gates. Always use always @(*).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q15. What are Combinational Timing Loops and Outputless Modules?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Zero-flop combinational feedback oscillates in silicon, hangs simulators in zero-time delta loops, and breaks STA/ATPG. Modules with zero outputs are pruned completely by dead-code elimination.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q16. How are Arrays/Memories synthesized, and Synchronous vs. Asynchronous Memory?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Small arrays infer FF banks + MUXes; large memories map to SRAM/BRAM macros. Synchronous memories register reads/writes on posedge clk for clean STA.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Section 3: Architecture, CDC, Static Timing, Low Power &amp; DFT (Q17–Q22)</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q17. How do you safely transfer Control Signals and Multi-Bit Data across Async Clock Domains (CDC)?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Use a 2-Flip-Flop Synchronizer for single-bit control signals, and a Dual-Clock Asynchronous FIFO with Gray-coded read/write pointers for multi-bit data buses.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q18. How do generate vs. `ifdef and Constant Propagation minimize Silicon Area?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">`ifdef strips code globally before parsing; generate instantiates parameterized hardware per instance; constant propagation prunes dead logic cones tied to fixed parameter values.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q19. Define Critical Path, 'Snake' Paths, and Register Retiming.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Critical path has the worst timing slack; snake paths weave across module hierarchies (prevented by registering module outputs); retiming shifts FFs across combinational gates to balance stage delays.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q20. Top DFT / Scan Violations in RTL (Tri-States, FF-Driven Resets, Derived Clocks)?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">During scan shift, bypass internal tri-states, gate FF-driven async resets with test_mode, and mux derived clocks to a primary scan_clk.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q21. Why do Latches hurt DFT, and how does Latched ICG save power safely?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Latches must be forced transparent in scan mode. ICG latches (en | scan_enable) when clk=0 before ANDing with clk to prevent clock pulse clipping.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q22. RTL Dynamic Power Reduction techniques and Enable-FF drawback?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Operand isolation, ICG clock gating, and Gray-code counters. Enable-FFs (if (en) q <= d) still toggle the internal flip-flop clock pin every cycle, unlike true ICG cells.</div>
+        </div></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 space-y-3">
+      <h3 class="font-bold text-base text-purple-700 dark:text-purple-400 border-b border-slate-100 dark:border-slate-800 pb-2.5">Section 4: Operators, Verification, Race Conditions &amp; Silent Pitfalls (Q23–Q30)</h3><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q23. Compare Logical Shifts (<<, >>) vs. Arithmetic Shifts (<<<, >>>) and <code>$signed</code>.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">>>> sign-extends ONLY if the left operand is signed (or cast via <code>$signed</code>); otherwise it zero-fills identically to >>.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q24. Contrast Constant Part-Selects vs. Indexed Part-Selects (+:, -:) and Dynamic Bit-Selects.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">bus[base +: 8] allows a dynamic base with constant slice width; dynamic bit-select data[sel] synthesizes into an N:1 MUX.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q25. Compare <code>$display</code>, <code>$strobe</code>, and <code>$monitor</code> across the Verilog Stratified Event Queue.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed"><code>$display</code> prints in Active; <code>$strobe</code> prints once in Postponed after NBA updates settle; <code>$monitor</code> prints in Postponed on any argument change (only 1 active globally).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q26. What is the static limitation of fork-join in Verilog, and how does disable work?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Verilog fork-join blocks until all branches finish; racing a timeout requires a named block + disable block_name (which kills all active invocations globally).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q27. How are Simulation Race Conditions created and prevented?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Avoid multiple drivers on one reg, use <= in all clocked blocks, drive TB stimulus on negedge clk, and never share loop index variables across parallel loops.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q28. How do Zero-Delay Infinite Loops and Deadlocks hang simulation?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Loops without # or @ execute infinitely at the current timestamp; circular handshake waits deadlock agents—always add timeout watchdogs.</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q29. Name three silent compile-time Verilog bugs causing severe functional failures.</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">1) Omitting return bit-width on a function (defaults to 1-bit), 2) State enum overflow truncating state bits, 3) Implicit 1-bit wires on undeclared port signals (prevented with `default_nettype none).</div>
+        </div><div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm">
+          <p class="font-semibold text-slate-800 dark:text-slate-100">Q30. How do runtime plusargs (<code>$test$plusargs</code>, <code>$value$plusargs</code>) improve regressions?</p>
+          <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
+          <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">They pass seeds, test names, and +DUMP_VCD flags at simulation runtime without recompiling RTL/testbench binaries.</div>
+        </div></div></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
+  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
+  <script src="https://verifywithjay.in/js/config.js"></script>
+  <script src="https://verifywithjay.in/js/sanitize.js"></script>
+  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
+  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
+  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+
+  <script>
+    // Initialize KaTeX for math rendering
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

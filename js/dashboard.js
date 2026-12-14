@@ -276,17 +276,33 @@ class Dashboard {
     });
   }
 
+  _isSafePhotoUrl(src) {
+    if (!src || typeof src !== 'string') return false;
+    if (window.VWJ_Sanitize && typeof window.VWJ_Sanitize.isSafeImageSrc === 'function') {
+      return window.VWJ_Sanitize.isSafeImageSrc(src);
+    }
+    return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(src.trim()) || /^https?:\/\//i.test(src.trim());
+  }
+
   _loadUser() {
     try {
-      const user = JSON.parse(localStorage.getItem('vwj_user') || 'null');
-      if (user) {
-        const persistedPhoto = this._getSavedPhoto(user);
-        if (persistedPhoto && !user.photo) {
-          user.photo = persistedPhoto;
-          localStorage.setItem('vwj_user', JSON.stringify(user));
-        }
+      const raw = JSON.parse(localStorage.getItem('vwj_user') || 'null');
+      if (!raw || typeof raw !== 'object') return null;
+      // Never trust privilege escalation via client-editable localStorage
+      const safeUser = {
+        id: raw.id ? String(raw.id).slice(0, 128) : undefined,
+        name: String(raw.name || 'Engineer').slice(0, 100),
+        email: raw.email ? String(raw.email).slice(0, 160) : '',
+        phone: raw.phone ? String(raw.phone).slice(0, 40) : '',
+        role: 'user',
+        provider: raw.provider ? String(raw.provider).slice(0, 60) : 'Session',
+        photo: this._isSafePhotoUrl(raw.photo) ? raw.photo : undefined,
+      };
+      const persistedPhoto = this._getSavedPhoto(safeUser);
+      if (persistedPhoto && !safeUser.photo && this._isSafePhotoUrl(persistedPhoto)) {
+        safeUser.photo = persistedPhoto;
       }
-      return user;
+      return safeUser;
     } catch { return null; }
   }
 
@@ -513,10 +529,11 @@ class Dashboard {
       if (emailInput) emailInput.value = this.state.user.email || '';
       if (phoneInput) phoneInput.value = this.state.user.phone || '';
 
-      // Avatar photo update
-      if (this.state.user.photo) {
+      // Avatar photo update (strictly validated image URL)
+      if (this.state.user.photo && this._isSafePhotoUrl(this.state.user.photo)) {
         const safeName = window.escapeAttr ? window.escapeAttr(this.state.user.name) : this.state.user.name.replace(/"/g, '&quot;');
-        const imgTag = `<img src="${this.state.user.photo}" alt="${safeName}" class="user-avatar-img">`;
+        const safeSrc = window.escapeAttr ? window.escapeAttr(this.state.user.photo) : this.state.user.photo.replace(/"/g, '&quot;');
+        const imgTag = `<img src="${safeSrc}" alt="${safeName}" class="user-avatar-img">`;
         if (drawerAvatarCircle) drawerAvatarCircle.innerHTML = imgTag;
         if (topAvatarCircle) topAvatarCircle.innerHTML = imgTag;
         if (btnRemovePhoto) btnRemovePhoto.style.display = 'inline-block';
@@ -534,6 +551,9 @@ class Dashboard {
       if (topName) topName.innerText = isGuest ? 'Guest' : 'Sign In';
       if (drawerName) drawerName.innerText = 'Guest';
       if (drawerBadge) drawerBadge.innerText = 'Not Signed In';
+    }
+    if (this.state.view === 'overview' && this.curriculum && this.curriculum.tracks && this.curriculum.tracks.length) {
+      this._renderOverviewShowcase();
     }
   }
 
@@ -789,7 +809,7 @@ class Dashboard {
         options: { redirectTo }
       });
       if (error) throw error;
-      if (data && data.url) {
+      if (data && data.url && /^https:\/\//i.test(data.url)) {
         window.location.href = data.url;
       }
     } catch (err) {
@@ -1444,6 +1464,15 @@ class Dashboard {
     const text = document.getElementById('theme-text');
     if (icon) icon.innerText = isDark ? '☀️' : '🌙';
     if (text) text.innerText = isDark ? 'Light Mode' : 'Dark Mode';
+
+    const topIcon = document.getElementById('topbar-theme-icon');
+    const topLabel = document.getElementById('topbar-theme-label');
+    if (topIcon) {
+      topIcon.innerHTML = isDark
+        ? '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>'
+        : '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>';
+    }
+    if (topLabel) topLabel.innerText = isDark ? 'Light' : 'Dark';
   }
 
   /* ═══════════════ NAVIGATION & SIDEBAR (3-TIER ACCORDION) ═══════════════ */
@@ -1558,11 +1587,22 @@ class Dashboard {
         }
       }
     });
-    // Keep desktop sidebar open by default; auto-collapse only on compact mobile viewports
-    if (window.innerWidth <= 900) {
+    // Keep desktop sidebar open by default; auto-collapse only on compact mobile/tablet viewports
+    const syncResponsiveSidebar = () => {
       const layout = document.getElementById('dashboard-layout') || document.querySelector('.dashboard-layout');
-      if (layout) layout.classList.add('sidebar-collapsed');
-    }
+      if (!layout) return;
+      if (window.innerWidth <= 1024) {
+        layout.classList.add('sidebar-collapsed');
+      } else if (!this._userCollapsedSidebar) {
+        layout.classList.remove('sidebar-collapsed');
+      }
+    };
+    syncResponsiveSidebar();
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(syncResponsiveSidebar, 120);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const guestModal = document.getElementById('guest-limit-modal');
@@ -1593,7 +1633,12 @@ class Dashboard {
 
   toggleSidebar() {
     const layout = document.getElementById('dashboard-layout') || document.querySelector('.dashboard-layout');
-    if (layout) layout.classList.toggle('sidebar-collapsed');
+    if (layout) {
+      layout.classList.toggle('sidebar-collapsed');
+      if (window.innerWidth > 1024) {
+        this._userCollapsedSidebar = layout.classList.contains('sidebar-collapsed');
+      }
+    }
   }
 
   _renderSidebarNav() {
@@ -1634,9 +1679,12 @@ class Dashboard {
         <!-- Level 2: Topics Container -->
         <div class="sidebar-topics-box ${isSubjOpen ? 'open' : ''}">
           <div style="padding:6px 10px;margin-bottom:4px">
-            <a href="${sylHref}" class="topbar-btn" style="width:100%;font-size:0.7rem;padding:4px 8px;justify-content:center;text-decoration:none"
+            <a href="${sylHref}" class="topbar-btn" style="width:100%;font-size:0.7rem;padding:5px 8px;justify-content:center;text-decoration:none"
                onclick="event.stopPropagation(); if(document.getElementById('view-syllabus')){ event.preventDefault(); window.dash.openSyllabus('${track.id}'); }">
-              <span>📋 View Full Syllabus</span>
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+              <span>View Full Syllabus</span>
             </a>
           </div>
 
@@ -1901,20 +1949,23 @@ class Dashboard {
             <span style="color:var(--text-secondary)">${topic.number || topic.title}</span>
           </div>
         </div>
-        <button class="topbar-btn" onclick="window.dash.openSyllabus('${track.id}')" style="padding:6px 12px;font-size:0.75rem;font-weight:600">
-          ← All Units
-        </button>
+        <div style="display:flex;align-items:center;gap:8px">
+          ${flatIdx >= 0 ? `<span class="vwj-lesson-step-pill">Lesson ${flatIdx + 1} of ${allLessons.length}</span>` : ''}
+          <button class="topbar-btn" onclick="window.dash.openSyllabus('${track.id}')" style="padding:6px 12px;font-size:0.75rem;font-weight:600">
+            ← All Units
+          </button>
+        </div>
       </div>
 
       <h1 style="font-size:1.75rem;font-weight:700;color:var(--text-primary);line-height:1.3;margin-bottom:8px">
-        ${subtopic.title || topic.title || 'Lesson'}
+        ${this._esc(subtopic.title || topic.title || 'Lesson')}
       </h1>
       <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.55;margin-bottom:22px;border-bottom:1px solid var(--border);padding-bottom:14px">
-        ${subtopic.summary || topic.description || ''}
+        ${this._esc(subtopic.summary || topic.description || '')}
       </p>
 
       <div class="theory-body" style="font-size:0.94rem;line-height:1.8;color:var(--text-secondary)">
-        ${subtopic.theory || subtopic.content || '<p>No lesson details available for this topic yet.</p>'}
+        ${this._sanitizeHTML(subtopic.theory || subtopic.content || '<p>No lesson details available for this topic yet.</p>')}
       </div>
 
       ${codeSectionHtml}
@@ -2792,36 +2843,158 @@ class Dashboard {
     if (pBar) pBar.style.width = `${globalPct}%`;
   }
 
+  _getNextRecommendedLesson() {
+    for (const track of (this.curriculum.tracks || [])) {
+      for (const topic of (track.topics || [])) {
+        for (const sub of (topic.subtopics || [])) {
+          if (!this._isComplete(track.id, sub.id)) {
+            return { track, topic, subtopic: sub };
+          }
+        }
+      }
+    }
+    const firstTrack = (this.curriculum.tracks || [])[0];
+    const firstTopic = firstTrack && (firstTrack.topics || [])[0];
+    const firstSub = firstTopic && (firstTopic.subtopics || [])[0];
+    return firstSub ? { track: firstTrack, topic: firstTopic, subtopic: firstSub } : null;
+  }
+
+  _getTrackMeta(trackId) {
+    const metaMap = {
+      digital: {
+        stage: 'STAGE 01 · FOUNDATION',
+        level: 'Beginner',
+        skills: ['Boolean & K-Maps', 'FSMs & Latches', 'Timing & Memory'],
+        summary: 'Build silicon intuition from binary arithmetic, Karnaugh maps, combinational & sequential circuits, and FSM design.',
+        icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>',
+      },
+      verilog: {
+        stage: 'STAGE 02 · RTL DESIGN',
+        level: 'Intermediate',
+        skills: ['Synthesizable RTL', 'Blocking vs <=', 'AMBA APB3 & FIFO'],
+        summary: 'Write clean, race-free IEEE 1364 RTL across dataflow, behavioral, and structural modeling with real bus & FIFO blocks.',
+        icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg>',
+      },
+      systemverilog: {
+        stage: 'STAGE 03 · VERIFICATION & SVA',
+        level: 'Intermediate → Advanced',
+        skills: ['OOP & Interfaces', 'CRV & Coverage', 'SVA Assertions'],
+        summary: 'Master IEEE 1800 verification: scheduling regions, OOP, constrained-random stimulus, functional coverage, SVA, and APB testbenches.',
+        icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>',
+      },
+      uvm: {
+        stage: 'STAGE 04 · UVM METHODOLOGY',
+        level: 'Advanced VIP',
+        skills: ['Factory & Phasing', 'TLM & Sequences', 'RAL & UBus VIP'],
+        summary: 'Architect scalable IEEE 1800.2 UVM testbenches: factory overrides, objection phasing, TLM 1.0/2.0, virtual sequences, and RAL.',
+        icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>',
+      },
+    };
+    return metaMap[trackId] || {
+      stage: 'VERIFICATION TRACK',
+      level: 'Core',
+      skills: ['Theory', 'Lab Code', 'Interview'],
+      summary: 'Structured ASIC design and verification curriculum.',
+      icon: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>',
+    };
+  }
+
+  _renderOverviewShowcase() {
+    const roadmapEl = document.getElementById('overview-roadmap');
+    const tracks = this.curriculum.tracks || [];
+
+    const totalQuizQs = Object.values(this.quizBank || {}).reduce(
+      (acc, subj) => acc + (subj.topics || []).reduce((sAcc, top) => sAcc + (top.questions ? top.questions.length : 0), 0),
+      0
+    );
+    const quizTrackCount = Object.keys(this.quizBank || {}).length || 5;
+    const totalInterviewQs = (this.interviewData || []).reduce(
+      (acc, grp) => acc + (grp.questions ? grp.questions.length : 0),
+      0
+    );
+    const interviewGroups = (this.interviewData || []).length || 7;
+
+    const quizCountEl = document.getElementById('practice-quiz-count');
+    if (quizCountEl && totalQuizQs > 0) {
+      quizCountEl.textContent = `${totalQuizQs.toLocaleString()} Questions · ${quizTrackCount} Tracks`;
+    }
+    const intCountEl = document.getElementById('practice-interview-count');
+    if (intCountEl && totalInterviewQs > 0) {
+      intCountEl.textContent = `${totalInterviewQs} Q&As · ${interviewGroups} Topics`;
+    }
+
+    if (roadmapEl) {
+      roadmapEl.innerHTML = `
+      <div class="overview-section-header">
+        <div class="overview-section-label">Guided Path · From Scratch to Advanced</div>
+        <span class="overview-section-hint">Follow Stages 01 → 04 sequentially or jump directly into any domain</span>
+      </div>
+      <div class="vwj-roadmap-grid">
+        ${tracks.map((t, idx) => {
+          const meta = this._getTrackMeta(t.id);
+          const tp = this._getTrackProgress(t.id);
+          return `
+          <button type="button" class="vwj-roadmap-step" onclick="window.dash.openSyllabus('${t.id}')">
+            <div class="vwj-step-top">
+              <span class="vwj-step-num" style="color:${t.color};background:${t.colorLight};border-color:${t.colorBorder}">
+                0${idx + 1}
+              </span>
+              <span class="vwj-step-level">${meta.level}</span>
+            </div>
+            <h3 class="vwj-step-title">${this._esc(t.title)}</h3>
+            <div class="vwj-step-meta">${(t.topics || []).length} Units · ${tp.total} Lessons</div>
+            <div class="vwj-step-skills">
+              ${meta.skills.map(s => `<span class="vwj-skill-chip">${this._esc(s)}</span>`).join('')}
+            </div>
+            <div class="vwj-step-footer">
+              <div class="vwj-step-bar"><div class="vwj-step-bar-fill" style="width:${tp.pct}%;background:${t.color}"></div></div>
+              <span style="color:${t.color}">${tp.pct}%</span>
+            </div>
+          </button>`;
+        }).join('')}
+      </div>
+      `;
+    }
+  }
+
   /* ═══════════════ OVERVIEW & SEARCH ═══════════════ */
   _renderOverviewTracks() {
+    this._renderOverviewShowcase();
     const container = document.getElementById('tracks-grid');
     if (!container) return;
 
     container.innerHTML = this.curriculum.tracks.map(track => {
       const prog = this._getTrackProgress(track.id);
+      const meta = this._getTrackMeta(track.id);
       const sylHref = (window.VWJ_BASE_PREFIX || '') + 'index.html#syllabus/' + track.id;
+      const ctaText = prog.completed > 0 ? 'Continue Track →' : 'Open Syllabus →';
       return `
-      <a href="${sylHref}" class="track-card" onclick="event.preventDefault(); window.dash.openSyllabus('${track.id}')"
-           style="display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)"
-           onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'"
-           onmouseout="this.style.transform='none';this.style.boxShadow='var(--shadow-sm)'">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-          <div style="width:44px;height:44px;border-radius:var(--r-md);background:${track.colorLight};border:1.5px solid ${track.colorBorder};display:flex;align-items:center;justify-content:center">
-            <span style="width:14px;height:14px;border-radius:50%;background:${track.color}"></span>
+      <a href="${sylHref}" class="track-card vwj-track-card" onclick="event.preventDefault(); window.dash.openSyllabus('${track.id}')">
+        <div class="track-card-accent-line" style="background:${track.color}"></div>
+        <div class="track-card-header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="track-card-icon" style="background:${track.colorLight};border:1.5px solid ${track.colorBorder};color:${track.color}">
+              ${meta.icon}
+            </div>
+            <div>
+              <div class="vwj-track-stage" style="color:${track.color}">${meta.stage}</div>
+              <h3 class="track-card-title" style="margin-bottom:0">${track.title}</h3>
+            </div>
           </div>
-          <span style="font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg-page);color:var(--text-secondary)">
-            ${track.topics.length} ${['digital', 'verilog', 'systemverilog', 'uvm'].includes(track.id) ? 'Units' : 'Topics'}
-          </span>
+          <div class="track-card-meta">
+            <span class="vwj-unit-pill">${track.topics.length} Units · ${prog.total} Lessons</span>
+          </div>
         </div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:4px">
-          ${track.title}
-        </h3>
-        <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.5;margin-bottom:18px">
-          ${track.subtitle}
-        </p>
-        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.74rem;color:var(--text-secondary)">
-          <span>Progress: ${prog.pct}%</span>
-          <span style="font-weight:700;color:${track.color}">Open Syllabus →</span>
+        <p class="track-card-subtitle">${track.subtitle}</p>
+        <div class="vwj-track-skills-row">
+          ${meta.skills.map(s => `<span class="vwj-track-chip">${this._esc(s)}</span>`).join('')}
+        </div>
+        <div class="track-progress-bar" aria-label="${this._esc(track.title)} progress ${prog.pct}%">
+          <div class="track-progress-fill" style="width:${prog.pct}%;background:${track.color}"></div>
+        </div>
+        <div class="track-card-cta">
+          <span class="track-progress-text">${prog.completed} / ${prog.total} completed (${prog.pct}%)</span>
+          <span class="vwj-track-cta-link" style="color:${track.color}">${ctaText}</span>
         </div>
       </a>
       `;

@@ -1,90 +1,111 @@
 /**
  * VerifyWithJay — XSS Sanitization Utility
- * Lightweight HTML sanitizer for safe innerHTML usage
- * Uses DOMPurify-style approach without external dependency
+ * Hardened DOMPurify-style HTML sanitizer for safe innerHTML usage
  */
 
 window.VWJ_Sanitize = (function () {
-  // Allowed tags for lesson content, quiz questions, etc.
+  // Allowed tags for lesson content, circuit diagrams, simulators, and quiz formatting
   const ALLOWED_TAGS = new Set([
     'p', 'br', 'strong', 'b', 'em', 'i', 'u', 'code', 'pre', 'span', 'div',
     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'blockquote',
     'table', 'thead', 'tbody', 'tr', 'th', 'td', 'hr', 'a', 'img',
     'sup', 'sub', 'kbd', 'var', 'samp', 'mark', 'del', 'ins',
-    'figure', 'figcaption', 'details', 'summary'
+    'figure', 'figcaption', 'details', 'summary', 'section', 'label',
+    'button', 'select', 'option', 'canvas',
+    // Safe SVG diagram primitives
+    'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline',
+    'polygon', 'text', 'tspan', 'defs', 'marker', 'title',
   ]);
 
-  // Allowed attributes per tag
   const ALLOWED_ATTRS = {
-    '*': ['class', 'id', 'style', 'data-*'],
-    'a': ['href', 'title', 'target', 'rel'],
-    'img': ['src', 'alt', 'title', 'width', 'height', 'loading'],
-    'code': ['class'],
-    'pre': ['class'],
-    'span': ['class', 'style'],
-    'div': ['class', 'style'],
-    'td': ['colspan', 'rowspan', 'align'],
-    'th': ['colspan', 'rowspan', 'align'],
-    'details': ['open'],
+    '*': ['class', 'id', 'style', 'data-*', 'aria-*', 'role', 'title'],
+    'a': ['href', 'title', 'target', 'rel', 'class', 'id'],
+    'img': ['src', 'alt', 'title', 'width', 'height', 'loading', 'class'],
+    'button': ['type', 'class', 'id', 'disabled', 'aria-label', 'data-*'],
+    'select': ['class', 'id', 'aria-label', 'data-*'],
+    'option': ['value', 'selected'],
+    'label': ['for', 'class'],
+    'td': ['colspan', 'rowspan', 'align', 'class'],
+    'th': ['colspan', 'rowspan', 'align', 'class', 'scope'],
+    'details': ['open', 'class'],
+    'svg': ['viewbox', 'width', 'height', 'fill', 'stroke', 'stroke-width', 'class', 'xmlns', 'aria-hidden'],
+    'g': ['transform', 'fill', 'stroke', 'class', 'id'],
+    'path': ['d', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'class', 'id'],
+    'circle': ['cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width', 'class', 'id'],
+    'ellipse': ['cx', 'cy', 'rx', 'ry', 'fill', 'stroke', 'stroke-width', 'class'],
+    'rect': ['x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'stroke', 'stroke-width', 'class', 'id'],
+    'line': ['x1', 'y1', 'x2', 'y2', 'stroke', 'stroke-width', 'stroke-dasharray', 'marker-end', 'class', 'id'],
+    'polyline': ['points', 'fill', 'stroke', 'stroke-width', 'class', 'id'],
+    'polygon': ['points', 'fill', 'stroke', 'stroke-width', 'class', 'id'],
+    'text': ['x', 'y', 'dx', 'dy', 'fill', 'font-size', 'font-family', 'font-weight', 'text-anchor', 'class', 'id'],
+    'tspan': ['x', 'y', 'dx', 'dy', 'fill', 'class'],
+    'marker': ['id', 'markerwidth', 'markerheight', 'refx', 'refy', 'orient', 'viewbox'],
+    'canvas': ['id', 'width', 'height', 'class'],
   };
 
-  // URL schemes allowed in href/src
-  const ALLOWED_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:', 'data:', '#']);
+  const ALLOWED_LINK_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
+  const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=\s]+$/i;
+  const DANGEROUS_STYLE_RE = /expression\s*\(|javascript:|vbscript:|behavior\s*:|@import|url\s*\(/i;
 
-  /**
-   * Sanitize HTML string for safe innerHTML insertion
-   * @param {string} html - Raw HTML string
-   * @param {Object} options - Sanitization options
-   * @returns {string} Sanitized HTML
-   */
+  function isSafeImageSrc(src) {
+    if (!src || typeof src !== 'string') {return false;}
+    const trimmed = src.trim();
+    if (SAFE_DATA_IMAGE_RE.test(trimmed)) {return true;}
+    try {
+      const parsed = new URL(trimmed, window.location.origin);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
   function sanitize(html, options = {}) {
-    if (!html || typeof html !== 'string') return '';
+    if (!html || typeof html !== 'string') {return '';}
 
     const {
       allowedTags = ALLOWED_TAGS,
       allowedAttrs = ALLOWED_ATTRS,
-      allowedProtocols = ALLOWED_PROTOCOLS,
       stripScripts = true,
       stripStyles = false,
     } = options;
 
-    // Create a temporary DOM parser
     const parser = new DOMParser();
     const doc = parser.parseFromString(html, 'text/html');
 
-    // Remove script tags and event handlers
     if (stripScripts) {
-      doc.querySelectorAll('script, [onclick], [onload], [onerror], [onmouseover], [onfocus], [onblur], [onchange], [onsubmit]').forEach(el => {
-        // Remove event handler attributes
-        Array.from(el.attributes).forEach(attr => {
-          if (attr.name.startsWith('on')) el.removeAttribute(attr.name);
-        });
-        // Remove script tags entirely
-        if (el.tagName === 'SCRIPT') el.remove();
-      });
+      doc.querySelectorAll('script, iframe, object, embed, form, base, meta, link').forEach(el => el.remove());
     }
 
-    // Walk all elements and sanitize
     const walker = document.createTreeWalker(doc.body, NodeFilter.SHOW_ELEMENT);
-    let node;
-    while (node = walker.nextNode()) {
-      const tagName = node.tagName.toLowerCase();
+    const elements = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      elements.push(current);
+    }
 
-      // Remove disallowed tags (unwrap their children)
+    for (const node of elements) {
+      const tagName = node.tagName.toLowerCase();
       if (!allowedTags.has(tagName)) {
         unwrapElement(node);
         continue;
       }
 
-      // Sanitize attributes
-      const allowedForTag = allowedAttrs[tagName] || allowedAttrs['*'] || [];
+      const globalAllowed = allowedAttrs['*'] || [];
+      const tagAllowed = allowedAttrs[tagName] || [];
+      const allowedList = globalAllowed.concat(tagAllowed);
       const attrsToRemove = [];
-      for (const attr of node.attributes) {
-        const attrName = attr.name.toLowerCase();
-        const attrValue = attr.value;
 
-        // Check if attribute is allowed (support wildcards like data-*)
-        const isAllowed = allowedForTag.some(pattern => {
+      for (const attr of Array.from(node.attributes)) {
+        const attrName = attr.name.toLowerCase();
+        const attrValue = attr.value || '';
+
+        // Always strip inline event handlers (onclick, onerror, onpointerover, etc.)
+        if (attrName.startsWith('on')) {
+          attrsToRemove.push(attr.name);
+          continue;
+        }
+
+        const isAllowed = allowedList.some(pattern => {
           if (pattern.endsWith('*')) {
             return attrName.startsWith(pattern.slice(0, -1));
           }
@@ -96,68 +117,65 @@ window.VWJ_Sanitize = (function () {
           continue;
         }
 
-        // Sanitize URLs in href/src
-        if ((attrName === 'href' || attrName === 'src') && attrValue) {
+        if (attrName === 'href') {
+          const trimmed = attrValue.trim();
+          if (trimmed.startsWith('#')) {
+            continue;
+          }
           try {
-            const url = new URL(attrValue, window.location.origin);
-            if (!allowedProtocols.has(url.protocol)) {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (!ALLOWED_LINK_PROTOCOLS.has(parsed.protocol)) {
               attrsToRemove.push(attr.name);
               continue;
             }
-            // Ensure external links have rel="noopener noreferrer"
-            if (attrName === 'href' && url.origin !== window.location.origin) {
+            if (parsed.origin !== window.location.origin) {
               node.setAttribute('rel', 'noopener noreferrer');
               node.setAttribute('target', '_blank');
             }
           } catch {
-            // Relative URLs are fine, but remove javascript: etc.
-            if (attrValue.trim().toLowerCase().startsWith('javascript:')) {
-              attrsToRemove.push(attr.name);
-            }
+            attrsToRemove.push(attr.name);
           }
         }
 
-        // Sanitize style attributes
-        if (attrName === 'style' && stripStyles) {
-          attrsToRemove.push(attr.name);
+        if (attrName === 'src') {
+          if (!isSafeImageSrc(attrValue)) {
+            attrsToRemove.push(attr.name);
+          }
+        }
+
+        if (attrName === 'style') {
+          if (stripStyles || DANGEROUS_STYLE_RE.test(attrValue)) {
+            attrsToRemove.push(attr.name);
+          }
         }
       }
+
       attrsToRemove.forEach(name => node.removeAttribute(name));
     }
 
-    // Return sanitized HTML
     return doc.body.innerHTML;
   }
 
-  /**
-   * Unwrap an element (move children to parent, then remove element)
-   */
   function unwrapElement(el) {
     const parent = el.parentNode;
-    if (!parent) return;
+    if (!parent) {return;}
     while (el.firstChild) {
       parent.insertBefore(el.firstChild, el);
     }
     parent.removeChild(el);
   }
 
-  /**
-   * Sanitize plain text for safe textContent insertion
-   * Escapes HTML entities
-   */
   function escapeHtml(text) {
-    if (!text || typeof text !== 'string') return '';
+    if (text === null || text === undefined) {return '';}
+    const str = typeof text === 'string' ? text : String(text);
     const div = document.createElement('div');
-    div.textContent = text;
+    div.textContent = str;
     return div.innerHTML;
   }
 
-  /**
-   * Sanitize a string for use in HTML attribute value
-   */
   function escapeAttr(text) {
-    if (!text || typeof text !== 'string') return '';
-    return text
+    if (text === null || text === undefined) {return '';}
+    return String(text)
       .replace(/&/g, '&amp;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;')
@@ -165,10 +183,6 @@ window.VWJ_Sanitize = (function () {
       .replace(/>/g, '&gt;');
   }
 
-  /**
-   * Create safe HTML from template strings with auto-escaping
-   * Usage: safeHtml`<div>${userInput}</div>` - userInput is auto-escaped
-   */
   function safeHtml(strings, ...values) {
     let result = '';
     strings.forEach((str, i) => {
@@ -192,10 +206,10 @@ window.VWJ_Sanitize = (function () {
     escapeHtml,
     escapeAttr,
     safeHtml,
+    isSafeImageSrc,
   };
 })();
 
-// Backward compatibility - expose as global function
 window.sanitizeHTML = window.VWJ_Sanitize.sanitize;
 window.escapeHTML = window.VWJ_Sanitize.escapeHtml;
 window.escapeAttr = window.VWJ_Sanitize.escapeAttr;

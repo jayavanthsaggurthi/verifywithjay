@@ -1,11 +1,10 @@
 /* ══════════════════════════════════════════════════════════════
-   VerifyWithJay — Premium Modern Design System v4
-   Inspired by VerifyEd & Verification Academy Design Standards
-   Palette: Ambient Glow Mesh, Deep Slate, Indigo, Emerald, Violet & Copper
-   Typography: Roboto (400 Regular Body, 700 Bold Headings) + JetBrains Mono (Code)
+   VerifyWithJay — Silicon Engineering Design System v5
+   Palette: Swiss Light & Deep Silicon Dark Dual-Theme
+   Typography: IBM Plex Sans (UI & Long-form) + JetBrains Mono (Code & Telemetry)
 ══════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 /* ── Custom Properties & Palette ─────────────────────────── */
 :root {
@@ -102,7 +101,7 @@
 html { font-size: 15px; color-scheme: light; scroll-behavior: smooth; }
 
 body {
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-weight: 400;
   background: var(--bg-page-gradient);
   background-attachment: fixed;
@@ -114,9 +113,18 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6, .font-display, .de-sec-heading, .de-subsec-heading {
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
 p, li, td {
   font-weight: 400;
@@ -131,19 +139,27 @@ p, li, td {
 ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
 /* ── Layout Shell ──────────────────────────────── */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .dashboard-layout {
   display: grid;
-  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   grid-template-rows: var(--topbar-h) 1fr;
   grid-template-areas:
     "topbar topbar"
     "sidebar main";
   min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
   transition: grid-template-columns 0.25s var(--ease);
 }
 
 .dashboard-layout.sidebar-collapsed {
-  grid-template-columns: 0px 1fr;
+  grid-template-columns: 0px minmax(0, 1fr);
 }
 
 .dashboard-layout.sidebar-collapsed .sidebar {
@@ -583,9 +599,13 @@ body.dark-theme .interview-answer-box pre {
 ═══════════════════════════════════════════════ */
 .main-content {
   grid-area: main;
+  min-width: 0;
+  width: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   height: calc(100vh - var(--topbar-h));
-  padding: 32px 38px;
+  height: calc(100dvh - var(--topbar-h));
+  padding: 28px 32px;
   scroll-behavior: smooth;
 }
 
@@ -1499,8 +1519,11 @@ body.dark-theme .interview-answer-box pre {
     pointer-events: auto;
   }
   .dashboard-layout {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-areas: "topbar" "main";
+  }
+  .dashboard-layout.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
   .tracks-grid { grid-template-columns: 1fr; }
   .learn-layout { grid-template-columns: 1fr; }
@@ -1509,12 +1532,12 @@ body.dark-theme .interview-answer-box pre {
 
 @media (max-width: 640px) {
   .stats-grid { grid-template-columns: 1fr; }
-  .topbar { padding: 8px 10px; gap: 8px; }
+  .topbar { padding: 8px 10px; gap: 6px; }
   .topbar-left-row { gap: 8px; }
   .menu-btn-label { display: none; }
   .topbar-brand-logo { height: 32px; }
-  .topbar-brand-name { font-size: 1.08rem; }
-  .feedback-btn-label, .user-name-display { display: none; }
+  .topbar-brand-name { font-size: 1.05rem; }
+  .feedback-btn-label, .theme-btn-label, .user-name-display { display: none; }
   .topbar-search-expandable {
     position: fixed;
     top: 72px;
@@ -1527,7 +1550,10 @@ body.dark-theme .interview-answer-box pre {
     border-radius: 10px;
     box-shadow: var(--shadow-lg);
   }
-  .main-content { padding: 14px; }
+  .main-content { padding: 14px 12px; }
+  .content-reader-full { padding: 16px 14px; border-radius: var(--r-xl); }
+  .syllabus-header-card { padding: 16px 16px !important; }
+  .vertical-topic-box { padding: 16px 14px; }
 }
 
 /* ═══════════════════════════════════════════════
@@ -2423,6 +2449,7 @@ body.dark-theme .search-dropdown-item:hover {
 .lesson-reading-container {
   max-width: 1520px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 0 4px 48px;
 }
@@ -2433,6 +2460,9 @@ body.dark-theme .search-dropdown-item:hover {
   padding: 24px 28px;
   box-shadow: var(--shadow-sm);
   transition: var(--transition);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 body.dark-theme .content-reader-full {
   background: #121721 !important;
@@ -3786,10 +3816,12 @@ body.auth-locked {
 .katex {
   font-size: 1em !important;
   line-height: 1.5 !important;
+  color: inherit;
 }
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
+  max-width: 100%;
   margin: 1em 0 !important;
 }
 .katex-display > .katex {
@@ -3797,10 +3829,15 @@ body.auth-locked {
   display: block;
 }
 body.dark-theme .katex {
-  color: var(--text-primary) !important;
+  color: #F8FAFC !important;
 }
-body:not(.dark-theme) .katex {
-  color: var(--text-primary) !important;
+body:not(.dark-theme) .theory-body .katex {
+  color: var(--text-primary);
+}
+.vwj-sim-lab .katex,
+body.dark-theme .vwj-sim-lab .katex,
+body:not(.dark-theme) .vwj-sim-lab .katex {
+  color: #F1F5F9 !important;
 }
 /* Fix for $ symbols appearing in rendered math */
 .katex .katex-mathml {
@@ -4966,9 +5003,527 @@ body.dark-theme .uvm-callout-normative {
 @media (prefers-reduced-motion: reduce) {
   .quiz-q-stage-enter,
   .vwj-diagram-lightbox,
-  .vwj-diagram-lightbox img {
+  .vwj-diagram-lightbox img,
+  .vwj-roadmap-step,
+  .vwj-practice-card,
+  .vwj-btn-primary,
+  .vwj-btn-secondary,
+  .vwj-btn-ghost {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VERIFYWITHJAY v5 — 4-STAGE ROADMAP, BENTO CARDS, DARK THEME & RESIZING
+   ═══════════════════════════════════════════════════════════════ */
+/* Section Headers */
+.overview-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.overview-section-header .overview-section-label {
+  margin-bottom: 0;
+}
+
+.overview-section-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* 4-Stage Guided Progression Strip */
+.vwj-roadmap-shell {
+  margin-bottom: 32px;
+}
+
+.vwj-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vwj-roadmap-step {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s ease;
+}
+
+.vwj-roadmap-step:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-mid);
+}
+
+.vwj-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.vwj-step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid;
+}
+
+.vwj-step-level {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.vwj-step-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.vwj-step-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.vwj-step-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 14px;
+  flex: 1;
+  align-content: flex-start;
+}
+
+.vwj-skill-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: var(--text-secondary);
+}
+
+.vwj-step-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.vwj-step-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.vwj-step-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s var(--ease);
+}
+
+/* Upgraded Subject Mastery Bento Cards */
+.vwj-track-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 24px 24px 20px;
+}
+
+.track-card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+}
+
+.vwj-track-stage {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+
+.vwj-unit-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #F1F5F9;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.vwj-track-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.vwj-track-chip {
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.vwj-track-cta-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Practice & Interview Bento */
+.vwj-practice-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vwj-practice-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s ease;
+}
+
+.vwj-practice-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.vwj-practice-card.quiz-accent:hover { border-color: #34D399; }
+.vwj-practice-card.interview-accent:hover { border-color: #A78BFA; }
+
+.vwj-practice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vwj-practice-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vwj-practice-icon.quiz {
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+
+.vwj-practice-icon.interview {
+  background: #F5F3FF;
+  color: #7C3AED;
+  border: 1px solid #DDD6FE;
+}
+
+.vwj-practice-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #F1F5F9;
+  color: var(--text-secondary);
+}
+
+.vwj-practice-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.vwj-practice-card p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.vwj-practice-cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2563EB;
+}
+
+/* Workflow Tool Icon Header */
+.workflow-tool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.workflow-tool-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-tool-icon.gvim  { background: #FEF3C7; color: #B45309; }
+.workflow-tool-icon.linux { background: #ECFDF5; color: #047857; }
+.workflow-tool-icon.git   { background: #EFF6FF; color: #1D4ED8; }
+
+.vwj-lesson-step-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* Dark Theme Contrast Parity Across All Themes & Devices */
+body.dark-theme {
+  color-scheme: dark;
+  --text-faint: #94A3B8;
+}
+
+body.dark-theme .vwj-roadmap-step,
+body.dark-theme .vwj-practice-card {
+  background: #121721;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-theme .vwj-roadmap-step:hover,
+body.dark-theme .vwj-practice-card:hover {
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+body.dark-theme .vwj-skill-chip,
+body.dark-theme .vwj-unit-pill,
+body.dark-theme .vwj-practice-pill,
+body.dark-theme .vwj-lesson-step-pill {
+  background: #1E293B;
+  color: #CBD5E1;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-theme .vwj-track-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #CBD5E1;
+}
+
+body.dark-theme .vwj-step-bar,
+body.dark-theme .track-progress-bar {
+  background: #1E293B;
+}
+
+body.dark-theme .vwj-practice-icon.quiz {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+body.dark-theme .vwj-practice-icon.interview {
+  background: rgba(139, 92, 246, 0.18);
+  color: #C4B5FD;
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+body.dark-theme .vwj-practice-cta {
+  color: #60A5FA;
+}
+
+body.dark-theme .workflow-tool-icon.gvim  { background: rgba(217, 119, 6, 0.22); color: #FCD34D; }
+body.dark-theme .workflow-tool-icon.linux { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
+body.dark-theme .workflow-tool-icon.git   { background: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+
+/* Universal Dark Mode Readability for Curriculum Utility Classes & Simulators */
+body.dark-theme .theory-body,
+body.dark-theme .content-reader-full,
+body.dark-theme .syllabus-header-card,
+body.dark-theme .quiz-arena-layout,
+body.dark-theme .interview-questions-list {
+  color: #E2E8F0;
+}
+
+body.dark-theme .syllabus-header-card {
+  background: #141C2B !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark-theme .theory-body h1,
+body.dark-theme .theory-body h2,
+body.dark-theme .theory-body h3,
+body.dark-theme .theory-body h4,
+body.dark-theme .theory-body strong,
+body.dark-theme .theory-body .text-slate-900,
+body.dark-theme .theory-body .text-slate-800,
+body.dark-theme .theory-body .text-gray-900,
+body.dark-theme .theory-body .text-gray-800 {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .theory-body p,
+body.dark-theme .theory-body li,
+body.dark-theme .theory-body .text-slate-700,
+body.dark-theme .theory-body .text-slate-600,
+body.dark-theme .theory-body .text-gray-700,
+body.dark-theme .theory-body .text-gray-600 {
+  color: #CBD5E1 !important;
+}
+
+body.dark-theme .theory-body .text-slate-500,
+body.dark-theme .theory-body .text-gray-500 {
+  color: #94A3B8 !important;
+}
+
+body.dark-theme .theory-body .bg-white,
+body.dark-theme .theory-body .bg-slate-50,
+body.dark-theme .theory-body .bg-slate-100 {
+  background-color: #161E2E !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-theme .theory-body .bg-blue-50 {
+  background-color: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #DBEAFE !important;
+}
+
+body.dark-theme .theory-body .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #D1FAE5 !important;
+}
+
+body.dark-theme .theory-body .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  color: #FEF3C7 !important;
+}
+
+body.dark-theme .theory-body .bg-rose-50 {
+  background-color: rgba(225, 29, 72, 0.16) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+  color: #FFE4E6 !important;
+}
+
+body.dark-theme .theory-body .border-slate-200,
+body.dark-theme .theory-body .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark-theme .vwj-sim-lab,
+body.dark-theme .vwj-sim-lab p,
+body.dark-theme .vwj-sim-lab li,
+body.dark-theme .vwj-sim-lab span,
+body.dark-theme .vwj-sim-lab .katex {
+  color: #E2E8F0;
+}
+
+body.dark-theme .vwj-sim-lab strong {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .quiz-option-row {
+  background: #0F172A !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+}
+
+/* Responsive Overflow & Resizing Safeguards Across Desktop / Mac / Android */
+.quiz-arena-layout,
+.quiz-instant-card,
+.interview-questions-list,
+.syllabus-topics-vertical-list,
+.theory-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.theory-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.theory-body pre,
+.de-code-block,
+.vwj-code-block,
+.verilog-code-display {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vwj-sim-lab {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1180px) {
+  .vwj-roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .vwj-practice-bento {
+    grid-template-columns: 1fr;
+  }
+  .quiz-special-card {
+    padding: 18px !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .vwj-roadmap-grid {
+    grid-template-columns: 1fr;
   }
 }
 

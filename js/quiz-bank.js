@@ -3166,7 +3166,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Which of the following is an ILLEGAL Verilog identifier?\n\n// A) _data_bus\n// B) bus$1\n// C) 1_bus\n// D) \\1_bus ",
+            "q": "Which of the following is an ILLEGAL Verilog identifier?",
             "opts": [
               "_data_bus",
               "1_bus",
@@ -3179,7 +3179,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How is a 256-word by 8-bit memory array declared in Verilog?\n\nreg [7:0] mem [0:255];",
+            "q": "How is a 256-word by 8-bit memory array declared in Verilog?",
             "opts": [
               "reg [7:0] mem [0:255];",
               "reg mem [0:255][7:0];",
@@ -3257,7 +3257,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Which real literal is INVALID in Verilog?\n\n// A) 0.5\n// B) 1.2e-3\n// C) .5\n// D) 23E4",
+            "q": "Which real literal is INVALID in Verilog?",
             "opts": [
               "0.5",
               "1.2e-3",
@@ -3452,7 +3452,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you model a tri-state buffer in Verilog using a continuous assignment?\n\nassign bus = en ? data : 1'bz;",
+            "q": "How do you model a tri-state buffer in Verilog using a continuous assignment?",
             "opts": [
               "assign bus = en & data;",
               "assign bus = en ? data : 1'bz;",
@@ -3478,7 +3478,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Write a 1-line dataflow Verilog expression for a 4-bit Full Adder producing {cout, sum} from a , b , and cin .\n\nassign {cout, sum} = a + b + cin;",
+            "q": "Which 1-line dataflow Verilog expression models a 4-bit Full Adder producing {cout, sum} from a, b, and cin?",
             "opts": [
               "assign sum = a + b + cin; assign cout = sum[3];",
               "assign {sum, cout} = a + b + cin;",
@@ -3556,7 +3556,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Write a synthesizable D flip-flop with an asynchronous active-low reset ( rst_n ).\n\nalways @(posedge clk or negedge rst_n) begin\n  if (!rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
+            "q": "Which always block implements a synthesizable D flip-flop with an asynchronous active-low reset (rst_n)?",
             "opts": [
               "always @(posedge clk) with if (!rst_n) q <= 1'b0; else q <= d;",
               "always @(posedge clk or posedge rst_n) with if (!rst_n) q = 1'b0; else q = d;",
@@ -3569,7 +3569,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How does a synchronous reset D flip-flop differ in Verilog syntax from an asynchronous reset D flip-flop?\n\nalways @(posedge clk) begin\n  if (!rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
+            "q": "How does a synchronous reset D flip-flop differ in Verilog syntax from an asynchronous reset D flip-flop?",
             "opts": [
               "Non-blocking (<=) is replaced with blocking (=) for synchronous reset",
               "rst_n is omitted from the sensitivity list so reset is only sampled on posedge clk",
@@ -3660,7 +3660,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you exit a loop early in IEEE 1364 Verilog (which does NOT have a break keyword)?\n\nbegin : search_loop\n  for (i = 0; i < 8; i = i + 1) begin\n    if (mem[i] == target)\n      disable search_loop;\n  end\nend",
+            "q": "How do you exit a loop early in IEEE 1364 Verilog (which does NOT have a break keyword)?",
             "opts": [
               "Use the break; keyword directly as in C",
               "Use return; to exit the enclosing loop",
@@ -3894,7 +3894,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you use conditional compilation directives ( `ifdef ) in Verilog?\n\n`ifdef DEBUG\n  $display(\"Debug mode enabled\");\n`else\n  $display(\"Normal mode\");\n`endif",
+            "q": "What is the purpose of conditional compilation directives (`ifdef / `else / `endif) in Verilog?",
             "opts": [
               "To perform runtime dynamic branching inside always @(posedge clk) blocks",
               "To instruct synthesis tools which clock domain to use for flip-flops",
@@ -4323,7 +4323,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "What is required for a generate for loop in Verilog-2001?\n\ngenvar i;\ngenerate\n  for (i = 0; i < N; i = i + 1) begin : gen_fa\n    full_adder u_fa (\n      .a(a[i]), .b(b[i]), .cin(c[i]),\n      .sum(sum[i]), .cout(c[i+1])\n    );\n  end\nendgenerate",
+            "q": "What is required for a generate for loop in Verilog-2001?",
             "opts": [
               "The loop index must be an integer declared inside the always block",
               "The loop index must be declared as a genvar, and the begin...end block must have a label (e.g., gen_fa)",
@@ -4349,7 +4349,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "How do you compute the minimum address bit width for a parameterized memory of depth DEPTH in Verilog-2005?\n\nlocalparam ADDR_W = $clog2(DEPTH);",
+            "q": "How do you compute the minimum address bit width for a parameterized memory of depth DEPTH in Verilog-2005?",
             "opts": [
               "Using the $width(DEPTH) macro directive",
               "Assigning ADDR_W = DEPTH / 2 inside an initial block",
@@ -4466,7 +4466,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "What is the best practice for the default branch of an FSM's next-state case (state) statement?\n\nalways @(*) begin\n  next_state = IDLE;\n  case (state)\n    IDLE: if (start) next_state = RUN;\n    RUN:  if (done)  next_state = IDLE;\n    default:         next_state = IDLE;\n  endcase\nend",
+            "q": "What is the best practice for the default branch of an FSM's next-state case(state) statement?",
             "opts": [
               "Leave out default so synthesis treats remaining states as don't-care",
               "Transition to a safe recovery state (like IDLE) to prevent latches and allow recovery from illegal states",
@@ -4479,7 +4479,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "How do you detect a rising edge of a synchronized 1-bit signal sig in Verilog?\n\nalways @(posedge clk or negedge rst_n) begin\n  if (!rst_n)\n    sig_d <= 1'b0;\n  else\n    sig_d <= sig;\nend\n\nassign sig_rise = sig & ~sig_d;",
+            "q": "How do you detect a rising edge of a synchronized 1-bit signal sig in Verilog?",
             "opts": [
               "Compute assign sig_rise = sig ^ sig_d;",
               "Compute assign sig_rise = ~sig & sig_d;",
@@ -4622,7 +4622,7 @@ window.QUIZ_BANK = {
             "diff": "Advanced"
           },
           {
-            "q": "How do you safely transfer a single-bit control signal from clock domain clk_a to an asynchronous clock domain clk_b ?\n\nalways @(posedge clk_b or negedge rst_n) begin\n  if (!rst_n) begin\n    sync_ff1 <= 1'b0;\n    sync_ff2 <= 1'b0;\n  end else begin\n    sync_ff1 <= sig_a;\n    sync_ff2 <= sync_ff1;\n  end\nend",
+            "q": "How do you safely transfer a single-bit control signal from clock domain clk_a to an asynchronous clock domain clk_b?",
             "opts": [
               "Connect sig_a directly to clk_b logic using an inverter chain",
               "Use a single negative-edge flip-flop clocked by clk_a",
@@ -4836,7 +4836,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Which of the following is an ILLEGAL Verilog identifier?\n\n// A) _data_bus\n// B) bus$1\n// C) 1_bus\n// D) \\1_bus ",
+            "q": "Which of the following is an ILLEGAL Verilog identifier?",
             "opts": [
               "_data_bus",
               "1_bus",
@@ -4849,7 +4849,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How is a 256-word by 8-bit memory array declared in Verilog?\n\nreg [7:0] mem [0:255];",
+            "q": "How is a 256-word by 8-bit memory array declared in Verilog?",
             "opts": [
               "reg [7:0] mem [0:255];",
               "reg mem [0:255][7:0];",
@@ -4927,7 +4927,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Which real literal is INVALID in Verilog?\n\n// A) 0.5\n// B) 1.2e-3\n// C) .5\n// D) 23E4",
+            "q": "Which real literal is INVALID in Verilog?",
             "opts": [
               "0.5",
               "1.2e-3",
@@ -5122,7 +5122,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you model a tri-state buffer in Verilog using a continuous assignment?\n\nassign bus = en ? data : 1'bz;",
+            "q": "How do you model a tri-state buffer in Verilog using a continuous assignment?",
             "opts": [
               "assign bus = en & data;",
               "assign bus = en ? data : 1'bz;",
@@ -5148,7 +5148,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Write a 1-line dataflow Verilog expression for a 4-bit Full Adder producing {cout, sum} from a , b , and cin .\n\nassign {cout, sum} = a + b + cin;",
+            "q": "Which 1-line dataflow Verilog expression models a 4-bit Full Adder producing {cout, sum} from a, b, and cin?",
             "opts": [
               "assign sum = a + b + cin; assign cout = sum[3];",
               "assign {sum, cout} = a + b + cin;",
@@ -5226,7 +5226,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Write a synthesizable D flip-flop with an asynchronous active-low reset ( rst_n ).\n\nalways @(posedge clk or negedge rst_n) begin\n  if (!rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
+            "q": "Which always block implements a synthesizable D flip-flop with an asynchronous active-low reset (rst_n)?",
             "opts": [
               "always @(posedge clk) with if (!rst_n) q <= 1'b0; else q <= d;",
               "always @(posedge clk or posedge rst_n) with if (!rst_n) q = 1'b0; else q = d;",
@@ -5239,7 +5239,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How does a synchronous reset D flip-flop differ in Verilog syntax from an asynchronous reset D flip-flop?\n\nalways @(posedge clk) begin\n  if (!rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
+            "q": "How does a synchronous reset D flip-flop differ in Verilog syntax from an asynchronous reset D flip-flop?",
             "opts": [
               "Non-blocking (<=) is replaced with blocking (=) for synchronous reset",
               "rst_n is omitted from the sensitivity list so reset is only sampled on posedge clk",
@@ -5330,7 +5330,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you exit a loop early in IEEE 1364 Verilog (which does NOT have a break keyword)?\n\nbegin : search_loop\n  for (i = 0; i < 8; i = i + 1) begin\n    if (mem[i] == target)\n      disable search_loop;\n  end\nend",
+            "q": "How do you exit a loop early in IEEE 1364 Verilog (which does NOT have a break keyword)?",
             "opts": [
               "Use the break; keyword directly as in C",
               "Use return; to exit the enclosing loop",
@@ -5564,7 +5564,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you use conditional compilation directives ( `ifdef ) in Verilog?\n\n`ifdef DEBUG\n  $display(\"Debug mode enabled\");\n`else\n  $display(\"Normal mode\");\n`endif",
+            "q": "What is the purpose of conditional compilation directives (`ifdef / `else / `endif) in Verilog?",
             "opts": [
               "To perform runtime dynamic branching inside always @(posedge clk) blocks",
               "To instruct synthesis tools which clock domain to use for flip-flops",
@@ -5999,7 +5999,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "What is required for a generate for loop in Verilog-2001?\n\ngenvar i;\ngenerate\n  for (i = 0; i < N; i = i + 1) begin : gen_fa\n    full_adder u_fa (\n      .a(a[i]), .b(b[i]), .cin(c[i]),\n      .sum(sum[i]), .cout(c[i+1])\n    );\n  end\nendgenerate",
+            "q": "What is required for a generate for loop in Verilog-2001?",
             "opts": [
               "The loop index must be an integer declared inside the always block",
               "The loop index must be declared as a genvar, and the begin...end block must have a label (e.g., gen_fa)",
@@ -6025,7 +6025,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "How do you compute the minimum address bit width for a parameterized memory of depth DEPTH in Verilog-2005?\n\nlocalparam ADDR_W = $clog2(DEPTH);",
+            "q": "How do you compute the minimum address bit width for a parameterized memory of depth DEPTH in Verilog-2005?",
             "opts": [
               "Using the $width(DEPTH) macro directive",
               "Assigning ADDR_W = DEPTH / 2 inside an initial block",
@@ -6142,7 +6142,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "What is the best practice for the default branch of an FSM's next-state case (state) statement?\n\nalways @(*) begin\n  next_state = IDLE;\n  case (state)\n    IDLE: if (start) next_state = RUN;\n    RUN:  if (done)  next_state = IDLE;\n    default:         next_state = IDLE;\n  endcase\nend",
+            "q": "What is the best practice for the default branch of an FSM's next-state case(state) statement?",
             "opts": [
               "Leave out default so synthesis treats remaining states as don't-care",
               "Transition to a safe recovery state (like IDLE) to prevent latches and allow recovery from illegal states",
@@ -6155,7 +6155,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "How do you detect a rising edge of a synchronized 1-bit signal sig in Verilog?\n\nalways @(posedge clk or negedge rst_n) begin\n  if (!rst_n)\n    sig_d <= 1'b0;\n  else\n    sig_d <= sig;\nend\n\nassign sig_rise = sig & ~sig_d;",
+            "q": "How do you detect a rising edge of a synchronized 1-bit signal sig in Verilog?",
             "opts": [
               "Compute assign sig_rise = sig ^ sig_d;",
               "Compute assign sig_rise = ~sig & sig_d;",
@@ -6304,7 +6304,7 @@ window.QUIZ_BANK = {
             "diff": "Advanced"
           },
           {
-            "q": "How do you safely transfer a single-bit control signal from clock domain clk_a to an asynchronous clock domain clk_b ?\n\nalways @(posedge clk_b or negedge rst_n) begin\n  if (!rst_n) begin\n    sync_ff1 <= 1'b0;\n    sync_ff2 <= 1'b0;\n  end else begin\n    sync_ff1 <= sig_a;\n    sync_ff2 <= sync_ff1;\n  end\nend",
+            "q": "How do you safely transfer a single-bit control signal from clock domain clk_a to an asynchronous clock domain clk_b?",
             "opts": [
               "Connect sig_a directly to clk_b logic using an inverter chain",
               "Use a single negative-edge flip-flop clocked by clk_a",
@@ -6679,7 +6679,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Given the declarations below, which assignment is ILLEGAL?\n\ntypedef enum {RED, GREEN, BLUE} color_e;\ncolor_e c;\nint i = 5;\n\n// Options:\n// A) i = c;\n// B) c = c + 1;\n// C) c = color_e'(i);\n// D) void'($cast(c, 2));",
+            "q": "Given the declarations below, which assignment is ILLEGAL?\n\ntypedef enum {RED, GREEN, BLUE} color_e;\ncolor_e c;\nint i = 5;",
             "opts": [
               "i = c;",
               "c = c + 1;",
@@ -7095,7 +7095,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you disable sampling of a specific coverpoint during reset ( rst == 1 )?\n\ncp_op: coverpoint op iff (!rst);",
+            "q": "How do you disable sampling of a specific coverpoint during reset (rst == 1)?",
             "opts": [
               "Add iff (!rst) to the coverpoint declaration",
               "Place disable iff (!rst); inside the coverpoint braces",
@@ -7537,7 +7537,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "How do you fix the loop-variable capture bug in the previous for ... fork ... join_none loop so it prints 0 1 2 ?\n\nfor (int i = 0; i < 3; i++) begin\n  automatic int j = i;\n  fork\n    $write(\"%0d \", j);\n  join_none\nend",
+            "q": "How do you fix the loop-variable capture bug in a for ... fork ... join_none loop so spawned threads print 0 1 2 instead of 3 3 3?",
             "opts": [
               "Replace join_none with join_any while keeping i directly inside fork",
               "Declare static int j = i; outside the for loop",
@@ -7797,7 +7797,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "When you only want cross cp_a, cp_b; to contribute to a covergroup's total coverage score (and NOT cp_a and cp_b individually), what should you set?\n\ncp_a: coverpoint a { option.weight = 0; }\ncp_b: coverpoint b { option.weight = 0; }\ncx_ab: cross cp_a, cp_b;",
+            "q": "When you only want cross cp_a, cp_b; to contribute to a covergroup's total coverage score (and NOT cp_a and cp_b individually), what should you set?",
             "opts": [
               "Set option.weight = 0; inside cp_a and cp_b",
               "Set option.goal = 0; on cp_a and cp_b",
@@ -8310,7 +8310,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "Given the declarations below, which assignment is ILLEGAL?\n\ntypedef enum {RED, GREEN, BLUE} color_e;\ncolor_e c;\nint i = 5;\n\n// Options:\n// A) i = c;\n// B) c = c + 1;\n// C) c = color_e'(i);\n// D) void'($cast(c, 2));",
+            "q": "Given the declarations below, which assignment is ILLEGAL?\n\ntypedef enum {RED, GREEN, BLUE} color_e;\ncolor_e c;\nint i = 5;",
             "opts": [
               "i = c;",
               "c = c + 1;",
@@ -8726,7 +8726,7 @@ window.QUIZ_BANK = {
             "diff": "Basic"
           },
           {
-            "q": "How do you disable sampling of a specific coverpoint during reset ( rst == 1 )?\n\ncp_op: coverpoint op iff (!rst);",
+            "q": "How do you disable sampling of a specific coverpoint during reset (rst == 1)?",
             "opts": [
               "Add iff (!rst) to the coverpoint declaration",
               "Place disable iff (!rst); inside the coverpoint braces",
@@ -9174,7 +9174,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "How do you fix the loop-variable capture bug in the previous for ... fork ... join_none loop so it prints 0 1 2 ?\n\nfor (int i = 0; i < 3; i++) begin\n  automatic int j = i;\n  fork\n    $write(\"%0d \", j);\n  join_none\nend",
+            "q": "How do you fix the loop-variable capture bug in a for ... fork ... join_none loop so spawned threads print 0 1 2 instead of 3 3 3?",
             "opts": [
               "Replace join_none with join_any while keeping i directly inside fork",
               "Declare static int j = i; outside the for loop",
@@ -9434,7 +9434,7 @@ window.QUIZ_BANK = {
             "diff": "Intermediate"
           },
           {
-            "q": "When you only want cross cp_a, cp_b; to contribute to a covergroup's total coverage score (and NOT cp_a and cp_b individually), what should you set?\n\ncp_a: coverpoint a { option.weight = 0; }\ncp_b: coverpoint b { option.weight = 0; }\ncx_ab: cross cp_a, cp_b;",
+            "q": "When you only want cross cp_a, cp_b; to contribute to a covergroup's total coverage score (and NOT cp_a and cp_b individually), what should you set?",
             "opts": [
               "Set option.weight = 0; inside cp_a and cp_b",
               "Set option.goal = 0; on cp_a and cp_b",
@@ -15234,2082 +15234,4 @@ window.QUIZ_BANK = {
       }
     ]
   }
-};
-
-window.RAPID_ROUND_BANK = {
-  verilog: [
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [7:0] a;\ninitial begin\n  a = 4'b1011;\n  $display(\"%b\", a);\nend",
-    "opts": [
-      "10110000",
-      "11111011",
-      "xxxx1011",
-      "00001011"
-    ],
-    "ans": 3,
-    "exp": "When a smaller unsigned literal ( 4'b1011 ) is assigned to a wider 8-bit vector, Verilog zero-extends the left (MSB) bits.",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [7:0] a, b;\ninitial begin\n  a = 8'bx1;\n  b = 8'bz1;\n  $display(\"%b %b\", a, b);\nend",
-    "opts": [
-      "000000x1 000000z1",
-      "00000011 00000001",
-      "xxxxxxx1 zzzzzzz1",
-      "111111x1 111111z1"
-    ],
-    "ans": 2,
-    "exp": "In sized literals, if the leftmost explicitly written bit is x or z , Verilog left-pads the remaining MSBs with x or z respectively (not 0 ).",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a;\ninitial begin\n  a = 8'hA5;\n  $display(\"%h\", a);\nend",
-    "opts": [
-      "a",
-      "5",
-      "a5",
-      "x"
-    ],
-    "ans": 1,
-    "exp": "When assigning a wider value ( 8'hA5 = 8'b1010_0101 ) to a narrower 4-bit target, Verilog truncates the upper MSBs and keeps the lower 4 bits ( 4'h5 ).",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\ninteger i;\nreg [31:0] r;\ninitial begin\n  i = -1;\n  r = -1;\n  $display(\"%0d %0d\", i, r);\nend",
-    "opts": [
-      "-1 -1",
-      "4294967295 4294967295",
-      "-1 4294967295",
-      "255 255"
-    ],
-    "ans": 2,
-    "exp": "integer is a 32-bit signed variable, so -1 prints as -1 . reg [31:0] is unsigned by default, so two's complement 32'hFFFF_FFFF prints as 4294967295 .",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Which of the following is an ILLEGAL Verilog identifier?\n\n// A) _data_bus\n// B) bus$1\n// C) 1_bus\n// D) \\1_bus ",
-    "opts": [
-      "_data_bus",
-      "1_bus",
-      "bus$1",
-      "\\1_bus"
-    ],
-    "ans": 1,
-    "exp": "Simple Verilog identifiers must start with a letter or underscore ( _ ), never a digit or $ . Escaped identifiers starting with \\ and ending with whitespace (like \\1_bus ) can start with a digit.",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "How is a 256-word by 8-bit memory array declared in Verilog?\n\nreg [7:0] mem [0:255];",
-    "opts": [
-      "reg [7:0] mem [0:255];",
-      "reg mem [0:255][7:0];",
-      "reg [0:255] mem [7:0];",
-      "memory [7:0][0:255] mem;"
-    ],
-    "ans": 0,
-    "exp": "The vector width ( [7:0] ) goes before the identifier, and the array depth ( [0:255] ) goes after the identifier.",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a;\ninitial begin\n  a = 4'b1101;\n  $display(\"%b %b\", a[3:2], a[0]);\nend",
-    "opts": [
-      "10 1",
-      "11 1",
-      "11 0",
-      "01 1"
-    ],
-    "ans": 1,
-    "exp": "Bit 3 is the MSB ( 1 ), bit 2 is 1 , bit 1 is 0 , and bit 0 is the LSB ( 1 ).",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog-2001 indexed part-select code:\n\nreg [15:0] bus = 16'hABCD;\ninteger idx = 4;\ninitial begin\n  $display(\"%h %h\", bus[idx +: 4], bus[idx + 3 -: 4]);\nend",
-    "opts": [
-      "b c",
-      "d a",
-      "c c",
-      "a b"
-    ],
-    "ans": 2,
-    "exp": "bus[4 +: 4] selects 4 bits starting at bit 4 going up: bus[7:4] = 4'hC . bus[7 -: 4] selects 4 bits starting at bit 7 going down: bus[7:4] = 4'hC .",
-    "topic": "Data Types & Literals",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Which real literal is INVALID in Verilog?\n\n// A) 0.5\n// B) 1.2e-3\n// C) .5\n// D) 23E4",
-    "opts": [
-      "0.5",
-      "1.2e-3",
-      ".5",
-      "23E4"
-    ],
-    "ans": 2,
-    "exp": "Verilog requires at least one digit on BOTH sides of a decimal point in fixed-point/real literals (so 0.5 is valid, but .5 and 5. are illegal).",
-    "topic": "Data Types & Literals",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'b1010;\ninitial begin\n  $display(\"%b %b %b\", &a, |a, ^a);\nend",
-    "opts": [
-      "0 1 0",
-      "1 1 1",
-      "0 1 1",
-      "0 0 0"
-    ],
-    "ans": 0,
-    "exp": "Unary reduction operators reduce a vector to 1 bit: &a (AND all bits) = 0 , |a (OR all bits) = 1 , ^a (XOR / even parity) = 0 .",
-    "topic": "Operators & Expressions",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'b10x0;\nreg [3:0] b = 4'b10x0;\ninitial begin\n  $display(\"%b %b\", (a == b), (a === b));\nend",
-    "opts": [
-      "x 1",
-      "1 1",
-      "x x",
-      "0 1"
-    ],
-    "ans": 0,
-    "exp": "Logical equality ( == ) returns x if any compared bit is x or z . Case equality ( === ) compares all 4 states literally, returning 1 .",
-    "topic": "Operators & Expressions",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'b1010;\ninitial begin\n  $display(\"%b %b\", ~a, !a);\nend",
-    "opts": [
-      "0101 1",
-      "1 0101",
-      "0101 0",
-      "1010 0"
-    ],
-    "ans": 2,
-    "exp": "~ is bitwise NOT (inverts every bit: 0101 ). ! is logical NOT (treats non-zero a as true and returns 1-bit 0 ).",
-    "topic": "Operators & Expressions",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [7:0] a;\ninitial begin\n  a = {2{2'b10}, 4'hF};\n  $display(\"%b\", a);\nend",
-    "opts": [
-      "11111010",
-      "10101111",
-      "01011111",
-      "10100000"
-    ],
-    "ans": 1,
-    "exp": "{2{2'b10}} replicates 2'b10 twice to produce 4'b1010 , which is concatenated with 4'b1111 to yield 8'b10101111 .",
-    "topic": "Operators & Expressions",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg signed [7:0] a = -8'd16; // 8'b1111_0000\ninitial begin\n  $display(\"%b %b\", (a >> 2), (a >>> 2));\nend",
-    "opts": [
-      "11111100 00111100",
-      "00111100 00111100",
-      "11111100 11111100",
-      "00111100 11111100"
-    ],
-    "ans": 3,
-    "exp": "Logical right shift ( >> ) always shifts in 0 s. Arithmetic right shift ( >>> ) sign-extends the MSB ( 1 ) when the operand is declared signed .",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [7:0] a = 8'b1111_0000; // unsigned!\ninitial begin\n  $display(\"%b\", (a >>> 2));\nend",
-    "opts": [
-      "00111100",
-      "11111100",
-      "xx111100",
-      "11110000"
-    ],
-    "ans": 0,
-    "exp": "Arithmetic right shift ( >>> ) ONLY sign-extends if the left operand is signed . For an unsigned operand, >>> behaves identically to logical shift >> .",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg signed [3:0] a = -4'sd2; // 4'b1110\nreg        [3:0] b =  4'd1;  // 4'b0001\ninitial begin\n  if (a < b)\n    $display(\"LESS\");\n  else\n    $display(\"GREATER_OR_EQ\");\nend",
-    "opts": [
-      "LESS",
-      "GREATER_OR_EQ",
-      "Compile error due to mixing signed and unsigned operands",
-      "Evaluates to x and takes the default branch"
-    ],
-    "ans": 1,
-    "exp": "In Verilog, if ANY operand in a relational or arithmetic expression is unsigned ( b ), the ENTIRE expression is evaluated as unsigned! Thus 4'b1110 (14) is NOT less than 4'b0001 (1).",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg signed [3:0] a = -4'sd1; // 4'b1111\nreg signed [7:0] b;\ninitial begin\n  b = {a};\n  $display(\"%0d\", b);\nend",
-    "opts": [
-      "-1",
-      "255",
-      "15",
-      "-15"
-    ],
-    "ans": 2,
-    "exp": "A concatenation {...} is ALWAYS unsigned in Verilog, regardless of whether its operands are signed! So {a} is unsigned 4'b1111 , which zero-extends to 8'd15 .",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'd15;\nreg [3:0] b = 4'd1;\nreg [4:0] sum1, sum2;\ninitial begin\n  sum1 = a + b;\n  sum2 = (a + b) >> 1;\n  $display(\"%0d %0d\", sum1, sum2);\nend",
-    "opts": [
-      "0 0",
-      "16 0",
-      "0 8",
-      "16 8"
-    ],
-    "ans": 3,
-    "exp": "In both assignments, the 5-bit LHS widens the context of a + b to 5 bits before addition ( 15 + 1 = 16 = 5'b10000 ). Then sum2 = 5'b10000 >> 1 = 8 .",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'd15;\nreg [3:0] b = 4'd1;\ninitial begin\n  $display(\"%0d\", (a + b));\n  $display(\"%0d\", (a + b) + 5'd0);\nend",
-    "opts": [
-      "16 then 16",
-      "0 then 0",
-      "16 then 0",
-      "0 then 16"
-    ],
-    "ans": 3,
-    "exp": "Inside $display , (a + b) is self-determined with max operand width = 4 bits, so 15 + 1 wraps to 0 . Adding 5'd0 forces 5-bit evaluation, producing 16 .",
-    "topic": "Operators & Expressions",
-    "diff": "Advanced"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg sel = 1'bx;\nreg [3:0] y;\ninitial begin\n  y = sel ? 4'b1010 : 4'b1100;\n  $display(\"%b\", y);\nend",
-    "opts": [
-      "1xx0",
-      "xxxx",
-      "1010",
-      "1100"
-    ],
-    "ans": 0,
-    "exp": "When the condition of the ternary operator ( ?: ) is x or z , Verilog combines both branches bit-by-bit: matching bits pass through (bits 3 and 0), while differing bits become x (bits 2 and 1).",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'b0110;\nreg [3:0] b = 4'b0011;\ninitial begin\n  $display(\"%b %b\", (a & b), (a && b));\nend",
-    "opts": [
-      "0010 1",
-      "0010 0",
-      "1 0010",
-      "0111 1"
-    ],
-    "ans": 0,
-    "exp": "Bitwise AND ( & ) operates bit-by-bit ( 0010 ). Logical AND ( && ) evaluates truthiness of both non-zero operands and returns 1-bit 1 .",
-    "topic": "Operators & Expressions",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg signed [7:0] a = -7;\nreg signed [7:0] b =  2;\ninitial begin\n  $display(\"%0d %0d\", a / b, a % b);\nend",
-    "opts": [
-      "-4 1",
-      "-3 -1",
-      "-3 1",
-      "-4 -1"
-    ],
-    "ans": 1,
-    "exp": "Integer division in Verilog truncates toward zero ( -7 / 2 = -3 ), and the modulus operator ( % ) takes the sign of the first operand ( -7 % 2 = -1 ).",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] a = 4'b1010;\nreg [3:0] b = 4'b1000;\ninitial begin\n  if (a & b == 4'b1000)\n    $display(\"TRUE\");\n  else\n    $display(\"FALSE\");\nend",
-    "opts": [
-      "TRUE",
-      "Compile error: bitwise AND cannot precede comparison",
-      "FALSE",
-      "Evaluates to x, so neither branch executes"
-    ],
-    "ans": 2,
-    "exp": "Because == binds tighter than & , this evaluates as a & (b == 4'b1000) = 4'b1010 & 1'b1 = 4'b0000 (false)!",
-    "topic": "Operators & Expressions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "How do you model a tri-state buffer in Verilog using a continuous assignment?\n\nassign bus = en ? data : 1'bz;",
-    "opts": [
-      "assign bus = en & data;",
-      "assign bus = en ? data : 1'bz;",
-      "assign bus = en ? 1'b0 : data;",
-      "reg bus = (en) ? data : 1'bz;"
-    ],
-    "ans": 1,
-    "exp": "When en is 1, bus is driven with data ; when en is 0, the driver outputs high-impedance 1'bz so another driver can use the bus.",
-    "topic": "Dataflow & Gate-Level",
-    "diff": "Basic"
-  },
-  {
-    "q": "Write a 1-line dataflow Verilog expression for a 4-bit Full Adder producing {cout, sum} from a , b , and cin .\n\nassign {cout, sum} = a + b + cin;",
-    "opts": [
-      "assign sum = a + b + cin; assign cout = sum[3];",
-      "assign {sum, cout} = a + b + cin;",
-      "assign cout = a ^ b ^ cin; assign sum = a & b;",
-      "assign {cout, sum} = a + b + cin;"
-    ],
-    "ans": 3,
-    "exp": "Concatenating cout (1-bit) and sum (4-bit) makes the LHS 5 bits wide, automatically capturing the carry-out in cout .",
-    "topic": "Dataflow & Gate-Level",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the values of a and b after ONE rising clock edge:\n\nreg a = 1'b0, b = 1'b1;\nalways @(posedge clk) begin\n  a <= b;\n  b <= a;\nend",
-    "opts": [
-      "a = 1, b = 0 (values swap cleanly)",
-      "a = 1, b = 1 (both take b)",
-      "a = 0, b = 0 (both take a)",
-      "a = x, b = x (race condition)"
-    ],
-    "ans": 0,
-    "exp": "Non-blocking assignments evaluate ALL right-hand sides first ( b=1, a=0 ) in the Active region, then update ALL left-hand sides simultaneously in the NBA region.",
-    "topic": "Behavioral Modeling",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the values of a and b after ONE rising clock edge:\n\nreg a = 1'b0, b = 1'b1;\nalways @(posedge clk) begin\n  a = b;\n  b = a;\nend",
-    "opts": [
-      "a = 1, b = 0 (values swap cleanly)",
-      "a = 0, b = 1 (unchanged)",
-      "a = 0, b = 0 (both cleared)",
-      "a = 1, b = 1 (swap fails!)"
-    ],
-    "ans": 3,
-    "exp": "Blocking assignments execute sequentially: a = b immediately overwrites a with 1 , so b = a then assigns 1 to b .",
-    "topic": "Behavioral Modeling",
-    "diff": "Basic"
-  },
-  {
-    "q": "How many flip-flops are inferred by the two always blocks below (Block 1 vs Block 2)?\n\n// Block 1 (Non-blocking)\nalways @(posedge clk) begin\n  q1 <= d;\n  q2 <= q1;\nend\n\n// Block 2 (Blocking)\nalways @(posedge clk) begin\n  q1 = d;\n  q2 = q1;\nend",
-    "opts": [
-      "Block 1 infers 1 FF; Block 2 infers a 2-stage shift register (2 FFs)",
-      "Block 1 infers a 2-stage shift register (2 FFs); Block 2 infers 1 FF (q1 and q2 both capture d on the same edge)",
-      "Both blocks synthesize identically to a 2-stage shift register (2 FFs)",
-      "Block 1 infers 2 latches; Block 2 infers 2 edge-triggered FFs"
-    ],
-    "ans": 1,
-    "exp": "In Block 2, q1 gets d immediately and q2 gets that same new d , collapsing the pipeline stage into parallel FFs (or a single shared FF).",
-    "topic": "Behavioral Modeling",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if you use non-blocking assignments ( <= ) in a combinational always @(*) block?\n\nalways @(*) begin\n  tmp <= a & b;\n  y   <= tmp | c;\nend",
-    "opts": [
-      "Simulation bug: y uses the OLD value of tmp until a second delta-cycle pass (or stays stale if tmp is missing from sensitivity)",
-      "It safely infers a clean 1-cycle synchronous pipeline stage without a clock",
-      "Compile error because <= is forbidden inside always @(*)",
-      "Both assignments execute simultaneously, forcing y equal to tmp"
-    ],
-    "ans": 0,
-    "exp": "In combinational logic, = updates tmp immediately so y computes using the fresh value of tmp in one pass.",
-    "topic": "Behavioral Modeling",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Write a synthesizable D flip-flop with an asynchronous active-low reset ( rst_n ).\n\nalways @(posedge clk or negedge rst_n) begin\n  if (!rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
-    "opts": [
-      "always @(posedge clk) with if (!rst_n) q <= 1'b0; else q <= d;",
-      "always @(posedge clk or posedge rst_n) with if (!rst_n) q = 1'b0; else q = d;",
-      "always @(posedge clk or negedge rst_n) with if (!rst_n) q <= 1'b0; else q <= d;",
-      "always @(clk or rst_n) with if (!rst_n) q <= 1'b0; else q <= d;"
-    ],
-    "ans": 2,
-    "exp": "Asynchronous resets must appear in the sensitivity list with their active edge ( negedge rst_n for active-low) and be checked first in the if statement.",
-    "topic": "Behavioral Modeling",
-    "diff": "Basic"
-  },
-  {
-    "q": "How does a synchronous reset D flip-flop differ in Verilog syntax from an asynchronous reset D flip-flop?\n\nalways @(posedge clk) begin\n  if (!rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
-    "opts": [
-      "Non-blocking (<=) is replaced with blocking (=) for synchronous reset",
-      "rst_n is omitted from the sensitivity list so reset is only sampled on posedge clk",
-      "negedge rst_n stays in the sensitivity list, but q = 0 uses blocking assignment",
-      "The reset check moves into an initial block instead of the always block"
-    ],
-    "ans": 1,
-    "exp": "Putting ONLY posedge clk in the sensitivity list makes rst_n synchronous to the clock.",
-    "topic": "Behavioral Modeling",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is wrong with the following asynchronous reset sensitivity list?\n\nalways @(posedge clk or negedge rst_n) begin\n  if (rst_n)\n    q <= 1'b0;\n  else\n    q <= d;\nend",
-    "opts": [
-      "q <= 1'b0 must use blocking (=) inside an async reset branch",
-      "posedge clk must appear after negedge rst_n in the sensitivity list",
-      "Polarity mismatch: sensitivity triggers on negedge rst_n (active-low) but if (rst_n) checks active-high",
-      "rst_n cannot be checked inside an if statement unless declared wire"
-    ],
-    "ans": 2,
-    "exp": "The edge in the sensitivity list must match the polarity tested in the if condition ( negedge rst_n requires if (!rst_n) ).",
-    "topic": "Behavioral Modeling",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg a, b;\ninitial begin\n  a = 0;\n  b = 0;\n  #5 a = 1;\n  #5 b = a;\n  $display(\"@%0t: a=%b b=%b\", $time, a, b);\nend",
-    "opts": [
-      "@5: a=1 b=0",
-      "@5: a=1 b=1",
-      "@10: a=1 b=0",
-      "@10: a=1 b=1"
-    ],
-    "ans": 3,
-    "exp": "Regular delays ( #5 before the statement) delay execution sequentially: a = 1 occurs at t=5, and b = a occurs 5 units later at t=10.",
-    "topic": "Behavioral Modeling",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code (intra-assignment delay vs regular delay):\n\nreg a, b;\ninitial begin\n  a = 1;\n  b = 0;\n  a <= #5 0;\n  b <= #5 a;\n  #10 $display(\"a=%b b=%b\", a, b);\nend",
-    "opts": [
-      "a=0 b=0",
-      "a=1 b=0",
-      "a=0 b=1",
-      "a=x b=x"
-    ],
-    "ans": 2,
-    "exp": "With intra-assignment non-blocking delays, both RHS expressions are evaluated at t=0 ( 0 and a=1 ), and both updates are scheduled for t=5. Thus b receives 1 .",
-    "topic": "Behavioral Modeling",
-    "diff": "Advanced"
-  },
-  {
-    "q": "Find the output of the following Verilog code (intra-assignment blocking delay):\n\nreg a, b;\ninitial begin\n  a = 1;\n  b = 0;\n  a = #5 0;\n  b = #5 a;\n  $display(\"@%0t: a=%b b=%b\", $time, a, b);\nend",
-    "opts": [
-      "@5: a=0 b=1",
-      "@10: a=0 b=0",
-      "@10: a=0 b=1",
-      "@0: a=1 b=0"
-    ],
-    "ans": 1,
-    "exp": "Blocking intra-assignment delay evaluates the RHS at t=0, suspends the process for 5 units, updates a = 0 at t=5, and ONLY THEN executes b = #5 a (reading a = 0 at t=5 and updating b at t=10).",
-    "topic": "Behavioral Modeling",
-    "diff": "Advanced"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [3:0] cnt;\ninitial begin\n  cnt = 4'd0;\n  repeat (3) begin\n    cnt = cnt + 4'd2;\n  end\n  $display(\"%0d\", cnt);\nend",
-    "opts": [
-      "6",
-      "4",
-      "8",
-      "2"
-    ],
-    "ans": 0,
-    "exp": "repeat (3) executes the loop body exactly 3 times: 0 -> 2 -> 4 -> 6.",
-    "topic": "Behavioral Modeling",
-    "diff": "Basic"
-  },
-  {
-    "q": "What hardware is accidentally inferred by the combinational block below?\n\nalways @(*) begin\n  if (en)\n    y = d;\nend",
-    "opts": [
-      "An edge-triggered D flip-flop",
-      "A pure combinational AND gate",
-      "A level-sensitive D latch",
-      "A synchronous reset multiplexer with no storage"
-    ],
-    "ans": 2,
-    "exp": "Because y is not assigned when en == 0 , the hardware must remember its previous value, inferring an unintended transparent latch.",
-    "topic": "Control Flow & Synthesis",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg [2:0] sel = 3'b10x;\ninitial begin\n  casez (sel)\n    3'b1??: $display(\"BRANCH_1\");\n    3'b01?: $display(\"BRANCH_2\");\n    default: $display(\"DEFAULT\");\n  endcase\nend",
-    "opts": [
-      "BRANCH_2",
-      "BRANCH_1",
-      "DEFAULT",
-      "Compile error because sel contains x"
-    ],
-    "ans": 1,
-    "exp": "In casez , ? in the case item acts as a don't-care wildcard matching any bit (including x in sel[0] ). Since sel[2] == 1 , 3'b1?? matches.",
-    "topic": "Control Flow & Synthesis",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is a 'reverse case statement' ( case (1'b1) ) used for in RTL design?\n\nalways @(*) begin\n  case (1'b1)\n    req[0]: gnt = 3'b001;\n    req[1]: gnt = 3'b010;\n    req[2]: gnt = 3'b100;\n    default: gnt = 3'b000;\n  endcase\nend",
-    "opts": [
-      "Reversing the MSB-to-LSB bit order of a vector without a loop",
-      "Synthesizing an asynchronous active-low reset network",
-      "Modeling one-hot FSMs or priority encoders cleanly and compactly",
-      "Checking whether any bit in a bus equals x or z at runtime"
-    ],
-    "ans": 2,
-    "exp": "case (1'b1) evaluates each branch expression in order and selects the first one that equals 1'b1 —making one-hot state decoding and priority arbitration very readable.",
-    "topic": "Control Flow & Synthesis",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code (classic unsigned loop bug):\n\nreg [1:0] i;\ninteger count = 0;\ninitial begin\n  for (i = 0; i <= 3; i = i + 1) begin\n    count = count + 1;\n    if (count == 10) disable main_loop;\n  end\nend",
-    "opts": [
-      "Infinite loop without the guard (i wraps 0->1->2->3->0 and is ALWAYS <= 3)",
-      "Executes 4 iterations and exits cleanly with count = 4",
-      "Fails to compile because i is a 2-bit reg instead of an integer",
-      "Executes 3 iterations (0, 1, 2) and stops before i reaches 3"
-    ],
-    "ans": 0,
-    "exp": "A 2-bit unsigned reg [1:0] i can only hold values 0..3, so i <= 3 is ALWAYS true! Always use an integer or a wider loop counter.",
-    "topic": "Control Flow & Synthesis",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "How do you exit a loop early in IEEE 1364 Verilog (which does NOT have a break keyword)?\n\nbegin : search_loop\n  for (i = 0; i < 8; i = i + 1) begin\n    if (mem[i] == target)\n      disable search_loop;\n  end\nend",
-    "opts": [
-      "Use the break; keyword directly as in C",
-      "Use return; to exit the enclosing loop",
-      "Use disable <block_name>; on a named begin...end block",
-      "Set the loop index to 0 and call $stop;"
-    ],
-    "ans": 2,
-    "exp": "Pure Verilog lacks break and continue ; naming the enclosing block and calling disable block_name; jumps out of the block.",
-    "topic": "Control Flow & Synthesis",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is the difference between connecting module ports by position vs. connecting by name?\n\n// By position:\nadder u1 (a, b, cin, sum, cout);\n\n// By name:\nadder u2 (.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));",
-    "opts": [
-      "By position gives faster Fmax in synthesis; by name adds extra routing muxes",
-      "By position is required for parameterized modules; by name only works in testbenches",
-      "By name allows driving wire outputs with reg ports inside the parent",
-      "By name explicitly maps each port regardless of order, preventing subtle wiring bugs if port lists change"
-    ],
-    "ans": 3,
-    "exp": "Named port connections are strongly recommended in industry RTL because they are self-documenting and immune to port-order changes.",
-    "topic": "Modules & Generate",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is required for a generate for loop in Verilog-2001?\n\ngenvar i;\ngenerate\n  for (i = 0; i < N; i = i + 1) begin : gen_fa\n    full_adder u_fa (\n      .a(a[i]), .b(b[i]), .cin(c[i]),\n      .sum(sum[i]), .cout(c[i+1])\n    );\n  end\nendgenerate",
-    "opts": [
-      "The loop index must be an integer declared inside the always block",
-      "The loop index must be declared as a genvar, and the begin...end block must have a label (e.g., gen_fa)",
-      "Non-blocking assignments must be used to instantiate modules",
-      "generate for blocks must be wrapped inside an initial block"
-    ],
-    "ans": 1,
-    "exp": "The label creates unique hierarchical instance names ( gen_fa[0].u_fa , gen_fa[1].u_fa , etc.) during elaboration.",
-    "topic": "Modules & Generate",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "How does an array of module instances work in Verilog?\n\ndff u_dff [7:0] (\n  .clk (clk),\n  .d   (d_bus),\n  .q   (q_bus)\n);",
-    "opts": [
-      "Instantiates 8 DFFs: 1-bit clk broadcasts to all 8 instances, while 8-bit d_bus and q_bus split 1 bit per instance",
-      "Compile error: Verilog requires separate named instantiations for every DFF",
-      "Creates 1 shared DFF with an 8-bit wide clock input",
-      "All 8 DFFs connect to bit 0 of d_bus and short q_bus together"
-    ],
-    "ans": 0,
-    "exp": "Instance arrays automatically slice vector ports whose width equals N × port_width and broadcast scalar/matching-width ports to every instance.",
-    "topic": "Modules & Generate",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "How do you compute the minimum address bit width for a parameterized memory of depth DEPTH in Verilog-2005?\n\nlocalparam ADDR_W = $clog2(DEPTH);",
-    "opts": [
-      "Using the $width(DEPTH) macro directive",
-      "Assigning ADDR_W = DEPTH / 2 inside an initial block",
-      "Using $bits(DEPTH) inside an assign statement",
-      "Using the built-in constant system function $clog2(DEPTH)"
-    ],
-    "ans": 3,
-    "exp": "$clog2() returns the ceiling of $\\log_2(N)$ at elaboration time (e.g., $clog2(256) = 8 , $clog2(10) = 4 ).",
-    "topic": "Modules & Generate",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Why is the automatic keyword mandatory for a recursive function in Verilog-2001?\n\nfunction automatic integer fact(input integer n);\n  if (n <= 1)\n    fact = 1;\n  else\n    fact = n * fact(n - 1);\nendfunction",
-    "opts": [
-      "automatic is required so the function can contain #1 delays for recursion",
-      "Without automatic, Verilog only allows 2 levels of recursion",
-      "automatic makes the recursive function directly synthesizable to ROM",
-      "Without automatic, recursive calls overwrite the single static copy of argument n and the return variable"
-    ],
-    "ans": 3,
-    "exp": "function automatic creates a separate stack frame for each recursive call.",
-    "topic": "Tasks & Functions",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the best practice for the default branch of an FSM's next-state case (state) statement?\n\nalways @(*) begin\n  next_state = IDLE;\n  case (state)\n    IDLE: if (start) next_state = RUN;\n    RUN:  if (done)  next_state = IDLE;\n    default:         next_state = IDLE;\n  endcase\nend",
-    "opts": [
-      "Leave out default so synthesis treats remaining states as don't-care",
-      "Transition to a safe recovery state (like IDLE) to prevent latches and allow recovery from illegal states",
-      "Set next_state = state to preserve whatever illegal state occurred",
-      "Call $finish inside default so ASIC synthesis inserts a halt pin"
-    ],
-    "ans": 1,
-    "exp": "Setting a default next_state prevents latch inference and ensures the FSM cannot lock up if a glitch puts it into an unused state encoding.",
-    "topic": "FSM & RTL Architecture",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is a reset synchronizer (asynchronous assert, synchronous de-assert), and why is it used?\n\nalways @(posedge clk or negedge async_rst_n) begin\n  if (!async_rst_n) begin\n    rst_sync1 <= 1'b0;\n    rst_sync2 <= 1'b0;\n  end else begin\n    rst_sync1 <= 1'b1;\n    rst_sync2 <= rst_sync1;\n  end\nend",
-    "opts": [
-      "It asserts reset immediately without needing a clock, but synchronizes reset release to posedge clk to prevent recovery/removal metastability",
-      "It removes the need for any clock signal inside sequential flip-flops",
-      "It asserts reset synchronously on posedge clk and releases it asynchronously",
-      "It divides the input clock frequency by 2 before driving async_rst_n"
-    ],
-    "ans": 0,
-    "exp": "If an asynchronous reset de-asserts right near a clock edge, different flip-flops can exit reset on different cycles or go metastable. Synchronizing the release fixes this.",
-    "topic": "FSM & RTL Architecture",
-    "diff": "Advanced"
-  },
-  {
-    "q": "How do you safely transfer a single-bit control signal from clock domain clk_a to an asynchronous clock domain clk_b ?\n\nalways @(posedge clk_b or negedge rst_n) begin\n  if (!rst_n) begin\n    sync_ff1 <= 1'b0;\n    sync_ff2 <= 1'b0;\n  end else begin\n    sync_ff1 <= sig_a;\n    sync_ff2 <= sync_ff1;\n  end\nend",
-    "opts": [
-      "Connect sig_a directly to clk_b logic using an inverter chain",
-      "Use a single negative-edge flip-flop clocked by clk_a",
-      "Sample sig_a inside an always @(*) latch enabled by clk_a & clk_b",
-      "Pass the registered signal through a 2-flip-flop synchronizer clocked by clk_b"
-    ],
-    "ans": 3,
-    "exp": "The first FF resolves potential metastability over one full clk_b period before the second FF samples a clean logic level. The source signal sig_a must be registered (glitch-free) and held long enough to be captured.",
-    "topic": "FSM & RTL Architecture",
-    "diff": "Advanced"
-  },
-  {
-    "q": "How do you detect a rising edge of a synchronized 1-bit signal sig in Verilog?\n\nalways @(posedge clk or negedge rst_n) begin\n  if (!rst_n)\n    sig_d <= 1'b0;\n  else\n    sig_d <= sig;\nend\n\nassign sig_rise = sig & ~sig_d;",
-    "opts": [
-      "Compute assign sig_rise = sig ^ sig_d;",
-      "Compute assign sig_rise = ~sig & sig_d;",
-      "Register sig by 1 clock cycle (sig_d) and compute sig & ~sig_d",
-      "Trigger always @(posedge sig) directly without a clock"
-    ],
-    "ans": 2,
-    "exp": "sig & ~sig_d pulses high for exactly one clock cycle when sig transitions from 0 to 1 . Falling edge is ~sig & sig_d .",
-    "topic": "FSM & RTL Architecture",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following Verilog code:\n\nreg a;\ninitial begin\n  a = 1'b0;\n  a <= 1'b1;\n  $display(\"1: %b\", a);\n  #0 $display(\"2: %b\", a);\n  $strobe (\"3: %b\", a);\nend",
-    "opts": [
-      "1: 0, 2: 1, 3: 1",
-      "1: 0, 2: 0, 3: 1",
-      "1: 1, 2: 1, 3: 1",
-      "1: 0, 2: 0, 3: 0"
-    ],
-    "ans": 1,
-    "exp": "$display(\"1\") runs in Active ( a=0 ); #0 $display(\"2\") runs in Inactive BEFORE NBA updates (still a=0 ); $strobe(\"3\") runs in Monitor AFTER NBA updates ( a=1 ).",
-    "topic": "Timing & Scheduling",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Why does the code below have a Verilog simulation race condition?\n\nalways @(posedge clk) a = b;\nalways @(posedge clk) b = a;",
-    "opts": [
-      "Using always @(posedge clk) instead of level-sensitive latches causes a race",
-      "Blocking (=) inside two separate always blocks swaps a and b cleanly every time",
-      "Non-blocking assignments (<=) would make the race worse across blocks",
-      "Both blocks trigger on posedge clk in the Active region in an arbitrary simulator-chosen order"
-    ],
-    "ans": 3,
-    "exp": "Depending on which always block runs first, both a and b end up holding either the old value of a or the old value of b . Changing = to <= fixes the race.",
-    "topic": "Timing & Scheduling",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the purpose of a specify ... endspecify block in Verilog?\n\nspecify\n  (a => y) = 2.5;\n  $setup(d, posedge clk, 1.2);\n  $hold(posedge clk, d, 0.5);\nendspecify",
-    "opts": [
-      "To define pin-to-pin module path delays (for SDF back-annotation) and timing checks ($setup, $hold, $width, $recovery)",
-      "To specify multi-cycle functional reset sequences for RTL synthesis",
-      "To map hierarchical testbench names to external C/DPI libraries",
-      "To constrain random values generated inside ASIC power-up blocks"
-    ],
-    "ans": 0,
-    "exp": "Standard cell libraries use specify blocks for gate-level timing simulation with back-annotated SDF delays.",
-    "topic": "Timing & Scheduling",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What do $readmemh and $readmemb do?\n\nreg [7:0] rom [0:15];\ninitial begin\n  $readmemh(\"prog.hex\", rom);\nend",
-    "opts": [
-      "Load hexadecimal ($readmemh) or binary ($readmemb) data from a text file into a Verilog memory array",
-      "Write simulator console logs out to hex or binary files on disk",
-      "Verify parity checksums on ROM memory arrays during synthesis",
-      "Convert binary numbers into hexadecimal ASCII strings inside $display"
-    ],
-    "ans": 0,
-    "exp": "They are widely used in testbenches to preload instruction/data memories at time 0.",
-    "topic": "Testbenches & Directives",
-    "diff": "Basic"
-  },
-  {
-    "q": "How do you use conditional compilation directives ( `ifdef ) in Verilog?\n\n`ifdef DEBUG\n  $display(\"Debug mode enabled\");\n`else\n  $display(\"Normal mode\");\n`endif",
-    "opts": [
-      "To perform runtime dynamic branching inside always @(posedge clk) blocks",
-      "To instruct synthesis tools which clock domain to use for flip-flops",
-      "To include or exclude blocks of Verilog code at compile time based on whether a macro is defined",
-      "To delay a block until a macro changes value during simulation"
-    ],
-    "ans": 2,
-    "exp": "Macros can be defined in source with `define DEBUG or passed from the simulator command line (e.g., +define+DEBUG ).",
-    "topic": "Testbenches & Directives",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is the difference between $test$plusargs and $value$plusargs in Verilog testbenches?\n\ninitial begin\n  if ($test$plusargs(\"VERBOSE\"))\n    $display(\"Verbose logging ON\");\n  if ($value$plusargs(\"SEED=%d\", seed))\n    $display(\"Using seed = %0d\", seed);\nend",
-    "opts": [
-      "$test$plusargs parses numeric values; $value$plusargs prints formatted logs to console",
-      "$test$plusargs checks if a command-line flag exists (returns 1/0); $value$plusargs also parses and extracts a value into a variable",
-      "Both are synthesizable system tasks for reading configuration pins",
-      "$test$plusargs reads from a file; $value$plusargs reads from environment variables"
-    ],
-    "ans": 1,
-    "exp": "Plusargs let you change testbench behavior (like test name, seed, or verbosity) from the simulation command line without recompiling the RTL or testbench.",
-    "topic": "Testbenches & Directives",
-    "diff": "Intermediate"
-  }
-],
-  systemverilog: [
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nbyte b = 127;\ninitial begin\n  b = b + 1;\n  $display(\"%0d\", b);\nend",
-    "opts": [
-      "-128",
-      "128",
-      "0",
-      "255"
-    ],
-    "ans": 0,
-    "exp": "byte is an 8-bit signed 2-state integer with range -128 to +127. Adding 1 to 127 ( 8'h7F ) wraps around in two's complement to 8'h80 , which is -128.",
-    "topic": "Data Types",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nlogic [3:0] a = 4'b10xz;\nbit   [3:0] b;\ninitial begin\n  b = a;\n  $display(\"%b\", b);\nend",
-    "opts": [
-      "10xz",
-      "1011",
-      "1000",
-      "0000"
-    ],
-    "ans": 2,
-    "exp": "When converting a 4-state value to a 2-state type ( bit ), every x and z bit is automatically converted to 0 .",
-    "topic": "Data Types",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nlogic [15:0] a;\ninitial begin\n  a = '1;\n  $display(\"%h\", a);\nend",
-    "opts": [
-      "0001",
-      "000f",
-      "xxxx",
-      "ffff"
-    ],
-    "ans": 3,
-    "exp": "The unbased unsized fill literal '1 fills all bits of the target vector with 1 , yielding 16'hffff .",
-    "topic": "Literals & Operators",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint a, b;\ninitial begin\n  a = 3.5;\n  b = -1.5;\n  $display(\"%0d %0d\", a, b);\nend",
-    "opts": [
-      "3 -1",
-      "4 -2",
-      "3 -2",
-      "4 -1"
-    ],
-    "ans": 1,
-    "exp": "Converting real to an integer rounds to the nearest integer rather than truncating, with ties ( .5 ) rounded away from zero.",
-    "topic": "Data Types",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nbit [0:0] a = 1;\nbit [7:0] b;\ninitial begin\n  $display(\"%0d\", a + a);\n  b = a + a;\n  $display(\"%0d\", b);\nend",
-    "opts": [
-      "2 then 2",
-      "0 then 0",
-      "0 then 2",
-      "2 then 0"
-    ],
-    "ans": 2,
-    "exp": "In $display(\"%0d\", a + a) , a + a is self-determined and evaluated at 1-bit width, overflowing 1 + 1 to 0 . In b = a + a , the 8-bit LHS expands the context width to 8 bits, producing 2 .",
-    "topic": "Literals & Operators",
-    "diff": "Basic"
-  },
-  {
-    "q": "In the declaration below, how are the packed and unpacked dimensions organized?\n\nbit [3:0][7:0] arr [5];",
-    "opts": [
-      "An unpacked array of 5 elements, each being 4 packed 8-bit bytes",
-      "A 5-bit packed vector of 4 × 8 unpacked matrices",
-      "5 unpacked integers, each zero-padded to 32 bits",
-      "4 unpacked elements of 5 × 8 bit slices"
-    ],
-    "ans": 0,
-    "exp": "Dimensions before the identifier ( [3:0][7:0] ) are packed (contiguous 32-bit vector of four 8-bit bytes); dimensions after the identifier ( [5] ) are unpacked (5 elements indexed 0 to 4 ).",
-    "topic": "Arrays & Queues",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nbit [3:0][7:0] pkt = 32'hCAFE_BEEF;\ninitial begin\n  $display(\"%h %b\", pkt[2], pkt[0][0]);\nend",
-    "opts": [
-      "be 0",
-      "fe 1",
-      "ca 1",
-      "ef 0"
-    ],
-    "ans": 1,
-    "exp": "Byte 3 is CA , byte 2 is FE , byte 1 is BE , and byte 0 is EF ( 8'b1110_1111 ). Thus pkt[2] is fe and pkt[0][0] (LSB of EF ) is 1 .",
-    "topic": "Arrays & Queues",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint d[];\ninitial begin\n  d = new[3]('{10, 20, 30});\n  d = new[5](d);\n  $display(\"%0d %0d %0d\", d.size(), d[2], d[4]);\nend",
-    "opts": [
-      "5 0 0",
-      "3 30 0",
-      "5 30 x",
-      "5 30 0"
-    ],
-    "ans": 3,
-    "exp": "new[5](d) resizes the dynamic array to 5 elements, preserves the first 3 existing elements (10, 20, 30), and pads the new elements (indices 3 and 4) with the default value 0 .",
-    "topic": "Arrays & Queues",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint q[$] = {1, 2, 3};\ninitial begin\n  q.push_front(0);\n  q.push_back(4);\n  void'(q.pop_front());\n  $display(\"%0d %0d\", q[0], q[$]);\nend",
-    "opts": [
-      "1 4",
-      "0 4",
-      "1 3",
-      "0 3"
-    ],
-    "ans": 0,
-    "exp": "After push_front(0) : {0,1,2,3} . After push_back(4) : {0,1,2,3,4} . After pop_front() : {1,2,3,4} , so q[0] == 1 and q[$] == 4 .",
-    "topic": "Arrays & Queues",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint aa[int] = '{10:1, 20:2};\ninitial begin\n  $display(\"%0d %0d\", aa.exists(10), aa.exists(15));\nend",
-    "opts": [
-      "1 x",
-      "10 0",
-      "1 0",
-      "1 1"
-    ],
-    "ans": 2,
-    "exp": "exists(key) returns 1 if an entry exists for that key and 0 otherwise, without allocating a new entry.",
-    "topic": "Arrays & Queues",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nbit one[6] = '{0, 1, 0, 1, 0, 1};\nint a, b;\ninitial begin\n  a = one.sum();\n  b = one.sum() with (int'(item));\n  $display(\"%0d %0d\", a, b);\nend",
-    "opts": [
-      "3 3",
-      "1 3",
-      "1 1",
-      "6 6"
-    ],
-    "ans": 1,
-    "exp": "Without a with clause, one.sum() evaluates using the element's 1-bit width: (0+1+0+1+0+1) & 1 = 1 . Casting each element with int'(item) performs 32-bit addition, yielding 3 .",
-    "topic": "Arrays & Queues",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint d[] = '{9, 1, 8, 3, 4, 4};\nint c;\ninitial begin\n  c = d.sum(x) with (x > 7);\n  $display(\"%0d\", c);\nend",
-    "opts": [
-      "2",
-      "17 (9 + 8)",
-      "9",
-      "29 (sum of all elements)"
-    ],
-    "ans": 0,
-    "exp": "With a boolean with expression, sum() adds the 1/0 boolean results ( {1, 0, 1, 0, 0, 0} ), effectively counting how many elements satisfy x > 7 (9 and 8, so 2).",
-    "topic": "Arrays & Queues",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nstring s = \"hello\\0world\";\ninitial begin\n  $display(\"%s %0d\", s, s.len());\nend",
-    "opts": [
-      "hello 5",
-      "helloworld 10",
-      "hello\\0world 11",
-      "world 5"
-    ],
-    "ans": 1,
-    "exp": "Unlike C, SystemVerilog string variables cannot contain the null character \\0 ; all \\0 characters in a string literal are stripped when assigned to a string .",
-    "topic": "Strings & Enums",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nstring s1 = \"abc\", s2 = \"abc\";\ninitial begin\n  $display(\"%0d %0d\", (s1 == s2), s1.compare(s2));\nend",
-    "opts": [
-      "1 1",
-      "0 0",
-      "0 1",
-      "1 0"
-    ],
-    "ans": 3,
-    "exp": "== returns 1 for equal strings, whereas compare() follows C's strcmp() convention and returns 0 when strings are equal.",
-    "topic": "Strings & Enums",
-    "diff": "Basic"
-  },
-  {
-    "q": "Given the declaration below, what is the initial value of st at time 0?\n\ntypedef enum {IDLE = 1, RUN, DONE} state_e;\nstate_e st;",
-    "opts": [
-      "IDLE (1)",
-      "x (unknown)",
-      "DONE (3)",
-      "0 (an out-of-range value not in state_e)"
-    ],
-    "ans": 3,
-    "exp": "An enum's default base type is int (2-state), which initializes to 0 . Because 0 is not assigned to any enum member, st starts with an invalid value.",
-    "topic": "Strings & Enums",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\ntypedef enum {A, B, C} abc_e;\nabc_e e = C;\ninitial begin\n  e = e.next();\n  $display(\"%s %0d\", e.name(), e);\nend",
-    "opts": [
-      "A 0",
-      "C 2",
-      "B 1",
-      "Runtime error: cannot advance past last enum member"
-    ],
-    "ans": 0,
-    "exp": "next() wraps around from the last enumeration member ( C ) back to the first member ( A , value 0 ).",
-    "topic": "Strings & Enums",
-    "diff": "Basic"
-  },
-  {
-    "q": "Given the declarations below, which assignment is ILLEGAL?\n\ntypedef enum {RED, GREEN, BLUE} color_e;\ncolor_e c;\nint i = 5;\n\n// Options:\n// A) i = c;\n// B) c = c + 1;\n// C) c = color_e'(i);\n// D) void'($cast(c, 2));",
-    "opts": [
-      "i = c;",
-      "c = c + 1;",
-      "c = color_e'(i);",
-      "void'($cast(c, 2));"
-    ],
-    "ans": 1,
-    "exp": "Enumerated types are strongly typed: an enum auto-casts to an integral type in expressions, but assigning an integral expression back to an enum requires an explicit static cast or $cast .",
-    "topic": "Strings & Enums",
-    "diff": "Basic"
-  },
-  {
-    "q": "In the packed structure below, what is the state-type (2-state vs 4-state) and which field occupies the MSBs?\n\nstruct packed {\n  bit   [3:0] a;\n  logic [3:0] b;\n} s;",
-    "opts": [
-      "2-state; b is the MSB",
-      "4-state; b is the MSB",
-      "4-state; a is the MSB",
-      "2-state; a is the MSB"
-    ],
-    "ans": 2,
-    "exp": "If any member of a packed struct is 4-state, the entire packed struct is treated as a 4-state vector. The first declared member ( a ) occupies the most significant bits.",
-    "topic": "Structs, Unions & Casting",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nbit [7:0] b;\ninitial begin\n  b = {<<4{8'b0011_0101}};\n  $display(\"%b\", b);\nend",
-    "opts": [
-      "10101100",
-      "00110101",
-      "01010011",
-      "11001010"
-    ],
-    "ans": 2,
-    "exp": "The left-shift streaming operator {<<4{...}} reverses the order of 4-bit slices (nibbles) without reversing the bits inside each nibble: 0011_0101 becomes 0101_0011 .",
-    "topic": "Structs, Unions & Casting",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint h;\nbit [7:0] j[4] = '{8'h0a, 8'h0b, 8'h0c, 8'h0d};\ninitial begin\n  h = {<< byte {j}};\n  $display(\"%h\", h);\nend",
-    "opts": [
-      "0a0b0c0d",
-      "0d0c0b0a",
-      "d0c0b0a0",
-      "5030b0a0"
-    ],
-    "ans": 1,
-    "exp": "{<< byte {j}} streams the 4 bytes right-to-left in byte-sized chunks, reversing byte order (endian swap) into 32'h0d0c0b0a .",
-    "topic": "Structs, Unions & Casting",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What are the argument directions of a and b in the task header below?\n\ntask automatic my_t(ref int arr[4], int a, b);\n  // ...\nendtask",
-    "opts": [
-      "ref and ref",
-      "input and input",
-      "ref and input",
-      "output and inout"
-    ],
-    "ans": 0,
-    "exp": "Argument directions are sticky in SystemVerilog subroutine headers. Because ref was specified for arr and no new direction was given before a , both a and b inherit ref .",
-    "topic": "Procedural & Subroutines",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output when cnt() is called three times in a row:\n\nfunction int cnt();\n  static int x = 0;\n  x++;\n  return x;\nendfunction\n\ninitial begin\n  $display(\"%0d %0d %0d\", cnt(), cnt(), cnt());\nend",
-    "opts": [
-      "1 1 1",
-      "1 2 3",
-      "0 1 2",
-      "Compile error: static variables are illegal inside functions"
-    ],
-    "ans": 1,
-    "exp": "Because x is static , it is initialized once before time 0 and retains its value across successive calls to cnt() .",
-    "topic": "Procedural & Subroutines",
-    "diff": "Basic"
-  },
-  {
-    "q": "Inside a testbench synchronized to clocking block cb , what is the difference between these two statements executed right on an active clock edge?\n\ncb.req <= ##0 1'b1;\ncb.req <= ##1 1'b1;",
-    "opts": [
-      "Both wait for the next clock edge and produce identical timing",
-      "##0 is a compile error inside clocking block drives",
-      "##0 samples inputs instead of driving outputs",
-      "##0 drives in the current cycle; ##1 waits for the next active clock edge"
-    ],
-    "ans": 3,
-    "exp": "If the clocking event has already occurred in the current time slot, ##0 drives immediately in that cycle, whereas ##1 always advances to the next active clock edge.",
-    "topic": "Interfaces & Clocking",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\npackage P;\n  int x = 10;\nendpackage\n\nmodule M;\n  import P::*;\n  int x = 20;\n  initial begin\n    $display(\"%0d %0d\", x, P::x);\n  end\nendmodule",
-    "opts": [
-      "10 10",
-      "Compile error: name collision between P::x and M.x",
-      "20 10",
-      "20 20"
-    ],
-    "ans": 2,
-    "exp": "A wildcard import ( import P::*; ) only imports symbols that are not locally declared. The local x (20) shadows P::x , while explicit P::x accesses 10.",
-    "topic": "Packages & Scope",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nint a = 1;\ninitial begin\n  a <= 2;\n  $display(\"D:%0d\", a);\n  $strobe (\"S:%0d\", a);\nend",
-    "opts": [
-      "D:1 S:2",
-      "D:2 S:2",
-      "D:1 S:1",
-      "D:2 S:1"
-    ],
-    "ans": 0,
-    "exp": "$display executes immediately in the Active region before the nonblocking update ( a <= 2 ) occurs in the NBA region, whereas $strobe executes in the Postponed region after all updates settle.",
-    "topic": "Event Scheduling",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nlogic a;\ninitial begin\n  a <= 0;\n  a <= 1;\n  #1 $display(\"%0b\", a);\nend",
-    "opts": [
-      "0",
-      "x",
-      "Non-deterministic simulator race between 0 and 1",
-      "1"
-    ],
-    "ans": 3,
-    "exp": "Nonblocking assignments in the same begin...end block are guaranteed to update in FIFO execution order in the NBA region, so a becomes 0 then 1 .",
-    "topic": "Event Scheduling",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens when you run the following SystemVerilog code?\n\nclass Pkt;\n  int id;\nendclass\n\ninitial begin\n  Pkt p;\n  p.id = 5;\n  $display(\"%0d\", p.id);\nend",
-    "opts": [
-      "Prints 5",
-      "Prints 0 (auto-allocated)",
-      "Null handle dereference runtime error",
-      "Prints x"
-    ],
-    "ans": 2,
-    "exp": "Class handle p is initialized to null . Accessing p.id before constructing an object with p = new(); causes a null-object dereference runtime error.",
-    "topic": "OOP & Classes",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nclass C;\n  static int cnt = 0;\n  int id;\n  function new();\n    id = cnt++;\n  endfunction\nendclass\n\ninitial begin\n  C a = new(), b = new();\n  $display(\"%0d %0d %0d\", a.id, b.id, C::cnt);\nend",
-    "opts": [
-      "0 0 0",
-      "0 1 2",
-      "0 0 2",
-      "1 2 2"
-    ],
-    "ans": 1,
-    "exp": "cnt is shared across all instances of C . First new() sets a.id = 0 ( cnt becomes 1); second sets b.id = 1 ( cnt becomes 2).",
-    "topic": "OOP & Classes",
-    "diff": "Basic"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nclass Sub;\n  int x = 1;\nendclass\n\nclass Top;\n  Sub s = new();\nendclass\n\ninitial begin\n  Top t1 = new(), t2;\n  t2 = new t1;\n  t2.s.x = 9;\n  $display(\"%0d\", t1.s.x);\nend",
-    "opts": [
-      "1",
-      "0",
-      "Compile error: new t1 syntax is invalid for classes containing handles",
-      "9"
-    ],
-    "ans": 3,
-    "exp": "t2 = new t1 performs a shallow copy : it copies the handle s rather than cloning the Sub object, so both t1.s and t2.s point to the same Sub instance.",
-    "topic": "OOP & Classes",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nclass Base;\n  function void show();         $write(\"B \");  endfunction\n  virtual function void vshow(); $write(\"VB\"); endfunction\nendclass\n\nclass Child extends Base;\n  function void show();         $write(\"C \");  endfunction\n  virtual function void vshow(); $write(\"VC\"); endfunction\nendclass\n\ninitial begin\n  Base  b;\n  Child c = new();\n  b = c;\n  b.show();\n  b.vshow();\nend",
-    "opts": [
-      "C VC",
-      "B VB",
-      "B VC",
-      "C VB"
-    ],
-    "ans": 2,
-    "exp": "Non-virtual show() binds statically to the handle type ( Base -> B ). Virtual vshow() binds dynamically to the actual object type ( Child -> VC ).",
-    "topic": "OOP & Classes",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nclass Pkt;\n  int a = 1;\nendclass\n\ntask automatic mod(Pkt p);\n  p.a = 2;\n  p   = new();\n  p.a = 3;\nendtask\n\ninitial begin\n  Pkt t = new();\n  mod(t);\n  $display(\"%0d\", t.a);\nend",
-    "opts": [
-      "2",
-      "3",
-      "1",
-      "Compile error: cannot reassign input class handle inside task"
-    ],
-    "ans": 0,
-    "exp": "Handle p is passed by value (default input ). Modifying p.a = 2 mutates the original object, but reassigning p = new() only changes the local copy of the handle; t still points to the object where a == 2 .",
-    "topic": "OOP & Classes",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "In the parameterized class below, how many copies of count exist if you specialize Stack#(int) and Stack#(byte) ?\n\nclass Stack #(type T = int);\n  static int count;\nendclass",
-    "opts": [
-      "Two separate copies: one for Stack#(int) and one for Stack#(byte)",
-      "One single shared copy of count across all Stack specializations",
-      "Zero copies — static properties are illegal inside parameterized classes",
-      "One copy per constructed object instance created with new()"
-    ],
-    "ans": 0,
-    "exp": "Each unique specialization of a parameterized class creates its own distinct class type with its own independent static properties.",
-    "topic": "OOP & Classes",
-    "diff": "Advanced"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\ninitial begin\n  fork\n    #10 $write(\"A \");\n    #5  $write(\"B \");\n  join_any\n  $write(\"C \");\nend",
-    "opts": [
-      "A B C",
-      "C B A",
-      "B A C",
-      "B C A"
-    ],
-    "ans": 3,
-    "exp": "join_any unblocks as soon as the fastest thread finishes ( B at t=5), immediately executing C at t=5, while the remaining thread continues in the background and prints A at t=10.",
-    "topic": "Threads & IPC",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\ninitial begin\n  for (int i = 0; i < 3; i++)\n    fork\n      $write(\"%0d \", i);\n    join_none\n  #1;\nend",
-    "opts": [
-      "3 3 3",
-      "0 1 2",
-      "2 1 0",
-      "0 0 0"
-    ],
-    "ans": 0,
-    "exp": "fork...join_none spawns threads that do not start until the parent process blocks (at #1 ). By then, the loop has finished and the single loop variable i equals 3 for all three threads.",
-    "topic": "Threads & IPC",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "How do you fix the loop-variable capture bug in the previous for ... fork ... join_none loop so it prints 0 1 2 ?\n\nfor (int i = 0; i < 3; i++) begin\n  automatic int j = i;\n  fork\n    $write(\"%0d \", j);\n  join_none\nend",
-    "opts": [
-      "Replace join_none with join_any while keeping i directly inside fork",
-      "Declare static int j = i; outside the for loop",
-      "Wrap the fork in a begin-end block with automatic int j = i; and print j",
-      "Replace $write with $strobe inside the same loop"
-    ],
-    "ans": 2,
-    "exp": "Declaring automatic int j = i; inside the loop body creates a fresh stack copy of j for every iteration before spawning each thread.",
-    "topic": "Threads & IPC",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Find the output of the following SystemVerilog code:\n\nevent e;\ninitial begin\n  ->e;\nend\ninitial begin\n  wait(e.triggered);\n  $display(\"OK\");\nend",
-    "opts": [
-      "Always deadlocks because ->e fires before wait() starts",
-      "Prints OK only 50% of the time due to simulator thread ordering",
-      "Compile error: .triggered can only be used inside SVA properties",
-      "Always prints OK"
-    ],
-    "ans": 3,
-    "exp": "Unlike @(e) which misses a trigger if ->e happens earlier in the same time slot, e.triggered remains true for the entire time step, eliminating the time-0 race.",
-    "topic": "Threads & IPC",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Why does the constraint below fail to enforce lo < med AND med < hi ?\n\nconstraint bad {\n  lo < med < hi;\n}",
-    "opts": [
-      "It evaluates left-to-right as ((lo < med) < hi), comparing a 1-bit boolean (0 or 1) to hi",
-      "Constraint blocks require && instead of semicolons for comparisons",
-      "The constraint solver forbids using < on rand variables",
-      "Chained inequalities reverse precedence and solve hi first"
-    ],
-    "ans": 0,
-    "exp": "SystemVerilog does not chain relational operators like Python. You must split it into two constraints: lo < med; med < hi; .",
-    "topic": "Constrained Randomization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Given the two dist constraints below, what is the probability of picking 2 for src and dst respectively?\n\nconstraint c_dist {\n  src dist { 0 := 40, [1:3] := 60 };\n  dst dist { 0 :/ 40, [1:3] :/ 60 };\n}",
-    "opts": [
-      "60/100 and 20/220",
-      "60/220 and 20/100",
-      "20/100 and 20/100",
-      "60/220 and 60/220"
-    ],
-    "ans": 1,
-    "exp": "With := , each value in [1:3] gets weight 60 (total = 40+60+60+60 = 220). With :/ , weight 60 is divided equally across 1, 2, 3 (20 each; total = 40+60 = 100).",
-    "topic": "Constrained Randomization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the probability of (x == 0, y == 0) WITHOUT solve...before , and what does adding solve x before y; change it to?\n\nclass Imp;\n  rand bit       x;\n  rand bit [1:0] y;\n  constraint c {\n    (x == 0) -> (y == 0);\n  }\nendclass",
-    "opts": [
-      "1/8 without solve...before; 1/5 with solve x before y",
-      "1/2 without solve...before; 1/5 with solve x before y",
-      "1/4 without solve...before; 1/4 with solve x before y",
-      "1/5 without solve...before; 1/2 with solve x before y"
-    ],
-    "ans": 3,
-    "exp": "There are 5 legal (x, y) pairs: (0,0), (1,0), (1,1), (1,2), (1,3) , so uniform solving gives 1/5 each. Adding solve x before y chooses x=0 with probability 1/2 first, forcing (0,0) to 1/2.",
-    "topic": "Constrained Randomization",
-    "diff": "Advanced"
-  },
-  {
-    "q": "Why is the constraint block below guaranteed to set a = 0 ?\n\nconstraint c {\n  (a == 1) -> (b == 1);\n  b == 0;\n}",
-    "opts": [
-      "a remains unconstrained (50% 0, 50% 1) because implication only runs forward",
-      "Randomization fails because b == 0 conflicts with (a == 1) -> (b == 1)",
-      "Because SystemVerilog constraints are solved bidirectionally and (a==1)->(b==1) equals (!(a==1) || (b==1))",
-      "The solver throws a circular-dependency error at runtime"
-    ],
-    "ans": 2,
-    "exp": "Constraints are declarative and solved simultaneously. If b == 0 , the only way (a == 1) -> (b == 1) can hold true is for a == 0 .",
-    "topic": "Constrained Randomization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the purpose of a soft constraint?\n\nconstraint c_def {\n  soft addr < 100;\n}",
-    "opts": [
-      "It forces randomization to succeed by truncating variables to 1 bit",
-      "It slows down solving and locks the variable permanently across calls",
-      "It overrides any inline randomize() with {} constraint automatically",
-      "It is applied unless a higher-priority hard constraint (such as an inline or subclass constraint) contradicts it"
-    ],
-    "ans": 3,
-    "exp": "soft constraints act as overridable defaults, preventing randomization failures when a test adds conflicting inline or extended-class constraints.",
-    "topic": "Constrained Randomization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "In the inline randomization call below, what does local::addr refer to?\n\nint addr = 50;\nvoid'(t.randomize() with {\n  addr == local::addr;\n});",
-    "opts": [
-      "The variable 'addr' (50) in the calling scope outside the class",
-      "The local property declared inside class T itself",
-      "The global package parameter named addr",
-      "A compile error: local:: is illegal inside inline constraints"
-    ],
-    "ans": 0,
-    "exp": "Inside randomize() with {} , unqualified names search the randomized object's scope first. local:: explicitly targets the calling scope.",
-    "topic": "Constrained Randomization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Why can the constraint below produce unexpected values like a = -63, b = 127 or overflow wrap-around?\n\nclass P;\n  rand int a, b;\n  constraint c { a + b == 64; }\nendclass",
-    "opts": [
-      "Constraints on more than one variable always produce negative numbers",
-      "int variables automatically synthesize to unsigned 16-bit buses in classes",
-      "Addition (+) is forbidden inside SystemVerilog constraint blocks",
-      "int is a 32-bit signed type, allowing negative values and 32-bit modular wrap-around"
-    ],
-    "ans": 3,
-    "exp": "Signed 32-bit variables allow negative pairs and wrap-around sums (e.g., 32'h8000_0040 + 32'h8000_0000 == 64 ). Use appropriately sized unsigned bit vectors instead.",
-    "topic": "Constrained Randomization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Why can the array-sum constraint below fail or behave unexpectedly without a cast?\n\nclass Strobe;\n  rand bit strobe[10];\n  constraint c { strobe.sum() == 4; }\nendclass",
-    "opts": [
-      "strobe.sum() is 1-bit wide unless widened by a cast like with (int'(item)) or a sized context",
-      "Dynamic reduction methods like sum() cannot be used inside constraint blocks at all",
-      "Array elements default to 32-bit signed integers, causing overflow above 2^31",
-      "Unpacked arrays must use associative indices before calling sum()"
-    ],
-    "ans": 0,
-    "exp": "The sum() reduction method uses the element's width (1 bit for bit ), so strobe.sum() wraps modulo 2 unless widened via strobe.sum() with (int'(item)) == 4 .",
-    "topic": "Constrained Randomization",
-    "diff": "Advanced"
-  },
-  {
-    "q": "Why should you NEVER put an expression with side effects inside an immediate assertion?\n\nassert (pkt.randomize());  // Bad practice!\nassert (++cnt < 10);       // Bad practice!",
-    "opts": [
-      "Immediate assertions execute in the Observed region, delaying the side effect by 1 delta",
-      "Side effects inside assert() trigger synthesis latch inference",
-      "SystemVerilog always throws a compile error for function calls inside assert()",
-      "If assertions are disabled for simulation performance, the side effect stops executing"
-    ],
-    "ans": 3,
-    "exp": "Disabling assertions via $assertoff or simulator flags skips evaluating the assertion expression entirely, breaking functional testbench logic.",
-    "topic": "Assertions (SVA)",
-    "diff": "Basic"
-  },
-  {
-    "q": "In SVA, what is a vacuous pass for the assertion below?\n\nassert property (@(posedge clk) req |-> ##2 gnt);",
-    "opts": [
-      "When req is 1 and gnt rises cleanly 2 cycles later",
-      "When req is 0 at a clock edge, so the implication succeeds without ever checking gnt",
-      "When req is 1 and gnt fails to rise after 2 cycles",
-      "When req and gnt remain 1 together for 10 consecutive cycles"
-    ],
-    "ans": 1,
-    "exp": "Whenever the antecedent ( req ) is false, the implication passes vacuously. This is why coverage should never use implication.",
-    "topic": "Assertions (SVA)",
-    "diff": "Basic"
-  },
-  {
-    "q": "For the SVA sequence a ##1 b[->2] ##1 c (starting with a=1 on Cycle 1), which trace of b matches if c=1 on Cycle 5?\n\nsequence s_goto;\n  a ##1 b[->2] ##1 c;\nendsequence",
-    "opts": [
-      "Cycle 2: b=1, Cycle 3: b=0, Cycle 4: b=1 (c=1 on Cycle 5)",
-      "Cycle 2: b=1, Cycle 3: b=1, Cycle 4: b=0 (c=1 on Cycle 5)",
-      "Cycle 2: b=0, Cycle 3: b=0, Cycle 4: b=0 (c=1 on Cycle 5)",
-      "Cycle 2: b=1, Cycle 3: b=1, Cycle 4: b=1 (c=1 on Cycle 5)"
-    ],
-    "ans": 0,
-    "exp": "Because b[->2] ends immediately on the 2nd occurrence of b=1 and is followed by ##1 c , the 2nd b=1 must occur on Cycle 4 so c=1 matches on Cycle 5.",
-    "topic": "Assertions (SVA)",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What does the SVA expression below check?\n\nen throughout (req ##[1:3] ack)",
-    "opts": [
-      "That en toggles on every cycle while req..ack are active",
-      "That en is true only on the single cycle when ack asserts",
-      "That en remains true on every clock cycle from req through ack inclusive",
-      "That req and ack both stay 0 whenever en == 1"
-    ],
-    "ans": 2,
-    "exp": "expr throughout seq requires the boolean condition en to hold on every cycle during the match of seq .",
-    "topic": "Assertions (SVA)",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "Why are local variables used inside the SVA property below?\n\nproperty p_pipe;\n  logic [7:0] d;\n  @(posedge clk) (wr, d = wdata) |-> ##4 (rdata == d);\nendproperty",
-    "opts": [
-      "To share a single global value across all modules in $unit",
-      "To capture a signal value at the start of each overlapping pipeline thread independently",
-      "To make the concurrent assertion directly synthesizable to FPGA LUTs",
-      "To asynchronously abort the property whenever rdata changes"
-    ],
-    "ans": 1,
-    "exp": "Each assertion attempt gets its own private copy of d , allowing multiple back-to-back pipelined writes to be checked concurrently without overwriting each other.",
-    "topic": "Assertions (SVA)",
-    "diff": "Advanced"
-  },
-  {
-    "q": "If you declare a coverpoint on an 8-bit variable with NO explicit bins and default options, how many automatic bins are created?\n\nbit [7:0] addr;\ncovergroup cg;\n  cp_addr: coverpoint addr;\nendgroup",
-    "opts": [
-      "256 bins (one per value)",
-      "64 bins (each covering 4 values)",
-      "16 bins (each covering 16 values)",
-      "Compile error: explicit bins are mandatory for 8-bit vectors"
-    ],
-    "ans": 1,
-    "exp": "option.auto_bin_max defaults to 64. Because addr has 256 possible values, SystemVerilog evenly distributes them across 64 auto-bins (4 values per bin).",
-    "topic": "Functional Coverage",
-    "diff": "Basic"
-  },
-  {
-    "q": "In a coverpoint, what is the difference between these two bin declarations?\n\nbins low   = {[0:3]};\nbins low[] = {[0:3]};",
-    "opts": [
-      "low covers values 0 and 3 only; low[] covers values 1 and 2 only",
-      "low[] creates a dynamic queue that only triggers on out-of-range errors",
-      "low creates 1 single bin for values 0..3; low[] creates 4 separate bins (one each for 0, 1, 2, 3)",
-      "Both create 4 separate bins with identical coverage goals"
-    ],
-    "ans": 2,
-    "exp": "Adding empty brackets [] creates an array of individual bins—one per value in the range—requiring all 4 values to be hit for 100% coverage.",
-    "topic": "Functional Coverage",
-    "diff": "Basic"
-  },
-  {
-    "q": "What does the transition bin below match?\n\nbins burst = (1 => 2[*3] => 0);",
-    "opts": [
-      "Value 1, followed by value 6, followed by value 0",
-      "1 followed by three consecutive 2s followed by 0 across 5 consecutive samples",
-      "Value 1 or 2 repeated 3 times, ending on any non-zero value",
-      "1 -> 2 -> 0 repeated 3 separate times in any order"
-    ],
-    "ans": 1,
-    "exp": "2[*3] expands to 2 => 2 => 2 , so the full transition sequence is 1 => 2 => 2 => 2 => 0 .",
-    "topic": "Functional Coverage",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What does the wildcard bin below match in a 4-bit coverpoint?\n\nwildcard bins even = {4'b???0};",
-    "opts": [
-      "Only the exact values 0 and 15",
-      "Only 4-state patterns containing actual x or z bits in the vector",
-      "Any 4-bit value whose LSB is 0 (0, 2, 4, 6, 8, 10, 12, 14)",
-      "Any odd 4-bit number ending in 1"
-    ],
-    "ans": 2,
-    "exp": "In wildcard bins , ? , x , and z act as don't-care wildcards matching both 0 and 1.",
-    "topic": "Functional Coverage",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "How do you disable sampling of a specific coverpoint during reset ( rst == 1 )?\n\ncp_op: coverpoint op iff (!rst);",
-    "opts": [
-      "Add iff (!rst) to the coverpoint declaration",
-      "Place disable iff (!rst); inside the coverpoint braces",
-      "Set option.rst_mask = 1; inside the covergroup",
-      "Wrap the coverpoint inside an always @(negedge rst) block"
-    ],
-    "ans": 0,
-    "exp": "The iff guard condition prevents the coverpoint (or bin) from sampling whenever the condition evaluates to false.",
-    "topic": "Functional Coverage",
-    "diff": "Basic"
-  },
-  {
-    "q": "When you only want cross cp_a, cp_b; to contribute to a covergroup's total coverage score (and NOT cp_a and cp_b individually), what should you set?\n\ncp_a: coverpoint a { option.weight = 0; }\ncp_b: coverpoint b { option.weight = 0; }\ncx_ab: cross cp_a, cp_b;",
-    "opts": [
-      "Set option.weight = 0; inside cp_a and cp_b",
-      "Set option.goal = 0; on cp_a and cp_b",
-      "Mark cp_a and cp_b with ignore_bins all = default;",
-      "Declare cross cp_a, cp_b; outside the covergroup"
-    ],
-    "ans": 0,
-    "exp": "Setting option.weight = 0 removes individual coverpoints from the weighted total while still allowing them to form the cross.",
-    "topic": "Functional Coverage",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "In a cross block, what does the statement below do?\n\nignore_bins no_wr_zero = binsof(cp_op) intersect {WRITE} &&\n                         binsof(cp_len) intersect {0};",
-    "opts": [
-      "Ignores every single bin where cp_op is WRITE regardless of cp_len",
-      "Excludes all combinations except WRITE with length 0",
-      "Excludes only the cross bin(s) where cp_op is WRITE AND cp_len is 0",
-      "Reports a runtime fatal error whenever cp_op == WRITE && cp_len == 0 occurs"
-    ],
-    "ans": 2,
-    "exp": "binsof() intersect {} selects specific coverpoint bins, and && narrows the exclusion to the exact invalid cross combination.",
-    "topic": "Functional Coverage",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What bug occurs in the generator loop below?\n\ntask run();\n  Transaction tr = new();\n  repeat (10) begin\n    void'(tr.randomize());\n    gen2drv.put(tr);\n  end\nendtask",
-    "opts": [
-      "The mailbox overflows at runtime after 1 iteration even when unbounded",
-      "randomize() freezes all fields after the first call unless randc is used",
-      "The mailbox fills with 10 handles pointing to the exact same object, so each randomize() overwrites in-flight transactions",
-      "Compile error: Transaction cannot be constructed before a repeat loop"
-    ],
-    "ans": 2,
-    "exp": "Because tr = new() is outside the loop, every put(tr) pushes the same handle. Constructing a new object (or cloning a blueprint) inside the loop fixes this.",
-    "topic": "Testbench Architecture",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "In a layered testbench, what is the purpose of the Blueprint Pattern inside a Generator?\n\nclass Generator;\n  Transaction blueprint;\n  mailbox #(Transaction) gen2drv;\n\n  task run();\n    Transaction tr;\n    repeat (10) begin\n      void'(blueprint.randomize());\n      tr = blueprint.copy();\n      gen2drv.put(tr);\n    end\n  endtask\nendclass",
-    "opts": [
-      "It lets a test swap in a derived transaction subclass (with custom constraints or errors) without modifying the Generator code",
-      "To prevent constraints from compiling until simulation reaches the final block",
-      "To serialize transactions directly into a C binary file over DPI",
-      "To bypass UVM factory type overrides completely"
-    ],
-    "ans": 0,
-    "exp": "By randomizing and cloning a replaceable blueprint handle via a virtual copy() method, tests can inject extended transactions cleanly.",
-    "topic": "Testbench Architecture",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if you use a typedef for a parameterized virtual interface?\n\ninterface bus_if #(parameter int W = 8) (input logic clk);\n  logic [W-1:0] data;\nendinterface\n\ntypedef virtual bus_if #(16) vbus16_t;",
-    "opts": [
-      "It dynamically changes parameter W on an already-elaborated interface at runtime",
-      "It converts all packed signals inside bus_if into virtual 2-state integers",
-      "It removes the need to connect clock signals in the top testbench module",
-      "It ensures the virtual interface handle matches the exact parameter specialization (W = 16) of the physical interface"
-    ],
-    "ans": 3,
-    "exp": "Virtual interface handles must match the exact parameter values of the physical interface instance they bind to; a typedef avoids mismatch errors.",
-    "topic": "Testbench Architecture",
-    "diff": "Intermediate"
-  }
-],
-  uvm: [
-  {
-    "q": "Which UVM component is responsible for checking DUT correctness by comparing actual output transactions against expected results?",
-    "opts": [
-      "uvm_scoreboard",
-      "uvm_agent",
-      "uvm_driver",
-      "uvm_sequencer"
-    ],
-    "ans": 0,
-    "exp": "The uvm_scoreboard receives observed transactions (typically via analysis ports) and verifies functional correctness.",
-    "topic": "UVM Testbench Architecture",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is the output when running with +UVM_VERBOSITY=UVM_LOW for this code?\n\n`uvm_info(\"MON\", \"Cycle 1\", UVM_NONE)\n`uvm_info(\"MON\", \"Cycle 2\", UVM_LOW)\n`uvm_info(\"MON\", \"Cycle 3\", UVM_MEDIUM)",
-    "opts": [
-      "Prints Cycle 1 and Cycle 2 only",
-      "Prints Cycle 1, Cycle 2, and Cycle 3",
-      "Prints nothing",
-      "Prints Cycle 2 only"
-    ],
-    "ans": 0,
-    "exp": "Messages print if msg_verbosity <= threshold. UVM_NONE (0) and UVM_LOW (100) <= UVM_LOW (100), while UVM_MEDIUM (200) is filtered.",
-    "topic": "UVM Reporting",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is the output of this code?\n\nmy_tx a = my_tx::type_id::create(\"a\");\nmy_tx b;\na.addr = 32'hCAFE;\nb = a;\nb.addr = 32'hBEEF;\n$display(\"%0h\", a.addr);",
-    "opts": [
-      "beef",
-      "Compilation error",
-      "cafe",
-      "0"
-    ],
-    "ans": 0,
-    "exp": "b = a copies the class handle (shallow reference), so both a and b point to the same object. Modifying b.addr updates a.addr to beef.",
-    "topic": "UVM Base Classes",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens if NO component or sequence calls `phase.raise_objection(this)` in `run_phase`?",
-    "opts": [
-      "UVM issues a UVM_FATAL error immediately",
-      "Simulation runs forever until watchdog timeout",
-      "uvm_root automatically raises an objection",
-      "run_phase ends immediately at 0ns without running stimulus"
-    ],
-    "ans": 3,
-    "exp": "UVM ends run_phase as soon as the objection count reaches zero; without any raised objection it exits at 0ns.",
-    "topic": "UVM Objections",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens if a `uvm_analysis_port` has ZERO connected subscribers when `ap.write(tx)` is called?",
-    "opts": [
-      "UVM_FATAL is issued for unconnected port",
-      "Simulation blocks until a subscriber connects",
-      "tx is queued in uvm_top",
-      "Nothing happens; execution continues cleanly with zero errors"
-    ],
-    "ans": 3,
-    "exp": "Unlike standard TLM ports (which default to min_size=1), uvm_analysis_port has min_size=0 and supports 0 to N subscribers.",
-    "topic": "UVM TLM",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of `fifo.try_get(tx)` when `uvm_tlm_fifo` is empty?",
-    "opts": [
-      "Blocks until a transaction is put into the FIFO",
-      "Throws UVM_ERROR",
-      "Returns 0 immediately and leaves tx unchanged",
-      "Returns -1 and sets tx to null"
-    ],
-    "ans": 2,
-    "exp": "try_get() is non-blocking; it returns 1 on success and 0 if the FIFO is empty.",
-    "topic": "UVM TLM",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output/behavior of `uvm_config_db#(virtual apb_if)::get(this, \"\", \"vif\", vif)` if NO matching `set()` was called?",
-    "opts": [
-      "Throws a SystemVerilog runtime exception",
-      "Allocates a new virtual interface",
-      "Returns 0 (false) silently and leaves vif null unless checked with if (!...) `uvm_fatal",
-      "Automatically raises UVM_FATAL"
-    ],
-    "ans": 2,
-    "exp": "uvm_config_db::get() returns 1 on success and 0 on miss without automatically throwing a fatal error, so callers should always check its return value.",
-    "topic": "UVM Config DB",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if `super.build_phase(phase)` is omitted in a `uvm_component` that uses `` `uvm_field_int `` for auto-configuration?",
-    "opts": [
-      "child components fail to execute connect_phase",
-      "Simulation fails to compile",
-      "Automatic apply_config_settings() is skipped and config_db fields keep defaults",
-      "All TLM ports disconnect"
-    ],
-    "ans": 2,
-    "exp": "uvm_component::build_phase invokes apply_config_settings(), which automatically pulls config_db entries for registered fields.",
-    "topic": "UVM Config DB",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens when `seq.start(sqr)` is called with `sqr == null`?",
-    "opts": [
-      "Silently drops all sequence items",
-      "Automatically finds the first sequencer in uvm_test_top",
-      "Valid for a virtual sequence that starts child sequences on valid sub-sequencers, but fatal if it sends an item directly",
-      "Always causes an immediate compilation error"
-    ],
-    "ans": 2,
-    "exp": "Virtual sequences commonly run with seq.start(null) because they only invoke child sequences on sub-sequencer handles.",
-    "topic": "UVM Virtual Sequences",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this code inside a scoreboard `check_phase`?\n\nint exp_q[$] = {10, 20};\n// only 1 item popped during run_phase\nif (exp_q.size() > 0) `uvm_error(\"SCB\", $sformatf(\"%0d unmatched items\", exp_q.size()))",
-    "opts": [
-      "Passes silently because check_phase ignores errors",
-      "Throws compile error",
-      "Logs a UVM_ERROR reporting 1 unmatched item",
-      "Prints 0 unmatched items"
-    ],
-    "ans": 2,
-    "exp": "1 item was popped leaving 1 item in exp_q, so check_phase catches the stranded item with a UVM_ERROR.",
-    "topic": "UVM Scoreboards",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if a driver calls `get(req)` instead of `get_next_item(req)`?",
-    "opts": [
-      "get(req) freezes the sequencer forever",
-      "get(req) calls item_done() implicitly so pipelined drivers can pull the next item immediately",
-      "get(req) is non-blocking",
-      "get(req) cannot be used with sequences"
-    ],
-    "ans": 1,
-    "exp": "get(req) equals get_next_item(req) + item_done(), enabling pipelined drivers to fetch multiple outstanding requests.",
-    "topic": "UVM Driver & Sequencer",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens inside a single `uvm_do(req)` macro expansion?",
-    "opts": [
-      "Raises and drops an objection automatically",
-      "start_item(req) + get_response(rsp) only",
-      "Only req.randomize()",
-      "`uvm_create(req) + start_item(req) + randomize() + finish_item(req)"
-    ],
-    "ans": 3,
-    "exp": "`uvm_do creates the item/subsequence via the factory, calls start_item, randomizes, and calls finish_item.",
-    "topic": "UVM Sequences",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if a driver calls `item_done(rsp)` repeatedly while the sequence NEVER calls `get_response(rsp)`?",
-    "opts": [
-      "The sequencer's response FIFO overflows and emits a response-queue overflow error",
-      "Driver hangs on item_done",
-      "Sequence automatically exits",
-      "Responses are silently discarded with zero overhead"
-    ],
-    "ans": 0,
-    "exp": "Unread responses accumulate in the sequencer's 8-deep response FIFO until overflow unless drained via get_response() or response_handler.",
-    "topic": "UVM Driver & Sequencer",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output when BOTH overrides exist for `env.agent0.drv`?\n\nfactory.set_type_override_by_type(drv::get_type(), err_drv::get_type());\nfactory.set_inst_override_by_type(\"env.agent0.drv\", drv::get_type(), fast_drv::get_type());",
-    "opts": [
-      "Both get base drv",
-      "Factory throws duplicate override error",
-      "env.agent0.drv gets fast_drv; other drv instances get err_drv",
-      "env.agent0.drv gets err_drv"
-    ],
-    "ans": 2,
-    "exp": "Instance overrides take precedence over type overrides at the matching path.",
-    "topic": "UVM Factory & Macros",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens in a `uvm_env` if a sequence item's `` `uvm_field_* `` automation macros are replaced with manual `do_copy` / `do_compare` / `do_print`?",
-    "opts": [
-      "Simulation runs significantly faster and compiles cleaner while preserving full object services",
-      "uvm_config_db fails to match paths",
-      "Factory overrides stop working",
-      "Sequence arbitration breaks"
-    ],
-    "ans": 0,
-    "exp": "Writing lean do_copy/do_compare/do_print hooks avoids the large macro expansion overhead in high-throughput verification.",
-    "topic": "UVM Base Classes",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What is the output of calling `uvm_report_catcher::cb` returning `CAUGHT` instead of `THROW`?",
-    "opts": [
-      "Promotes UVM_ERROR to UVM_FATAL",
-      "Prints the message twice",
-      "Re-throws the message to uvm_root",
-      "Suppresses the message from further catchers and prevents it from being logged/counted"
-    ],
-    "ans": 3,
-    "exp": "Returning CAUGHT stops the catcher chain and suppresses the message; returning THROW forwards it (possibly modified).",
-    "topic": "UVM Reporting",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What is the output of this `connect_phase` line inside `uvm_agent`?\n\nif (get_is_active() == UVM_ACTIVE)\n  driver.seq_item_port.connect(sequencer.seq_item_export);",
-    "opts": [
-      "Disconnects monitor analysis port",
-      "Causes null-pointer error in UVM_ACTIVE mode",
-      "Wires driver to sequencer cleanly only when agent is active",
-      "Throws compile error because export must connect to port"
-    ],
-    "ans": 2,
-    "exp": "Guarding driver/sequencer build and connect with get_is_active() == UVM_ACTIVE makes passive/active switching seamless.",
-    "topic": "UVM Testbench Architecture",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is the output when `check_config_usage()` runs during `check_phase` in a test where a typo was made in `uvm_config_db::set()`?",
-    "opts": [
-      "Terminates simulation in build_phase",
-      "Fixes the typo automatically",
-      "Prints nothing",
-      "Reports the unused/unread configuration entry so typos in path or field names are caught"
-    ],
-    "ans": 3,
-    "exp": "check_config_usage() scans the resource pool for entries that were set() but never accessed via get().",
-    "topic": "UVM Config DB",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this code?\n\nclass base_comp extends uvm_component;\n  `uvm_component_utils(base_comp)\n  function new(string n, uvm_component p); super.new(n,p); endfunction\n  virtual function void hello(); $display(\"BASE\"); endfunction\nendclass\nclass ext_comp extends base_comp;\n  `uvm_component_utils(ext_comp)\n  function new(string n, uvm_component p); super.new(n,p); endfunction\n  virtual function void hello(); $display(\"EXT\"); endfunction\nendclass\n// After set_type_override_by_type(base_comp::get_type(), ext_comp::get_type()):\nbase_comp c = base_comp::type_id::create(\"c\", null);\nc.hello();",
-    "opts": [
-      "BASE",
-      "Compilation error",
-      "EXT",
-      "null reference error"
-    ],
-    "ans": 2,
-    "exp": "Factory create() returns an ext_comp object assigned to base_comp handle c, and virtual dispatch prints EXT.",
-    "topic": "UVM Factory & Macros",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if `base_comp::type_id::create(...)` returns an overridden `ext_comp`, and you declare `ext_comp c = base_comp::type_id::create(...)` without `$cast`?",
-    "opts": [
-      "Runs fine and prints EXT",
-      "Returns null at runtime",
-      "Compilation error because base_comp::type_id::create has static return type base_comp",
-      "Ignores the override"
-    ],
-    "ans": 2,
-    "exp": "SystemVerilog type-checking inspects the static return type of base_comp::type_id::create() (which is base_comp), requiring base handle or $cast.",
-    "topic": "UVM Factory & Macros",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What is the output order of `build_phase` for `test` -> `env` -> `agent`?",
-    "opts": [
-      "Simultaneously in random order",
-      "test -> env -> agent",
-      "env -> test -> agent",
-      "agent -> env -> test"
-    ],
-    "ans": 1,
-    "exp": "build_phase executes top-down: parent test runs build_phase before creating/building env, which builds before agent.",
-    "topic": "UVM Phases",
-    "diff": "Basic"
-  },
-  {
-    "q": "What is the output order of `connect_phase` for `test` -> `env` -> `agent` -> `drv`?",
-    "opts": [
-      "env -> agent -> drv -> test",
-      "Alphabetical order",
-      "drv -> agent -> env -> test",
-      "test -> env -> agent -> drv"
-    ],
-    "ans": 2,
-    "exp": "connect_phase executes bottom-up: leaf components connect first up toward test.",
-    "topic": "UVM Phases",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens if two components BOTH call `phase.raise_objection(this)` and only ONE calls `phase.drop_objection(this)`?",
-    "opts": [
-      "The phase exits as soon as the first drops",
-      "UVM drops all objections after drain time",
-      "The second component emits UVM_WARNING",
-      "The objection count stays at 1 and run_phase hangs until timeout"
-    ],
-    "ans": 3,
-    "exp": "The phase objection counter must reach 0 (every raise matched by a drop) before run_phase can exit.",
-    "topic": "UVM Objections",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens if a sequence executes `starting_phase.raise_objection(this)` when started via `seq.start(sqr)` WITHOUT setting `starting_phase`?",
-    "opts": [
-      "Simulation raises an objection on main_phase",
-      "Ignored silently",
-      "UVM sets starting_phase to run_phase automatically",
-      "Null pointer / bad handle access at runtime because starting_phase is null"
-    ],
-    "ans": 3,
-    "exp": "Always check `if (starting_phase != null)` (or use `get_starting_phase()` in UVM 1.2) before raising objections inside a sequence.",
-    "topic": "UVM Objections",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this code?\n\nuvm_tlm_fifo #(int) f = new(\"f\", null, 2);\nvoid'(f.try_put(10));\nvoid'(f.try_put(20));\n$display(\"%0d\", f.try_put(30));",
-    "opts": [
-      "2",
-      "30",
-      "0",
-      "1"
-    ],
-    "ans": 2,
-    "exp": "The FIFO size is 2; after putting 10 and 20 it is full, so the 3rd try_put(30) fails and returns 0.",
-    "topic": "UVM TLM",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if `new(\"f\", null, 0)` is passed as the size argument to `uvm_tlm_fifo`?",
-    "opts": [
-      "Raises UVM_FATAL",
-      "Creates a 0-capacity FIFO that drops all writes",
-      "Fails to compile",
-      "Creates an UNBOUNDED FIFO with unlimited capacity"
-    ],
-    "ans": 3,
-    "exp": "Size = 0 specifies an unbounded uvm_tlm_fifo (default size when omitted is 1).",
-    "topic": "UVM TLM",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What is the output of `uvm_tlm_fifo::size()` when `new(\"f\", null)` is called with NO explicit size argument?",
-    "opts": [
-      "16",
-      "1",
-      "8",
-      "0"
-    ],
-    "ans": 1,
-    "exp": "The default depth parameter of uvm_tlm_fifo::new() is size = 1.",
-    "topic": "UVM TLM",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of `uvm_is_match(\"env.agent*.drv\", \"env.agent_rx.drv\")`?",
-    "opts": [
-      "1 (match)",
-      "Compilation error",
-      "\"env.agent_rx.drv\"",
-      "0 (no match)"
-    ],
-    "ans": 0,
-    "exp": "uvm_is_match supports glob wildcards (* and ?); \"env.agent*.drv\" matches \"env.agent_rx.drv\" and returns 1.",
-    "topic": "UVM CLI & Utilities",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens when a sequence defines BOTH `pre_body()` and `body()` and is executed as a child sequence via `` `uvm_do ``?",
-    "opts": [
-      "pre_body() runs twice",
-      "pre_body() and post_body() are SKIPPED for child sub-sequences unless call_pre_post=1",
-      "UVM_FATAL is issued",
-      "body() is skipped"
-    ],
-    "ans": 1,
-    "exp": "In UVM 1.2, call_pre_post defaults to 1 only for root seq.start(sqr) calls and 0 for child sequences started from another sequence.",
-    "topic": "UVM Sequences",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What happens when `pack_bytes(arr)` is called on a `uvm_object` whose fields are registered with `` `uvm_field_int ``?",
-    "opts": [
-      "Serializes the fields cleanly into a byte array arr[] in order",
-      "Randomizes all fields",
-      "Prints fields as hex to console",
-      "Compares arr against another object"
-    ],
-    "ans": 0,
-    "exp": "pack/pack_bytes/pack_ints serializes object fields into bit/byte/int arrays using uvm_packer.",
-    "topic": "UVM Base Classes",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this code?\n\nbit [7:0] a = 8'hA5, b = 8'hA5;\nuvm_comparer cmp = new();\n$display(\"%0d\", cmp.compare_field_int(\"f\", a, b, 8));",
-    "opts": [
-      "-1",
-      "1 (fields match)",
-      "0 (mismatch)",
-      "8"
-    ],
-    "ans": 1,
-    "exp": "uvm_comparer::compare_field_int returns 1 when the compared bit vectors are equal and 0 on mismatch.",
-    "topic": "UVM Base Classes",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "If `UVM_COUNT` is removed from `UVM_ERROR`'s action mask, what happens to `uvm_report_server`'s error tally?",
-    "opts": [
-      "They cannot be displayed",
-      "Simulation hangs",
-      "Those errors are NOT counted toward +UVM_MAX_QUIT_COUNT or the final error summary count",
-      "They automatically trigger UVM_FATAL"
-    ],
-    "ans": 2,
-    "exp": "UVM_COUNT controls whether a message increments the report server's severity/quit counter.",
-    "topic": "UVM Reporting",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What is the output when `set_type_override_by_name(\"pkt\", \"bad_pkt\")` is executed BEFORE `pkt::type_id::create(\"p\")`?",
-    "opts": [
-      "Fails at compile time",
-      "Creates pkt and prints a warning",
-      "Returns null",
-      "Creates an instance of bad_pkt instead of pkt"
-    ],
-    "ans": 3,
-    "exp": "Both bad_pkt and pkt must be registered with the factory; set_type_override_by_name substitutes bad_pkt dynamically.",
-    "topic": "UVM Factory & Macros",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens if you try to override `pkt` with `unrelated_class` (which does NOT extend `pkt`) using the UVM factory?",
-    "opts": [
-      "SystemVerilog converts fields automatically",
-      "Factory silently falls back to pkt",
-      "`create()` returns null / triggers a fatal type-casting error because unrelated_class is not assignment-compatible with pkt",
-      "It succeeds dynamically"
-    ],
-    "ans": 2,
-    "exp": "A factory override subclass MUST derive from the original class so create() can cast the returned handle safely.",
-    "topic": "UVM Factory & Macros",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this code?\n\nuvm_factory f = uvm_factory::get();\n// Assume comp_a is created twice with create() in build_phase\n// One is overridden via set_inst_override_by_type(\"uvm_test_top.env.a1\", comp_a::get_type(), comp_b::get_type())\n$display(\"%s %s\", env.a1.get_type_name(), env.a2.get_type_name());",
-    "opts": [
-      "comp_a comp_a",
-      "comp_b comp_a",
-      "comp_b comp_b",
-      "null comp_a"
-    ],
-    "ans": 1,
-    "exp": "Only instance uvm_test_top.env.a1 matches the instance override, getting comp_b, while a2 remains comp_a.",
-    "topic": "UVM Factory & Macros",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens when `disable_recording()` is called or `recording_detail == UVM_NONE`?",
-    "opts": [
-      "Simulation aborts with UVM_ERROR",
-      "Transaction recording calls become lightweight no-ops",
-      "Coverage bins stop sampling",
-      "Analysis ports stop broadcasting"
-    ],
-    "ans": 1,
-    "exp": "Recording can be enabled/disabled per component without changing driver or monitor code.",
-    "topic": "UVM Reporting",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this `uvm_reg` call sequence?\n\nreg_a.set(32'h1234);\n// Before update() is called:\n$display(\"mir=%0h des=%0h\", reg_a.get_mirrored_value(), reg_a.get());",
-    "opts": [
-      "mir=1234 des=1234",
-      "mir=1234 des=0",
-      "mir=0 des=1234",
-      "mir=0 des=0"
-    ],
-    "ans": 2,
-    "exp": "set() modifies only the desired value (`get()` returns 1234) while mirrored stays 0 until update() writes to DUT.",
-    "topic": "UVM RAL",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "When calling `uvm_reg::read(status, value, UVM_FRONTDOOR)`, what happens to the mirrored value when `status == UVM_IS_OK`?",
-    "opts": [
-      "Mirrored and desired values update to the returned `value`",
-      "Mirrored stays unchanged unless mirror() is called",
-      "Desired is set to 0",
-      "status becomes UVM_NOT_OK"
-    ],
-    "ans": 0,
-    "exp": "A successful RAL read updates both mirrored and desired values (under auto-predict or via explicit predictor).",
-    "topic": "UVM RAL",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens if `supports_byte_enable = 0` on a `uvm_reg_adapter` when accessing a 1-byte field inside a 4-byte register?",
-    "opts": [
-      "Simulation fails immediately",
-      "Bytes are dropped",
-      "Adapter sets byte_en = 4'b1111 silently",
-      "RAL performs a full 4-byte read-modify-write if necessary or accesses full bus width"
-    ],
-    "ans": 3,
-    "exp": "supports_byte_enable tells RAL whether the underlying bus protocol supports partial-word byte-enable strobes.",
-    "topic": "UVM RAL",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What is the output when running this UVM snippet?\n\nclass tx extends uvm_sequence_item;\n  rand bit [3:0] len;\n  `uvm_object_utils(tx)\n  function new(string n=\"tx\"); super.new(n); endfunction\nendclass\n// Inside sequence body():\n// `uvm_do_with(req, { len == 4'd12; })\n// $display(\"len=%0d\", req.len);",
-    "opts": [
-      "len=12",
-      "Compile error",
-      "Random value 0..15 ignoring 12",
-      "len=0"
-    ],
-    "ans": 0,
-    "exp": "`uvm_do_with creates req, calls start_item, applies the inline constraint { len == 12; }, and sends via finish_item.",
-    "topic": "UVM Sequences",
-    "diff": "Basic"
-  },
-  {
-    "q": "What happens if `req.constraint_mode(0)` is needed cleanly inside a sequence?",
-    "opts": [
-      "Disable constraints inside driver::run_phase",
-      "`uvm_do automatically disables all constraints",
-      "Use start_item(req); req.c_name.constraint_mode(0); assert(req.randomize()); finish_item(req); instead of `uvm_do",
-      "Call req.constraint_mode(0) after finish_item"
-    ],
-    "ans": 2,
-    "exp": "Explicit start_item -> configure constraints -> randomize -> finish_item gives full control over constraints before solving.",
-    "topic": "UVM Sequences",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What happens to a `uvm_driver` if `sqr.stop_sequences()` kills a sequence BETWEEN `get_next_item(req)` and `item_done()`?",
-    "opts": [
-      "The driver may still hold the in-flight item; reset handling must ensure driver clears state cleanly",
-      "The monitor disconnects",
-      "Scoreboard crashes",
-      "item_done() becomes illegal"
-    ],
-    "ans": 0,
-    "exp": "Drivers must guard reset sequences so item_done() isn't lost or duplicated across reset recovery.",
-    "topic": "UVM Driver & Sequencer",
-    "diff": "Advanced"
-  },
-  {
-    "q": "What happens if two components call `uvm_event_pool::get_global(\"sync_evt\")`?",
-    "opts": [
-      "Returns null unless created via new()",
-      "UVM raises a name-collision error",
-      "Each component gets an isolated copy",
-      "Both retrieve the exact same shared global uvm_event object"
-    ],
-    "ans": 3,
-    "exp": "uvm_event_pool::get_global_pool() returns the singleton pool, enabling named events across disconnected hierarchy branches.",
-    "topic": "UVM Synchronization",
-    "diff": "Intermediate"
-  },
-  {
-    "q": "What is the output of this code inside `build_phase` of `my_env`?\n\nmy_tx t = my_tx::type_id::create(\"t\");\n$display(\"%s\", t.get_name());",
-    "opts": [
-      "empty string",
-      "uvm_test_top.env.t",
-      "t",
-      "my_tx"
-    ],
-    "ans": 2,
-    "exp": "get_name() returns the leaf string name passed to create(\"t\").",
-    "topic": "UVM Base Classes",
-    "diff": "Basic"
-  }
-],
-  digital: (window.QUIZ_BANK.digital && window.QUIZ_BANK.digital.topics && window.QUIZ_BANK.digital.topics[0] ? window.QUIZ_BANK.digital.topics[0].questions.map(function(q) { return Object.assign({}, q, { topic: q.topic || 'Digital Electronics' }); }) : []),
-  'git-gvim': (window.QUIZ_BANK['git-gvim'] && window.QUIZ_BANK['git-gvim'].topics && window.QUIZ_BANK['git-gvim'].topics[0] ? window.QUIZ_BANK['git-gvim'].topics[0].questions.map(function(q) { return Object.assign({}, q, { topic: q.topic || 'Workflow & Tools' }); }) : [])
 };

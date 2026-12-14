@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /feedback_submissions.json
 
 Sitemap: https://verifywithjay.in/sitemap.xml

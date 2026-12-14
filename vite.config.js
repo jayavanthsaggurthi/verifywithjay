@@ -85,7 +85,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    sourcemap: true,
+    sourcemap: false,
     emptyOutDir: false, // Avoid OneDrive permission issues
     minify: 'esbuild',
     esbuildOptions: {
@@ -118,7 +118,9 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true,
-    cors: true,
+    cors: {
+      origin: ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:4173', 'http://127.0.0.1:4173'],
+    },
   },
   resolve: {
     alias: {

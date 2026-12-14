@@ -6,6 +6,8 @@ data/
 .env.local
 .env.production
 smtp.config.json
+feedback_submissions.json
 server.js
 coverage/
-.vite/ 
+.vite/
+*wslconfig

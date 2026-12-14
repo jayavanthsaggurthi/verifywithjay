@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 9: Phasing Architecture & Lifecycle, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="uvm">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="uvm" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -116,7 +121,7 @@
         <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
           Clause 9: Phasing Architecture &amp; Lifecycle
         </h1>
-        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
           Directed acyclic execution graph governing testbench elaboration, run-time sub-phases, multi-domain synchronization, and phase jumping.
         </p>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
@@ -144,7 +149,7 @@
   <li><strong><code>uvm_task_phase</code>:</strong> Forks a concurrent SystemVerilog process per component so all components execute simultaneously in simulation time, governed by objections (e.g., <code>run_phase</code> and the 12 run-time sub-phases).</li>
 </ul>
 <figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
-  <img src="assets/uvm_diagrams/fig_08_uvm_phasing_dag.png" alt="UVM Phasing Directed Acyclic Graph" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <img src="../../assets/uvm_diagrams/fig_08_uvm_phasing_dag.png" alt="UVM Phasing Directed Acyclic Graph" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
   <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 8 — UVM Phasing Directed Acyclic Graph: Common Simulation Phases and Parallel Run-Time Sub-Phases</figcaption>
 </figure></div><div class="uvm-subtopic-block" id="c9-common"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.2</span><span>Common Simulation Phases</span></h4><p>The nine <strong>common phases</strong> belong to the shared <code>common_domain</code> and synchronize every component across the testbench:</p>
 <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 my-4"><table class="w-full border-collapse">
@@ -170,7 +175,7 @@
 <p>Critically, <code>run_phase</code> and the 12 run-time sub-phases start simultaneously after <code>start_of_simulation_phase</code>. Transition into <code>extract_phase</code> blocks until <em>both</em> <code>run_phase</code> and <code>post_shutdown_phase</code> have completed. Best practice recommends executing passive forever-loops (drivers, monitors) in <code>run_phase</code> while restricting sub-phases to well-coordinated stimulus sequences—avoiding cross-VIP deadlocks when mixing <code>run_phase</code> and sub-phase VIPs.</p></div><div class="uvm-subtopic-block" id="c9-domains-jump"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.4</span><span>Domains &amp; Phase Jumping (uvm_domain)</span></h4><p>In multi-clock or multi-power-domain SoCs, one subsystem (e.g., PCIe) may undergo a warm reset while an independent subsystem (e.g., an always-on management domain) stays in <code>main_phase</code>. A <strong><code>uvm_domain</code></strong> encapsulates an independent run-time phase schedule. Assigning components via <code>comp.set_domain(my_domain)</code> lets them progress through reset/configure/main independently, while <code>domain_a.sync(domain_b, phase)</code> creates explicit cross-domain rendezvous barriers where required.</p>
 <p><strong>Phase Jumping (<code>phase.jump(target_phase)</code>):</strong> Allows a domain to jump backward (e.g., from <code>main_phase</code> back to <code>pre_reset_phase</code> on an asynchronous hardware reset) or forward (e.g., jumping to <code>shutdown_phase</code> or <code>extract_phase</code> on fatal abort). When a jump occurs, UVM cleanly terminates all forked processes belonging to the current and bypassed task phases within that domain, clears their phase objections, invokes <code>phase_ended()</code> hooks, and resumes execution at the target phase.</p>
 <figure class="de-diagram-card rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3.5 my-4 text-center">
-  <img src="assets/uvm_diagrams/fig_09_domains_and_phase_jumping.png" alt="Multi-Domain Phasing, Synchronization and Phase Jumping" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
+  <img src="../../assets/uvm_diagrams/fig_09_domains_and_phase_jumping.png" alt="Multi-Domain Phasing, Synchronization and Phase Jumping" class="mx-auto max-w-full h-auto rounded-lg" loading="lazy">
   <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 9 — Independent Phasing Domains, Phase State Lifecycle, and Forward/Backward Phase Jumping</figcaption>
 </figure></div><div class="uvm-subtopic-block" id="c9-state-transitions"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.5</span><span>Phase State, Timeouts &amp; Objection Transitions</span></h4><p>Each <code>uvm_phase</code> node traverses a deterministic state machine (<code>uvm_phase_state</code>): <code>UVM_PHASE_DORMANT</code> &rarr; <code>SCHEDULED</code> &rarr; <code>SYNCING</code> &rarr; <code>STARTED</code> &rarr; <code>EXECUTING</code> &rarr; <code>READY_TO_END</code> &rarr; <code>ENDED</code> &rarr; <code>DONE</code> (plus <code>JUMPING</code> on jump). When all objections for an executing task phase reach zero, the phase enters <code>UVM_PHASE_READY_TO_END</code> and invokes <code>phase_ready_to_end()</code> callbacks across components—giving scoreboards or monitors one last chance to raise an objection if in-flight packets are still draining from the DUT. To prevent infinite livelock if a component repeatedly re-raises and drops an objection, <code>uvm_coreservice_t</code> bounds iterations via <code>max_ready_to_end_iterations</code> (default 20), and <code>uvm_root::set_timeout()</code> / <code>+UVM_TIMEOUT</code> enforces a global simulation watchdog.</p>
 <p>IEEE 1800.2 also supports <strong>User-Defined Phases</strong> (extending <code>uvm_topdown_phase</code>, <code>uvm_bottomup_phase</code>, or <code>uvm_task_phase</code> and inserting them via <code>schedule.add()</code>) as well as automatic sequence-level phase objection via <code>set_automatic_phase_objection(1)</code>.</p></div>
@@ -200,16 +205,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -223,6 +228,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

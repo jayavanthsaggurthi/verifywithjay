@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Number Systems, Complements & Binary Codes, 4. Binary Codes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="digital">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -138,7 +143,7 @@
 <p><strong>BCD Correction Rule:</strong> Let the raw 4-bit binary sum be $Z_{8}Z_{4}Z_{2}Z_{1}$ with carry-out $K$:</p>
 <ul class="de-pdf-list"><li>Add <code class="de-code-chip">0110</code><strong> (</strong>$+6$<strong>)</strong> to the 4-bit nibble whenever the raw sum exceeds $9$, which occurs if: 1. $K= 1$ (raw sum is $16-19$), <strong>OR</strong> 2. $Z_{8}Z_{4} =1$ (raw sum is $12-15$), <strong>OR</strong> 3. $Z_{8}Z_{2} =1$ (raw sum is $10-11$).</li><li>Therefore, the exact BCD carry / correction trigger Boolean equation is:</li></ul>
 <div class="de-formula-block">$$C_{out} =K + Z_{8}Z_{4} +Z_{8}Z_{2}$$</div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p010_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p010_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h5 class="de-gate-heading"><strong>Worked Multi-Digit BCD Addition Example: </strong>$184 + 576 = 760$</h5>
 <ul class="de-pdf-list"><li><strong>Units Digit (</strong>$4 + 6$<strong>):</strong> <code class="de-code-chip">0100 + 0110 = 1010</code> ($10 > 9\Longrightarrow C= 1$). Add <code class="de-code-chip">0110</code>: <code class="de-code-chip">1010 + 0110 = (1) 0000</code> $\rightarrow$ Units BCD = <code class="de-code-chip">0000</code> ($0$), Carry = <code class="de-code-chip">1</code>.</li><li><strong>Tens Digit (</strong>$1_{carry} +8 + 7$<strong>):</strong> <code class="de-code-chip">0001 + 1000 + 0111 = (1) 0000</code> ($K= 1\Longrightarrow C= 1$). Add <code class="de-code-chip">0110</code>: <code class="de-code-chip">0000 + 0110 = 0110</code> $\rightarrow$ Tens BCD = <code class="de-code-chip">0110</code> ($6$), Carry = <code class="de-code-chip">1</code> (ignore carry from stage-2 adder, since $C= 1$ already forwards the decimal carry).</li><li><strong>Hundreds Digit (</strong>$1_{carry} +1 + 5$<strong>):</strong> <code class="de-code-chip">0001 + 0001 + 0101 = 0111</code> ($\le 9\Longrightarrow C= 0$, no <code class="de-code-chip">+6</code>). Hundreds BCD = <code class="de-code-chip">0111</code> ($7$).</li><li><strong>Final BCD Result:</strong> <code class="de-code-chip">0111 0110 0000</code> $= (760)_{10}$.</li></ul>
 <h4 class="de-subsec-heading">4.2 Self-Complementing Codes: Excess-3 and 2421</h4>
@@ -152,7 +157,7 @@
 <div class="de-formula-block">$$g_{i} =b_{i+1} \oplus b_{i}$$</div>
 <ul class="de-pdf-list"><li><strong>Gray to Binary:</strong> $b_{n-1} =g_{n-1}$, and for $i = n -2 \dots 0$:</li></ul>
 <div class="de-formula-block">$$b_{i} =b_{i+1} \oplus g_{i}$$</div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p011_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p011_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">4.4 Complete Comparison Table: BCD (8421), 2421, Excess-3, and 4-Bit Gray Code</h4>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Decimal</strong></th><th><strong>BCD (8421)</strong></th><th><strong>2421 Code</strong></th><th><strong>Excess-3 Code</strong></th><th><strong>4-Bit Gray Code (</strong>$G_{3}G_{2}G_{1}G_{0}$<strong>)</strong></th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0000</code></td></tr><tr><td>$1$</td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0001</code></td></tr><tr><td>$2$</td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">0011</code></td></tr><tr><td>$3$</td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0011</code></td><td><code class="de-code-chip">0110</code></td><td><code class="de-code-chip">0010</code></td></tr><tr><td>$4$</td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0100</code></td><td><code class="de-code-chip">0111</code></td><td><code class="de-code-chip">0110</code></td></tr><tr><td>$5$</td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1000</code></td><td><code class="de-code-chip">0111</code></td></tr><tr><td>$6$</td><td><code class="de-code-chip">0110</code></td><td><code class="de-code-chip">1100</code></td><td><code class="de-code-chip">1001</code></td><td><code class="de-code-chip">0101</code></td></tr><tr><td>$7$</td><td><code class="de-code-chip">0111</code></td><td><code class="de-code-chip">1101</code></td><td><code class="de-code-chip">1010</code></td><td><code class="de-code-chip">0100</code></td></tr><tr><td>$8$</td><td><code class="de-code-chip">1000</code></td><td><code class="de-code-chip">1110</code></td><td><code class="de-code-chip">1011</code></td><td><code class="de-code-chip">1100</code></td></tr><tr><td>$9$</td><td><code class="de-code-chip">1001</code></td><td><code class="de-code-chip">1111</code></td><td><code class="de-code-chip">1100</code></td><td><code class="de-code-chip">1101</code></td></tr></tbody></table></div>
 <p><em>(Note: 4-bit Gray code continues for decimals </em>$10-15$<em> as </em> <code class="de-code-chip">1111</code><em>, </em> <code class="de-code-chip">1110</code><em>, </em> <code class="de-code-chip">1010</code><em>, </em> <code class="de-code-chip">1011</code><em>, </em> <code class="de-code-chip">1001</code><em>, </em> <code class="de-code-chip">1000</code><em>.)</em></p>
@@ -168,7 +173,7 @@
 <ul class="de-pdf-list"><li><strong>Odd Parity:</strong> Choose $P_{odd}$ so that the <strong>total number of </strong> <code class="de-code-chip">1</code><strong>s</strong> in the transmitted frame is <strong>odd</strong>:</li></ul>
 <div class="de-formula-block">$$P_{odd} =\overline{d_{m-1} \oplus d_{m-2} \oplus \cdots \oplus d_{1} \oplus d_{0}}$$</div>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>7-Bit ASCII Character </strong><code class="de-code-chip">'A'</code></th><th><strong>Binary Data (</strong><code class="de-code-chip">1000001</code><strong>, two </strong> <code class="de-code-chip">1</code><strong>s)</strong></th><th><strong>8-Bit Frame with Even Parity</strong></th><th><strong>8-Bit Frame with Odd Parity</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">'A'</code> ($0x41$)</td><td><code class="de-code-chip">1000001</code></td><td><code class="de-code-chip">0</code> <code class="de-code-chip">1000001</code> (total <code class="de-code-chip">1</code>s = 2, even)</td><td><code class="de-code-chip">1</code> <code class="de-code-chip">1000001</code> (total <code class="de-code-chip">1</code>s = 3, odd)</td></tr><tr><td><code class="de-code-chip">'C'</code> ($0x43$)</td><td><code class="de-code-chip">1000011</code> (three <code class="de-code-chip">1</code>s)</td><td><code class="de-code-chip">1</code> <code class="de-code-chip">1000011</code> (total <code class="de-code-chip">1</code>s = 4, even)</td><td><code class="de-code-chip">0</code> <code class="de-code-chip">1000011</code> (total <code class="de-code-chip">1</code>s = 3, odd)</td></tr></tbody></table></div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p012_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p012_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <p><strong>Capabilities &amp; Hardware Limitations:</strong></p>
 <ul class="de-pdf-list"><li><strong>Detects:</strong> All <strong>1-bit errors</strong> (and any odd number of errors: 3, 5, ...).</li><li><strong>Misses:</strong> Any <strong>even number of errors</strong> (2, 4, ...), because flipping two bits leaves total parity unchanged.</li><li><strong>Cannot Correct:</strong> Parity only flags <em>that</em> an error happened, not <em>which</em> bit flipped. Multi-bit correction requires <strong>Hamming SEC-</strong> <strong>DED</strong> codes (covered in Unit 7).</li></ul>
       </div>
@@ -194,16 +199,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -217,6 +222,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

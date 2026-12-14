@@ -10,7 +10,7 @@ window.VWJ_Sanitize = (function () {
     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'blockquote',
     'table', 'thead', 'tbody', 'tr', 'th', 'td', 'hr', 'a', 'img',
     'sup', 'sub', 'kbd', 'var', 'samp', 'mark', 'del', 'ins',
-    'figure', 'figcaption', 'details', 'summary', 'section', 'label',
+    'figure', 'figcaption', 'details', 'summary', 'section', 'aside', 'label',
     'button', 'select', 'option', 'canvas',
     // Safe SVG diagram primitives
     'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline',

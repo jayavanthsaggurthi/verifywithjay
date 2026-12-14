@@ -169,6 +169,7 @@ class Dashboard {
       this._updateUserUI();
       this._renderSidebarNav();
       const readerEl = document.getElementById('content-reader') || document;
+      this._relocateUvmKnowledgeCheck(readerEl, cfg.trackId);
       this._bindInteractiveLessonControls(readerEl);
       if (window.vwjInitSimulators) window.vwjInitSimulators(readerEl);
       if (cfg.trackId === 'digital') this._renderMath(readerEl);
@@ -1871,6 +1872,8 @@ class Dashboard {
   _renderLearnView(track, topic, subtopic) {
     const readerEl = document.getElementById('content-reader');
     if (!readerEl) return;
+    const learnView = document.getElementById('view-learn');
+    if (learnView) learnView.dataset.track = track.id;
 
     // Flatten all subtopics across all units in this subject so Prev/Next work seamlessly across chapters/units!
     const allLessons = [];
@@ -1970,6 +1973,8 @@ class Dashboard {
 
       ${codeSectionHtml}
 
+      <div id="vwj-bottom-kc-host"></div>
+
       <!-- Bottom Navigation Controls (Across All Units & Chapters) -->
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px">
         <div>
@@ -2000,9 +2005,31 @@ class Dashboard {
     </div>
     `;
 
+    this._relocateUvmKnowledgeCheck(readerEl, track.id);
     this._bindInteractiveLessonControls(readerEl);
     if (window.vwjInitSimulators) window.vwjInitSimulators(readerEl);
     if (track.id === 'digital') this._renderMath(readerEl);
+  }
+
+  _relocateUvmKnowledgeCheck(rootEl, trackId) {
+    if (!rootEl || trackId !== 'uvm') return;
+    const host = rootEl.querySelector('#vwj-bottom-kc-host');
+    const theoryBody = rootEl.querySelector('.theory-body');
+    if (!theoryBody) return;
+    theoryBody.querySelectorAll('.unit-container').forEach(sec => {
+      sec.classList.add('unit-single-col');
+    });
+    const kcNodes = Array.from(theoryBody.querySelectorAll('.knowledge-check-sidebar'));
+    if (!kcNodes.length) return;
+    if (host) {
+      kcNodes.forEach(node => host.appendChild(node));
+    } else {
+      let anchor = theoryBody;
+      kcNodes.forEach(node => {
+        anchor.insertAdjacentElement('afterend', node);
+        anchor = node;
+      });
+    }
   }
 
   _bindInteractiveLessonControls(rootEl) {

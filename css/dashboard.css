@@ -1533,10 +1533,13 @@ body.dark-theme .interview-answer-box pre {
 @media (max-width: 640px) {
   .stats-grid { grid-template-columns: 1fr; }
   .topbar { padding: 8px 10px; gap: 6px; }
-  .topbar-left-row { gap: 8px; }
+  .topbar-left-row { gap: 6px; min-width: 0; }
+  .topbar-actions { gap: 6px; flex-shrink: 1; min-width: 0; }
+  .topbar-actions .topbar-btn { padding: 6px 9px; min-width: 0; }
+  .topbar-user-pill { padding: 3px 6px !important; }
   .menu-btn-label { display: none; }
-  .topbar-brand-logo { height: 32px; }
-  .topbar-brand-name { font-size: 1.05rem; }
+  .topbar-brand-logo { height: 30px; }
+  .topbar-brand-name { font-size: 0.96rem; }
   .feedback-btn-label, .theme-btn-label, .user-name-display { display: none; }
   .topbar-search-expandable {
     position: fixed;

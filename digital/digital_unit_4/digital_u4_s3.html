@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 3. 8:1 Multiplexer & Hierarchical Expansion, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="digital">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -133,14 +138,14 @@
 <p>An <strong>8:1 Multiplexer</strong> selects one of <strong>eight 1-bit inputs</strong> ($I_{0}-I_{7}$) onto output $Y$ using <strong>three select lines (</strong>$S_{2}, S_{1}, S_{0}$<strong>)</strong> and an active- low enable ($\overline{E}$).</p>
 <ul class="de-pdf-list"><li><strong>Real VLSI Applications:</strong> FPGA 3-input LUTs, byte-lane extraction across 64-bit registers, and implementing arbitrary <strong>4-</strong> <strong>variable Boolean functions</strong> cleanly with only an external inverter for the fourth variable ($D$ / $D^{'}$).</li></ul>
 <h4 class="de-subsec-heading">3.2 Block Diagram &amp; Pin Description</h4>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p044_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p044_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">3.3 Compact Truth Table &amp; Minimized Equation</h4>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$S2$</th><th>$S1$</th><th>$S0$</th><th><strong>Selected Output (</strong>$Y$<strong>)</strong></th><th><strong>Active Product Term</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$I_{0}$</td><td>$S_{2}^{'}S_{1}^{'}S_{0}^{'}I_{0}$</td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$I_{1}$</td><td>$S_{2}^{'}S_{1}^{'}S_{0}I_{1}$</td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$I_{2}$</td><td>$S_{2}^{'}S_{1}S_{0}^{'}I_{2}$</td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$I_{3}$</td><td>$S_{2}^{'}S_{1}S_{0}I_{3}$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$I_{4}$</td><td>$S_{2}S_{1}^{'}S_{0}^{'}I_{4}$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$I_{5}$</td><td>$S_{2}S_{1}^{'}S_{0}I_{5}$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$I_{6}$</td><td>$S_{2}S_{1}S_{0}^{'}I_{6}$</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$I_{7}$</td><td>$S_{2}S_{1}S_{0}I_{7}$</td></tr></tbody></table></div>
 <div class="de-formula-block">$$Y=\sum_{k=0}^{7} m_{k}(S_{2}, S_{1}, S_{0}) \cdot I_{k}$$</div>
 <h4 class="de-subsec-heading">3.4 Gate-Level Realization &amp; Hierarchical Construction (Two 4:1 MUX + One 2:1 MUX)</h4>
 <p>Large multiplexers suffer excessive fan-in (<code class="de-code-chip">OR8</code>, <code class="de-code-chip">AND4</code>). In VLSI cell libraries, an <strong>8:1 MUX</strong> is built cleanly as a balanced <strong>2-level</strong> <strong>tree</strong> using <strong>two 4:1 MUXes + one 2:1 MUX</strong> (or seven 2:1 MUXes):</p>
 <ul class="de-pdf-list"><li><strong>Lower select lines (</strong>$S_{1}, S_{0}$<strong>)</strong> feed both 4:1 MUXes in parallel (top handles $I_{0}-I_{3}$; bottom handles $I_{4}-I_{7}$).</li><li><strong>MSB select line (</strong>$S_{2}$<strong>)</strong> drives the final 2:1 MUX to pick between the top nibble and bottom nibble!</li></ul>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p045_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p045_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Flat Universal Gate Counts:</strong> <strong>Basic Gates:</strong> <code class="de-code-chip">3 NOT + 8 AND4 + 1 OR8 .</code> <strong>NAND-Only (12 Gates):</strong> <code class="de-code-chip">3 NAND inverters (S2', S1', S0') + 8 NAND4 + 1 NAND8 .</code> <strong>NOR-Only (12 Gates):</strong> <code class="de-code-chip">3 NOR inverters (S2', S1', S0') + 8 NOR4 + 1 NOR8</code> (via dual 8-factor POS expansion).</li></ul>
       </div>
 
@@ -165,16 +170,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -188,6 +193,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

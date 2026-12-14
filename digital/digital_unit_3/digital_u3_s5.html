@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 5. 4-Bit Ripple Carry Adder (RCA), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="digital">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -133,7 +138,7 @@
 <p>A <strong>4-Bit Ripple Carry Adder (RCA)</strong> adds two 4-bit binary numbers $A = A_{3}A_{2}A_{1}A_{0}$ and $B= B_{3}B_{2}B_{1}B_{0}$ plus an initial Carry-In $C_{0}$ , producing a 4-bit Sum $S= S_{3}S_{2}S_{1}S_{0}$ and final Carry-Out $C_{4}$.</p>
 <ul class="de-pdf-list"><li><strong>How it works:</strong> Four 1-bit Full Adders are chained serially so the Carry-Out $C_{i+1}$ of stage $i$ ripples directly into the Carry-In pin of stage $i + 1$.</li><li><strong>Real VLSI Applications:</strong> Low-power, area-constrained microcontrollers and narrow-width counters where minimum silicon footprint matters more than GHz clock speed.</li></ul>
 <h4 class="de-subsec-heading">5.2 Block Diagram &amp; Pin Description</h4>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p032_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p032_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">5.3 Truth Table &amp; K-Map Scalability</h4>
 <p>A monolithic 4-bit adder has $4 + 4 + 1 = 9$ inputs ($2^{9}=512$ truth-table rows), making a flat 9-variable K-map physically impractical. Instead, VLSI design decomposes the architecture <strong>iteratively into four identical bit-slice Full Adders (</strong>$i = 0, 1, 2, 3$<strong>)</strong>:</p>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Stage Slice (</strong>$A_{i}, B_{i}, C_{i}$<strong>)</strong></th><th>$S_{i}$</th><th>$C_{i+1}$</th><th><strong>Representative 4-Bit Vector Scenario</strong></th><th>$A[3 : 0]$</th><th>$B[3 : 0]$</th><th>$C_{0}$</th><th>$C_{4}S[3 :0]$</th></tr></thead><tbody><tr><td>Use Section 2.3 Full Adder<br>TT</td><td>$A_{i} \oplus B_{i} \oplus$<br>$C_{i}$</td><td>$A_{i}B_{i} +(A_{i} \oplus$<br>$B_{i})C_{i}$</td><td>Zero carry propagation</td><td><code class="de-code-chip">0101</code></td><td><code class="de-code-chip">0010</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0 0111</code> ($7$)</td></tr><tr><td>—</td><td>—</td><td>—</td><td>Single-stage carry only</td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0001</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0 0010</code> ($2$)</td></tr><tr><td>—</td><td>—</td><td>—</td><td><strong>Worst-case ripple path</strong> ($C0 \rightarrow C4$)</td><td><code class="de-code-chip">1111</code></td><td><code class="de-code-chip">0000</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1 0000</code> (<br>$16)$</td></tr></tbody></table></div>
@@ -143,7 +148,7 @@
 <p>Suppose inputs $A_{i}, B_{i}, C_{0}$ arrive simultaneously at $t = 0$.</p>
 <ul class="de-pdf-list"><li>Within each Full Adder, $P_{i} =A_{i} \oplus B_{i}$ and $G_{i} =A_{i}B_{i}$ settle in parallel (2 basic gate delays for XOR, 1 for AND).</li><li>Thereafter, carry signal $C_{i}$ passes through <strong>1 AND gate + 1 OR gate = 2 gate delays</strong> per stage to become $C_{i+1}$ (or equivalently <strong>2 NAND levels</strong> in a NAND-only carry path).</li><li><strong>Worst-Case Carry Chain Delay (</strong>$n$<strong>-bit RCA):</strong> For $A = 1111$, $B= 0000$, $C_{0} =1$, every $P_{i} =1$, forcing $C_{0}$ to ripple through all $n = 4$ carry stages ($2n = 8$ carry gate delays after $P_{i}$, or $9-10$ total gate levels to stabilize $C_{4}$ and $S_{3}$).</li><li><strong>Linear Scaling Bottleneck:</strong> $t_{RCA} =O(n)$. A 64-bit RCA requires $\approx 128$ sequential carry gate delays—unacceptably slow for modern GHz processors, motivating Carry Look-Ahead logic.</li></ul>
 <h4 class="de-subsec-heading">5.5 Gate-Level &amp; Universal Realizations</h4>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p032_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p032_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Universal Gate Realizations:</strong> Substituting each <code class="de-code-chip">FA</code> block with the 9-gate Full Adder from Section 2.5 yields an exact <strong>36-gate</strong> <strong>NAND2</strong> or <strong>36-gate NOR2</strong> 4-bit Ripple Carry Adder (zero intermediate inverters needed between stages).</li></ul>
       </div>
 
@@ -168,16 +173,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -191,6 +196,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 9. 2 × 2 Binary Multiplier, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="digital">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -133,16 +138,16 @@
 <p>A $2 \times 2$<strong> Binary Multiplier</strong> computes the 4-bit unsigned product $P= (P_{3}P_{2}P_{1}P_{0})_{2}$ of two 2-bit integers $A = (A_{1}A_{0})_{2}$ and $B=$ $(B_{1}B_{0})_{2}$. The maximum product is $3 \times 3 = 9 = (1001)_{2}$, requiring 4 product wires.</p>
 <ul class="de-pdf-list"><li><strong>How it works internally (Shift-and-Add Partial Products):</strong> Bit-0 partial product row ($A_{1}B_{0},A_{0}B_{0}$) is added to shifted bit-1 partial product row ($A_{1}B_{1},A_{0}B_{1}$) using four 1-bit <strong>AND</strong> gates and two <strong>Half Adders</strong>.</li></ul>
 <h4 class="de-subsec-heading">9.2 Block Diagram &amp; Pin Description</h4>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p038_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p038_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">9.3 Complete Truth Table ($2^{4}=16$ Rows)</h4>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Minterm</strong></th><th>$A_{1}$</th><th>$A_{0}$</th><th>$B_{1}$</th><th>$B_{0}$</th><th><strong>Decimal </strong>$A \times B$</th><th>$P_{3}$</th><th>$P_{2}$</th><th>$P_{1}$</th><th>$P_{0}$</th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$0 \times 0 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$1$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$0 \times 1 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$2$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$0 \times 2 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$3$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$0 \times 3 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$4$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$1 \times 0 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$5$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$1 \times 1 = 1$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$6$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$1 \times 2 = 2$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$7$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$1 \times 3 = 3$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$8$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$2 \times 0 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$9$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$2 \times 1 = 2$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$10$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$2 \times 2 = 4$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$11$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$2 \times 3 = 6$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$12$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$3 \times 0 = 0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$13$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$3 \times 1 = 3$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td>$14$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$3 \times 2 = 6$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td>$15$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$3 \times 3 = 9$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr></tbody></table></div>
 <h4 class="de-subsec-heading">9.4 Karnaugh Maps &amp; Step-by-Step Minimization (All 4 Product Bits $P_{3}-P_{0}$)</h4>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p039_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p039_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">9.5 Gate-Level &amp; Universal Realizations (4 AND Gates + 2 Half Adders)</h4>
 <p>Notice the factored hardware equivalence from the partial-product columns:</p>
 <div class="de-formula-block">$$P_{0} =A_{0}B_{0},P_{1} =(A_{1}B_{0}) \oplus (A_{0}B_{1}),P_{2} =(A_{1}B_{1}) \oplus (A_{1}A_{0}B_{1}B_{0}),P_{3} =A_{1}A_{0}B_{1}B_{0}$$</div>
 <p>Thus <strong>4 AND gates + 2 Half Adders</strong> build the entire $2 \times 2$ multiplier cleanly!</p>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p039_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p039_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Universal Gate Counts:</strong> <strong>NAND-Only (</strong>$2 \times 2$<strong> Multiplier):</strong> Replacing each AND with 2 NANDs (<code class="de-code-chip">4 × 2 = 8</code>) plus two 5-gate NAND Half Adders (<code class="de-code-chip">2</code> <code class="de-code-chip">× 5 = 10</code>) yields <strong>18 NAND2 gates</strong> (or <strong>15 NAND2 gates</strong> if feeding inverted partial products <code class="de-code-chip">(A1B0)'</code>, <code class="de-code-chip">(A0B1)' ,</code> <code class="de-code-chip">(A1B1)'</code> directly into optimized NAND HA cells!). <strong>NOR-Only (</strong>$2 \times 2$<strong> Multiplier):</strong> Replacing the 4 partial-product ANDs with 3-gate NOR ANDs (<code class="de-code-chip">4 × 3 = 12</code>) plus two 5- gate NOR Half Adders (<code class="de-code-chip">2 × 5 = 10</code>) yields <strong>22 NOR2 gates</strong> (or <strong>18 NOR2 gates</strong> sharing input inverters <code class="de-code-chip">A1', A0', B1',</code></li></ul>
 <p><code class="de-code-chip">B0'</code> across all four partial products!).</p>
       </div>
@@ -168,16 +173,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -191,6 +196,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

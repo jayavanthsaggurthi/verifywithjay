@@ -22,8 +22,40 @@ const SITE_URL = 'https://verifywithjay.in';
 const SITE_TITLE = 'VerifyWithJay — ASIC Design Verification Learning Platform';
 const SITE_DESCRIPTION = 'Master Digital Electronics, Verilog HDL, SystemVerilog, UVM Architecture, and Verification Workflow. Interactive simulators, quiz arena, and interview preparation.';
 
+function relocateUvmKnowledgeCheckHtml(theoryHtml) {
+  const kcBlocks = [];
+  let updated = String(theoryHtml || '').replace(
+    /<aside\b[^>]*class=["'][^"']*knowledge-check-sidebar[^"']*["'][^>]*>[\s\S]*?<\/aside>/gi,
+    (match) => {
+      kcBlocks.push(match);
+      return '';
+    }
+  );
+  updated = updated.replace(
+    /(<section\b[^>]*class=["'])([^"']*\bunit-container\b[^"']*)(["'])/gi,
+    (full, pre, cls, post) => (/\bunit-single-col\b/.test(cls) ? full : `${pre}${cls} unit-single-col${post}`)
+  );
+  return {
+    theoryHtml: updated,
+    bottomKcHtml: kcBlocks.length
+      ? `\n      <div id="vwj-bottom-kc-host" class="uvm-bottom-kc-wrap">\n        ${kcBlocks.join('\n        ')}\n      </div>`
+      : ''
+  };
+}
+
+function fixRelativeAssetPaths(html) {
+  return String(html || '').replace(/(src|href)=(["'])assets\//gi, '$1=$2../../assets/');
+}
+
 // Template for static HTML pages
 function generatePageHTML(track, topic, subtopic, theoryContent) {
+  const isUvm = track.id === 'uvm';
+  const normalizedTheory = fixRelativeAssetPaths(theoryContent);
+  const uvmSplit = isUvm
+    ? relocateUvmKnowledgeCheckHtml(normalizedTheory)
+    : { theoryHtml: normalizedTheory, bottomKcHtml: '' };
+  const articleMaxWidth = isUvm ? '1440px' : '900px';
+  const summaryMaxWidth = isUvm ? 'none' : '800px';
   const pageTitle = `${subtopic.title} | ${SITE_NAME}`;
   const pageUrl = `${SITE_URL}/${track.id}/${topic.id}/${subtopic.id}.html`;
   const pageDescription = subtopic.summary || `Learn ${subtopic.title} in ${track.title}. ${topic.title} - ${subtopic.difficulty || 'Intermediate'} level.`;
@@ -112,8 +144,8 @@ ${JSON.stringify(structuredData, null, 2)}
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="${SITE_URL}/assets/logo.png">
-  <link rel="apple-touch-icon" href="${SITE_URL}/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,19 +153,24 @@ ${JSON.stringify(structuredData, null, 2)}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="${SITE_URL}/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="${SITE_URL}/css/guide-utils.css">
-  <link rel="stylesheet" href="${SITE_URL}/css/simulators.css">
-  <link rel="stylesheet" href="${SITE_URL}/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="${SITE_URL}/js/config.js" as="script">
-  <link rel="preload" href="${SITE_URL}/js/sanitize.js" as="script">
-  <link rel="preload" href="${SITE_URL}/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="${track.id}">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -141,8 +178,8 @@ ${JSON.stringify(structuredData, null, 2)}
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="${track.id}" style="max-width:${articleMaxWidth};margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="${SITE_URL}/" style="color:var(--text-muted);text-decoration:none;">${SITE_NAME}</a>
@@ -162,7 +199,7 @@ ${JSON.stringify(structuredData, null, 2)}
         <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
           ${escapeHtml(subtopic.title)}
         </h1>
-        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:800px;">
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:${summaryMaxWidth};">
           ${escapeHtml(subtopic.summary || topic.description || '')}
         </p>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
@@ -174,8 +211,8 @@ ${JSON.stringify(structuredData, null, 2)}
 
       <!-- Theory Content -->
       <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
-        ${theoryContent}
-      </div>
+        ${uvmSplit.theoryHtml}
+      </div>${uvmSplit.bottomKcHtml}
 
       <!-- Navigation -->
       <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
@@ -198,16 +235,16 @@ ${JSON.stringify(structuredData, null, 2)}
   </main>
 
   <!-- Scripts -->
-  <script src="${SITE_URL}/assets/katex/katex.min.js"></script>
-  <script src="${SITE_URL}/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="${SITE_URL}/js/config.js"></script>
-  <script src="${SITE_URL}/js/sanitize.js"></script>
-  <script src="${SITE_URL}/js/canvas-bg.js"></script>
-  <script src="${SITE_URL}/js/circuit-simulators.js"></script>
-  <script src="${SITE_URL}/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -221,6 +258,59 @@ ${JSON.stringify(structuredData, null, 2)}
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {
@@ -391,6 +481,8 @@ ${urls.map(u => `  <url>
   // Generate robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /feedback_submissions.json
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;

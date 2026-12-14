@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Shift Registers, Counters, Memory & Programmable Logic, 2. Digital Counters (All 8 Architectures Standalone), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="digital">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -135,7 +140,7 @@
 <ul class="de-pdf-list"><li><strong>Initialization Requirement:</strong> Standard asynchronous <code class="de-code-chip">PRESET'</code> on <code class="de-code-chip">FF3</code> and <code class="de-code-chip">CLEAR'</code> on <code class="de-code-chip">FF2, FF1, FF0</code> loads <code class="de-code-chip">1000</code> at power-up (or use a self-starting feedback <code class="de-code-chip">D3 = (Q3 + Q2 + Q1)' = Q3'Q2'Q1'</code>, which automatically regenerates the one- hot pulse if corrupted!).</li></ul>
 <h5 class="de-gate-heading"><strong>State Sequence Table &amp; Logic / Timing Diagrams</strong></h5>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Clock Pulse</strong></th><th>$Q_{3}$</th><th>$Q_{2}$</th><th>$Q_{1}$</th><th>$Q_{0}$</th><th><strong>Active Timing Phase</strong></th></tr></thead><tbody><tr><td>Initial (<code class="de-code-chip">Preset</code>)</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>Phase $T_{0}$ (<code class="de-code-chip">Q3</code>)</td></tr><tr><td><strong>CLK 1</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>Phase $T_{1}$ (<code class="de-code-chip">Q2</code>)</td></tr><tr><td><strong>CLK 2</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>Phase $T_{2}$ (<code class="de-code-chip">Q1</code>)</td></tr><tr><td><strong>CLK 3</strong></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>Phase $T_{3}$ (<code class="de-code-chip">Q0</code>)</td></tr><tr><td><strong>CLK 4</strong></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>Repeats $T_{0}$ ($Mod = 4$)</td></tr></tbody></table></div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p088_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p088_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.2 4-Bit Johnson (Twisted-Ring) Counter</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Hardware Role</strong></h5>
 <p>A <strong>Johnson (Twisted-Ring / Switch-Tail Ring) Counter</strong> feeds the <strong>inverted output (</strong>$Q^{'}_{0}$<strong>) of the final stage</strong> back into the first flip-flop ($D_{3} =\overline{Q_{0}}$). This doubles the state count from $N$ to $2N$<strong> states</strong> (<code class="de-code-chip">Mod-8</code> for 4 FFs), produces clean <strong>50%-duty-cycle</strong> <strong>shifted square waves</strong>, and transitions in <strong>Gray-like single-bit steps</strong> (zero decoding glitches!).</p>
@@ -143,38 +148,38 @@
 <h5 class="de-gate-heading"><strong>Complete State &amp; 2-Input Decode Table (</strong>$2N= 8$<strong> States)</strong></h5>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>State #</strong></th><th>$Q_{3}$</th><th>$Q_{2}$</th><th>$Q_{1}$</th><th>$Q_{0}$</th><th><strong>2-Input AND Decode Term (</strong>$Y_{k} =1$<strong>)</strong></th></tr></thead><tbody><tr><td>$0$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$Y0 =\overline{Q3}\overline{Q0}$</td></tr><tr><td>$1$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$Y1 =Q3\overline{Q2}$</td></tr><tr><td>$2$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>$Y2 =Q2\overline{Q1}$</td></tr><tr><td>$3$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$Y3 =Q1\overline{Q0}$</td></tr><tr><td>$4$</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$Y4 =Q3Q0$</td></tr><tr><td>$5$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$Y5 =\overline{Q3}Q2$</td></tr><tr><td>$6$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td>$Y_{6} =\overline{Q_{2}}Q_{1}$</td></tr><tr><td>$7$</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$Y_{7} =\overline{Q_{1}}Q_{0}$</td></tr></tbody></table></div>
 <h5 class="de-gate-heading"><strong>Logic Diagram &amp; Timing Waveform</strong></h5>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p089_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p089_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.3 4-Bit Asynchronous (Ripple) Up/Down Counter</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Ripple Delay Mechanics</strong></h5>
 <p>In an <strong>Asynchronous (Ripple) Counter</strong>, flip-flops do <strong>not</strong> share a common clock! Only <code class="de-code-chip">FF0</code> receives the external <code class="de-code-chip">CLK</code>; each subsequent negative-edge-triggered toggle flip-flop ($J= K= 1$) derives its clock directly from the preceding stage:</p>
 <ul class="de-pdf-list"><li><strong>Up Counter (</strong>$M= 0$<strong>):</strong> Feed $Q_{i} \rightarrow CLK_{i+1}$. When $Q_{i}$ drops <code class="de-code-chip">1 → 0</code>, $Q_{i+1}$ toggles.</li><li><strong>Down Counter (</strong>$M= 1$<strong>):</strong> Feed $\overline{Q_{i}}\rightarrow CLK_{i+1}$. When $Q_{i}$ rises <code class="de-code-chip">0 → 1</code>, $\overline{Q_{i}}$ drops <code class="de-code-chip">1 → 0</code>, toggling $Q_{i+1}$.</li><li><strong>Combined Up/Down Steering:</strong> A 2-input XOR gate computes $CLK_{i+1} =M\oplus Q_{i}$ (passing $Q_{i}$ when $M= 0$ Up, and $\overline{Q_{i}}$ when $M= 1$ Down).</li><li><strong>Cumulative Skew Hazard:</strong> Because carries ripple serially through $n$ flip-flops (<code class="de-code-chip">Q0 → Q1 → Q2 → Q3</code>), a worst-case rollover like maximum clock speed at <code class="de-code-chip">0111 → 1000</code> walks momentarily through <strong>transient glitch states</strong> (<code class="de-code-chip">0111 → 0110 → 0100 → 0000 → 1000</code>), capping</li></ul>
 <div class="de-formula-block">$$f_{max} \le\frac{1}{n\cdot t_{pd,FF}+t_{su}}.$$</div>
 <h5 class="de-gate-heading"><strong>Logic Diagram &amp; Ripple Timing Waveform</strong></h5>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p090_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p090_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.4 4-Bit Synchronous Up Counter</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Equations</strong></h5>
 <p>All 4 JK/T Flip-Flops share <strong>one common synchronous clock (</strong><code class="de-code-chip">CLK</code><strong>)</strong> so every bit transitions simultaneously with zero ripple skew! A bit toggles on the next clock edge if and only if all lower-order bits are currently <code class="de-code-chip">1</code>:</p>
 <div class="de-formula-block">$$T_{0} =J_{0} =K_{0} =EN,T_{1} =EN \cdot Q_{0},T_{2} =EN \cdot Q_{1}Q_{0},T_{3} =EN \cdot Q_{2}Q_{1}Q_{0}$$</div>
 <p><em>(Ripple Carry Out for cascading to higher bytes: </em>$RCO = EN \cdot Q_{3}Q_{2}Q_{1}Q_{0}$<em>.)</em></p>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p090_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p090_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.5 4-Bit Synchronous Down Counter</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Equations</strong></h5>
 <p>Counts down <code class="de-code-chip">1111 → 1110 → ... → 0000 → 1111</code> on a common clock edge. A higher-order bit toggles if and only if all lower-order bits are currently <code class="de-code-chip">0</code> (i.e., their complements $\overline{Q_{i}}$ are all <code class="de-code-chip">1</code>!):</p>
 <div class="de-formula-block">$$T_{0} =EN,T_{1} =EN \cdot\overline{Q_{0}},T_{2} =EN \cdot\overline{Q_{1}}\overline{Q0},T_{3}=EN \cdot\overline{Q_{2}}\overline{Q1}\overline{Q0}$$</div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p091_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p091_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.6 4-Bit Synchronous Up/Down Counter</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Equations</strong></h5>
 <p>Combines both carry chains using separate <code class="de-code-chip">Up</code> ($U$) and <code class="de-code-chip">Down</code> ($D$) control signals (or single direction pin $U$ with $D=\overline{U}$):</p>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$U$<strong> (</strong><code class="de-code-chip">Up</code><strong>)</strong></th><th>$D$<strong> (</strong><code class="de-code-chip">Down</code><strong>)</strong></th><th><strong>Toggle Equations (</strong>$T3-T0$<strong>)</strong></th><th><strong>Operation</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td>All $Ti =0$</td><td><strong>Hold</strong> (Paused)</td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>$T0 =1, T1 =Q0, T2 =Q1Q0, T3 =Q2Q1Q0$</td><td><strong>Count Up</strong> (<code class="de-code-chip">0000 → 1111</code>)</td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>$T0 =1, T1 =\overline{Q0}, T2 =\overline{Q1}\overline{Q0}, T3 =\overline{Q2}\overline{Q1}\overline{Q0}$</td><td><strong>Count Down</strong> (<code class="de-code-chip">1111 → 0000</code>)</td></tr></tbody></table></div>
 <div class="de-formula-block">$$T_{0} =U+ D,T_{1} =UQ_{0} +D\overline{Q_{0}},T_{2}=UQ_{1}Q_{0} +D\overline{Q_{1}}\overline{Q0},T_{3} =UQ_{2}Q_{1}Q_{0} +D\overline{Q_{2}}\overline{Q1}\overline{Q0}$$</div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p091_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p091_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.7 Synchronous Mod-6 Counter (Full K-Map Derivation &amp; Self-Correction Proof)</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Complete Excitation Table (</strong><code class="de-code-chip">000</code> $\rightarrow$ <code class="de-code-chip">101</code><strong>, Unused </strong> <code class="de-code-chip">110, 111</code><strong>)</strong></h5>
 <p>A <strong>Mod-6 Counter</strong> cycles through $6$ states (<code class="de-code-chip">0</code> through <code class="de-code-chip">5</code>, returning to <code class="de-code-chip">0</code>), requiring $\lceil log_{2}6\rceil =3$ JK Flip-Flops ($Q_{2}, Q_{1}, Q_{0}$). States <code class="de-code-chip">110</code> (<code class="de-code-chip">6</code>) and <code class="de-code-chip">111</code> (<code class="de-code-chip">7</code>) are unused Don't-Cares (<code class="de-code-chip">X</code>).</p>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Present State (</strong>$Q2Q1Q0$<strong>)</strong></th><th><strong>Next State (</strong>$Q^{+}_{2}Q^{+}_{1}Q^{+}_{0}$<strong>)</strong></th><th>$J2$</th><th>$K2$</th><th>$J1$</th><th>$K1$</th><th>$J0$</th><th>$K0$</th></tr></thead><tbody><tr><td><code class="de-code-chip">000</code> ($0$)</td><td><code class="de-code-chip">001</code> ($1$)</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code></td></tr><tr><td><code class="de-code-chip">001</code> ($1$)</td><td><code class="de-code-chip">010</code> ($2$)</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><code class="de-code-chip">010</code> ($2$)</td><td><code class="de-code-chip">011</code> ($3$)</td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code></td></tr><tr><td><code class="de-code-chip">011</code> ($3$)</td><td><code class="de-code-chip">100</code> ($4$)</td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td></tr></tbody></table></div>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Present State (</strong>$Q_{2}Q_{1}Q_{0}$<strong>)</strong></th><th><strong>Next State (</strong>$Q^{+}_{2}Q^{+}_{1}Q^{+}_{0}$<strong>)</strong></th><th>$J_{2}$</th><th>$K_{2}$</th><th>$J_{1}$</th><th>$K_{1}$</th><th>$J_{0}$</th><th>$K_{0}$</th></tr></thead><tbody><tr><td><code class="de-code-chip">100</code> ($4$)</td><td><code class="de-code-chip">101</code> ($5$)</td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code></td></tr><tr><td><code class="de-code-chip">101</code> ($5$)</td><td><code class="de-code-chip">000</code> ($0$)</td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><code class="de-code-chip">110</code> (<code class="de-code-chip">6</code>, Unused)</td><td><code class="de-code-chip">X</code> (<code class="de-code-chip">→ 111</code>)</td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td></tr><tr><td><code class="de-code-chip">111</code> (<code class="de-code-chip">7</code>, Unused)</td><td><code class="de-code-chip">X</code> (<code class="de-code-chip">→ 000</code>)</td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td><td><code class="de-code-chip">X</code></td></tr></tbody></table></div>
 <h5 class="de-gate-heading"><strong>All 6 Karnaugh Maps &amp; Self-Correction Proof</strong></h5>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p092_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p092_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">2.8 Synchronous Decade (BCD) Counter (<code class="de-code-chip">0000</code> $\rightarrow$ <code class="de-code-chip">1001</code> )</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Complete T-FF State Table</strong></h5>
 <p>A <strong>Decade (BCD) Counter</strong> counts decimal digits <code class="de-code-chip">0</code> through <code class="de-code-chip">9</code> (<code class="de-code-chip">0000 → 1001</code>) and wraps back to <code class="de-code-chip">0000</code>, asserting Carry-Out $Y= Q_{3}Q_{0}$ on count <code class="de-code-chip">9</code> to cascade multi-digit decimal counters (e.g., frequency counters, digital clocks). States <code class="de-code-chip">1010</code>–<code class="de-code-chip">1111</code> ( $10-15$) are Don't-Cares (<code class="de-code-chip">X</code>).</p>
@@ -182,7 +187,7 @@
 <h5 class="de-gate-heading"><strong>K-Maps &amp; Final Decade Counter Logic Diagram</strong></h5>
 <div class="de-formula-block">$$T_{0} =1,T_{1} =\overline{Q_{3}}Q_{0},T_{2} =Q_{1}Q_{0},T_{3} =Q_{2}Q_{1}Q_{0} +Q_{3}Q_{0},Y_{out} =Q_{3}Q_{0}$$</div>
 <p><em>(Self-correction verified: unused states </em> <code class="de-code-chip">10, 11, 12, 13, 14, 15</code><em> automatically converge into valid BCD states </em> <code class="de-code-chip">{6, 4, 2}</code> <em>within 1–2 clock cycles!)</em></p>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p093_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p093_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
       </div>
 
       <!-- Navigation -->
@@ -206,16 +211,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -229,6 +234,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

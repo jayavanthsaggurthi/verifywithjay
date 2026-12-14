@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Shift Registers, Counters, Memory & Programmable Logic, 3. Memory Subsystems, Error Correction & Programmable Logic, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -66,8 +66,8 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="https://verifywithjay.in/assets/logo.png">
-  <link rel="apple-touch-icon" href="https://verifywithjay.in/assets/logo.png">
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,19 +75,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 
   <!-- KaTeX for Math -->
-  <link rel="stylesheet" href="https://verifywithjay.in/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 
   <!-- Main Styles -->
-  <link rel="stylesheet" href="https://verifywithjay.in/css/guide-utils.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/simulators.css">
-  <link rel="stylesheet" href="https://verifywithjay.in/css/dashboard.css">
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
 
   <!-- Preload critical resources -->
-  <link rel="preload" href="https://verifywithjay.in/js/config.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/sanitize.js" as="script">
-  <link rel="preload" href="https://verifywithjay.in/js/dashboard.js" as="script">
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
 </head>
-<body>
+<body data-track="digital">
   <!-- Progress indicator for SPA loading -->
   <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
 
@@ -95,8 +100,8 @@
   <canvas id="vlsi-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.05;"></canvas>
 
   <!-- Main Content Container -->
-  <main class="main-content" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
-    <article class="content-reader-full fade-in" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;background:var(--bg-page-gradient);background-attachment:fixed;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
@@ -138,7 +143,7 @@
 <p>Building a $1K \times 1$ RAM using a <strong>1D flat 10:1024 decoder</strong> requires $1024$ 10-input AND gates—prohibitively huge in silicon area. <strong>2D Coincident Decoding</strong> splits the 10-bit address into two 5-bit halves:</p>
 <ul class="de-pdf-list"><li><strong>5-Bit Row (</strong><code class="de-code-chip">X</code><strong>) Address</strong> drives a <strong>5:32 Row Decoder</strong> (32 five-input gates), asserting one <strong>Wordline (</strong><code class="de-code-chip">WL</code><strong>)</strong>.</li><li><strong>5-Bit Column (</strong><code class="de-code-chip">Y</code><strong>) Address</strong> drives a <strong>5:32 Column Decoder</strong> controlling the <strong>Bitline (</strong><code class="de-code-chip">BL</code><strong>) Pass-Transistor Multiplexer</strong>.</li></ul>
 <ul class="de-pdf-list"><li><strong>Result:</strong> Only the single cell where <strong>both</strong> Wordline <code class="de-code-chip">X</code> AND Column <code class="de-code-chip">Y</code> coincide connects to the Sense Amplifier! Total decoder gates plummet from $1024$ down to $32 + 32 = 64$<strong> gates</strong>. (In DRAM, <code class="de-code-chip">X</code> and <code class="de-code-chip">Y</code> even share the same physical pins via <code class="de-code-chip">RAS'</code> Row Address Strobe and <code class="de-code-chip">CAS'</code> Column Address Strobe!).</li></ul>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p094_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p094_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">3.2 Hamming SEC-DED Error Correction (Single Error Correction, Double Error Detection)</h4>
 <h5 class="de-gate-heading"><strong>Theory &amp; Parity Bit Placement</strong></h5>
 <p>Cosmic rays and alpha particles flip bits inside SRAM/DRAM (<strong>Soft Errors / Single-Event Upsets</strong>). <strong>Hamming SEC</strong> appends $k$ parity check bits to $m$ data bits satisfying $2^{k}-1 \ge m + k$. Adding one extra <strong>overall parity bit (</strong>$P_{0}$<strong>)</strong> converts SEC into <strong>SEC-</strong> <strong>DED</strong> (can <strong>correct any 1-bit error</strong> AND <strong>detect any 2-bit error</strong> without miscorrecting!).</p>
@@ -156,14 +161,14 @@
 <h4 class="de-subsec-heading">3.3 ROM, PLA &amp; PAL (Fixed vs. Programmable Array Architecture)</h4>
 <p>Combinational Programmable Logic Devices (PLDs) implement arbitrary two-level Sum-of-Products functions using an <strong>AND</strong> <strong>plane</strong> followed by an <strong>OR plane</strong>, differing in which planes are fixed vs. user-programmable:</p>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Device</strong></th><th><strong>AND Plane (Product Terms)</strong></th><th><strong>OR Plane (Sum Outputs)</strong></th><th><strong>Output Flexibility</strong></th><th><strong>Key Trade-off</strong></th></tr></thead><tbody><tr><td><strong>ROM</strong></td><td><strong>Fixed</strong> (acts as complete $k: 2^{k}$<br>Decoder generating all minterms)</td><td><strong>Programmable</strong></td><td>Non-volatile LUT</td><td>Wastes silicon if most<br>minterms are unused;<br>stores arbitrary dense<br>tables</td></tr><tr><td><strong>PLA</strong></td><td><strong>Programmable</strong></td><td><strong>Programmable</strong> (+ optional<br>XOR invert fuses)</td><td>Highest combinational<br>flexibility; shares product<br>terms across outputs</td><td>Slower propagation delay<br>&amp; higher cost due to 2<br>programmable fuse<br>arrays</td></tr><tr><td><strong>PAL</strong></td><td><strong>Programmable</strong></td><td><strong>Fixed</strong> (OR gates pre-wired to<br>dedicated AND clusters)</td><td>Product terms <strong>cannot be</strong><br><strong>shared</strong> between outputs<br>(unless routed via output<br>feedback)</td><td><strong>Fastest &amp; cheapest</strong><br>programmable SOP; fixed<br>OR eliminates extra fuse<br>capacitance</td></tr></tbody></table></div>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p095_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p095_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">3.4 CPLD vs. FPGA Architecture</h4>
 <p>Scaling beyond a single PAL/PLA created two distinct families of high-density programmable chips:</p>
 <h5 class="de-gate-heading"><strong>CPLD (Complex Programmable Logic Device)</strong></h5>
 <ul class="de-pdf-list"><li><strong>Coarse-Grained Architecture:</strong> Integrates multiple PAL/PLA <strong>Logic Blocks (Macrocells)</strong>—each housing wide-fan-in AND- OR arrays, XOR polarity selection, and a registered D-FF—linked through a <strong>centralized Programmable Interconnect</strong> <strong>Matrix (PIM)</strong>.</li><li><strong>Non-Volatile &amp; Deterministic Timing:</strong> Stores configuration in internal <strong>Flash / EEPROM</strong>, so CPLDs power on <strong>"instant-</strong> <strong>on"</strong> without external boot memory and exhibit <strong>fixed, predictable pin-to-pin propagation delays</strong>—ideal for glue logic, power-sequencing controllers, and boot arbiters.</li></ul>
 <h5 class="de-gate-heading"><strong>FPGA (Field-Programmable Gate Array)</strong></h5>
 <ul class="de-pdf-list"><li><strong>Fine-Grained LUT Architecture:</strong> Replaces wide AND-OR arrays with thousands to millions of tiny <strong>Configurable Logic</strong> <strong>Blocks (CLBs)</strong> (each containing <strong>4-to-6-input SRAM Look-Up Tables (LUTs)</strong>, dedicated fast <strong>carry-chain adders</strong>, <strong>MUXes</strong>, and <strong>D Flip-Flops</strong>), interconnected by a 2D <strong>segmented routing grid &amp; Switch Matrices (PIPs)</strong> and ringed by <strong>I/O Blocks</strong> <strong>(IOBs)</strong> plus hardened <strong>Block RAM (BRAM)</strong> and <strong>DSP slices</strong>.</li><li><strong>SRAM-Based Configuration:</strong> High logic and flip-flop capacity (<code class="de-code-chip">100K–10M+</code> logic cells), requires loading a bitstream from external Flash/JTAG upon power-up, and excels at <strong>One-Hot FSMs</strong>, parallel DSP/AI acceleration, and full SoC prototyping.</li></ul>
-<figure class="de-diagram-card"><img class="de-diagram-img" src="assets/de_diagrams/fig_p096_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p096_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 
 <div class="vwj-sim-slot" data-sim="rom_squarer_lab"></div>
       </div>
@@ -189,16 +194,16 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://verifywithjay.in/assets/katex/katex.min.js"></script>
-  <script src="https://verifywithjay.in/assets/katex/contrib/auto-render.min.js"></script>
-  <script src="https://verifywithjay.in/js/config.js"></script>
-  <script src="https://verifywithjay.in/js/sanitize.js"></script>
-  <script src="https://verifywithjay.in/js/canvas-bg.js"></script>
-  <script src="https://verifywithjay.in/js/circuit-simulators.js"></script>
-  <script src="https://verifywithjay.in/js/dashboard.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
 
   <script>
-    // Initialize KaTeX for math rendering
+    // Initialize KaTeX & static page interactive controls
     document.addEventListener('DOMContentLoaded', function() {
       if (window.renderMathInElement) {
         window.renderMathInElement(document.querySelector('.theory-body'), {
@@ -212,6 +217,59 @@
           throwOnError: false
         });
       }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (targetTab) {
+              panels.forEach(p => {
+                p.classList.toggle('hidden', p.getAttribute('data-panel') !== targetTab && p.id !== targetTab);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
 
       // Initialize canvas background
       if (window.VLSICanvasBackground) {

@@ -115,3 +115,57 @@ body.dark-theme .dark\:text-amber-200:is(body.dark-theme *){--tw-text-opacity:1;
 body.dark-theme .text-amber-950:is(body.dark-theme *){color:rgb(253 230 138 / 0.95)}
 body.dark-theme #view-learn .text-slate-500,
 body.dark-theme .theory-body .text-slate-500{color:#94a3b8}
+
+/* ══ UVM FULL-WIDTH MAIN CONTENT & BOTTOM KNOWLEDGE CHECK ══ */
+#view-learn[data-track="uvm"] .lesson-reading-container {
+  max-width: 100%;
+}
+#view-learn[data-track="uvm"] .content-reader-full,
+article[data-track="uvm"].content-reader-full {
+  max-width: 100%;
+  width: 100%;
+}
+#view-learn[data-track="uvm"] .unit-container,
+[data-track="uvm"] .unit-container {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 1.5rem;
+}
+#view-learn[data-track="uvm"] .guide-main-col,
+[data-track="uvm"] .guide-main-col {
+  width: 100%;
+  max-width: 100%;
+}
+#vwj-bottom-kc-host:not(:empty),
+.uvm-bottom-kc-wrap {
+  margin-top: 1.75rem;
+  width: 100%;
+}
+#view-learn[data-track="uvm"] .knowledge-check-sidebar,
+[data-track="uvm"] .knowledge-check-sidebar {
+  position: static !important;
+  top: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  #view-learn[data-track="uvm"] .knowledge-check-sidebar > .space-y-2\.5,
+  [data-track="uvm"] .knowledge-check-sidebar > .space-y-2\.5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  #view-learn[data-track="uvm"] .knowledge-check-sidebar > .space-y-2\.5 > *,
+  [data-track="uvm"] .knowledge-check-sidebar > .space-y-2\.5 > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  #view-learn[data-track="uvm"] .content-reader-full {
+    padding: 16px 14px;
+  }
+}
+

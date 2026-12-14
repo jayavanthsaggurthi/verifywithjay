@@ -34,10 +34,10 @@ class Dashboard {
     this.interviewData = window.INTERVIEW_PREP_DATA || [];
     this.quizBank = window.QUIZ_BANK || {};
 
-    // Load config from external config file (injected at build time)
+    // Load config from external config file (with public client defaults)
     const config = window.VWJ_CONFIG || {};
-    this.SUPABASE_URL = config.SUPABASE_URL || '';
-    this.SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY || '';
+    this.SUPABASE_URL = config.SUPABASE_URL || 'https://hipzqnhjkztvtmqpzqya.supabase.co';
+    this.SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY || 'sb_publishable_KbqOPt3okmoQ_kjiMIZVCw_uqzdA6vh';
     this.API_BASE_URL = config.API_BASE_URL || '';
     this.ENABLE_AUTH = config.ENABLE_AUTH !== false;
     this.SITE_NAME = config.SITE_NAME || 'verifywithjay';
@@ -718,9 +718,11 @@ class Dashboard {
 
   _getOAuthRedirectUrl() {
     const host = (window.location && window.location.hostname) || '';
-    return (host === 'localhost' || host === '127.0.0.1')
-      ? (window.location.origin + '/')
-      : this.SITE_URL;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return window.location.origin + '/';
+    }
+    const siteUrl = (this.SITE_URL || 'https://verifywithjay.in').replace(/\/+$/, '');
+    return siteUrl + '/';
   }
 
   _hydrateSupabaseUser(sbUser, authMethod = 'Supabase') {

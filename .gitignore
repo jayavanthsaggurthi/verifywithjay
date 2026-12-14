@@ -5,7 +5,6 @@ data/
 .env
 .env.local
 .env.production
-js/config.js
 smtp.config.json
 server.js
 coverage/

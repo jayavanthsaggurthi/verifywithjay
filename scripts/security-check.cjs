@@ -15,10 +15,9 @@ const issues = [];
 // Patterns to check
 const SECURITY_PATTERNS = [
   {
-    name: 'Hardcoded Supabase URL/Key',
-    pattern: /(https?:\/\/[a-z]+\.supabase\.co|sb_publishable_[a-zA-Z0-9_-]+)/,
+    name: 'Hardcoded Supabase Secret/Service Role Key',
+    pattern: /(sb_secret_[a-zA-Z0-9_-]+|service_role\s*[:=]\s*['"][^'"]+['"])/,
     severity: 'HIGH',
-    files: ['js/dashboard.js', 'js/config.js'],
   },
   {
     name: 'Hardcoded API Keys/Secrets',

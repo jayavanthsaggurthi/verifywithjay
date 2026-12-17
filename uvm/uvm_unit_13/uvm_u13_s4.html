@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15), Clause 15: Sequence & Sequencer Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -171,7 +171,14 @@
   <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 16 — Multi-Agent Virtual Sequences, uvm_sequence_library Selection Modes, and Layered Translating Sequences</figcaption>
 </figure></div><div class="uvm-subtopic-block" id="c15-layered"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">15.6</span><span>Layered &amp; Translating Sequences</span></h4><p>Complex protocols such as PCIe, USB, Ethernet, or NVMe are naturally layered (Application &rarr; Transaction &rarr; Data Link &rarr; Physical). Rather than cramming all abstraction layers into one monolithic driver, UVM stacks multiple sequencer pairs: upper-layer sequences generate high-level packets onto an upper sequencer, while a long-lived <strong>translating sequence</strong> runs on the lower sequencer, pulling upper items (via <code>upper_seqr.get_next_item()</code>), fragmenting or encapsulating them into lower-layer frames, and executing them via <code>start_item()</code>/<code>finish_item()</code> down toward the physical driver.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u13_s4">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">IEEE 1800.2 Sequence Library, Response Matching &amp; Pipelined Drivers (Clause 15)</h4>
+    <p>When driving pipelined buses (AHB/AXI), call <code class="font-mono">rsp.set_id_info(req)</code> in your driver before <code class="font-mono">seq_item_port.put_response(rsp)</code> (or <code class="font-mono">item_done(rsp)</code>) so overlapping sequences calling <code class="font-mono">get_response(rsp)</code> match responses deterministically via transaction IDs!</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

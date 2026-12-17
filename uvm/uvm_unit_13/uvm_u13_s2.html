@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15), Clause 13: Configuration and Resource Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -154,7 +154,14 @@
   <li><strong>Auto-Configuration &amp; Auditing:</strong> Inside <code>uvm_component::build_phase()</code>, <code>apply_config_settings()</code> automatically searches matching entries for fields registered with <code>`uvm_field_*</code> macros (note: IEEE 1800.2-2020 implementations restrict auto-apply to macro-registered fields for performance, controlled by <code>apply_config_settings_mode</code>). Unread configurations (often caused by typos in <code>inst_name</code> or <code>field_name</code>) can be caught at end-of-elaboration via <code>check_config_usage()</code>, inspected with <code>print_config()</code>, and traced live using <code>+UVM_CONFIG_DB_TRACE</code>.</li>
 </ul></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u13_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Resource DB vs. Config DB Lookup Mechanics (Clause 13)</h4>
+    <p><code class="font-mono">uvm_config_db#(T)</code> builds cleanly atop <code class="font-mono">uvm_resource_db#(T)</code> by scoping lookup keys cleanly against the active <code class="font-mono">uvm_component</code> hierarchy—prefer <code class="font-mono">uvm_config_db</code> for components and reserve <code class="font-mono">uvm_resource_db</code> only for non-component objects/sequences.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

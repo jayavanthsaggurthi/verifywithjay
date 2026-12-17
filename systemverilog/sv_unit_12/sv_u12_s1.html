@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, SystemVerilog Assertions (SVA), 12.1 SystemVerilog Assertions (SVA), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -201,6 +201,13 @@
   <span class="kw">end</span>
   <span class="cmt">// Expected Output: Zero errors; cp_hs covered at T=25</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u12_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">SVA Pitfalls: Vacuous Passes (<code class="font-mono">|-&gt;</code> / <code class="font-mono">|= &gt;</code>) &amp; <code class="font-mono">disable iff</code> Async Reset</h4>
+    <p>Wait—why can an assertion show 100% pass rate even when broken? If antecedent <code class="font-mono">req</code> in <code class="font-mono">req |=&gt; ack</code> NEVER goes high, implication passes <strong>vacuously</strong>! Always pair key <code class="font-mono">assert property</code> checks with a matching <code class="font-mono">cover property (req ##[1:4] ack)</code> to prove real traffic actually exercised the antecedent!</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 12 -->

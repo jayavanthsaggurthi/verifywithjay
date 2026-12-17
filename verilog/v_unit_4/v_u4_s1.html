@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Tasks, Functions, Timing Checks, UDPs & Synthesis, 4.1 Tasks, Functions & Advanced Modeling Techniques, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -163,6 +163,13 @@
 <h4 class="font-bold text-slate-900 dark:text-white">8.4 Conditional Compilation vs. Runtime Plusargs</h4>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed"><code class="font-mono text-xs">`ifdef / `elsif / `endif</code> strips code at compile time (requires recompilation to switch modes), whereas <code class="font-mono text-xs">$test$plusargs("FLAG")</code> and <code class="font-mono text-xs">$value$plusargs("SEED=%d", seed)</code> configure regression runs dynamically from CLI flags without recompiling.</p>
 </div>
+</div>
+
+<div data-vwj-enriched="v_u4_s1">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">Tasks vs. Functions &amp; Static vs. Automatic Lifetime</h4>
+    <p>In Verilog-2001, tasks and functions default to <strong>static storage</strong> (one shared memory slot!). Calling a static task concurrently from two <code class="font-mono">fork...join</code> threads corrupts local variables silently unless you declare <code class="font-mono">task automatic</code> or <code class="font-mono">function automatic</code> (which gives every call its own stack frame!). Only <code class="font-mono">function</code>s synthesize into purely combinational expressions with zero time delays.</p>
+  </div>
 </div>
 </div>
 

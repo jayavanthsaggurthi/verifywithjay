@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6), Clause 6: Reporting Classes & Message Routing, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -158,7 +158,14 @@
 <p>Advanced teams frequently subclass <code>uvm_default_report_server</code> and register their custom server with <code>uvm_coreservice_t::set_report_server()</code> to emit JSON-structured logs, align column widths, or suppress redundant file-path prefixes.</p></div><div class="uvm-subtopic-block" id="c6-catcher"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">6.5</span><span>Report Catchers (uvm_report_catcher)</span></h4><p><strong><code>uvm_report_catcher</code></strong> provides a non-intrusive callback mechanism to intercept, inspect, modify, demote, promote, or suppress reports dynamically at runtime before the report server executes actions. In negative verification tests—where a test intentionally injects a bad CRC or illegal AXI burst and expects the DUT monitor/scoreboard to flag a specific <code>UVM_ERROR</code>—a test-scoped report catcher intercepts that exact message ID, demotes its severity to <code>UVM_INFO</code> (so the regression does not fail), records that the expected error occurred, and returns <code>THROW</code> (pass modified message onward) or <code>CAUGHT</code> (suppress completely).</p>
 <p>Catchers can be attached globally (<code>obj == null</code>) or targeted to specific <code>uvm_report_object</code> instances, and iterate sequentially until one returns <code>CAUGHT</code> or <code>HANDLED</code>.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u11_s6">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Severity Catchers &amp; Report Servers in Negative Testing</h4>
+    <p>When verifying illegal-address or parity-error injection tests, attaching a targeted <code class="font-mono">uvm_report_catcher</code> cleanly converts expected DUT error messages into <code class="font-mono">UVM_INFO</code> verification proofs while preserving strict fail-fast behavior for genuine RTL faults.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

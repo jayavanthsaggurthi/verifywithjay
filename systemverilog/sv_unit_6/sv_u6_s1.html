@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Subroutines: Tasks, Functions & Lifetime Semantics, 6.1 Subroutines — Tasks, Functions & Lifetime Semantics, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -206,6 +206,13 @@
   <span class="cmt">// T=3 [FAST] local_id=2</span>
   <span class="cmt">// T=5 [SLOW] local_id=1</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u6_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Critical SV Trap: Static Module Tasks vs. Automatic Class Methods</h4>
+    <p>Methods inside a <code class="font-mono">class</code> are implicitly <strong>automatic</strong> per IEEE 1800, whereas subroutines declared directly inside a <code class="font-mono">module</code> or <code class="font-mono">interface</code> default to <strong>static</strong>! Calling a non-automatic module task inside two parallel APB/AXI threads overwrites its local arguments silently—always declare module helper tasks <code class="font-mono">task automatic</code>, and note <code class="font-mono">void'(fn())</code> explicitly documents discarded return values cleanly.</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 6 -->

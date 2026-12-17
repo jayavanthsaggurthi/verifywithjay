@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 2. 4:1 Multiplexer (4:1 MUX), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -151,6 +151,7 @@
 <ul class="de-pdf-list"><li><strong>Universal Gate Counts:</strong> <strong>NAND-Only (7 Gates):</strong> 2 NAND inverters (<code class="de-code-chip">S1', S0'</code>) + 4 3-input NAND gates + 1 4-input NAND gate (directly via two- level SOP bubble pushing). <strong>NOR-Only (7 Gates):</strong> 2 NOR inverters (<code class="de-code-chip">S1', S0'</code>) + 4 3-input NOR gates + 1 4-input NOR gate (directly implementing the canonical POS expression).</li></ul>
 
 <div class="vwj-sim-slot" data-sim="mux_4to1_lab"></div>
+<div data-vwj-enriched="digital_u4_s2"><div class="de-callout" style="margin-top:16px"><h4>2:1 MUX Boolean Expression &amp; CMOS Transmission-Gate Realization</h4><p>Equation $Y = \overline{S}I_0 + S I_1$ translates into two transmission gates controlled by complementary selects ($S, \overline{S}$), using only ~4–6 transistors. Notice cascading three 2:1 MUXes forms a clean 4:1 MUX tree, which directly illustrates Shannon Expansion: $F(S, A, \dots) = \overline{S}\cdot F(0, A, \dots) + S \cdot F(1, A, \dots)$.</p></div></div>
       </div>
 
       <!-- Navigation -->

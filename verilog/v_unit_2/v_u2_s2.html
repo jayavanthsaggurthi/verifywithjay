@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Modules, Hierarchy & Gate-Level Modeling, 2.2 Gate-Level (Structural) Modeling & Inertial Gate Delays, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -156,6 +156,13 @@
 <tr><td class="p-2 font-mono font-semibold">bufif1 / bufif0</td><td class="p-2 font-mono text-xs">(out, in, ctrl)</td><td class="p-2 font-mono">ctrl=0 / 1</td><td class="p-2">Outputs <code class="font-mono text-xs">z</code> when disabled; outputs <code class="font-mono text-xs">L</code> (0 or z) / <code class="font-mono text-xs">H</code> (1 or z) when <code class="font-mono text-xs">ctrl</code> is <code class="font-mono text-xs">x/z</code>.</td></tr>
 </tbody>
 </table>
+</div>
+
+<div data-vwj-enriched="v_u2_s2">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">When Engineers Use Gate-Level vs. RTL Modeling</h4>
+    <p>Engineers don't hand-wire 10 million <code class="font-mono">nand</code> gates in source RTL—instead, logic synthesis generates a <strong>Gate-Level Netlist (GLS)</strong> made of standard cells with annotated SDF physical delays. Running <strong>Gate-Level Simulation (GLS)</strong> on that Verilog netlist catches X-propagation bugs, uninitialized registers, and timing-path glitches that zero-delay RTL simulation misses!</p>
+  </div>
 </div>
 </div>
 

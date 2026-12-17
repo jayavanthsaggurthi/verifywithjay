@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Modules, Hierarchy & Gate-Level Modeling, 2.1 Modules, Ports & Hierarchical Name Referencing, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -163,6 +163,13 @@
 <h4 class="font-bold text-slate-900 dark:text-white">4.4 Six Structural Components of a Module</h4>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Only <code class="font-mono text-xs">module &lt;name&gt;;</code> and <code class="font-mono text-xs">endmodule</code> are mandatory. Inside the body, port/parameter declarations must appear first, followed in any order by: (1) <code class="font-mono text-xs">wire/reg</code> declarations, (2) continuous <code class="font-mono text-xs">assign</code> statements, (3) child module/gate instantiations, (4) <code class="font-mono text-xs">initial/always</code> blocks, and (5) <code class="font-mono text-xs">task/function</code> definitions.</p>
 </div>
+</div>
+
+<div data-vwj-enriched="v_u2_s1">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">Port Direction Rules &amp; Positional vs. Named Connections</h4>
+    <p>On module boundaries: external signals connecting to a submodule's <code class="font-mono">output</code> MUST be <code class="font-mono">wire</code> (never <code class="font-mono">reg</code>), because continuous structural drivers drive the net. Always prefer <strong>named port connections</strong> (<code class="font-mono">.clk(tb_clk)</code>) over positional order—if someone inserts a new port during an RTL refactor, positional wiring silently scrambles connections without a compiler error!</p>
+  </div>
 </div>
 </div>
 

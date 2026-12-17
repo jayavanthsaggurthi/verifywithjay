@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15), Clause 12: UVM Transaction-Level Modeling (TLM) Interfaces, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -177,7 +177,14 @@
   <figcaption class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">Figure 12 — TLM-2.0 Generic Payload, Bidirectional Sockets, Loosely Timed vs. 4-Phase Approximately Timed Protocols</figcaption>
 </figure></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u13_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">TLM-1 &amp; TLM-2.0 Port/Export/Imp Binding Invariants (Clause 12)</h4>
+    <p>If <code class="font-mono">connect_phase</code> reports a missing-interface or <code class="font-mono">min_size</code> binding error, trace the TLM chain from every <code class="font-mono">port</code> through intermediate <code class="font-mono">export</code>s and verify it terminates in a concrete <code class="font-mono">imp</code> object constructed via <code class="font-mono">new("imp", this)</code>.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Arrays & Aggregate Data Structures, 4.1 Arrays & Aggregate Data Structures, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -215,6 +215,13 @@
   <span class="cmt">// Buggy sum=1 | Casted sum=3</span>
   <span class="cmt">// Found='{40, 25} SparseHit=1 Val=0xcafe1234 Q='{1, 2, 3}</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u4_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Choosing the Right Aggregate Structure: Packed vs. Dynamic vs. Queue vs. Associative</h4>
+    <p><strong>Packed Array (<code class="font-mono">bit [3:0][7:0] w</code>):</strong> contiguous 32-bit hardware word (synthesizable). <strong>Dynamic Array (<code class="font-mono">byte pkt[]</code>):</strong> runtime-resized variable-length frame payload. <strong>Queue (<code class="font-mono">item q[$]</code>):</strong> $O(1)$ <code class="font-mono">push_back</code>/<code class="font-mono">pop_front</code> FIFO ideal for monitors &amp; scoreboards. <strong>Associative Array (<code class="font-mono">bit [31:0] mem[bit[31:0]]</code>):</strong> hash/tree allocating memory <em>only</em> for touched 4GB addresses!</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 4 -->

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Register Abstraction Layer (RAL) Architecture, 8.2 RAL Access API (Frontdoor, Backdoor, Mirror & Predict), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -148,7 +148,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u8_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">How <code class="font-mono">uvm_reg_adapter</code> Bridges Register Calls to Any Bus Protocol</h4>
+    <p>Your register sequences stay 100% bus-agnostic thanks to the <strong><code class="font-mono">uvm_reg_adapter</code></strong>: calling <code class="font-mono">reg.write()</code> invokes <code class="font-mono">adapter.reg2bus(rw)</code> to translate an abstract <code class="font-mono">uvm_reg_bus_op</code> (addr/data/kind) into an APB/AHB/AXI <code class="font-mono">uvm_sequence_item</code>, drives it on your target agent's sequencer, and parses responses via <code class="font-mono">adapter.bus2reg(bus_item, rw)</code>! Swapping APB for AXI4 means changing only the tiny 25-line adapter—zero changes to 1,000 register sequences!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

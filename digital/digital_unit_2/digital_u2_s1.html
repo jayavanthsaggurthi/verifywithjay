@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Boolean Algebra, Karnaugh Maps & Universal Realizations, 1. Boolean Algebra Postulates, Theorems & Canonical Forms, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -156,6 +156,7 @@
 <ul class="de-pdf-list"><li><strong>Canonical Sum of Products (Sum of Minterms):</strong> Expresses $F$ as the OR of all minterms where $F= 1$, written $F(A, B, C) =\sum m(1, 2, 5, 7)$. Every product contains all variables.</li><li><strong>Canonical Product of Sums (Product of Maxterms):</strong> Expresses $F$ as the AND of all maxterms where $F= 0$, written $F(A, B, C) =$ $\prod M(0, 3, 4, 6).$</li><li><strong>Converting Between Canonical Forms:</strong> 1. $F$'s complement $F^{'}$ contains the complementary set of indices: if $F(A, B, C) =\sum m(1, 2, 5, 7)$, then $F^{'}=\sum m(0, 3, 4, 6)$. 2. Applying De Morgan's theorem switches $\sum m$ to $\prod M$ on those missing indices:</li></ul>
 <div class="de-formula-block">$$F(A, B, C) =\sum m(1, 2, 5, 7)\Longleftrightarrow F(A, B, C) =\prod M(0, 3, 4, 6)$$</div>
 <ul class="de-pdf-list"><li><strong>Standard Forms (Two-Level Logic):</strong> Terms may drop eliminated variables after simplification: <strong>Standard SOP:</strong> e.g., $F= B C^{'} +A BC^{''}+AC$ (AND level feeding one OR gate). <strong>Standard POS:</strong> e.g., $F= (A + B)(B^{'}+C)$ (OR level feeding one AND gate).</li><li><strong>Non-Standard (Factored Multi-Level) Form:</strong> e.g., $F= (AB + C)(A^{'}+DE)$ uses more than two logic levels to save fan-in or share common subexpressions in standard-cell synthesis.</li></ul>
+<div data-vwj-enriched="digital_u2_s1"><div class="de-callout" style="margin-top:16px"><h4>First-Principles Intuition: Why Boolean Algebra Dictates Gate Area &amp; Speed</h4><p>Every Boolean simplification directly removes physical CMOS transistors, capacitance, and wire delay on silicon. In De Morgan's Theorems ($\overline{A\cdot B} = \overline{A} + \overline{B}$ and $\overline{A + B} = \overline{A}\cdot\overline{B}$), notice the <em>duality of CMOS</em>: NAND gates are faster and smaller in silicon than AND+NOT because NMOS transistors stack more efficiently in pull-down networks than wide PMOS stacks in pull-up paths.</p></div></div>
       </div>
 
       <!-- Navigation -->

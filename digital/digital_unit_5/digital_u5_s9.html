@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9. Static Timing Analysis (STA): Setup, Hold, Clock Skew &amp; Slack Equations | verifywithjay</title>
+  <meta name="description" content="Master timing closure between Launch and Capture flip-flops: setup time max-delay equation, hold time min-delay equation, positive vs negative clock skew, and slack calculation.">
+  <meta name="keywords" content="Digital Electronics, Sequential Logic, Race-Around Condition &amp; All 12 Flip-Flop Conversions, 9. Static Timing Analysis (STA): Setup, Hold, Clock Skew &amp; Slack Equations, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/digital/digital_unit_5/digital_u5_s9.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="9. Static Timing Analysis (STA): Setup, Hold, Clock Skew &amp; Slack Equations | verifywithjay">
+    <meta property="og:description" content="Master timing closure between Launch and Capture flip-flops: setup time max-delay equation, hold time min-delay equation, positive vs negative clock skew, and slack calculation.">
+    <meta property="og:url" content="https://verifywithjay.in/digital/digital_unit_5/digital_u5_s9.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Digital Electronics">
+    <meta property="article:tag" content="Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9. Static Timing Analysis (STA): Setup, Hold, Clock Skew &amp; Slack Equations | verifywithjay">
+    <meta name="twitter:description" content="Master timing closure between Launch and Capture flip-flops: setup time max-delay equation, hold time min-delay equation, positive vs negative clock skew, and slack calculation.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "9. Static Timing Analysis (STA): Setup, Hold, Clock Skew & Slack Equations",
+  "description": "Master timing closure between Launch and Capture flip-flops: setup time max-delay equation, hold time min-delay equation, positive vs negative clock skew, and slack calculation.",
+  "url": "https://verifywithjay.in/digital/digital_unit_5/digital_u5_s9.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "articleSection": "Digital Electronics",
+  "keywords": "Digital Electronics, Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions, 9. Static Timing Analysis (STA): Setup, Hold, Clock Skew & Slack Equations, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Digital Electronics - verifywithjay",
+    "description": "Complete Reference (Units 1–8): Number Systems, K-Maps, Combinational & Sequential Logic, FSMs, Counters, Memory & Interview Q&A",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
+</head>
+<body data-track="digital">
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="digital" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Digital Electronics</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/digital" style="color:var(--text-muted);text-decoration:none;">Sequential Logic, Race-Around Condition &amp; All 12 Flip-Flop Conversions</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">9. Static Timing Analysis (STA): Setup, Hold, Clock Skew &amp; Slack Equations</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#2563EB;">
+          Unit 5
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          9. Static Timing Analysis (STA): Setup, Hold, Clock Skew &amp; Slack Equations
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
+          Master timing closure between Launch and Capture flip-flops: setup time max-delay equation, hold time min-delay equation, positive vs negative clock skew, and slack calculation.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Digital Electronics</span>
+          <span>📖 <strong>Unit:</strong> Sequential Logic, Race-Around Condition &amp; All 12 Flip-Flop Conversions</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <div class="de-callout" style="margin-bottom:18px"><p><strong>Why Timing Closure Matters More Than Logic Truth Tables:</strong> A circuit can be 100% Boolean-correct and still fail catastrophically on real silicon if signals arrive a few picoseconds too late (<strong>Setup Violation</strong>) or too early (<strong>Hold Violation</strong>) at the capturing flip-flop.</p></div>
+<h3 class="de-sec-heading">9. Static Timing Analysis (STA): Setup, Hold, Skew &amp; Slack</h3>
+<p>In a synchronous register-to-register path, a <strong>Launch Flip-Flop ($FF_1$)</strong> launches new data on clock edge $t=0$, data propagates through combinational logic ($T_{comb}$), and the <strong>Capture Flip-Flop ($FF_2$)</strong> samples that data on the <strong>next</strong> clock edge ($T_{clk}$).</p>
+<div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Parameter</strong></th><th><strong>Definition</strong></th></tr></thead><tbody><tr><td>$T_{clk}$</td><td>Clock period ($1 / f_{max}$).</td></tr><tr><td>$T_{cq}$</td><td>Clock-to-Q propagation delay of $FF_1$ (how long after clock edge $Q_1$ updates). May have $T_{cq,min}$ and $T_{cq,max}$.</td></tr><tr><td>$T_{comb}$</td><td>Propagation delay of combinational logic between $FF_1$ and $FF_2$ ($T_{comb,min}$ fastest path, $T_{comb,max}$ slowest critical path).</td></tr><tr><td>$T_{su}$</td><td><strong>Setup Time:</strong> Minimum time data MUST be stable <em>before</em> the capture clock edge arrives at $FF_2$.</td></tr><tr><td>$T_{h}$</td><td><strong>Hold Time:</strong> Minimum time old data MUST remain unchanged <em>after</em> the capture clock edge arrives at $FF_2$.</td></tr><tr><td>$T_{skew}$</td><td><strong>Clock Skew ($T_{clk2} - T_{clk1}$):</strong> Difference in physical clock arrival time at $FF_2$ vs. $FF_1$. Positive skew helps setup and hurts hold!</td></tr></tbody></table></div>
+<h4 class="de-subsec-heading">1. Max-Delay Check: Setup Time Requirement (Determines $f_{max}$)</h4>
+<p>Data launched at $FF_1$ (at $t = T_{clk1}$) must propagate through $FF_1$ and the worst-case slow logic path before $FF_2$'s setup window ends at $T_{clk2} + T_{clk} - T_{su}$:</p>
+<div class="de-formula-block">$$T_{clk} + T_{skew} \ge T_{cq,max} + T_{comb,max} + T_{su}$$</div>
+<div class="de-formula-block">$$\text{Setup Slack} = (T_{clk} + T_{skew} - T_{su}) - (T_{cq,max} + T_{comb,max})$$</div>
+<ul class="de-pdf-list"><li><strong>How to Fix a Setup Violation (Negative Slack):</strong> (1) Lower clock frequency ($\uparrow T_{clk}$), (2) <strong>Pipeline</strong> the combinational logic by inserting an intermediate flip-flop, (3) Upsize/LVT-swap slow logic cells, or (4) Apply useful positive skew.</li></ul>
+<h4 class="de-subsec-heading">2. Min-Delay Check: Hold Time Requirement (Frequency-Independent!)</h4>
+<p>The <em>same</em> clock edge (cycle $0$) launches new data at $FF_1$ and captures previous data at $FF_2$. New data racing along the <em>fastest</em> possible path must NOT overwrite $FF_2$'s input before $FF_2$'s hold time expires:</p>
+<div class="de-formula-block">$$T_{cq,min} + T_{comb,min} \ge T_{hold} + T_{skew}$$</div>
+<div class="de-formula-block">$$\text{Hold Slack} = (T_{cq,min} + T_{comb,min}) - (T_{hold} + T_{skew})$$</div>
+<div class="de-callout"><p><strong>CRITICAL SILICON RULE:</strong> Notice $T_{clk}$ <strong>does NOT appear in the Hold equation!</strong> Lowering the clock frequency CANNOT fix a hold violation—if a fabricated chip fails hold in the lab, that silicon stepping is dead at <em>every</em> clock speed (even 1 Hz!). Hold violations are fixed pre-tapeout by inserting small delay buffers along fast shift-register / short wire paths.</p></div>
+<h5 class="de-gate-heading">Worked Timing Example</h5>
+<p>Given $T_{cq} = [0.2\text{ ns}, 0.4\text{ ns}]$, $T_{comb} = [0.1\text{ ns}, 2.1\text{ ns}]$, $T_{su} = 0.3\text{ ns}$, $T_{h} = 0.25\text{ ns}$, and $T_{skew} = +0.15\text{ ns}$ ($FF_2$ clock arrives $0.15\text{ ns}$ later):</p>
+<ul class="de-pdf-list"><li><strong>Hold Check:</strong> $T_{cq,min} + T_{comb,min} = 0.2 + 0.1 = 0.30\text{ ns}$ vs. $T_h + T_{skew} = 0.25 + 0.15 = 0.40\text{ ns} \Longrightarrow \mathbf{\text{Hold Slack} = -0.10\text{ ns}}$ (<strong>HOLD VIOLATION!</strong> Need $\ge 0.10\text{ ns}$ delay buffer inserted!).</li><li><strong>Max Frequency:</strong> $T_{clk,min} = T_{cq,max} + T_{comb,max} + T_{su} - T_{skew} = 0.4 + 2.1 + 0.3 - 0.15 = 2.65\text{ ns} \Longrightarrow f_{max} = 1 / 2.65\text{ ns} \approx \mathbf{377.4\text{ MHz}}$.</li></ul>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/digital" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Digital Electronics Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
+
+  <script>
+    // Initialize KaTeX & static page interactive controls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (targetTab) {
+              panels.forEach(p => {
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

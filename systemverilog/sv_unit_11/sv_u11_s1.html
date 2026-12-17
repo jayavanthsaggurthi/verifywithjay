@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Functional Coverage (Covergroups, Bins & Cross), 11.1 Functional Coverage, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -205,6 +205,13 @@
   <span class="kw">end</span>
   <span class="cmt">// Expected Output: Coverage=100.0%</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u11_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Covergroup Sampling Strategy: Edge Triggers vs. Explicit <code class="font-mono">.sample()</code> &amp; <code class="font-mono">ignore_bins</code></h4>
+    <p>Never compute functional coverage percentages before filtering unreachable protocol combinations with <code class="font-mono">ignore_bins</code> and marking forbidden transitions with <code class="font-mono">illegal_bins</code>! Calling <code class="font-mono">cg.sample()</code> inside a transaction listener (monitor/subscriber) decouples coverage from clock cycles—sampling only when valid complete transfers occur.</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 11 -->

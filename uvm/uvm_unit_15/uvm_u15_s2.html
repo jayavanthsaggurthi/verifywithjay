@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Register Abstraction Layer (Clauses 17–19), Clause 18: Register Layer Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -155,7 +155,14 @@
 <p><strong><code>uvm_reg_adapter</code></strong> implements two pure virtual translation hooks converting generic <code>uvm_reg_bus_op</code> descriptors (address, kind, data, byte_en, status) to/from protocol-specific sequence items: <code>reg2bus(const ref uvm_reg_bus_op rw)</code> and <code>bus2reg(uvm_sequence_item bus_item, ref uvm_reg_bus_op rw)</code>. Adapters should remain stateless; protocols requiring byte-enable or burst metadata inspect <code>get_item()</code> (<code>uvm_reg_item</code>). Also note the IEEE 1800.2 reference kit erratum (Mantis 4009) regarding adding a sub-map to multiple parent maps simultaneously.</p></div><div class="uvm-subtopic-block" id="c18-pred-backdoor"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">18.4</span><span>Register Predictors &amp; Backdoor Engines (uvm_reg_predictor &amp; uvm_reg_backdoor)</span></h4><p><strong><code>uvm_reg_predictor #(type BUSTYPE)</code></strong> implements a <code>uvm_analysis_imp</code> (`bus_in`) connected to a bus monitor, looks up the accessed address in its configured <code>map</code>, invokes <code>adapter.bus2reg()</code>, runs field prediction rules (applying W1C/RC/RO semantics via <code>predict()</code>), and publishes predicted <code>uvm_reg_item</code> events on `reg_ap`.</p>
 <p><strong><code>uvm_reg_backdoor</code></strong> provides user-extensible backdoor read/write tasks (plus <code>wait_for_change()</code> for passive RTL edge triggers) when standard DPI-C path concatenation (<code>uvm_hdl_read</code> / <code>uvm_hdl_deposit</code>) cannot handle packed structs, memories, or custom force/release semantics.</p></div><div class="uvm-subtopic-block" id="c18-cbs"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">18.5</span><span>Register Field Callbacks (uvm_reg_cbs)</span></h4><p><strong><code>uvm_reg_cbs</code></strong> allows attaching non-intrusive behavioral hooks—<code>pre_write</code>, <code>post_write</code>, <code>pre_read</code>, <code>post_read</code>, <code>post_predict</code>, and <code>encode</code>/<code>decode</code>—onto registers, fields, memories, or virtual registers. This cleanly models cross-register side effects (e.g., writing a lock/key register disables writes to protected registers, or setting a clear bit zeros a status register in another block) without polluting generated RAL classes.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u15_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">RAL Maps, Multi-Interface Address Spaces &amp; Byte Enable (<code class="font-mono">PSTRB</code>) Alignment</h4>
+    <p>Dual-bus peripherals (say configurable over APB 32-bit while burst-read over AXI 64-bit) add <em>two separate <code class="font-mono">uvm_reg_map</code> instances</em> inside one shared <code class="font-mono">uvm_reg_block</code>, each attached to its own bus <code class="font-mono">uvm_reg_adapter</code> + <code class="font-mono">uvm_reg_predictor</code> cleanly!</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

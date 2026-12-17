@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6), Clause 5: Base Classes (uvm_void, uvm_object & uvm_transaction), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -172,7 +172,14 @@
 <p><code>pack()</code>, <code>pack_bytes()</code>, and <code>pack_ints()</code> delegate to <code>do_pack(uvm_packer packer)</code> to push fields sequentially into a linear bitstream according to the <code>uvm_packer</code>'s endianness (<code>big_endian</code>) and metadata settings. Conversely, <code>unpack()</code>, <code>unpack_bytes()</code>, and <code>unpack_ints()</code> invoke <code>do_unpack(uvm_packer packer)</code> to reconstruct object properties from the raw vector, returning the total number of bits consumed.</p></div><div class="uvm-subtopic-block" id="c5-record-seed"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">5.6</span><span>Transaction Recording, Seeding &amp; uvm_transaction</span></h4><p><code>record(uvm_recorder recorder=null)</code> invokes <code>do_record()</code> to serialize object attributes onto an open database handle for waveform transaction viewing (Clause 7). Meanwhile, <code>reseed()</code> hashes <code>get_type_name()</code> and <code>get_full_name()</code> via <code>uvm_create_random_seed()</code> to initialize the object's SystemVerilog RNG state whenever <code>use_uvm_seeding</code> is active—preserving random stability even when unrelated testbench branches change.</p>
 <p>Extending <code>uvm_object</code>, the <strong><code>uvm_transaction</code></strong> class adds transaction-level timing and stream semantics: initiator component tracking, <code>begin_time</code> / <code>end_time</code> / <code>accept_time</code> timestamps, named <code>uvm_event</code> notifications for transaction start and completion, and <code>accept_tr()</code>, <code>begin_tr()</code>, <code>end_tr()</code> hooks. Clause 5 also specifies <code>uvm_port_base</code> (the foundational hierarchy for TLM ports) and core helper structures.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u11_s5">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Reporting Handlers, Severities &amp; Simulation Bail-Out Control</h4>
+    <p>Understand the exact action table (<code class="font-mono">UVM_DISPLAY | UVM_COUNT | UVM_EXIT</code>): <code class="font-mono">UVM_ERROR</code> increments the error counter up to <code class="font-mono">max_quit_count</code> before calling <code class="font-mono">die()</code>, whereas <code class="font-mono">UVM_FATAL</code> terminates immediately on unrecoverable testbench bugs (like missing virtual interface).</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

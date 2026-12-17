@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Finite State Machines & Complete AMBA APB3 System, Circuits 38 & 39: Vending Machine FSM (Dispense @ 15, Change @ 20) & Serial 2's Complementer, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -220,7 +220,11 @@ module stimulus_vending;
   end
 endmodule</code></pre>
         </div>
-      </div>
+      
+<div data-vwj-enriched="v_u7_s3">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-4 mt-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>AMBA APB Protocol Essence:</strong> APB intentionally trades burst throughput for minimal pin count and ultra-low power: every transfer runs an explicit 1-cycle <strong>SETUP</strong> phase (<code class="font-mono">PSEL=1, PENABLE=0</code>) followed by <strong>ACCESS</strong> (<code class="font-mono">PSEL=1, PENABLE=1</code>) held until slave asserts <code class="font-mono">PREADY=1</code>.</div>
+</div>
+</div>
 
       
     </section>

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 5. 4-Bit Ripple Carry Adder (RCA), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -150,6 +150,7 @@
 <h4 class="de-subsec-heading">5.5 Gate-Level &amp; Universal Realizations</h4>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p032_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Universal Gate Realizations:</strong> Substituting each <code class="de-code-chip">FA</code> block with the 9-gate Full Adder from Section 2.5 yields an exact <strong>36-gate</strong> <strong>NAND2</strong> or <strong>36-gate NOR2</strong> 4-bit Ripple Carry Adder (zero intermediate inverters needed between stages).</li></ul>
+<div data-vwj-enriched="digital_u3_s5"><div class="de-callout" style="margin-top:16px"><h4>Critical Path Physics of Ripple Carry Adders</h4><p>Worst-case latency happens when adding <code class="de-code-chip">111...1 + 000...1</code>: every bit generates $P_i = 1$ ($A_i \oplus B_i$), forcing the single LSB carry to ripple sequentially through all $N$ full-adder carry stages ($T_{worst} = N \cdot t_{carry} + t_{sum}$). That linear bottleneck is the exact motivation for Carry Look-Ahead and Prefix (Kogge-Stone / Brent-Kung) adders in CPUs.</p></div></div>
       </div>
 
       <!-- Navigation -->

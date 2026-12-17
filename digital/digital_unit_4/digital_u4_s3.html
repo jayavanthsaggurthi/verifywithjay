@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 3. 8:1 Multiplexer & Hierarchical Expansion, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -147,6 +147,7 @@
 <ul class="de-pdf-list"><li><strong>Lower select lines (</strong>$S_{1}, S_{0}$<strong>)</strong> feed both 4:1 MUXes in parallel (top handles $I_{0}-I_{3}$; bottom handles $I_{4}-I_{7}$).</li><li><strong>MSB select line (</strong>$S_{2}$<strong>)</strong> drives the final 2:1 MUX to pick between the top nibble and bottom nibble!</li></ul>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p045_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Flat Universal Gate Counts:</strong> <strong>Basic Gates:</strong> <code class="de-code-chip">3 NOT + 8 AND4 + 1 OR8 .</code> <strong>NAND-Only (12 Gates):</strong> <code class="de-code-chip">3 NAND inverters (S2', S1', S0') + 8 NAND4 + 1 NAND8 .</code> <strong>NOR-Only (12 Gates):</strong> <code class="de-code-chip">3 NOR inverters (S2', S1', S0') + 8 NOR4 + 1 NOR8</code> (via dual 8-factor POS expansion).</li></ul>
+<div data-vwj-enriched="digital_u4_s3"><div class="de-callout" style="margin-top:16px"><h4>4:1 MUX as Any 2-Variable or 3-Variable Logic Solver</h4><p>With $S_1, S_0 = A, B$, wiring constants <code class="de-code-chip">0</code>/<code class="de-code-chip">1</code> to $I_0\dots I_3$ synthesizes ANY 2-variable function effortlessly. Even better: feeding the 3rd variable $C$ (as $0, 1, C, \overline{C}$) into the data inputs lets a <strong>4:1 MUX implement EVERY 3-variable Boolean truth table</strong> with at most one extra inverter!</p></div></div>
       </div>
 
       <!-- Navigation -->

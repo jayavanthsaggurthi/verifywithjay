@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions, 1. SR Latch (NOR-Based Active-High & NAND-Based Active-Low), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -150,6 +150,7 @@
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$S$</th><th>$R$</th><th>$Q(t)$</th><th>$Q(t + 1)$</th><th><strong>Operation</strong></th><th><strong>Characteristic (</strong>$S,R$<strong>)</strong></th><th><strong>Transition</strong></th><th><strong>Excitation (</strong>$S,R$<strong>)</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0/1</code></td><td><code class="de-code-chip">X</code></td><td><strong>Invalid</strong> ($Q = Q^{'}=1$)</td><td>$\overline{S}=0,\overline{R}=0\Longrightarrow X$</td><td><code class="de-code-chip">0</code> $\rightarrow$ <code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code> <code class="de-code-chip">X</code></td></tr><tr><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0/1</code></td><td><code class="de-code-chip">1</code></td><td><strong>Set</strong> ($\overline{S}=0$)</td><td>$\overline{S}=0,\overline{R}=1\Longrightarrow 1$</td><td><code class="de-code-chip">0</code> $\rightarrow$ <code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code> <code class="de-code-chip">1</code></td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0/1</code></td><td><code class="de-code-chip">0</code></td><td><strong>Reset</strong> ($\overline{R}=0$)</td><td>$\overline{S}=1,\overline{R}=0\Longrightarrow 0$</td><td><code class="de-code-chip">1</code> $\rightarrow$ <code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code> <code class="de-code-chip">0</code></td></tr><tr><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0/1</code></td><td>$Q(t)$</td><td><strong>Hold</strong> (Memory)</td><td>$\overline{S}=1,\overline{R}=1\Longrightarrow Q(t)$</td><td><code class="de-code-chip">1</code> $\rightarrow$ <code class="de-code-chip">1</code></td><td><code class="de-code-chip">X</code> <code class="de-code-chip">1</code></td></tr></tbody></table></div>
 <h5 class="de-gate-heading"><strong>K-Map Derivation &amp; Diagrams (NAND </strong>$\overline{SRSR}$<strong> Latch)</strong></h5>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p065_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u5_s1"><div class="de-callout" style="margin-top:16px"><h4>Latch vs. Flip-Flop Mechanics (Level Transparency vs. Edge Sampling)</h4><p>A <strong>Latch</strong> is <em>level-sensitive</em>: while <code class="de-code-chip">EN=1</code>, any change at $D$ passes straight through to $Q$ (transparent), making synchronous combinational loops risky. A <strong>Master-Slave / Edge-Triggered Flip-Flop</strong> isolates input from output by opening the Master latch on one clock phase and latching Slave on the edge—so $Q$ changes strictly <strong>once per clock cycle</strong>.</p></div></div>
       </div>
 
       <!-- Navigation -->

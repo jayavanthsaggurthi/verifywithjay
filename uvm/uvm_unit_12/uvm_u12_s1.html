@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 7: Transaction Recording Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -153,7 +153,14 @@
   <li><strong><code>uvm_link_base</code> (<code>uvm_parent_child_link</code> / <code>uvm_related_link</code>):</strong> Establishes explicit causal edges between recorded transactions inside the database—allowing waveform tools to draw arrows connecting a high-level DMA descriptor to its fragmented burst beats or pairing a split request with its delayed response.</li>
 </ul></div><div class="uvm-subtopic-block" id="c7-attr-ser"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">7.3</span><span>Attribute Serialization</span></h4><p>Once a recorder handle is open, <code>uvm_recorder</code> exposes typed primitives—<code>record_field()</code> (bit vectors with radix formatting), <code>record_field_real()</code>, <code>record_string()</code>, <code>record_time()</code>, <code>record_object()</code> (recursively recording nested sub-objects), and <code>record_generic()</code>—which are invoked automatically by field automation macros or manually inside <code>do_record()</code>.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u12_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Transaction Recording &amp; Waveform Protocol Tracing (Clause 7)</h4>
+    <p>Structured <code class="font-mono">uvm_tr_database</code> &amp; <code class="font-mono">uvm_tr_stream</code> APIs separate testbench instrumentation from vendor waveform formats, recording correlated parent/child burst relationships across multi-layer AXI-to-APB bridges.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

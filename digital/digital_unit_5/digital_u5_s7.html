@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions, 7. Dedicated Topic: The Race-Around Condition in JK Latches & Its 3 Hardware Solutions, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -148,6 +148,7 @@
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p070_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 
 <div class="vwj-sim-slot" data-sim="flipflop_lab"></div>
+<div data-vwj-enriched="digital_u5_s7"><div class="de-callout" style="margin-top:16px"><h4>Master-Slave Timing &amp; Ones-Catching Caveat</h4><p>Note a subtle classical Master-Slave JK caveat: because the Master stays open throughout the entire clock HIGH phase, any brief input spike while <code class="de-code-chip">CLK=1</code> gets latched ("ones-catching") and transferred on <code class="de-code-chip">CLK &darr;</code>! Modern positive-edge-triggered ASIC DFFs avoid ones-catching by sampling strictly within the tiny $T_{su}/T_h$ edge aperture.</p></div></div>
       </div>
 
       <!-- Navigation -->

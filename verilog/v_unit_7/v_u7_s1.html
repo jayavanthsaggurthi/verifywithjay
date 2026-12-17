@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Finite State Machines & Complete AMBA APB3 System, Circuits 33 & 35: Sequence Detector 1011 — Mealy Overlapping vs. Moore Overlapping, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -226,7 +226,11 @@ module stimulus_seq1011_mealy_ov;
   end
 endmodule</code></pre>
         </div>
-      </div>
+      
+<div data-vwj-enriched="v_u7_s1">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-4 mt-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>1-Always vs. 2-Always vs. 3-Always FSM Styles:</strong> Production RTL strongly prefers the <strong>2-always</strong> (registered state + combinational next_state/outputs) or <strong>3-always</strong> style (adding registered outputs to prevent downstream combinational glitches and isolate critical paths across module boundaries).</div>
+</div>
+</div>
 
       
     </section>

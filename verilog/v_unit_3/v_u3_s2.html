@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Dataflow & Behavioral Modeling Semantics, 3.2 Behavioral Modeling, Timing Controls & Race Conditions, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -154,6 +154,13 @@
 <h4 class="font-bold text-slate-900 dark:text-white">7.4 Loops &amp; Timing Controls (<code class="font-mono text-xs">#</code>, <code class="font-mono text-xs">@</code>, <code class="font-mono text-xs">wait</code>)</h4>
 <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Regular delay <code class="font-mono text-xs">#10 y = x + z;</code> waits 10 units before sampling <code class="font-mono text-xs">x, z</code>; intra-assignment delay <code class="font-mono text-xs">y = #10 x + z;</code> samples <code class="font-mono text-xs">x + z</code> immediately at <code class="font-mono text-xs">t</code> and schedules assignment at <code class="font-mono text-xs">t+10</code>. Static-bound <code class="font-mono text-xs">for</code> loops unroll into parallel combinational hardware during synthesis.</p>
 </div>
+</div>
+
+<div data-vwj-enriched="v_u3_s2">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">Golden IEEE 1364 Rule: Blocking (<code class="font-mono">=</code>) vs. Non-Blocking (<code class="font-mono">&lt;=</code>)</h4>
+    <p>Why does mixing <code class="font-mono">=</code> in clocked <code class="font-mono">always @(posedge clk)</code> create catastrophic race conditions? Because blocking <code class="font-mono">b = a; c = b;</code> updates <code class="font-mono">b</code> <em>immediately</em> in the Active queue before <code class="font-mono">c</code> reads it—collapsing a 2-stage shift register into a single flip-flop whenever two <code class="font-mono">always</code> blocks execute in arbitrary simulator order! Memorize Cummings' two golden laws: <strong>Always use <code class="font-mono">&lt;=</code> in sequential <code class="font-mono">always @(posedge clk)</code> blocks</strong>, and <strong>Always use <code class="font-mono">=</code> in combinational <code class="font-mono">always @(*)</code> blocks</strong>—and never mix them inside one block.</p>
+  </div>
 </div>
 </div>
 

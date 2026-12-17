@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Register Abstraction Layer (RAL) Architecture, 8.3 Constructing Register Models, HDL Paths & Memories, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -155,23 +155,23 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_ctrl_reg.sv — Custom Register with Backdoor HDL Path</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_ctrl_reg <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_reg</span>;
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_object_utils</span></span>(apb_ctrl_reg)
-  <span class="kw">rand</span> <span <span class="kw">class</span>="typ">uvm_reg_field</span> en;
-  <span class="kw">rand</span> <span <span class="kw">class</span>="typ">uvm_reg_field</span> mode;
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_ctrl_reg <span class="kw">extends</span> <span class="typ">uvm_reg</span>;
+  <span class="sys">`<span class="typ">uvm_object_utils</span></span>(apb_ctrl_reg)
+  <span class="kw">rand</span> <span class="typ">uvm_reg_field</span> en;
+  <span class="kw">rand</span> <span class="typ">uvm_reg_field</span> mode;
 
   <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name = "apb_ctrl_reg");
-    <span class="kw">super</span>.<span class="kw">new</span>(name, <span <span class="kw">class</span>="num">32</span>, UVM_NO_COVERAGE);
+    <span class="kw">super</span>.<span class="kw">new</span>(name, <span class="num">32</span>, UVM_NO_COVERAGE);
   <span class="kw">endfunction</span>
 
   <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build();
-    en   = <span <span class="kw">class</span>="typ">uvm_reg_field</span>::type_id::create("en");
-    mode = <span <span class="kw">class</span>="typ">uvm_reg_field</span>::type_id::create("mode");
+    en   = <span class="typ">uvm_reg_field</span>::type_id::create("en");
+    mode = <span class="typ">uvm_reg_field</span>::type_id::create("mode");
     <span class="cmt">// configure(parent, size, lsb_pos, access, volatile, reset, has_reset, is_rand, ind_acc)</span>
-    en.configure(<span class="kw">this</span>,   <span <span class="kw">class</span>="num">1</span>, <span <span class="kw">class</span>="num">0</span>, "RW", <span <span class="kw">class</span>="num">0</span>, <span <span class="kw">class</span>="num">1'h0</span>, <span <span class="kw">class</span>="num">1</span>, <span <span class="kw">class</span>="num">1</span>, <span <span class="kw">class</span>="num">0</span>);
-    mode.configure(<span class="kw">this</span>, <span <span class="kw">class</span>="num">3</span>, <span <span class="kw">class</span>="num">1</span>, "RW", <span <span class="kw">class</span>="num">0</span>, <span <span class="kw">class</span>="num">3'h0</span>, <span <span class="kw">class</span>="num">1</span>, <span <span class="kw">class</span>="num">1</span>, <span <span class="kw">class</span>="num">0</span>);
-    add_hdl_path_slice("ctrl_en_q",   <span <span class="kw">class</span>="num">0</span>, <span <span class="kw">class</span>="num">1</span>);
-    add_hdl_path_slice("ctrl_mode_q", <span <span class="kw">class</span>="num">1</span>, <span <span class="kw">class</span>="num">3</span>);
+    en.configure(<span class="kw">this</span>,   <span class="num">1</span>, <span class="num">0</span>, "RW", <span class="num">0</span>, <span class="num">1'h0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>);
+    mode.configure(<span class="kw">this</span>, <span class="num">3</span>, <span class="num">1</span>, "RW", <span class="num">0</span>, <span class="num">3'h0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>);
+    add_hdl_path_slice("ctrl_en_q",   <span class="num">0</span>, <span class="num">1</span>);
+    add_hdl_path_slice("ctrl_mode_q", <span class="num">1</span>, <span class="num">3</span>);
   <span class="kw">endfunction</span>
 <span class="kw">endclass</span></code></pre>
 </div>
@@ -180,7 +180,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u8_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Explicit Prediction vs. Auto-Prediction in RAL Mirror Sync</h4>
+    <p><strong>Auto-prediction (<code class="font-mono">default_map.set_auto_predict(1)</code>)</strong> updates the RAL mirror solely from frontdoor register calls—meaning backdoor writes, hardware status updates, or non-RAL DMA traffic leave your mirror stale! Production SoCs ALWAYS use <strong>Explicit Prediction</strong> (<code class="font-mono">uvm_reg_predictor</code> subscribed to your passive <code class="font-mono">mon.ap</code>) so EVERY observed bus transaction keeps the RAL mirror 100% accurate.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

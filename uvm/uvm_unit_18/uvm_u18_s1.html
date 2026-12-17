@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, AMBA APB UVM Testbench Architecture & Sanity Suite, 18.1 Standard AMBA APB UVM Environment & Agent Code, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -618,7 +618,15 @@ endmodule</code></pre>
         <strong>VIP Design Best Practice:</strong> Keep scoreboard checks decoupled from driver stimulus! Both active tests and passive SoC monitoring work identically when <code>apb_scoreboard</code> subscribes strictly to <code>apb_monitor.ap</code> rather than snooping <code>apb_driver</code>.
       </div>
     </div>
+  
+<div data-vwj-enriched="uvm_u18_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Deep Dive: AMBA APB Protocol Timing, Wait States (<code class="font-mono">PREADY</code>) &amp; <code class="font-mono">PSLVERR</code> Behavior</h4>
+    <p>Why does ARM AMBA split an APB transfer into <strong>IDLE &rarr; SETUP &rarr; ACCESS</strong>? Because on a shared peripheral bus with 10 slow timers/UARTs/GPIOs, decoders inspect <code class="font-mono">PADDR</code> during the single <strong>SETUP</strong> clock cycle (<code class="font-mono">PSEL=1, PENABLE=0</code>) to wake up strictly the target slave—keeping other slaves gated and low-power!</p>
+     <p>In the next cycle, <strong>ACCESS</strong> begins (<code class="font-mono">PSEL=1, PENABLE=1</code>): address, write-enable, and write-data MUST stay frozen while the slave samples <code class="font-mono">PREADY</code>. If a slow peripheral needs 3 wait cycles to access internal flash/FIFO, it holds <code class="font-mono">PREADY=0</code> cleanly until ready; only when <code class="font-mono">PSEL &amp;&amp; PENABLE &amp;&amp; PREADY</code> all sample <code class="font-mono">1</code> on <code class="font-mono">posedge PCLK</code> does data/error (<code class="font-mono">PRDATA</code>/<code class="font-mono">PSLVERR</code>) complete! Verify this live inside <strong>VeriLab</strong> by switching the preset to <em>UVM 1.2: AMBA APB</em>!</p>
   </div>
+</div>
+</div>
   
   
 </section>

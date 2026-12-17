@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Modeling Data Items & Reusable Components, 5.1 Modeling Sequence Items & Constraints, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -151,20 +151,20 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_item.sv — Complete Sequence Item with Protocol Constraints</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">typedef</span> <span class="kw">enum</span> <span class="kw">bit</span> {APB_READ = <span <span class="kw">class</span>="num">1'b0</span>, APB_WRITE = <span <span class="kw">class</span>="num">1'b1</span>} apb_dir_e;
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">typedef</span> <span class="kw">enum</span> <span class="kw">bit</span> {APB_READ = <span class="num">1'b0</span>, APB_WRITE = <span class="num">1'b1</span>} apb_dir_e;
 
-<span class="kw">class</span> apb_seq_item <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_sequence_item</span>;
-  <span class="kw">rand</span> <span class="kw">bit</span> [<span <span class="kw">class</span>="num">31</span>:<span <span class="kw">class</span>="num">0</span>]  addr;
-  <span class="kw">rand</span> <span class="kw">bit</span> [<span <span class="kw">class</span>="num">31</span>:<span <span class="kw">class</span>="num">0</span>]  data;
+<span class="kw">class</span> apb_seq_item <span class="kw">extends</span> <span class="typ">uvm_sequence_item</span>;
+  <span class="kw">rand</span> <span class="kw">bit</span> [<span class="num">31</span>:<span class="num">0</span>]  addr;
+  <span class="kw">rand</span> <span class="kw">bit</span> [<span class="num">31</span>:<span class="num">0</span>]  data;
   <span class="kw">rand</span> apb_dir_e   dir;
   <span class="kw">rand</span> <span class="kw">int</span>         idle_cycles;
-       <span class="kw">bit</span> [<span <span class="kw">class</span>="num">31</span>:<span <span class="kw">class</span>="num">0</span>]  rdata;
+       <span class="kw">bit</span> [<span class="num">31</span>:<span class="num">0</span>]  rdata;
        <span class="kw">bit</span>         slverr;
 
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_object_utils</span></span>(apb_seq_item)
+  <span class="sys">`<span class="typ">uvm_object_utils</span></span>(apb_seq_item)
 
-  <span class="kw">constraint</span> c_aligned_addr { addr[<span <span class="kw">class</span>="num">1</span>:<span <span class="kw">class</span>="num">0</span>] == <span <span class="kw">class</span>="num">2'b00</span>; }
-  <span class="kw">constraint</span> c_idle_dist    { idle_cycles dist { <span <span class="kw">class</span>="num">0</span> := <span <span class="kw">class</span>="num">60</span>, [<span <span class="kw">class</span>="num">1</span>:<span <span class="kw">class</span>="num">4</span>] := <span <span class="kw">class</span>="num">35</span>, [<span <span class="kw">class</span>="num">5</span>:<span <span class="kw">class</span>="num">10</span>] := <span <span class="kw">class</span>="num">5</span> }; }
+  <span class="kw">constraint</span> c_aligned_addr { addr[<span class="num">1</span>:<span class="num">0</span>] == <span class="num">2'b00</span>; }
+  <span class="kw">constraint</span> c_idle_dist    { idle_cycles dist { <span class="num">0</span> := <span class="num">60</span>, [<span class="num">1</span>:<span class="num">4</span>] := <span class="num">35</span>, [<span class="num">5</span>:<span class="num">10</span>] := <span class="num">5</span> }; }
 
   <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name = "apb_seq_item");
     <span class="kw">super</span>.<span class="kw">new</span>(name);
@@ -176,7 +176,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u5_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Why <code class="font-mono">clone()</code> Every Observed Monitor Transaction &amp; Driver Handshake Rules</h4>
+    <p>In <code class="font-mono">uvm_driver</code>, calling <code class="font-mono">seq_item_port.get_next_item(req)</code> borrows a transaction pointer from the sequencer and blocks the sequence's <code class="font-mono">finish_item(req)</code> until <code class="font-mono">seq_item_port.item_done()</code> fires! Never modify fields on a single reused <code class="font-mono">tr</code> object inside <code class="font-mono">uvm_monitor</code> before <code class="font-mono">ap.write(tr)</code> without allocating a fresh <code class="font-mono">type_id::create</code> per observed bus cycle—otherwise queued pointers inside coverage &amp; scoreboards get overwritten!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

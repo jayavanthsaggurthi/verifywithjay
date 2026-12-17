@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Predefined RAL Sequences & Register Verification, 9.2 Randomizing Field Values & Predefined Test Sequences, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -149,7 +149,7 @@
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
   <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="cmt">// Opt-out soft/reset registers (like clock-disable or soft-reset triggers) in env build/connect:</span>
-<span <span class="kw">class</span>="typ">uvm_resource_db</span>#(<span class="kw">bit</span>)::set({"REG::", reg_model.SOFT_RST.get_full_name()}, "NO_REG_BIT_BASH_TEST", <span <span class="kw">class</span>="num">1</span>, <span class="kw">this</span>);
+<span class="typ">uvm_resource_db</span>#(<span class="kw">bit</span>)::set({"REG::", reg_model.SOFT_RST.get_full_name()}, "NO_REG_BIT_BASH_TEST", <span class="num">1</span>, <span class="kw">this</span>);
 
 <span class="cmt">// Run built-in sequence inside test::run_phase:</span>
 uvm_reg_bit_bash_seq bash_seq = uvm_reg_bit_bash_seq::type_id::create("bash_seq");
@@ -161,7 +161,14 @@ bash_seq.start(<span class="kw">null</span>); <span class="cmt">// Runs on reg_m
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u9_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Frontdoor vs. Backdoor HDL-Path Register Access Mechanics</h4>
+    <p><strong>Frontdoor Access</strong> sends real clock-consuming bus transactions (<code class="font-mono">PSEL/PENABLE</code>) to verify bus decoding and address timing. <strong>Backdoor Access (<code class="font-mono">UVM_BACKDOOR</code>)</strong> uses simulator VPI/DPI string paths (<code class="font-mono">add_hdl_path_slice</code>) to poke/peek internal flip-flops in <strong>zero simulation time</strong>—ideal for pre-loading massive 4 MB SRAM tables before starting traffic tests, plus cross-checking that frontdoor writes actually latched physical silicon flops!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

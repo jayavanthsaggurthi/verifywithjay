@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 1. Half Adder, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -157,6 +157,7 @@
 <p>Recall the algebraic identity $A \oplus B=\overline{\overline{AA + + B B}+ + AB}$. Compute $C= AB$ using De Morgan's Law in 3 NOR gates, then combine with $\overline{A + B}$:</p>
 <ul class="de-pdf-list"><li>$N_{1} =\overline{A + A}=\overline{A},N_{2} =\overline{B + B}=\overline{B}$</li><li>$N_{3} =\overline{N_{1} + N_{2}}=AB= C$</li><li>$N_{4} =\overline{A + B}$</li><li>$N_{5} =\overline{N_{4} + N_{3}}=\overline{\overline{A + B}+ AB}=A \oplus B= S$</li></ul>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p025_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u3_s1"><div class="de-callout" style="margin-top:16px"><h4>Theory Recap: Half Adder Boundary</h4><p>A Half Adder handles only <strong>two 1-bit operands ($A, B$)</strong> with no carry-in ($Sum = A \oplus B$, $Carry = A \cdot B$). That means it works strictly on the <strong>LSB column ($bit\ 0$)</strong> of multi-bit addition; every higher bit column ($bit\ 1\dots N-1$) requires a Full Adder.</p></div></div>
       </div>
 
       <!-- Navigation -->

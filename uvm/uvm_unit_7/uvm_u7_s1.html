@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Test Classes, Scoreboards & Coverage, 7.1 Creating Top-Level Environments & Test Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -153,7 +153,7 @@
   </div>
   <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="cmt">// Inside module tb_top:</span>
 initial <span class="kw">begin</span>
-  <span <span class="kw">class</span>="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::set(<span class="kw">null</span>, "uvm_test_top.*", "vif", apb_if_0);
+  <span class="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::set(<span class="kw">null</span>, "uvm_test_top.*", "vif", apb_if_0);
   run_test(); <span class="cmt">// Reads +UVM_TESTNAME=&lt;class_name&gt; at simulation launch</span>
 <span class="kw">end</span>
 
@@ -165,7 +165,14 @@ initial <span class="kw">begin</span>
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u7_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Base Test Hierarchy: Isolating Topology From Test Intent</h4>
+    <p>Never repeat <code class="font-mono">env = my_env::type_id::create(...)</code> across 200 individual tests! Build ONE shared <strong><code class="font-mono">base_test</code></strong> owning <code class="font-mono">env</code> creation, virtual interface config setup, default timeouts, and objection drain time. Feature tests (<code class="font-mono">apb_err_test extends base_test</code>) stay tiny (~20 lines): overriding types via Factory in <code class="font-mono">build_phase</code> and kicking off specific sequences in <code class="font-mono">run_phase</code>!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

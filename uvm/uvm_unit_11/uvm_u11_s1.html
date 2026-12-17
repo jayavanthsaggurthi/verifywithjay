@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Foundations & Base Infrastructure (Clauses 1–6), Clause 1: Overview & Standard Architecture, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -166,7 +166,14 @@
   Portable VIP should compile cleanly with <code>+define+UVM_NO_DEPRECATED</code> enabled. Relying on <code>m_*</code> internal members or deprecated Accellera shortcuts breaks strict IEEE 1800.2 compliance.
 </div></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u11_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">IEEE 1800.2 Migration Lesson: Eliminating Deprecated Accellera Shortcuts</h4>
+    <p>Enabling <code class="font-mono">+define+UVM_NO_DEPRECATED</code> verifies your VIP uses pure IEEE 1800.2 standard APIs—replacing obsolete <code class="font-mono">set_config_int</code>/<code class="font-mono">uvm_sequence_utils</code>/<code class="font-mono">global_stop_request()</code> with <code class="font-mono">uvm_config_db</code>, <code class="font-mono">`uvm_object_utils</code>, and phase objections cleanly across all simulators.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

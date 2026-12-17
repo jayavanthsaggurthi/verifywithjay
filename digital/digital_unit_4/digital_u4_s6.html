@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 6. 1:8 Demultiplexer (1:8 DMUX), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -146,6 +146,7 @@
 <div class="de-formula-block">$$Y_{4} =S_{2}S_{1}^{'}S_{0}^{'}D,Y_{5} =S_{2}S_{1}^{'}S_{0}D,Y_{6} =S_{2}S_{1}S_{0}^{'}D,Y_{7} =S_{2}S_{1}S_{0}D$$</div>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p049_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Universal NAND-Only (19 Gates for Active-High):</strong> <code class="de-code-chip">3 NAND inverters (S2',S1',S0') + 8 NAND4 + 8 NAND2 output</code> <code class="de-code-chip">inverters</code> (<code class="de-code-chip">11</code> gates if active-low outputs).</li><li><strong>Universal NOR-Only (12 Gates):</strong> <code class="de-code-chip">4 NOR inverters (S2',S1',S0',D') + 8 NOR4</code> (<code class="de-code-chip">Yk</code> realized as inverted-literal OR-AND De Morgan NOR4!).</li></ul>
+<div data-vwj-enriched="digital_u4_s6"><div class="de-callout" style="margin-top:16px"><h4>Decoder Fundamentals: Address Decoding &amp; Minterm Generation</h4><p>An $n : 2^n$ Decoder asserts <strong>strictly one</strong> of $2^n$ outputs for each $n$-bit input code (e.g., activating a specific RAM wordline or AMBA peripheral <code class="de-code-chip">PSEL[k]</code> from upper address bits <code class="de-code-chip">paddr[15:12]</code>). Active-high outputs give true minterms ($m_i$), while active-low NAND decoders (like 74138) give inverted minterms ($\overline{m_i}$).</p></div></div>
       </div>
 
       <!-- Navigation -->

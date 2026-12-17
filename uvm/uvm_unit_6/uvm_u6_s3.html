@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Sequences, Virtual Sequencers & Layering, 6.3 Sequence Libraries, Arbitration & Protocol Layering, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -160,7 +160,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u6_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Layered Protocol Stacks &amp; Sequencer Arbitration Modes (<code class="font-mono">lock</code> vs. <code class="font-mono">grab</code>)</h4>
+    <p>Multi-layer protocols (TCP &rarr; IP &rarr; Ethernet MAC &rarr; PHY) decompose cleanly via sequence layering: upper-layer sequences generate abstract packets that a translation sequence converts into fragments driven onto the lower-layer sequencer. When an interrupt service sequence needs exclusive sequencer access mid-traffic, <code class="font-mono">grab()</code> jumps straight to the front of the arbitration queue (unlike <code class="font-mono">lock()</code> which waits in FIFO order)—and remember to always <code class="font-mono">unlock()</code>/<code class="font-mono">ungrab()</code>!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

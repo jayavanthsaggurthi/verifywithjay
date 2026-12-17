@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Utilities, Callbacks & Macros (Clauses 20–22), Clause 21: Callbacks, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -144,7 +144,14 @@
       <div class="uvm-subtopic-block" id="c21-cb-pools"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">21.1</span><span>Callback Base &amp; Typed Pools (uvm_callback &amp; uvm_callbacks)</span></h4><p>While the UVM Factory excels at replacing a component wholesale with a subclass, extending a VIP through inheritance breaks down when two orthogonal features (say, error injection AND protocol delay jitter) must be combined dynamically without creating combinatorial subclass explosions. <strong>Callbacks</strong> apply the Observer/Hook pattern to solve this orthogonally.</p>
 <p>A VIP author defines an abstract callback interface class extending <strong><code>uvm_callback</code></strong> with virtual methods (e.g., <code>pre_drive(drv, req)</code>, <code>post_drive(drv, req)</code>) and registers it with the host component via <code>`uvm_register_cb(my_drv, my_cb)</code>. Tests then instantiate concrete callback subclasses and bind them either to a specific component instance or type-wide (<code>obj == null</code>) via the typed singleton pool <strong><code>uvm_callbacks #(type T, type CB)::add(comp, cb)</code></strong> (supporting <code>delete()</code>, <code>display()</code>, and per-callback <code>callback_mode(0/1)</code> enable/disable).</p></div><div class="uvm-subtopic-block" id="c21-exec-iter"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">21.2</span><span>Callback Execution Macros &amp; Iterators</span></h4><p>Inside the host component's execution loop, hooks are dispatched cleanly via <code>`uvm_do_callbacks(T, CB, METHOD_CALL)</code> (or <code>`uvm_do_obj_callbacks</code> for non-component hosts), which internally instantiates a <strong><code>uvm_callback_iter #(T, CB)</code></strong> cursor to walk every enabled callback registered for that object (plus type-wide callbacks) in order. If no callbacks are registered, the macro exits cleanly with minimal overhead; if multiple callbacks are attached, they compose seamlessly in sequence.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u16_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Callback Type Safety &amp; Pool Registration Overhead (Clause 21)</h4>
+    <p>Notice callbacks introduce minimal overhead when no callback is attached, and allow test-layer sequence hooks to modify transactions inline or count protocol corner metrics without altering core agent code.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Constrained Random Verification (CRV), 10.1 Constrained Random Verification (CRV), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -201,6 +201,13 @@
   <span class="kw">end</span>
   <span class="cmt">// Expected Output: 4 unique cyclic IDs; 4th transfer guaranteed len=2</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u10_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Constraint Solver Theory: Bidirectional Solving, Random Stability &amp; <code class="font-mono">solve ... before</code></h4>
+    <p>The SV constraint solver treats all constraints <strong>simultaneously</strong>, NOT top-to-bottom! If a narrow field triggers broad distribution bias (<code class="font-mono">en -&gt; addr == 0</code>), use <code class="font-mono">solve en before addr;</code> to lock distribution weights explicitly without changing legal solution space. Maintain per-thread <strong>RNG stability</strong> by constructing transactions inside their own thread and avoiding arbitrary <code class="font-mono">$urandom</code> calls inside drivers.</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 10 -->

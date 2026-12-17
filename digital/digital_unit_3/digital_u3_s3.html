@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 3. Half Subtractor, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -153,6 +153,7 @@
 <h5 class="de-gate-heading"><strong>Universal NOR-Only Realization (5 NOR2 Gates)</strong></h5>
 <p>In the 4-gate NOR XNOR, gate $N_{2} =\overline{A +\overline{AA + + B B}}= =A B^{'}$ <strong>directly produces </strong>$B_{out}$<strong> with zero extra gates</strong>, and a 5th NOR inverter inverts $N_{4}$ ($A \odot B$) into $D= A \oplus B$!</p>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p029_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u3_s3"><div class="de-callout" style="margin-top:16px"><h4>Subtractor Intuition &amp; Dual-Mode Adder/Subtractor</h4><p>In Half/Full Subtractors, borrow-out asserts whenever the minuend $A$ is smaller than $B + B_{in}$: $D = A \oplus B \oplus B_{in}$ and $B_{out} = \overline{A}B + (\overline{A \oplus B})B_{in}$. Notice hardware designers almost never build separate subtractors: feeding $B \oplus M$ into a Ripple Carry Adder with $C_0 = M$ computes $A + B$ when $M=0$ and $A + \overline{B} + 1 = A - B$ (exact 2's complement!) when $M=1$.</p></div></div>
       </div>
 
       <!-- Navigation -->

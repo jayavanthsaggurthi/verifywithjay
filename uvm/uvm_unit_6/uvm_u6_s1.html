@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Sequences, Virtual Sequencers & Layering, 6.1 Sequence Execution, Macros & Scenario Creation, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -156,9 +156,9 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_write_seq.sv — Clean Late-Randomization Pattern</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_write_seq <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_sequence</span> #(apb_seq_item);
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_object_utils</span></span>(apb_write_seq)
-  <span class="kw">rand</span> <span class="kw">bit</span> [<span <span class="kw">class</span>="num">31</span>:<span <span class="kw">class</span>="num">0</span>] target_addr;
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_write_seq <span class="kw">extends</span> <span class="typ">uvm_sequence</span> #(apb_seq_item);
+  <span class="sys">`<span class="typ">uvm_object_utils</span></span>(apb_write_seq)
+  <span class="kw">rand</span> <span class="kw">bit</span> [<span class="num">31</span>:<span class="num">0</span>] target_addr;
 
   <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name = "apb_write_seq"); <span class="kw">super</span>.<span class="kw">new</span>(name); <span class="kw">endfunction</span>
 
@@ -166,7 +166,7 @@
     apb_seq_item req = apb_seq_item::type_id::create("req");
     start_item(req);
     <span class="kw">if</span> (!req.randomize() with { dir == APB_WRITE; addr == <span class="kw">local</span>::target_addr; })
-      <span <span class="kw">class</span>="sys">`uvm_fatal</span>("RAND_FAIL", "Sequence item randomization failed")
+      <span class="sys">`uvm_fatal</span>("RAND_FAIL", "Sequence item randomization failed")
     finish_item(req);
   <span class="kw">endtask</span>
 <span class="kw">endclass</span></code></pre>
@@ -176,7 +176,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u6_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Under the Hood: Exact <code class="font-mono">start_item()</code> / <code class="font-mono">finish_item()</code> Sequencer Handshake</h4>
+    <p>Wait—why randomize <em>between</em> <code class="font-mono">start_item(req)</code> and <code class="font-mono">finish_item(req)</code> instead of before <code class="font-mono">start_item</code>? Because <code class="font-mono">start_item(req)</code> blocks until the sequencer grants bus arbitration right NOW! Randomizing <em>after</em> grant lets your constraints read the freshest DUT state (late randomization / reactive slave sequences!) before <code class="font-mono">finish_item(req)</code> hands the item to the driver and waits for <code class="font-mono">item_done()</code>.</p>
+     <p>Also prefer explicit <code class="font-mono">start_item</code> / <code class="font-mono">finish_item</code> (2 lines, crystal clear debugging) over legacy <code class="font-mono">`uvm_do</code> macros which hide randomization error checks and bloat stack frames.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

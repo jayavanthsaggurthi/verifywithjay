@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Phasing, Objections & Configuration DB, 2.2 Managing End of Test & Objections, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -147,17 +147,17 @@
     <span class="text-xs font-mono font-semibold text-rose-300">base_test_objection.sv — Proper Objection &amp; Drain Time Pattern</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> base_test <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_test</span>;
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_component_utils</span></span>(base_test)
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> base_test <span class="kw">extends</span> <span class="typ">uvm_test</span>;
+  <span class="sys">`<span class="typ">uvm_component_utils</span></span>(base_test)
   apb_env env;
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span class="typ">uvm_phase</span> phase);
     <span class="kw">super</span>.build_phase(phase);
     env = apb_env::type_id::create("env", <span class="kw">this</span>);
-    uvm_top.set_timeout(1ms, <span <span class="kw">class</span>="num">0</span>); <span class="cmt">// Global watchdog against hangs</span>
+    uvm_top.set_timeout(1ms, <span class="num">0</span>); <span class="cmt">// Global watchdog against hangs</span>
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">task</span> run_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">task</span> run_phase(<span class="typ">uvm_phase</span> phase);
     apb_wr_rd_seq seq = apb_wr_rd_seq::type_id::create("seq");
     phase.raise_objection(<span class="kw">this</span>, "Starting primary APB stimulus");
     phase.phase_done.set_drain_time(<span class="kw">this</span>, 100ns); <span class="cmt">// Wait for pipeline flush before extract</span>
@@ -171,7 +171,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u2_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Objection Overhead, Drain Time &amp; Why Sequences Must Not Raise Objections Per-Item</h4>
+    <p>UVM advances <code class="font-mono">run_phase</code> until <strong>every active objection count drops back to zero</strong> across all components, waits the configured <code class="font-mono">phase.phase_done.set_drain_time(this, 100ns)</code> so final in-flight pipelined DUT responses reach monitors, and immediately enters <code class="font-mono">extract/check/report_phase</code>.</p>
+     <p><strong>Major Performance Anti-Pattern:</strong> Raising and dropping objections inside every single low-level sequence item inside a 100,000-packet loop slows down simulation massively due to hierarchical propagation! Raise objections strictly at the <strong><code class="font-mono">uvm_test::run_phase</code> level</strong> (or top virtual sequence), never inside <code class="font-mono">driver</code>/<code class="font-mono">monitor</code> or tight item loops.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

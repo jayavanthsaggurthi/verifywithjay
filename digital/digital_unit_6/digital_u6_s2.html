@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Finite State Machines (FSMs), 2. State Reduction & State Assignment, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -151,6 +151,7 @@
 <h4 class="de-subsec-heading">2.2 State Assignment Strategies (Binary, Gray, One-Hot)</h4>
 <p>Once states are minimized to $N$ unique states, choose binary encodings for the state flip-flops:</p>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Strategy</strong></th><th><strong>FFs Needed (</strong>$N$<strong> States)</strong></th><th></th><th><strong>Code Example (</strong>$N= 4$<strong>)</strong></th><th></th><th><strong>Strengths</strong></th><th><strong>Weaknesses / Best Target</strong></th></tr></thead><tbody><tr><td><strong>Sequential</strong><br><strong>Binary</strong></td><td>$\lceil log_{2}N\rceil (2)$</td><td></td><td><code class="de-code-chip">00, 01, 10, 11</code></td><td></td><td>Minimum flip-flop area</td><td>Complex Next-State/Output decode<br>logic; higher bit toggling</td></tr><tr><td><strong>Gray</strong><br><strong>Encoding</strong></td><td>$\lceil log_{2}N\rceil (2)$</td><td></td><td><code class="de-code-chip">00, 01, 11, 10</code></td><td></td><td><strong>Single-bit</strong> adjacent<br>transitions (low dynamic<br>power, glitch-reduced<br>output decode)</td><td>Sequential loop paths benefit most;<br>arbitrary jumps still toggle multiple bits</td></tr><tr><td><strong>One-Hot</strong><br><strong>Encoding</strong></td><td>$N(4)$</td><td></td><td></td><td></td><td><strong>Fastest</strong> decode &amp; highest<br>$f_{max}$ (each state wire is its<br>own single-bit enable!)</td><td>Uses $N$ flip-flops; requires illegal multi-<br>hot recovery logic; <strong>ideal for FPGAs</strong> (FF-<br>abundant)</td></tr><tr><td></td><td></td><td></td><td><code class="de-code-chip">0001, 0010, 0100,</code></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td><code class="de-code-chip">1000</code></td><td></td><td></td><td></td></tr></tbody></table></div>
+<div data-vwj-enriched="digital_u6_s2"><div class="de-callout" style="margin-top:16px"><h4>Overlapping vs. Non-Overlapping Sequence Detectors Intuition</h4><p>Suppose detecting <code class="de-code-chip">1011</code> on serial stream <code class="de-code-chip">...1011011...</code>: the last <code class="de-code-chip">1</code> of the first match IS also the first <code class="de-code-chip">1</code> of the next match! An <strong>Overlapping</strong> detector jumps back to state <code class="de-code-chip">GOT_1</code> (firing twice on <code class="de-code-chip">1011011</code>), whereas a <strong>Non-Overlapping</strong> detector resets cleanly to <code class="de-code-chip">IDLE</code> after every match.</p></div></div>
       </div>
 
       <!-- Navigation -->

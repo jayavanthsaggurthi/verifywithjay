@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Interfaces, Modports, Clocking & Program Blocks, 8.1 Interfaces, Modports, Clocking Blocks & Program Blocks, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -243,6 +243,13 @@
   mod8_tb     u_tb(u_if);
   <span class="cmt">// Expected Output: T=15 Sampled Preponed ack=1</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u8_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Zero-Race Interface Driving: Clocking Block Skews &amp; Virtual Interface Handle</h4>
+    <p>A <code class="font-mono">clocking cb @(posedge clk); default input #1step output #1ns;</code> guarantees two crucial verification properties: testbench monitors sample DUT outputs strictly <em>before</em> the clock edge (<code class="font-mono">#1step</code> preponed) while drivers launch inputs slightly <em>after</em> the clock edge (<code class="font-mono">#1ns</code>) so RTL never sees setup race ambiguity! Always drive synchronously using <code class="font-mono">cb.sig &lt;= val;</code> inside clocking domains.</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 8 -->

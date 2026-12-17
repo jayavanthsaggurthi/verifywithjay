@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 8: UVM Factory Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -161,7 +161,14 @@
   Instance overrides always take precedence over global type overrides. Within the instance override queue, entries are evaluated in <strong>FIFO order</strong> (first registered match wins), unless <code>replace=1</code> explicitly overwrites an earlier rule. Chained type overrides (<code>A &rarr; B &rarr; C</code>) resolve transitively to <code>C</code>, with built-in cycle detection preventing infinite loops. Importantly, any override type MUST be assignment-compatible (a subclass) of the requested type.
 </div></div><div class="uvm-subtopic-block" id="c8-debug"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">8.4</span><span>Factory Inspection &amp; Debugging</span></h4><p>When an override appears ignored, common causes include instantiating via <code>new()</code> instead of <code>create()</code>, registering the override <em>after</em> the component was built, or path wildcard mismatches. The factory provides <code>factory.print(all_types)</code> to dump every registered class, active type overrides, and instance override patterns, plus <code>debug_create_by_type()</code> / <code>find_override_by_type()</code> to trace exactly which rule matched a given instantiation path.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u12_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">IEEE 1800.2 Factory &amp; Type/Instance Resolution Precedence (Clause 8)</h4>
+    <p>Memorize lookup precedence cleanly: <strong>Instance overrides beat Type overrides</strong> regardless of registration order, and explicit <code class="font-mono">create_object_by_type</code> preserves polymorphic substitution cleanly without breaking static type-checking.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

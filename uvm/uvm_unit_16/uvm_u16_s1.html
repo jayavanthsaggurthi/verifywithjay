@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Utilities, Callbacks & Macros (Clauses 20–22), Clause 20: Utility Classes & Global Functions, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -160,7 +160,14 @@
 </figure></div><div class="uvm-subtopic-block" id="c20-root-run"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">20.2</span><span>Global Root, Core Service &amp; Simulation Control (uvm_root, uvm_coreservice_t &amp; run_test)</span></h4><p><strong><code>uvm_root</code></strong> (aliased via global <code>uvm_top</code>) is the implicit singleton root of the component hierarchy (<code>parent == null</code>). Calling global <strong><code>run_test(string test_name="")</code></strong> (typically inside the top HDL module's <code>initial</code> block) bootstraps <code>uvm_coreservice_t</code>, resolves <code>+UVM_TESTNAME</code>, creates <code>uvm_test_top</code> via the factory, invokes <code>phase_runner</code> to execute the full DAG, enforces timeouts (<code>set_timeout()</code>), and calls <code>$finish</code> if <code>finish_on_completion</code> is set.</p>
 <p>In IEEE 1800.2, <strong><code>uvm_coreservice_t</code></strong> (defaulting to <code>uvm_default_coreservice_t</code>) serves as the single inversion-of-control registry for library-wide singletons—<code>uvm_factory</code>, <code>uvm_report_server</code>, <code>uvm_root</code>, default printer/packer/copier/comparer, default <code>uvm_tr_database</code>, and component visitors—allowing advanced users to swap core UVM behaviors cleanly.</p></div><div class="uvm-subtopic-block" id="c20-helpers"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">20.3</span><span>String, Wildcard &amp; Enum Utilities</span></h4><p>Clause 20 also standardizes global utility functions across <code>uvm_pkg</code>: glob/regex matching via <code>uvm_is_match(expr, str)</code> and <code>uvm_glob_to_re()</code>, string splitting (<code>uvm_split_string</code>), hierarchical path parsing, wait-for-delta-cycle synchronization (<code>uvm_wait_for_nba_region()</code>), and enum utilities (<code>uvm_enum_wrapper #(T)::from_name()</code>) for converting CLI strings safely to enumerated types.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u16_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Math, Queue &amp; String Pools Under UVM Utilities (Clause 20)</h4>
+    <p><code class="font-mono">uvm_pool#(KEY, T)</code> and <code class="font-mono">uvm_queue#(T)</code> wrap dynamic shared containers as <code class="font-mono">uvm_object</code> subclasses so global <code class="font-mono">uvm_event_pool</code> or shared scoreboards can be passed via <code class="font-mono">uvm_config_db</code> safely by handle.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

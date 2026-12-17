@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 TLM, Config DB, Components & Sequences (Clauses 12–15), Clause 14: Component Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -160,7 +160,14 @@
   <li><strong>Built-In Comparators:</strong> <code>uvm_in_order_comparator #(T, COMP, CONV)</code> (with specialized <code>uvm_in_order_built_in_comparator</code> and <code>uvm_in_order_class_comparator</code>) pairs two analysis FIFOs (<code>before_export</code> and <code>after_export</code>) to verify FIFO-ordered streams, while <code>uvm_algorithmic_comparator #(BEFORE, AFTER, TRANSFORMER)</code> applies a user transformation function to input transactions before comparing against transformed DUT egress items.</li>
 </ul></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u13_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Component Lifecycle &amp; End-of-Elaboration Topology Audits (Clause 14)</h4>
+    <p>Always print topology (<code class="font-mono">uvm_top.print_topology()</code>) in <code class="font-mono">end_of_elaboration_phase</code> during early bring-up so you visually confirm every Factory override took effect and every TLM port bound properly before time advances.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

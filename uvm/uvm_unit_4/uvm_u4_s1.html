@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Transaction-Level Modeling (TLM-1 & TLM-2.0), 4.1 TLM-1 Ports, Exports, Imps & Hierarchical Wiring, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -164,7 +164,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u4_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Port vs. Export vs. Imp: Decoupling Producers From Consumers</h4>
+    <p>TLM-1 enforces strict compile-time interface contracts cleanly via 3 shapes on architectural block diagrams: <strong>Square Port (<code class="font-mono">uvm_*_port</code>)</strong> = <em>Calls/Requires</em> a method; <strong>Circle Export (<code class="font-mono">uvm_*_export</code>)</strong> = <em>Forwards</em> the contract down through hierarchy; <strong>Filled Circle Imp (<code class="font-mono">uvm_*_imp #(TXN, MY_COMP)</code>)</strong> = <em>Implements</em> the actual function body (<code class="font-mono">write()</code> / <code class="font-mono">put()</code> / <code class="font-mono">get()</code>).</p>
+     <p>Remember connection direction always flows <strong>Initiator Port &rarr; Target Export/Imp</strong>: <code class="font-mono">initiator.port.connect(target.imp);</code>—both for push AND pull operations! Data direction is separate from control direction.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Transaction-Level Modeling (TLM-1 & TLM-2.0), 4.2 Analysis Ports, Subscribers & TLM FIFOs, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -153,24 +153,24 @@
     <span class="text-xs font-mono font-semibold text-rose-300">dual_stream_scb.sv — Clean Dual-FIFO Scoreboard Pattern</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> dual_apb_scoreboard <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_scoreboard</span>;
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_component_utils</span></span>(dual_apb_scoreboard)
-  <span <span class="kw">class</span>="typ">uvm_tlm_analysis_fifo</span> #(apb_item) exp_fifo;
-  <span <span class="kw">class</span>="typ">uvm_tlm_analysis_fifo</span> #(apb_item) act_fifo;
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> dual_apb_scoreboard <span class="kw">extends</span> <span class="typ">uvm_scoreboard</span>;
+  <span class="sys">`<span class="typ">uvm_component_utils</span></span>(dual_apb_scoreboard)
+  <span class="typ">uvm_tlm_analysis_fifo</span> #(apb_item) exp_fifo;
+  <span class="typ">uvm_tlm_analysis_fifo</span> #(apb_item) act_fifo;
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span class="typ">uvm_phase</span> phase);
     <span class="kw">super</span>.build_phase(phase);
     exp_fifo = <span class="kw">new</span>("exp_fifo", <span class="kw">this</span>);
     act_fifo = <span class="kw">new</span>("act_fifo", <span class="kw">this</span>);
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">task</span> run_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">task</span> run_phase(<span class="typ">uvm_phase</span> phase);
     apb_item exp_tr, act_tr;
     <span class="kw">forever</span> <span class="kw">begin</span>
       exp_fifo.get(exp_tr);
       act_fifo.get(act_tr);
       <span class="kw">if</span> (!exp_tr.compare(act_tr))
-        <span <span class="kw">class</span>="sys">`uvm_error</span>("SCB_MISMATCH", <span <span class="kw">class</span>="sys">$sformatf</span>("Exp %s != Act %s", exp_tr.convert2string(), act_tr.convert2string()))
+        <span class="sys">`uvm_error</span>("SCB_MISMATCH", <span class="sys">$sformatf</span>("Exp %s != Act %s", exp_tr.convert2string(), act_tr.convert2string()))
     <span class="kw">end</span>
   <span class="kw">endtask</span>
 <span class="kw">endclass</span></code></pre>
@@ -180,7 +180,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u4_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Broadcast Power: <code class="font-mono">uvm_analysis_port</code> &amp; Zero-Time <code class="font-mono">uvm_tlm_analysis_fifo</code></h4>
+    <p>Why is <code class="font-mono">uvm_analysis_port</code> the backbone of every monitor? Because <code class="font-mono">write(tx)</code> is a <strong>zero-time non-blocking broadcast</strong> (<code class="font-mono">function void</code>) supporting <strong>0 to N subscribers</strong> simultaneously (scoreboard, coverage collector, logger, predictor)! A monitor NEVER checks how many listeners are connected.</p>
+     <p>Because <code class="font-mono">write()</code> cannot consume time, connecting to a scoreboard that compares out-of-order streams goes cleanly through a built-in <strong><code class="font-mono">uvm_tlm_analysis_fifo #(T)</code></strong> (whose <code class="font-mono">analysis_export</code> stores incoming writes non-blockingly so scoreboard <code class="font-mono">run_phase</code> can call blocking <code class="font-mono">fifo.get(tr)</code> at leisure!).</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

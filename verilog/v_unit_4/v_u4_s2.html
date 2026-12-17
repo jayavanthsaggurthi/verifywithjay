@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Tasks, Functions, Timing Checks, UDPs & Synthesis, 4.2 Timing Checks, Switch-Level, UDPs, PLI & Logic Synthesis, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -178,6 +178,13 @@
 <text fill="#166534" font-size="9.5" text-anchor="middle" x="605" y="142">en_q stable while clk=1 → glitch-free gated clock</text>
 </svg>
 </figure>
+
+<div data-vwj-enriched="v_u4_s2">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">Synthesis Directives, Latch Prevention &amp; <code class="font-mono">generate</code> Elaboration</h4>
+    <p><code class="font-mono">generate ... for (genvar i = 0; ...)</code> executes during <strong>compile-time elaboration</strong>—before time $t=0$ even starts—creating physical hardware arrays of replicated blocks. Meanwhile, any incomplete <code class="font-mono">if</code> or <code class="font-mono">case</code> without a <code class="font-mono">default</code> inside <code class="font-mono">always @(*)</code> forces synthesis to infer an unintended transparent <strong>latch</strong> to remember old values when branches miss—break every latch bug by assigning default values at the top of <code class="font-mono">always @(*)</code>!</p>
+  </div>
+</div>
 </div>
 
 </section>

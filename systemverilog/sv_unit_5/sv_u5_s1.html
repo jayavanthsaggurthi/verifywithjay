@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Procedural Blocks, Assignments & Control Flow, 5.1 Procedural Blocks, Assignments & Control Flow, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -225,6 +225,13 @@
   <span class="cmt">// comb_y=10 ff_y=10</span>
   <span class="cmt">// final block summary at T=16</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u5_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200"><code class="font-mono">always_comb</code>, <code class="font-mono">always_ff</code> &amp; <code class="font-mono">unique case</code> Synthesis Guarantees</h4>
+    <p>Unlike Verilog's <code class="font-mono">always @(*)</code>, SystemVerilog's <code class="font-mono">always_comb</code> automatically executes once at time $t=0$, forbids multiple drivers on its LHS variable across any other block, and inspects called functions inside its sensitivity list! Adding <code class="font-mono">unique case</code> asserts at runtime if zero branches match or two branches overlap—catching synthesis full_case/parallel_case mismatches immediately.</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 5 -->

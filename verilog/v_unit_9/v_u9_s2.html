@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM) | verifywithjay</title>
+  <meta name="description" content="Understand UART start/data/stop serial frame theory, baud-rate clock enable division, LSB-first shifting, and a complete synthesizable Verilog UART transmitter ready for VeriLab simulation.">
+  <meta name="keywords" content="Verilog HDL, Industry RTL Capstone: Reset Bridges, UART &amp; Async CDC FIFO, 9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_9/v_u9_s2.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM) | verifywithjay">
+    <meta property="og:description" content="Understand UART start/data/stop serial frame theory, baud-rate clock enable division, LSB-first shifting, and a complete synthesizable Verilog UART transmitter ready for VeriLab simulation.">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_9/v_u9_s2.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Industry RTL Capstone: Reset Bridges, UART & Async CDC FIFO">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM) | verifywithjay">
+    <meta name="twitter:description" content="Understand UART start/data/stop serial frame theory, baud-rate clock enable division, LSB-first shifting, and a complete synthesizable Verilog UART transmitter ready for VeriLab simulation.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM)",
+  "description": "Understand UART start/data/stop serial frame theory, baud-rate clock enable division, LSB-first shifting, and a complete synthesizable Verilog UART transmitter ready for VeriLab simulation.",
+  "url": "https://verifywithjay.in/verilog/v_unit_9/v_u9_s2.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Industry RTL Capstone: Reset Bridges, UART & Async CDC FIFO, 9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
+</head>
+<body data-track="verilog">
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="verilog" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Industry RTL Capstone: Reset Bridges, UART &amp; Async CDC FIFO</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 9
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          9.2 Parameterized UART Transmitter (Baud Tick Generator + Frame FSM)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
+          Understand UART start/data/stop serial frame theory, baud-rate clock enable division, LSB-first shifting, and a complete synthesizable Verilog UART transmitter ready for VeriLab simulation.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Industry RTL Capstone: Reset Bridges, UART &amp; Async CDC FIFO</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-10 space-y-6 unit-single-col">
+<div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+  <div class="border-l-4 border-emerald-500 pl-4 py-1">
+    <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Unit 9 · Industry RTL Capstone</div>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">9.2 Parameterized UART Transmitter (8N1 Serial Protocol)</h2>
+  </div>
+  <div class="space-y-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <p><strong>Protocol Mechanics:</strong> UART (Universal Asynchronous Receiver-Transmitter) transmits bytes over a single wire (<code class="font-mono">tx</code>) with no shared clock wire. Both sides agree on a baud rate (e.g., 115,200 bps). Idle line stays HIGH (<code class="font-mono">1</code>). Sending a byte drives: <strong>1 Start Bit (<code class="font-mono">0</code>)</strong> &rarr; <strong>8 Data Bits (LSB <code class="font-mono">data[0]</code> first!)</strong> &rarr; <strong>1 Stop Bit (<code class="font-mono">1</code>)</strong>.</p>
+    <p><strong>RTL Best Practice (Clock-Enable Divider vs. Divided Clock):</strong> Never drive internal FFs from a generated slower clock wire (<code class="font-mono">always @(posedge baud_clk)</code>)—that breaks STA clock trees! Instead, clock everything from system <code class="font-mono">clk</code> and generate a single-cycle <code class="font-mono">baud_tick</code> strobe pulse every <code class="font-mono">CLKS_PER_BIT</code> cycles.</p>
+  </div>
+  <pre class="bg-slate-950 text-slate-100 rounded-xl p-4 overflow-x-auto text-xs font-mono leading-relaxed"><code>`timescale 1ns/1ps
+module uart_tx #(parameter integer CLKS_PER_BIT = 4) (
+  input  wire       clk,
+  input  wire       rst_n,
+  input  wire       tx_start,
+  input  wire [7:0] tx_data,
+  output reg        tx_line,
+  output wire       tx_busy
+);
+  localparam [1:0] S_IDLE = 2'd0, S_START = 2'd1, S_DATA = 2'd2, S_STOP = 2'd3;
+  reg [1:0] state;
+  reg [15:0] clk_cnt;
+  reg [2:0]  bit_idx;
+  reg [7:0]  shift_reg;
+
+  assign tx_busy = (state != S_IDLE);
+
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      state <= S_IDLE; tx_line <= 1'b1; clk_cnt <= 16'd0; bit_idx <= 3'd0; shift_reg <= 8'd0;
+    end else begin
+      case (state)
+        S_IDLE: begin
+          tx_line <= 1'b1;
+          clk_cnt <= 16'd0;
+          if (tx_start) begin
+            shift_reg <= tx_data;
+            state <= S_START;
+          end
+        end
+        S_START: begin
+          tx_line <= 1'b0;
+          if (clk_cnt == CLKS_PER_BIT - 1) begin
+            clk_cnt <= 16'd0; bit_idx <= 3'd0; state <= S_DATA;
+          end else clk_cnt <= clk_cnt + 16'd1;
+        end
+        S_DATA: begin
+          tx_line <= shift_reg[bit_idx];
+          if (clk_cnt == CLKS_PER_BIT - 1) begin
+            clk_cnt <= 16'd0;
+            if (bit_idx == 3'd7) state <= S_STOP;
+            else bit_idx <= bit_idx + 3'd1;
+          end else clk_cnt <= clk_cnt + 16'd1;
+        end
+        S_STOP: begin
+          tx_line <= 1'b1;
+          if (clk_cnt == CLKS_PER_BIT - 1) begin
+            clk_cnt <= 16'd0; state <= S_IDLE;
+          end else clk_cnt <= clk_cnt + 16'd1;
+        end
+      endcase
+    end
+  end
+endmodule</code></pre>
+</div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
+
+  <script>
+    // Initialize KaTeX & static page interactive controls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (targetTab) {
+              panels.forEach(p => {
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

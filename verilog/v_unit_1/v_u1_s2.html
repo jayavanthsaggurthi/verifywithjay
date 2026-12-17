@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Foundations, VLSI Design Flow & Data Types, 1.2 Lexical Conventions, Data Types, System Tasks & Directives, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -163,6 +163,14 @@
 <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-sm">
 <div class="font-bold text-amber-900 dark:text-amber-300">DV Pitfall: Negative Based Constants (-'d10 / 5) &amp; Escaped Identifiers</div>
 <p class="text-amber-800 dark:text-amber-200/90 mt-1">Putting <code class="font-mono text-xs">-</code> before an unsigned based constant (<code class="font-mono text-xs">-'d10</code>) converts it to unsigned <code class="font-mono text-xs">2^32 - 10 = 4294967286</code>, so <code class="font-mono text-xs">-'d10 / 5</code> evaluates to <code class="font-mono text-xs">858993457</code> instead of <code class="font-mono text-xs">-2</code>! Also, always leave a trailing space after an escaped identifier (<code class="font-mono text-xs">wire \a+b-c ;</code>) so <code class="font-mono text-xs">;</code> is not absorbed into the name.</p>
+</div>
+
+<div data-vwj-enriched="v_u1_s2">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">Wire vs. Reg Myth-Buster (The #1 Beginner Confusion in Verilog)</h4>
+    <p>Contrary to its name, a Verilog <code class="font-mono">reg</code> does <strong>NOT</strong> automatically create a hardware flip-flop! Per IEEE 1364: <code class="font-mono">wire</code> represents a physical net driven continuously (by <code class="font-mono">assign</code> or a module output port), whereas <code class="font-mono">reg</code> is simply a <em>variable capable of holding a value between procedural assignments inside <code class="font-mono">always</code> / <code class="font-mono">initial</code> blocks</em>.</p>
+    <p>Inside <code class="font-mono">always @(*)</code>, a <code class="font-mono">reg</code> synthesizes to pure combinational gates (zero flip-flops!). Inside <code class="font-mono">always @(posedge clk)</code>, that same <code class="font-mono">reg</code> synthesizes to an edge-triggered flip-flop. (SystemVerilog later introduced <code class="font-mono">logic</code> specifically to end this naming confusion!)</p>
+  </div>
 </div>
 </div>
 

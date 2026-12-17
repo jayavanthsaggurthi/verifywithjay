@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 11. 3:8 Decoder & 4:16 Expansion Using Two 3:8 Decoders, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -144,6 +144,7 @@
 <p>Feed the lower 3 address bits ($A_{2}, A_{1}, A_{0}$) in parallel to both 3:8 Decoders. Use the MSB ($A_{3}$) as a complementary chip-select through the Enable pins:</p>
 <ul class="de-pdf-list"><li>$A_{3} =0$<strong>:</strong> Inverter makes top decoder's $E= 1$, enabling $D_{0}-D_{7}$ while disabling bottom ($D_{8}-D_{15} =0$).</li><li>$A_{3} =1$<strong>:</strong> Bottom decoder's $E= 1$, enabling $D_{8}-D_{15}$ while disabling top ($D_{0}-D_{7} =0$).</li></ul>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p055_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u4_s11"><div class="de-callout" style="margin-top:16px"><h4>Priority Encoder Theory: Interrupt Arbitration &amp; MSB-First Resolution</h4><p>A Priority Encoder resolves simultaneous active requests deterministically by masking lower-priority bits whenever any higher-priority line is <code class="de-code-chip">1</code> (interrupt controllers like ARM GIC use priority encoders!). Its truth table uses <strong>Don't-Care (<code class="de-code-chip">X</code>)</strong> flags on lower-priority bits once a higher bit is <code class="de-code-chip">1</code>, plus a mandatory <code class="de-code-chip">V</code> (Valid) output ($D_0 + D_1 + D_2 + D_3$).</p></div></div>
       </div>
 
       <!-- Navigation -->

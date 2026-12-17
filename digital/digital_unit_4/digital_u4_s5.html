@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 5. 1:4 Demultiplexer (1:4 DMUX), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -147,6 +147,7 @@
 <h4 class="de-subsec-heading">5.5 Gate-Level &amp; Universal Realizations</h4>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p047_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Universal NAND-Only Realization (</strong>10 Gates<strong>):</strong> <code class="de-code-chip">2 NAND inverters (S1', S0') + 4 NAND3 + 4 NAND2 output inverters</code> (<code class="de-code-chip">Y0..Y3</code> active-high; if active-low outputs <code class="de-code-chip">Y0'..Y3'</code> are acceptable, only <code class="de-code-chip">6</code> NAND gates!).</li><li><strong>Universal NOR-Only Realization (</strong>7 Gates<strong>):</strong> <code class="de-code-chip">3 NOR inverters (S1', S0', D') + 4 NOR3</code> (<code class="de-code-chip">Y0 = (S1 + S0 + D')'</code>, <code class="de-code-chip">Y1 =</code> <code class="de-code-chip">(S1 + S0' + D')'</code>, <code class="de-code-chip">Y2 = (S1' + S0 + D')'</code>, <code class="de-code-chip">Y3 = (S1' + S0' + D')'</code>).</li></ul>
+<div data-vwj-enriched="digital_u4_s5"><div class="de-callout" style="margin-top:16px"><h4>Demultiplexer (1:$2^n$): Serial Data Distributor vs. Decoder</h4><p>A 1:$2^n$ Demultiplexer routes a single incoming data wire $D_{in}$ onto the selected output line $Y_k = m_k(S) \cdot D_{in}$ while forcing all unselected outputs to <code class="de-code-chip">0</code>. Notice that tying $D_{in} = 1$ (or using $D_{in}$ as an Enable pin!) makes a DEMUX and an $n : 2^n$ Decoder <strong>mathematically identical circuits</strong>!</p></div></div>
       </div>
 
       <!-- Navigation -->

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Test Classes, Scoreboards & Coverage, 7.2 Checking DUT Correctness & Scoreboards, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -152,7 +152,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u7_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Out-of-Order Scoreboarding &amp; Reference Predictor Patterns</h4>
+    <p>In pipelined or multi-channel DUTs (AXI4, switches, caches), packets enter in order A, B, C and leave as B, C, A. Instead of a naive 1-entry variable or single FIFO, match responses by <code class="font-mono">transaction_id</code> (or tag/address) inside associative buckets <code class="font-mono">exp_q[id][$]</code>—and always implement <code class="font-mono">uvm_in_order_comparator</code> only when strict FIFO ordering is a protocol requirement.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

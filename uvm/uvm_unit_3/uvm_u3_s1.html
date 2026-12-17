@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, UVM Factory, Overrides & Callbacks, 3.1 The Built-In UVM Factory & Overrides, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -156,7 +156,7 @@
     <span class="text-xs font-mono font-semibold text-rose-300">factory_override_test.sv — Swapping Error Packet &amp; Custom Driver</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span class="typ">uvm_phase</span> phase);
   <span class="cmt">// 1. Replace base transaction with parity-error transaction globally</span>
   eth_pkt::type_id::set_type_override(eth_bad_crc_pkt::get_type());
 
@@ -171,7 +171,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u3_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Why Never Call <code class="font-mono">new()</code> Directly: Understanding Factory Overrides</h4>
+    <p>Calling <code class="font-mono">drv = new("drv", this);</code> hard-codes <code class="font-mono">apb_driver</code> permanently—forcing you to duplicate testbenches for an error-injecting test. Instead, calling <code class="font-mono">drv = apb_driver::type_id::create("drv", this);</code> asks the central singleton <strong><code class="font-mono">uvm_factory</code></strong> lookup table which subclass type to instantiate!</p>
+     <p>A test can then execute <code class="font-mono">set_type_override_by_type(apb_driver::get_type(), faulty_apb_driver::get_type())</code> (or instance-specific <code class="font-mono">set_inst_override_by_type("env.agent_0.drv", ...)</code>) inside its <code class="font-mono">build_phase</code> <em>before</em> constructing <code class="font-mono">env</code>, morphing deep internal agents or sequence items without editing a single line of <code class="font-mono">env</code> code! (Remember subclass constructor arguments MUST keep matching defaults.)</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

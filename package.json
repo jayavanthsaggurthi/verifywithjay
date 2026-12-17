@@ -15,7 +15,8 @@
     "generate:all": "npm run extract:all && npm run generate:static",
     "lint": "eslint js/**/*.js",
     "format": "prettier --write \"**/*.{js,json,css,html,md}\"",
-    "check:security": "node scripts/security-check.cjs"
+    "check:security": "node scripts/security-check.cjs",
+    "verilab:server": "node runner/verilator-server.mjs"
   },
   "keywords": [
     "asic",

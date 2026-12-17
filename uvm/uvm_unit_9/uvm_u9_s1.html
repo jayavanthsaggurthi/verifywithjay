@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Predefined RAL Sequences & Register Verification, 9.1 Integrating RAL with Bus Adapters & Predictors, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -155,15 +155,15 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_reg_adapter.sv — Bidirectional Bus Translation &amp; Explicit Predictor Hookup</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_reg_adapter <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_reg_adapter</span>;
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_object_utils</span></span>(apb_reg_adapter)
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_reg_adapter <span class="kw">extends</span> <span class="typ">uvm_reg_adapter</span>;
+  <span class="sys">`<span class="typ">uvm_object_utils</span></span>(apb_reg_adapter)
   <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name = "apb_reg_adapter");
     <span class="kw">super</span>.<span class="kw">new</span>(name);
-    supports_byte_enable = <span <span class="kw">class</span>="num">0</span>;
-    provides_responses   = <span <span class="kw">class</span>="num">0</span>;
+    supports_byte_enable = <span class="num">0</span>;
+    provides_responses   = <span class="num">0</span>;
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span <span class="kw">class</span>="typ">uvm_sequence_item</span> reg2bus(<span class="kw">const</span> <span class="kw">ref</span> uvm_reg_bus_op rw);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="typ">uvm_sequence_item</span> reg2bus(<span class="kw">const</span> <span class="kw">ref</span> uvm_reg_bus_op rw);
     apb_seq_item item = apb_seq_item::type_id::create("item");
     item.dir  = (rw.kind == UVM_READ) ? APB_READ : APB_WRITE;
     item.addr = rw.addr;
@@ -171,9 +171,9 @@
     <span class="kw">return</span> item;
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> bus2reg(<span <span class="kw">class</span>="typ">uvm_sequence_item</span> bus_item, <span class="kw">ref</span> uvm_reg_bus_op rw);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> bus2reg(<span class="typ">uvm_sequence_item</span> bus_item, <span class="kw">ref</span> uvm_reg_bus_op rw);
     apb_seq_item item;
-    <span class="kw">if</span> (!<span <span class="kw">class</span>="sys">$cast</span>(item, bus_item)) <span <span class="kw">class</span>="sys">`uvm_fatal</span>("CAST", "Invalid bus item in bus2reg")
+    <span class="kw">if</span> (!<span class="sys">$cast</span>(item, bus_item)) <span class="sys">`uvm_fatal</span>("CAST", "Invalid bus item in bus2reg")
     rw.kind   = (item.dir == APB_READ) ? UVM_READ : UVM_WRITE;
     rw.addr   = item.addr;
     rw.data   = (item.dir == APB_READ) ? item.rdata : item.data;
@@ -183,7 +183,7 @@
 
 <span class="cmt">// Inside env::connect_phase (Explicit Prediction):</span>
 reg_model.default_map.set_sequencer(agent.seqr, adapter);
-reg_model.default_map.set_auto_predict(<span <span class="kw">class</span>="num">0</span>);
+reg_model.default_map.set_auto_predict(<span class="num">0</span>);
 predictor.map     = reg_model.default_map;
 predictor.adapter = adapter;
 agent.mon.ap.connect(predictor.bus_in);</code></pre>
@@ -193,7 +193,14 @@ agent.mon.ap.connect(predictor.bus_in);</code></pre>
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u9_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Using Built-In RAL Bit-Bash &amp; Reset Sequences Without Writing Custom Code</h4>
+    <p>UVM ships battle-tested built-in register sequences (<code class="font-mono">uvm_reg_hw_reset_seq</code>, <code class="font-mono">uvm_reg_bit_bash_seq</code>, <code class="font-mono">uvm_reg_access_seq</code>) that automatically verify power-on reset values, walking-1/0 bits across RW/RO/W1C attributes, and frontdoor vs backdoor equivalence across thousands of registers in minutes! Exclude volatile or clock-gating control registers cleanly via <code class="font-mono">uvm_resource_db#(bit)::set({"REG::", r.get_full_name()}, "NO_REG_TESTS", 1)</code>.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

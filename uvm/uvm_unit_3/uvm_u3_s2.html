@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, UVM Factory, Overrides & Callbacks, 3.2 Callbacks & Extension Hooks (uvm_callbacks), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -153,17 +153,17 @@
     <span class="text-xs font-mono font-semibold text-rose-300">driver_callback_ex.sv — Corrupted Transfer Hook</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_drv_cb <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_callback</span>;
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_drv_cb <span class="kw">extends</span> <span class="typ">uvm_callback</span>;
   <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name = "apb_drv_cb"); <span class="kw">super</span>.<span class="kw">new</span>(name); <span class="kw">endfunction</span>
   <span class="kw">virtual</span> <span class="kw">task</span> pre_transfer(apb_seq_item tr); <span class="kw">endtask</span>
 <span class="kw">endclass</span>
 
-<span class="kw">class</span> apb_driver <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_driver</span> #(apb_seq_item);
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_component_utils</span></span>(apb_driver)
-  <span <span class="kw">class</span>="sys">`uvm_register_cb</span>(apb_driver, apb_drv_cb)
+<span class="kw">class</span> apb_driver <span class="kw">extends</span> <span class="typ">uvm_driver</span> #(apb_seq_item);
+  <span class="sys">`<span class="typ">uvm_component_utils</span></span>(apb_driver)
+  <span class="sys">`uvm_register_cb</span>(apb_driver, apb_drv_cb)
   <span class="cmt">// Inside drive task:</span>
   <span class="kw">virtual</span> <span class="kw">task</span> drive_item(apb_seq_item tr);
-    <span <span class="kw">class</span>="sys">`uvm_do_callbacks</span>(apb_driver, apb_drv_cb, pre_transfer(tr))
+    <span class="sys">`uvm_do_callbacks</span>(apb_driver, apb_drv_cb, pre_transfer(tr))
     <span class="cmt">// Drive pins onto vif...</span>
   <span class="kw">endtask</span>
 <span class="kw">endclass</span></code></pre>
@@ -173,7 +173,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u3_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Factory Overrides vs. UVM Callbacks: Choosing the Right Injection Hook</h4>
+    <p>Use a <strong>Factory Override</strong> when replacing a class wholesale (e.g., substituting an extended packet constraint everywhere). Use <strong>UVM Callbacks (<code class="font-mono">uvm_callbacks</code>)</strong> when inserting localized behavior at pre-defined hooks inside a frozen driver/monitor (such as corrupting a single CRC byte right before driving onto pins on cycle 5) <em>without</em> subclassing and breaking complex driver internals!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

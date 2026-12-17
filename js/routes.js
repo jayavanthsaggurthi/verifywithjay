@@ -1,6 +1,24 @@
 // Auto-generated topic routes for direct topic links & Google-searchable static pages
 (function () {
   window.VWJ_TOPIC_ROUTES = {
+  "digital_u0_s1": {
+    "track": "digital",
+    "topic": "digital_unit_0",
+    "path": "/digital/digital_unit_0/digital_u0_s1.html",
+    "rel": "digital/digital_unit_0/digital_u0_s1.html"
+  },
+  "digital_u0_s2": {
+    "track": "digital",
+    "topic": "digital_unit_0",
+    "path": "/digital/digital_unit_0/digital_u0_s2.html",
+    "rel": "digital/digital_unit_0/digital_u0_s2.html"
+  },
+  "digital_u0_s3": {
+    "track": "digital",
+    "topic": "digital_unit_0",
+    "path": "/digital/digital_unit_0/digital_u0_s3.html",
+    "rel": "digital/digital_unit_0/digital_u0_s3.html"
+  },
   "digital_u1_s1": {
     "track": "digital",
     "topic": "digital_unit_1",
@@ -247,6 +265,12 @@
     "path": "/digital/digital_unit_5/digital_u5_s8.html",
     "rel": "digital/digital_unit_5/digital_u5_s8.html"
   },
+  "digital_u5_s9": {
+    "track": "digital",
+    "topic": "digital_unit_5",
+    "path": "/digital/digital_unit_5/digital_u5_s9.html",
+    "rel": "digital/digital_unit_5/digital_u5_s9.html"
+  },
   "digital_u6_s1": {
     "track": "digital",
     "topic": "digital_unit_6",
@@ -270,6 +294,12 @@
     "topic": "digital_unit_6",
     "path": "/digital/digital_unit_6/digital_u6_s4.html",
     "rel": "digital/digital_unit_6/digital_u6_s4.html"
+  },
+  "digital_u6_s5": {
+    "track": "digital",
+    "topic": "digital_unit_6",
+    "path": "/digital/digital_unit_6/digital_u6_s5.html",
+    "rel": "digital/digital_unit_6/digital_u6_s5.html"
   },
   "digital_u7_s1": {
     "track": "digital",
@@ -451,6 +481,24 @@
     "path": "/verilog/v_unit_7/v_u7_s4.html",
     "rel": "verilog/v_unit_7/v_u7_s4.html"
   },
+  "v_u9_s1": {
+    "track": "verilog",
+    "topic": "v_unit_9",
+    "path": "/verilog/v_unit_9/v_u9_s1.html",
+    "rel": "verilog/v_unit_9/v_u9_s1.html"
+  },
+  "v_u9_s2": {
+    "track": "verilog",
+    "topic": "v_unit_9",
+    "path": "/verilog/v_unit_9/v_u9_s2.html",
+    "rel": "verilog/v_unit_9/v_u9_s2.html"
+  },
+  "v_u9_s3": {
+    "track": "verilog",
+    "topic": "v_unit_9",
+    "path": "/verilog/v_unit_9/v_u9_s3.html",
+    "rel": "verilog/v_unit_9/v_u9_s3.html"
+  },
   "v_u8_s1": {
     "track": "verilog",
     "topic": "v_unit_8",
@@ -546,6 +594,12 @@
     "topic": "sv_unit_15",
     "path": "/systemverilog/sv_unit_15/sv_u15_s1.html",
     "rel": "systemverilog/sv_unit_15/sv_u15_s1.html"
+  },
+  "sv_u17_s1": {
+    "track": "systemverilog",
+    "topic": "sv_unit_17",
+    "path": "/systemverilog/sv_unit_17/sv_u17_s1.html",
+    "rel": "systemverilog/sv_unit_17/sv_u17_s1.html"
   },
   "sv_u16_s1": {
     "track": "systemverilog",
@@ -870,6 +924,12 @@
     "topic": "uvm_unit_18",
     "path": "/uvm/uvm_unit_18/uvm_u18_s2.html",
     "rel": "uvm/uvm_unit_18/uvm_u18_s2.html"
+  },
+  "uvm_u18_s3": {
+    "track": "uvm",
+    "topic": "uvm_unit_18",
+    "path": "/uvm/uvm_unit_18/uvm_u18_s3.html",
+    "rel": "uvm/uvm_unit_18/uvm_u18_s3.html"
   }
 };
 

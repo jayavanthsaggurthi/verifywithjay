@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 10. 2:4 Decoder (Active-High & Active-Low Enable), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -149,6 +149,7 @@
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p054_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 
 <div class="vwj-sim-slot" data-sim="decoder_2to4_lab"></div>
+<div data-vwj-enriched="digital_u4_s10"><div class="de-callout" style="margin-top:16px"><h4>4:2 &amp; 8:3 Encoder Equations &amp; Active-Input Validation</h4><p>For an 8:3 encoder with one-hot inputs $D_0\dots D_7$, output bit $Y_0 = D_1 + D_3 + D_5 + D_7$ (odd indices), $Y_1 = D_2 + D_3 + D_6 + D_7$, and $Y_2 = D_4 + D_5 + D_6 + D_7$. Notice $D_0$ never appears in $Y_2 Y_1 Y_0$—output <code class="de-code-chip">000</code> occurs both when $D_0=1$ AND when all inputs are <code class="de-code-chip">0</code>! Always generate a <code class="de-code-chip">Valid</code> bit whenever distinguishing idle from input 0.</p></div></div>
       </div>
 
       <!-- Navigation -->

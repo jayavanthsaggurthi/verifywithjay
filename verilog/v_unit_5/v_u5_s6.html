@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Multi-Style Combinational Circuits (Adders, Encoders & ALU), Circuits 17 & 18: 4-Bit Binary-to-Gray & Gray-to-Binary Code Converters, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -205,7 +205,11 @@ module stimulus_gray2bin;
   end
 endmodule</code></pre>
         </div>
-      </div>
+      
+<div data-vwj-enriched="v_u5_s6">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-4 mt-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Signed Comparison Pitfall:</strong> In Verilog, <code class="font-mono">reg [7:0] a, b</code> compares <strong>unsigned</strong> by default! If holding 2's complement values, you MUST declare <code class="font-mono">signed</code> (<code class="font-mono">input wire signed [7:0] a</code>) or <code class="font-mono">$signed(a) &lt; $signed(b)</code>, otherwise <code class="font-mono">-1 (8'hFF)</code> evaluates greater than <code class="font-mono">+1 (8'h01)</code>!</div>
+</div>
+</div>
 
       
     </section>

@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Multi-Style Combinational Circuits (Adders, Encoders & ALU), Circuit 14: 4:2 Priority Encoder (With valid Output), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -219,7 +219,11 @@ module stimulus_pri_enc4_2;
   end
 endmodule</code></pre>
         </div>
-      </div>
+      
+<div data-vwj-enriched="v_u5_s5">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-4 mt-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Casez Priority Encoding Tip:</strong> <code class="font-mono">casez</code> treats <code class="font-mono">?</code> as a wildcard don't-care, letting you write crystal-clear priority encoders (<code class="font-mono">4'b1???: idx = 3;</code>) in 5 readable lines—just watch out if an unexpected <code class="font-mono">Z</code> on an input port accidentally matches a <code class="font-mono">?</code> pattern in simulation!</div>
+</div>
+</div>
 
       
     </section>

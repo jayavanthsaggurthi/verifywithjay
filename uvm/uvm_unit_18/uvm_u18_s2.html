@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, AMBA APB UVM Testbench Architecture & Sanity Suite, 18.2 AMBA APB Basic Sanity Test Cases & Sequence Library, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -390,7 +390,14 @@ vcs -full64 -sverilog -ntb_opts uvm-1.2 apb_if.sv apb_reg_slave.sv apb_tb_pkg.sv
         <strong>Sanity Bring-Up Tip:</strong> Always configure a short <code>set_drain_time(this, 50ns)</code> in your sanity tests so the monitor finishes sampling the final <code>posedge pclk</code> completion edge before <code>run_phase</code> drops objections and jumps into <code>extract_phase</code>.
       </div>
     </div>
+  
+<div data-vwj-enriched="uvm_u18_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Extending Sanity Tests Into Regression Coverage (Next Steps Beyond Write-Readback)</h4>
+    <p>Once <code class="font-mono">apb_sanity_rw_test</code> passes cleanly (writing <code class="font-mono">0xCAFEBABE</code> to <code class="font-mono">0x04</code> and reading it back!), professional DV engineers layer three follow-up tests using Factory overrides + new sequences without touching the env: (1) <strong>Back-to-Back Walking-1s Sweep</strong> across all 16 registers (<code class="font-mono">0x00..0x3C</code>), (2) <strong>Out-of-Range Error Test</strong> hitting <code class="font-mono">addr &gt;= 0x40</code> and verifying <code class="font-mono">PSLVERR==1</code> + <code class="font-mono">0xDEAD_FA11</code>, and (3) <strong>Mid-Transfer Reset Recovery Test</strong> asserting <code class="font-mono">preset_n=0</code> during <code class="font-mono">PENABLE=1</code>!</p>
   </div>
+</div>
+</div>
   
   
 </section>

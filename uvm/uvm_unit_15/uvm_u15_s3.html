@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Register Abstraction Layer (Clauses 17–19), Clause 19: Predefined Register & Memory Sequences, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -149,7 +149,14 @@
   <li><strong><code>uvm_mem_walk_seq</code> &amp; <code>uvm_mem_access_seq</code>:</strong> Exercises <code>uvm_mem</code> address spaces using marching/walking-ones and address-dependent patterns to uncover stuck address bits, aliased banks, and frontdoor/backdoor mismatches.</li>
 </ul></div><div class="uvm-subtopic-block" id="c19-shared-suite"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">19.3</span><span>Shared Access &amp; Built-In Test Suites</span></h4><p><strong><code>uvm_reg_shared_access_seq</code></strong> (and <code>uvm_reg_mem_shared_access_seq</code>) targets registers/memories reachable through multiple address maps, writing through Map A and verifying visibility through Map B according to each map's access rights. Finally, <strong><code>uvm_reg_mem_built_in_seq</code></strong> bundles all standard register and memory verification sequences into a single configurable one-shot regression suite.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u15_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">RAL Memory Regions &amp; Backdoor Burst Preloading</h4>
+    <p><code class="font-mono">uvm_mem</code> models large RAMs <em>without</em> allocating millions of individual shadow register mirror objects (preventing multi-GB host memory bloat!) while supporting fast <code class="font-mono">burst_write</code>/<code class="font-mono">burst_read</code> and backdoor initialization.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

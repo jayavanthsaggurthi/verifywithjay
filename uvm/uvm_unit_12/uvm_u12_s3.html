@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 9: Phasing Architecture & Lifecycle, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -180,7 +180,14 @@
 </figure></div><div class="uvm-subtopic-block" id="c9-state-transitions"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">9.5</span><span>Phase State, Timeouts &amp; Objection Transitions</span></h4><p>Each <code>uvm_phase</code> node traverses a deterministic state machine (<code>uvm_phase_state</code>): <code>UVM_PHASE_DORMANT</code> &rarr; <code>SCHEDULED</code> &rarr; <code>SYNCING</code> &rarr; <code>STARTED</code> &rarr; <code>EXECUTING</code> &rarr; <code>READY_TO_END</code> &rarr; <code>ENDED</code> &rarr; <code>DONE</code> (plus <code>JUMPING</code> on jump). When all objections for an executing task phase reach zero, the phase enters <code>UVM_PHASE_READY_TO_END</code> and invokes <code>phase_ready_to_end()</code> callbacks across components—giving scoreboards or monitors one last chance to raise an objection if in-flight packets are still draining from the DUT. To prevent infinite livelock if a component repeatedly re-raises and drops an objection, <code>uvm_coreservice_t</code> bounds iterations via <code>max_ready_to_end_iterations</code> (default 20), and <code>uvm_root::set_timeout()</code> / <code>+UVM_TIMEOUT</code> enforces a global simulation watchdog.</p>
 <p>IEEE 1800.2 also supports <strong>User-Defined Phases</strong> (extending <code>uvm_topdown_phase</code>, <code>uvm_bottomup_phase</code>, or <code>uvm_task_phase</code> and inserting them via <code>schedule.add()</code>) as well as automatic sequence-level phase objection via <code>set_automatic_phase_objection(1)</code>.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u12_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Understanding Task Phases, Domains &amp; Reset-Jump Mechanics (Clause 9)</h4>
+    <p>Unlike single monolithic <code class="font-mono">run_phase</code>, the 12 IEEE 1800.2 runtime phases (<code class="font-mono">pre_reset &rarr; reset &rarr; configure &rarr; main &rarr; shutdown</code>) let multi-block envs perform on-the-fly reset (<code class="font-mono">phase.jump(uvm_reset_phase::get())</code>) cleanly—just beware mixing <code class="font-mono">run_phase</code> VIPs and <code class="font-mono">main_phase</code> VIPs without careful domain synchronization!</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

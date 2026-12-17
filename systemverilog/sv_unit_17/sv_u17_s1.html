@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification &amp; Tape-Out Signoff | verifywithjay</title>
+  <meta name="description" content="Learn how DV teams attach SVA assertion monitors cleanly to third-party or frozen RTL using SystemVerilog bind, verify CDC/RDC synchronizers, and measure signoff readiness across Code + Functional Coverage.">
+  <meta name="keywords" content="SystemVerilog, CDC/RDC Signoff, Bind SVA Protocol Checkers &amp; Coverage Closure, 17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification &amp; Tape-Out Signoff, ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/systemverilog/sv_unit_17/sv_u17_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification &amp; Tape-Out Signoff | verifywithjay">
+    <meta property="og:description" content="Learn how DV teams attach SVA assertion monitors cleanly to third-party or frozen RTL using SystemVerilog bind, verify CDC/RDC synchronizers, and measure signoff readiness across Code + Functional Coverage.">
+    <meta property="og:url" content="https://verifywithjay.in/systemverilog/sv_unit_17/sv_u17_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="SystemVerilog">
+    <meta property="article:tag" content="CDC/RDC Signoff, Bind SVA Protocol Checkers & Coverage Closure">
+    <meta property="article:tag" content="Advanced">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification &amp; Tape-Out Signoff | verifywithjay">
+    <meta name="twitter:description" content="Learn how DV teams attach SVA assertion monitors cleanly to third-party or frozen RTL using SystemVerilog bind, verify CDC/RDC synchronizers, and measure signoff readiness across Code + Functional Coverage.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification & Tape-Out Signoff",
+  "description": "Learn how DV teams attach SVA assertion monitors cleanly to third-party or frozen RTL using SystemVerilog bind, verify CDC/RDC synchronizers, and measure signoff readiness across Code + Functional Coverage.",
+  "url": "https://verifywithjay.in/systemverilog/sv_unit_17/sv_u17_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "articleSection": "SystemVerilog",
+  "keywords": "SystemVerilog, CDC/RDC Signoff, Bind SVA Protocol Checkers & Coverage Closure, 17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification & Tape-Out Signoff, ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "SystemVerilog - verifywithjay",
+    "description": "IEEE Std 1800 Complete Master Guide (Units 1–16): Scheduling, Data Types, OOP, CRV, Coverage, SVA & 10-File AMBA APB Testbench",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
+</head>
+<body data-track="systemverilog">
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="systemverilog" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">SystemVerilog</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" style="color:var(--text-muted);text-decoration:none;">CDC/RDC Signoff, Bind SVA Protocol Checkers &amp; Coverage Closure</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification &amp; Tape-Out Signoff</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:99px;font-size:0.75rem;font-weight:700;color:#7C3AED;">
+          Unit 17
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          17.1 Non-Intrusive SVA Bind Monitors, CDC/RDC Verification &amp; Tape-Out Signoff
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
+          Learn how DV teams attach SVA assertion monitors cleanly to third-party or frozen RTL using SystemVerilog bind, verify CDC/RDC synchronizers, and measure signoff readiness across Code + Functional Coverage.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> SystemVerilog</span>
+          <span>📖 <strong>Unit:</strong> CDC/RDC Signoff, Bind SVA Protocol Checkers &amp; Coverage Closure</span>
+          <span>📊 <strong>Level:</strong> Advanced</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container unit-single-col scroll-mt-24 pt-2 pb-10 space-y-6">
+<div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+  <div class="border-l-4 border-amber-500 pl-4 py-1">
+    <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Unit 17 · Verification Signoff Architecture</div>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">17.1 Non-Intrusive SVA <code class="font-mono">bind</code> Monitors, CDC/RDC &amp; Coverage Signoff</h2>
+  </div>
+  <div class="space-y-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h3 class="text-base font-bold text-slate-900 dark:text-white">1. Connecting Assertions Without Editing RTL (<code class="font-mono">bind</code>)</h3>
+    <p>In real projects, RTL files live under strict revision control and you often verify black-box or legacy IPs whose source files you cannot modify. SystemVerilog's <code class="font-mono">bind</code> directive virtually instantiates a verification <code class="font-mono">interface</code> or SVA checker <code class="font-mono">module</code> <em>inside</em> every instance (or a specific instance path) of the target DUT, granting read-only access to internal FSM states, FIFO pointers, and ports—and disappears automatically at synthesis!</p>
+    <pre class="bg-slate-950 text-slate-100 rounded-xl p-4 overflow-x-auto text-xs font-mono leading-relaxed"><code>// Protocol SVA Checker Module
+module apb_sva_checker (
+  input logic pclk, preset_n, psel, penable, pready, pwrite,
+  input logic [31:0] paddr, pwdata
+);
+  // Rule 1: Setup phase (psel && !penable) MUST transition to Access (psel && penable) next cycle
+  property p_setup_to_access;
+    @(posedge pclk) disable iff (!preset_n)
+      (psel && !penable) |=> (psel && penable);
+  endproperty
+  a_setup_to_access: assert property (p_setup_to_access)
+    else $error("APB violation: Setup failed to assert PENABLE next cycle");
+
+  // Rule 2: Address & control must stay stable during PREADY wait states
+  property p_stable_during_wait;
+    @(posedge pclk) disable iff (!preset_n)
+      (psel && penable && !pready) |=> ($stable(paddr) && $stable(pwrite) && (!pwrite || $stable(pwdata)));
+  endproperty
+  a_stable_wait: assert property (p_stable_during_wait);
+endmodule
+
+// Non-intrusively attached in tb_top without touching DUT source!
+// bind apb_reg_slave apb_sva_checker u_chk (.*);</code></pre>
+    <h3 class="text-base font-bold text-slate-900 dark:text-white">2. Structural CDC vs. Reset Domain Crossing (RDC)</h3>
+    <ul class="list-disc pl-5 space-y-1">
+      <li><strong>CDC (Clock Domain Crossing):</strong> Happens when a signal launched by <code class="font-mono">clk_a</code> is captured by asynchronous <code class="font-mono">clk_b</code>. Even 2-FF synchronizers fail if you try to cross a multi-bit bus without Gray coding or handshake gating, OR if you merge two independent synchronized bits (<strong>reconvergence bug</strong>)!</li>
+      <li><strong>RDC (Reset Domain Crossing):</strong> Happens even inside a <strong>SINGLE clock domain</strong> if <code class="font-mono">FF_src</code> uses asynchronous <code class="font-mono">rst_a_n</code> while <code class="font-mono">FF_dst</code> is NOT reset by <code class="font-mono">rst_a_n</code> (or uses <code class="font-mono">rst_b_n</code>). Asserting <code class="font-mono">rst_a_n</code> asynchronously near <code class="font-mono">posedge clk</code> corrupts <code class="font-mono">FF_dst</code> with metastability!</li>
+    </ul>
+    <h3 class="text-base font-bold text-slate-900 dark:text-white">3. Verification Tape-Out Signoff Matrix (Why Code Coverage Alone Fails)</h3>
+    <p>Never confuse <strong>Code Coverage</strong> (automatically measured on RTL lines/branches/FSMs/toggles) with <strong>Functional Coverage</strong> (manually written <code class="font-mono">covergroup</code>s checking the <em>specification</em>):</p>
+    <div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-200 dark:border-slate-700"><thead><tr class="bg-slate-100 dark:bg-slate-800"><th class="p-2 text-left border border-slate-200 dark:border-slate-700">Metric</th><th class="p-2 text-left border border-slate-200 dark:border-slate-700">What It Measures</th><th class="p-2 text-left border border-slate-200 dark:border-slate-700">Dangerous Blind Spot</th></tr></thead><tbody><tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Code Coverage (100%)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Whether every RTL line, branch, condition &amp; toggle executed.</td><td class="p-2 border border-slate-200 dark:border-slate-700">Cannot detect a <em>missing feature</em> that the designer forgot to code!</td></tr><tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-semibold">Functional Coverage (100%)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Whether every feature/scenario/cross in the Testplan occurred.</td><td class="p-2 border border-slate-200 dark:border-slate-700">Without active Scoreboard + SVA checks, hitting coverpoints only proves stimulus ran—not that DUT responded correctly!</td></tr></tbody></table></div>
+  </div>
+</div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/systemverilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to SystemVerilog Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
+
+  <script>
+    // Initialize KaTeX & static page interactive controls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (targetTab) {
+              panels.forEach(p => {
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

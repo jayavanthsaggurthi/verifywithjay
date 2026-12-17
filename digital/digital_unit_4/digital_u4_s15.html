@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Routing, Coding & Parity, 15. 4-Bit Gray-to-Binary Code Converter, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -143,6 +143,7 @@
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p061_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">15.4 Gate-Level Realization (Cascaded XOR Chain)</h4>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p062_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u4_s15"><div class="de-callout" style="margin-top:16px"><h4>4-Bit Comparator IC Architecture &amp; Cascade Priority</h4><p>To check whether 4-bit $A = B$, require all four bit positions equal via XNOR: $E = x_3 x_2 x_1 x_0$ where $x_i = \overline{A_i \oplus B_i}$. Inequality evaluates strictly from MSB down: $A > B = A_3\overline{B_3} + x_3 A_2\overline{B_2} + x_3 x_2 A_1\overline{B_1} + x_3 x_2 x_1 A_0\overline{B_0}$. Only when all 4 MSB bits tie ($E=1$) do the cascade inputs from lower slices decide the outcome.</p></div></div>
       </div>
 
       <!-- Navigation -->

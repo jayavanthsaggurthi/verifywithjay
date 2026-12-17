@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 10: Synchronization Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -159,7 +159,14 @@
   <li><strong><code>uvm_barrier</code>:</strong> Implements an N-way process rendezvous. After setting <code>set_threshold(N)</code>, the first <code>N-1</code> processes calling <code>wait_for()</code> suspend; the arrival of the <code>N</code>-th process wakes all suspended processes simultaneously. Supporting <code>set_auto_reset()</code> allows cyclic multi-agent phase alignment (e.g., synchronizing four DMA channels before launching simultaneous bursts).</li>
 </ul></div><div class="uvm-subtopic-block" id="c10-pools"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">10.5</span><span>Event &amp; Barrier Pools (uvm_event_pool &amp; uvm_barrier_pool)</span></h4><p><strong><code>uvm_event_pool</code></strong> and <strong><code>uvm_barrier_pool</code></strong> are specializations of <code>uvm_object_string_pool #(T)</code> that enable loosely coupled components (like a sequence and an unrelated scoreboard) to share named events or barriers without holding direct component references. Calling <code>uvm_event_pool::get_global_pool().get("reset_done")</code> atomically creates (if absent) and returns the shared handle indexed by string key.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u12_s4">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Objection Propagation Semantics &amp; Drain-Time Watchdogs (Clause 10)</h4>
+    <p>Notice objections bubble upward toward <code class="font-mono">uvm_top</code>; calling <code class="font-mono">set_drain_time()</code> on a phase delays its end <em>once</em> the total objection count settles to zero, giving scoreboards time to flush final DUT pipeline stages.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

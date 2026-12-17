@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Sequential Logic, Shift Registers & Synchronous FIFO, Circuit 23: Positive Edge-Triggered D Flip-Flop (Sync & Async Active-Low Reset), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -223,7 +223,11 @@ module stimulus_dff_pos;
   end
 endmodule</code></pre>
         </div>
-      </div>
+      
+<div data-vwj-enriched="v_u6_s1">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-4 mt-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Async vs. Sync Reset Trade-Off:</strong> Async reset (<code class="font-mono">always @(posedge clk or negedge rst_n)</code>) resets registers even if the clock hasn't started (vital for PLL bring-up!), while Sync reset (<code class="font-mono">always @(posedge clk)</code>) rejects narrow reset glitches automatically and meets timing via regular data paths.</div>
+</div>
+</div>
 
       
     </section>

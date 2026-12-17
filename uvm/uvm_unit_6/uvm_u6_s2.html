@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Sequences, Virtual Sequencers & Layering, 6.2 Virtual Sequences & Multi-Agent Synchronization, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -151,8 +151,8 @@
     <span class="text-xs font-mono font-semibold text-rose-300">soc_virt_seq.sv — Coordinating Parallel &amp; Sequential Agents</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> soc_config_and_traffic_seq <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_sequence</span>;
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_object_utils</span></span>(soc_config_and_traffic_seq)
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> soc_config_and_traffic_seq <span class="kw">extends</span> <span class="typ">uvm_sequence</span>;
+  <span class="sys">`<span class="typ">uvm_object_utils</span></span>(soc_config_and_traffic_seq)
   <span class="cmt">// Handles populated by test or via virtual sequencer (p_sequencer)</span>
   apb_sequencer apb_seqr;
   eth_sequencer eth_seqr;
@@ -177,7 +177,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u6_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Virtual Sequencers vs. Null-Sequencer Virtual Sequences (<code class="font-mono">p_sequencer</code> Trap)</h4>
+    <p>Coordinating DMA + UART + APB traffic simultaneously uses a <strong>Virtual Sequence</strong> that itself sends zero pin items, only calling <code class="font-mono">fork seq_a.start(p_sequencer.apb_sqr); seq_b.start(p_sequencer.dma_sqr); join</code>! Two industry patterns exist: (1) a dedicated <code class="font-mono">uvm_virtual_sequencer</code> holding handles to child agent sequencers, or (2) a leaner base <code class="font-mono">vseq.start(null)</code> with sequencer handles passed directly from <code class="font-mono">uvm_env</code> cleanly.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

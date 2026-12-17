@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Phasing, Objections & Configuration DB, 2.3 Verification Configuration Database (uvm_config_db), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -154,20 +154,28 @@
   </div>
   <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="cmt">// Inside static module tb_top:</span>
 initial <span class="kw">begin</span>
-  <span <span class="kw">class</span>="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::set(<span class="kw">null</span>, "uvm_test_top.env.agent*", "vif", apb_if_inst);
+  <span class="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::set(<span class="kw">null</span>, "uvm_test_top.env.agent*", "vif", apb_if_inst);
   run_test();
 <span class="kw">end</span>
 
 <span class="cmt">// Inside apb_driver::build_phase:</span>
-<span class="kw">if</span> (!<span <span class="kw">class</span>="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::get(<span class="kw">this</span>, "", "vif", vif))
-  <span <span class="kw">class</span>="sys">`uvm_fatal</span>("NO_VIF", {"Virtual <span class="kw">interface</span> missing <span class="kw">for</span> ", get_full_name()})</code></pre>
+<span class="kw">if</span> (!<span class="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::get(<span class="kw">this</span>, "", "vif", vif))
+  <span class="sys">`uvm_fatal</span>("NO_VIF", {"Virtual <span class="kw">interface</span> missing <span class="kw">for</span> ", get_full_name()})</code></pre>
 </div>
             <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-950 dark:text-amber-200 my-4">
   <strong>DV &amp; UVM Pitfall:</strong> Always check the boolean return value of <code>uvm_config_db::get()</code>! Silently ignoring a failed lookup causes null-handle runtime crashes much later in <code>run_phase</code>.
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u2_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Config DB Precedence &amp; Debugging Missing Virtual Interfaces</h4>
+    <p><code class="font-mono">uvm_config_db #(T)::set(cntxt, inst_name, field_name, val)</code> works via hierarchical string wildcard matching (<code class="font-mono">cntxt.get_full_name() + "." + inst_name</code>). During <code class="font-mono">build_phase</code>, <strong>higher hierarchy wins</strong> (test overrides env overrides agent); during <code class="font-mono">connect/run_phase</code>, <strong>last write wins</strong>.</p>
+     <p>Debugging tip: if <code class="font-mono">uvm_config_db::get()</code> fails silently (no <code class="font-mono">vif</code>!), run with <code class="font-mono">+UVM_CONFIG_DB_TRACE</code> and check spelling of <code class="font-mono">field_name</code> and wildcard globs—and wrap related booleans/timeouts into one <code class="font-mono">agent_cfg</code> object rather than calling <code class="font-mono">config_db</code> 20 separate times!</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

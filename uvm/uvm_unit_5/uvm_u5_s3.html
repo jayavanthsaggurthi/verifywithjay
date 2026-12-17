@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Modeling Data Items & Reusable Components, 5.3 Monitors, Agents (Active/Passive) & Environments, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -155,15 +155,15 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_agent.sv — Configurable Active/Passive Agent</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_agent <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_agent</span>;
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_component_utils</span></span>(apb_agent)
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_agent <span class="kw">extends</span> <span class="typ">uvm_agent</span>;
+  <span class="sys">`<span class="typ">uvm_component_utils</span></span>(apb_agent)
   apb_sequencer seqr;
   apb_driver    drv;
   apb_monitor   mon;
 
-  <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name, <span <span class="kw">class</span>="typ">uvm_component</span> parent); <span class="kw">super</span>.<span class="kw">new</span>(name, parent); <span class="kw">endfunction</span>
+  <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name, <span class="typ">uvm_component</span> parent); <span class="kw">super</span>.<span class="kw">new</span>(name, parent); <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span class="typ">uvm_phase</span> phase);
     <span class="kw">super</span>.build_phase(phase);
     mon = apb_monitor::type_id::create("mon", <span class="kw">this</span>);
     <span class="kw">if</span> (get_is_active() == UVM_ACTIVE) <span class="kw">begin</span>
@@ -172,7 +172,7 @@
     <span class="kw">end</span>
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> connect_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> connect_phase(<span class="typ">uvm_phase</span> phase);
     <span class="kw">if</span> (get_is_active() == UVM_ACTIVE)
       drv.seq_item_port.connect(seqr.seq_item_export);
   <span class="kw">endfunction</span>
@@ -183,7 +183,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u5_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Scoreboard Golden Reference Architecture &amp; End-of-Test Orphan Checks</h4>
+    <p>A complete scoreboard needs two checks in <code class="font-mono">check_phase()</code>—not just match checks on outputs! Check (1) data/status equality via Predictor Reference Model + Comparator, AND (2) <strong>no expected transactions left stranded in FIFOs at end-of-test!</strong> Many silent DUT drop bugs pass regressions only because a scoreboard never asserted <code class="font-mono">if (expected_q.size() != 0) `uvm_error(...)</code> in <code class="font-mono">check_phase</code>.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

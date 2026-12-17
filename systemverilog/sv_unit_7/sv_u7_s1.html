@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Processes & Inter-Process Synchronization (IPC), 7.1 Processes & Inter-Process Synchronization, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -211,6 +211,13 @@
   <span class="cmt">// Lane=0 active / Lane=1 active / Lane=2 active</span>
   <span class="cmt">// T=6 Synced value=42</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u7_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Concurrency Deep Dive: <code class="font-mono">fork...join</code> Variants &amp; Loop Capture Pitfall</h4>
+    <p>When spawning parallel threads inside a <code class="font-mono">for (int i=0; i&lt;4; i++)</code> loop using <code class="font-mono">fork ... join_none</code>, all 4 child threads share the single loop variable <code class="font-mono">i</code> unless you capture <code class="font-mono">automatic int tid = i;</code> inside the loop body—otherwise all 4 print <code class="font-mono">tid = 4</code>! And guard <code class="font-mono">disable fork</code> carefully by wrapping threads in an outer <code class="font-mono">fork ... join</code> isolation block so you don't accidentally kill sibling components.</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 7 -->

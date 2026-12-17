@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 9. 2 × 2 Binary Multiplier, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -150,6 +150,7 @@
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p039_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <ul class="de-pdf-list"><li><strong>Universal Gate Counts:</strong> <strong>NAND-Only (</strong>$2 \times 2$<strong> Multiplier):</strong> Replacing each AND with 2 NANDs (<code class="de-code-chip">4 × 2 = 8</code>) plus two 5-gate NAND Half Adders (<code class="de-code-chip">2</code> <code class="de-code-chip">× 5 = 10</code>) yields <strong>18 NAND2 gates</strong> (or <strong>15 NAND2 gates</strong> if feeding inverted partial products <code class="de-code-chip">(A1B0)'</code>, <code class="de-code-chip">(A0B1)' ,</code> <code class="de-code-chip">(A1B1)'</code> directly into optimized NAND HA cells!). <strong>NOR-Only (</strong>$2 \times 2$<strong> Multiplier):</strong> Replacing the 4 partial-product ANDs with 3-gate NOR ANDs (<code class="de-code-chip">4 × 3 = 12</code>) plus two 5- gate NOR Half Adders (<code class="de-code-chip">2 × 5 = 10</code>) yields <strong>22 NOR2 gates</strong> (or <strong>18 NOR2 gates</strong> sharing input inverters <code class="de-code-chip">A1', A0', B1',</code></li></ul>
 <p><code class="de-code-chip">B0'</code> across all four partial products!).</p>
+<div data-vwj-enriched="digital_u3_s9"><div class="de-callout" style="margin-top:16px"><h4>Magnitude Comparator MSB-First Decision Tree</h4><p>Compare two binary numbers left-to-right starting at the MSB: define equality bit $x_i = \overline{A_i \oplus B_i}$ (XNOR). Numbers satisfy $A > B$ as soon as the <strong>highest differing bit</strong> has $A_i = 1, B_i = 0$ (masked by $x_3 x_2 \dots$ for all higher bits). Cascading $(A>B)_{in}$, $(A=B)_{in}$, $(A<B)_{in}$ lets 4-bit ICs (like 74LS85) scale to any bus width.</p></div></div>
       </div>
 
       <!-- Navigation -->

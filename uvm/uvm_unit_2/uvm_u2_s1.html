@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Phasing, Objections & Configuration DB, 2.1 UVM Phasing Lifecycle & Domains, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -148,7 +148,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u2_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Why Build Flows Top-Down &amp; Connect Flows Bottom-Up (Interview Essential)</h4>
+    <p>Picture constructing a skyscraper before connecting utilities inside each room: <strong><code class="font-mono">build_phase</code> runs TOP-DOWN</strong> (<code class="font-mono">uvm_test &rarr; uvm_env &rarr; uvm_agent &rarr; uvm_driver/mon/sqr</code>) so parent components can push configuration objects down via <code class="font-mono">uvm_config_db::set()</code> <em>before</em> child <code class="font-mono">build_phase</code> executes!</p>
+     <p>Conversely, <strong><code class="font-mono">connect_phase</code> runs BOTTOM-UP</strong> (leaves first up toward root) so inner components bind internal ports (<code class="font-mono">mon.ap &rarr; agent.ap</code>) before outer <code class="font-mono">uvm_env</code> wires agent outputs into the <code class="font-mono">scoreboard</code>! All non-<code class="font-mono">run_phase</code> phases are zero-time <code class="font-mono">function</code>s; ONLY <code class="font-mono">run_phase</code> (and its 12 optional sub-phases like <code class="font-mono">reset_phase</code>/<code class="font-mono">main_phase</code>) is a time-consuming <code class="font-mono">task</code> forked in parallel.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

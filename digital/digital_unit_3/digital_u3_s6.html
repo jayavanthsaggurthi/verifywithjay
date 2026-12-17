@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 6. 4-Bit Carry Look-Ahead (CLA) Adder, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -157,6 +157,7 @@
 <ul class="de-pdf-list"><li><strong>Critical-Path Delay:</strong> All $P_{i}, G_{i}$ settle in 2 gate delays (or 1 gate delay using $P_{i} =A_{i} +B_{i}$ OR-propagate in the carry generator while using $A_{i} \oplus B_{i}$ for Sum!). All carries $C_{1}..C_{4}$ settle in <strong>2 gate levels</strong>, and Sums settle 2 levels later $\Longrightarrow$ <strong>constant </strong>$\sim 4-5$ <strong>gate delays</strong> vs. $9-10$ in a 4-bit RCA!</li><li><strong>Universal Realizations:</strong> Replacing each AND-OR block with NAND-NAND (inverting direct $G_{i}$ inputs once or feeding $\overline{G_{i}}=$ $\overline{A_{i}B_{i}}$ directly without inverting!) requires <strong>14 multi-input NAND gates</strong> for $C_{1}..C_{4}$ alone (1 for $P_{0}C_{0}$, 1 OR-NAND for $C_{1}$; 2+1 for $C_{2}$; 3+1 for $C_{3}$; 4+1 for $C_{4}$ + direct $\overline{G_{i}}$), or converting POS carry equations to NOR-NOR!</li></ul>
 
 <div class="vwj-sim-slot" data-sim="cla_lab"></div>
+<div data-vwj-enriched="digital_u3_s6"><div class="de-callout" style="margin-top:16px"><h4>How Carry Look-Ahead (CLA) Cuts Addition Delay from $O(N)$ to $O(\log N)$</h4><p>CLA precomputes two local single-gate signals in Cycle 0 across every bit simultaneously: <strong>Generate</strong> ($G_i = A_i B_i$, creates carry regardless of $C_i$) and <strong>Propagate</strong> ($P_i = A_i \oplus B_i$, forwards $C_i$ to $C_{i+1}$). Unrolling $C_{i+1} = G_i + P_i C_i$ computes every carry in flat 2-level SOP logic within 2 gate delays instead of waiting sequentially across 4–64 ripple stages!</p></div></div>
       </div>
 
       <!-- Navigation -->

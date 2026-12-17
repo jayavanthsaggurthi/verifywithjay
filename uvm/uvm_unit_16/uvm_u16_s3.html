@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Utilities, Callbacks & Macros (Clauses 20–22), Clause 22: UVM Macros, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -158,7 +158,14 @@
   <li><strong>Register &amp; Sequence Library Macros:</strong> <code>`uvm_add_to_seq_lib(SEQ, LIB)</code>, <code>`uvm_sequence_library_utils(TYPE)</code>, and <code>`uvm_reg_field_utils</code> / <code>UVM_REG_DATA_WIDTH</code> defines parameterize RAL widths and register utilities.</li>
 </ul></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u16_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Macro Discipline &amp; IEEE 1800.2 Linting Hygiene (Clause 22)</h4>
+    <p>Keep macros disciplined: always end multi-statement definitions carefully, avoid trailing semicolons after <code class="font-mono">`uvm_info</code> or <code class="font-mono">`uvm_component_utils</code> if strict pedantic SV linters object, and prefer readable <code class="font-mono">do_*</code> overrides over bloated <code class="font-mono">`uvm_field_*</code> chains.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

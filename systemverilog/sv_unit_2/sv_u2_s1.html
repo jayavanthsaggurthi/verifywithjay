@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Data Types: 2-State & 4-State Integers, Nets & Strings, 2.1 Data Types: 2-State & 4-State Integers, Nets, Variables & Scalars, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -230,6 +230,13 @@
   <span class="cmt">// l_val=xxxx -&gt; coerced b_val=0000</span>
   <span class="cmt">// Mixed sign (-1==255): 1 | wand=0 | tri0=0</span>
 <span class="kw">endmodule</span></code></pre>
+</div>
+
+<div data-vwj-enriched="sv_u2_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">Why mixing 2-State (<code class="font-mono">bit</code>/<code class="font-mono">int</code>) and 4-State (<code class="font-mono">logic</code>) Traps Reset Tests</h4>
+    <p>Using 2-state <code class="font-mono">bit</code> in DUT RTL hides uninitialized hardware (<code class="font-mono">X</code> becomes <code class="font-mono">0</code> at $t=0$!). Always use 4-state <code class="font-mono">logic</code> inside RTL so reset bugs propagate visibly as <code class="font-mono">X</code>, and reserve 2-state <code class="font-mono">bit</code>/<code class="font-mono">int</code> for high-speed testbench counters and scoreboards—carefully checking <code class="font-mono">===</code> vs <code class="font-mono">==</code> when comparing RTL signals against scoreboard variables!</p>
+  </div>
 </div>
 </div>
 <!-- RIGHT: Instant Knowledge Check 2 -->

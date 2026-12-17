@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Sequential Logic, Race-Around Condition & All 12 Flip-Flop Conversions, 6. Edge-Triggered T (Toggle) Flip-Flop, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -141,6 +141,7 @@
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th>$CLK$</th><th>$T$</th><th>$Q(t)$</th><th>$Q(t + 1)$</th><th><strong>Operation</strong></th><th><strong>Characteristic (</strong>$T$<strong> at </strong> <code class="de-code-chip">↑</code><strong>)</strong></th><th><strong>Transition</strong></th><th><strong>Excitation (</strong>$T$<strong>)</strong></th></tr></thead><tbody><tr><td><code class="de-code-chip">0</code>, <code class="de-code-chip">1</code>, <code class="de-code-chip">↓</code></td><td><code class="de-code-chip">X</code></td><td>$Q(t)$</td><td>$Q(t)$</td><td>Hold</td><td><code class="de-code-chip">0</code> $\Longrightarrow Q(t)$ (Hold)</td><td><code class="de-code-chip">0</code> $\rightarrow$ <code class="de-code-chip">0</code></td><td><code class="de-code-chip">0</code></td></tr><tr><td><code class="de-code-chip">↑</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">0/1</code></td><td>$Q(t)$</td><td>Hold (No Toggle)</td><td><code class="de-code-chip">1</code> $\Longrightarrow\overline{Q(t)}$ (Toggle)</td><td><code class="de-code-chip">0</code> $\rightarrow$ <code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><code class="de-code-chip">↑</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td><td>Toggle</td><td></td><td><code class="de-code-chip">1</code> $\rightarrow$ <code class="de-code-chip">0</code></td><td><code class="de-code-chip">1</code></td></tr><tr><td><code class="de-code-chip">↑</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td><td>Toggle</td><td></td><td><code class="de-code-chip">1</code> $\rightarrow$ <code class="de-code-chip">1</code></td><td><code class="de-code-chip">0</code></td></tr></tbody></table></div>
 <h4 class="de-subsec-heading">6.3 K-Map Derivation &amp; Diagrams (Logic &amp; State Diagram)</h4>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p069_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u5_s6"><div class="de-callout" style="margin-top:16px"><h4>Race-Around Condition Root Cause &amp; Edge-Trigger Cure</h4><p>In a level-triggered JK latch with $J=K=1$, if clock HIGH width $t_{pw} > t_{pd,FF}$, the flipped output feeds back around before the clock falls—causing repeated uncontrolled oscillations during a single pulse! Two cures eliminate race-around: (1) <strong>Master-Slave isolation</strong> (Slave locks on falling edge), or (2) <strong>True Edge-Triggered pulse-narrowing design</strong> (standard in modern ASIC DFFs).</p></div></div>
       </div>
 
       <!-- Navigation -->

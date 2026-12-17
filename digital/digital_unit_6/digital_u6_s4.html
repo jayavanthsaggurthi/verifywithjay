@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Finite State Machines (FSMs), 4. Full Worked Mealy FSM Design: Overlapping \"101\" Sequence Detector, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -148,6 +148,7 @@
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p083_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 
 <div class="vwj-sim-slot" data-sim="fsm_1010_lab"></div>
+<div data-vwj-enriched="digital_u6_s4"><div class="de-callout" style="margin-top:16px"><h4>Unused States Lock-Up Prevention (Safe FSM Recovery)</h4><p>A 5-state FSM uses 3 flip-flops ($2^3 = 8$ codes), leaving <strong>3 unused bit patterns</strong>! If radiation (SEU) or a reset glitch lands the register on an unused state without a <code class="de-code-chip">default: next_state = IDLE;</code> recovery branch, the chip locks up permanently until hard power-cycle.</p></div></div>
       </div>
 
       <!-- Navigation -->

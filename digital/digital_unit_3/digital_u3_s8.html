@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Combinational Circuits — Arithmetic & Comparison, 8. 2-Bit Magnitude Comparator (A > B, A = B, A < B), ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -151,6 +151,7 @@
 <ul class="de-pdf-list"><li><strong>Universal NAND-Only Realization (2-Level SOP Bubble-Pushed):</strong> Generate 4 input inversions (<code class="de-code-chip">A1', A0', B1', B0'</code>) via 4 NAND inverters. Realize <code class="de-code-chip">A &gt; B</code> with 3 Level-1 NANDs (<code class="de-code-chip">(A1B1')'</code>, <code class="de-code-chip">(A0B1'B0')'</code>, <code class="de-code-chip">(A1A0B0')'</code>) + 1 3-input Level-2 NAND = 4 NANDs. Realize <code class="de-code-chip">A &lt; B</code> with 4 NANDs similarly (<code class="de-code-chip">(A1'B1)'</code>, <code class="de-code-chip">(A1'A0'B0)'</code>, <code class="de-code-chip">(A0'B1B0)'</code> + 1 3-input NAND). Realize <code class="de-code-chip">A = B</code> cleanly from <code class="de-code-chip">x1</code> (4-gate NAND XOR inverted or <code class="de-code-chip">((A1B1)' (A1'B1')')'</code> = 2+1) + <code class="de-code-chip">x0</code> + 2-gate AND = <strong>10 gates</strong> for <code class="de-code-chip">A=B</code> or <strong>17–19 NAND gates</strong> total sharing inversions (even fewer: compute <code class="de-code-chip">E = (G + L)'</code> in just <strong>1 NOR</strong> / <strong>3</strong> <strong>NANDs</strong>!).</li><li><strong>Universal NOR-Only Realization:</strong> Convert the minimal 2-level POS of $G, L$ or use $N_{1} =(A_{1} +B_{1}^{'})^{'}$, etc., plus 4-NOR XNORs (<code class="de-code-chip">x1, x0</code>) feeding a 3-NOR AND (<code class="de-code-chip">E = (x1' + x0')'</code>), totaling <strong>~17 NOR gates</strong>.</li></ul>
 
 <div class="vwj-sim-slot" data-sim="comparator_lab"></div>
+<div data-vwj-enriched="digital_u3_s8"><div class="de-callout" style="margin-top:16px"><h4>Array Multiplier Partial-Product Mechanics</h4><p>Binary multiplication mirrors grade-school decimal multiplication but simplifies single-bit products to pure <strong>AND gates</strong> ($a_i \cdot b_j$). An $M \times N$ unsigned multiplier forms $M \cdot N$ partial product bits instantaneously in parallel, then sums shifted columns via half/full adders—yielding an $(M+N)$-bit guaranteed-non-overflowing product.</p></div></div>
       </div>
 
       <!-- Navigation -->

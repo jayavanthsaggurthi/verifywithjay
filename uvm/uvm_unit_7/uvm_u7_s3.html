@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Test Classes, Scoreboards & Coverage, 7.3 Implementing Functional Coverage Models, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -147,22 +147,22 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_cov_collector.sv — Coverage Subscriber Connected to Monitor</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_coverage <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_subscriber</span> #(apb_seq_item);
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_component_utils</span></span>(apb_coverage)
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_coverage <span class="kw">extends</span> <span class="typ">uvm_subscriber</span> #(apb_seq_item);
+  <span class="sys">`<span class="typ">uvm_component_utils</span></span>(apb_coverage)
   apb_seq_item tr;
 
   <span class="kw">covergroup</span> cg_apb;
     cp_dir  : <span class="kw">coverpoint</span> tr.dir;
-    cp_addr : <span class="kw">coverpoint</span> tr.addr[<span <span class="kw">class</span>="num">7</span>:<span <span class="kw">class</span>="num">0</span>] {
-      <span class="kw">bins</span> low_regs  = {[<span <span class="kw">class</span>="num">8'h00</span>:<span <span class="kw">class</span>="num">8'h1F</span>]};
-      <span class="kw">bins</span> mid_regs  = {[<span <span class="kw">class</span>="num">8'h20</span>:<span <span class="kw">class</span>="num">8'h7F</span>]};
-      <span class="kw">bins</span> high_regs = {[<span <span class="kw">class</span>="num">8'h80</span>:<span <span class="kw">class</span>="num">8'hFF</span>]};
+    cp_addr : <span class="kw">coverpoint</span> tr.addr[<span class="num">7</span>:<span class="num">0</span>] {
+      <span class="kw">bins</span> low_regs  = {[<span class="num">8'h00</span>:<span class="num">8'h1F</span>]};
+      <span class="kw">bins</span> mid_regs  = {[<span class="num">8'h20</span>:<span class="num">8'h7F</span>]};
+      <span class="kw">bins</span> high_regs = {[<span class="num">8'h80</span>:<span class="num">8'hFF</span>]};
     }
     cp_err  : <span class="kw">coverpoint</span> tr.slverr;
     cx_all  : <span class="kw">cross</span> cp_dir, cp_addr, cp_err;
   endgroup
 
-  <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name, <span <span class="kw">class</span>="typ">uvm_component</span> parent);
+  <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name, <span class="typ">uvm_component</span> parent);
     <span class="kw">super</span>.<span class="kw">new</span>(name, parent);
     cg_apb = <span class="kw">new</span>();
   <span class="kw">endfunction</span>
@@ -178,7 +178,14 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u7_s3">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Building Reusable Coverage Collectors With <code class="font-mono">uvm_subscriber</code></h4>
+    <p><code class="font-mono">uvm_subscriber #(T)</code> comes with a built-in <code class="font-mono">analysis_export</code> and forces you to implement <code class="font-mono">virtual function void write(T t)</code>—making it the cleanest container for functional <code class="font-mono">covergroup</code>s! Connecting <code class="font-mono">agent.mon.ap.connect(cov_sub.analysis_export)</code> passively tracks protocol corner coverage regardless of active or passive test configurations.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

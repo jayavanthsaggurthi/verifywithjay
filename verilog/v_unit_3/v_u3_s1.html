@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Verilog HDL",
   "keywords": "Verilog HDL, Dataflow & Behavioral Modeling Semantics, 3.1 Dataflow Modeling & Complete Operator Reference, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -157,6 +157,13 @@
 <tr><td class="p-2 font-semibold">Precedence Order</td><td class="p-2 font-mono text-xs">Unary &gt; */% &gt; +- &gt; Shift &gt; Rel &gt; Eq &gt; &amp; &gt; ^ &gt; | &gt; &amp;&amp; &gt; || &gt; ?:</td><td class="p-2">Always parenthesize mixed bitwise and comparison expressions.</td></tr>
 </tbody>
 </table>
+</div>
+
+<div data-vwj-enriched="v_u3_s1">
+<div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl p-5 mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-blue-900 dark:text-blue-200">IEEE 1364 Operators, Reduction &amp; Width-Mismatch Traps</h4>
+    <p>Check three subtleties: (1) <code class="font-mono">==</code> / <code class="font-mono">!=</code> returns <code class="font-mono">1'bx</code> if ANY bit is <code class="font-mono">x</code>/<code class="font-mono">z</code> (meaning <code class="font-mono">if (sig == 4'bxxxx)</code> evaluates FALSE!), whereas case equality <code class="font-mono">===</code> / <code class="font-mono">!==</code> matches <code class="font-mono">x</code>/<code class="font-mono">z</code> literally (non-synthesizable—testbench only!). (2) Unsigned arithmetic truncates carry unless the LHS includes the extra bit: write <code class="font-mono">wire [4:0] sum = a + b;</code> or <code class="font-mono">{cout, sum} = a + b + cin;</code>.</p>
+  </div>
 </div>
 </div>
 

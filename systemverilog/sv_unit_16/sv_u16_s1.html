@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "SystemVerilog",
   "keywords": "SystemVerilog, Comprehensive VLSI DV Interview Q&A Bank (56 Q&As), 16.1 All 56 SystemVerilog & DV Interview Q&As, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -371,7 +371,14 @@
           <p class="font-semibold text-slate-800 dark:text-slate-100">Q14.4: Why does apb_env::run() launch components with fork...join_none instead of fork...join?</p>
           <button type="button" class="reveal-btn mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline">Reveal Answer ▾</button>
           <div class="answer-body hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs leading-relaxed">drv, mon, scb, and cov run infinite forever loops waiting on mailboxes and interface clocks; fork...join would wait forever and deadlock, whereas join_none plus waiting on gen_done and pipeline drain allows clean program termination.</div>
-        </div></div></div>
+        </div></div>
+<div data-vwj-enriched="sv_u16_s1">
+<div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-amber-900 dark:text-amber-200">How to Frame Verification Answers in Senior DV Interviews</h4>
+    <p>Connect every language mechanism directly to a failure mode: don't just define <code class="font-mono">disable iff</code>—explain how it prevents false assertion fires during async power-on reset; don't just list <code class="font-mono">rand</code> vs <code class="font-mono">randc</code>—explain how <code class="font-mono">randc</code> builds a small-domain permutation cycle that scales poorly on 32-bit fields!</p>
+  </div>
+</div>
+</div>
       </div>
 
       <!-- Navigation -->

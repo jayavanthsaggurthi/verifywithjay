@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Recording, Factory, Phasing & Sync (Clauses 7–11), Clause 11: Container Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -144,7 +144,14 @@
       <div class="uvm-subtopic-block" id="c11-pools"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">11.1</span><span>Typed Pools (uvm_pool &amp; uvm_object_string_pool)</span></h4><p>In SystemVerilog, built-in associative arrays (<code>int map[string]</code>) are value types rather than class handles, meaning passing them into <code>uvm_config_db</code> copies the entire array by value and prevents shared mutation. <strong><code>uvm_pool #(type KEY=int, type T=uvm_void)</code></strong> wraps an associative map inside a <code>uvm_object</code> class with <code>get()</code>, <code>add()</code>, <code>exists()</code>, <code>delete()</code>, iteration (<code>first/next/last/prev</code>), and a per-specialization singleton via <code>get_global_pool()</code>.</p>
 <p>Its subclass <strong><code>uvm_object_string_pool #(type T=uvm_object)</code></strong> specializes string keys and <code>uvm_object</code> values so that calling <code>get(string key)</code> automatically allocates a new <code>T</code> instance if the key does not yet exist—the exact mechanism powering <code>uvm_event_pool</code> and <code>uvm_barrier_pool</code>.</p></div><div class="uvm-subtopic-block" id="c11-queues"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">11.2</span><span>Doubly-Linked Queues (uvm_queue)</span></h4><p>Similarly, <strong><code>uvm_queue #(type T=int)</code></strong> wraps a dynamic SystemVerilog queue inside a <code>uvm_object</code> class providing <code>push_front()</code>, <code>push_back()</code>, <code>pop_front()</code>, <code>pop_back()</code>, <code>insert()</code>, <code>delete()</code>, <code>get()</code>, <code>size()</code>, and a global pool accessor <code>get_global_queue()</code>. Because it is a reference-semantic class handle, multiple components can share and mutate the same queue directly via <code>uvm_config_db</code> or transaction fields.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u12_s5">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Heartbeat &amp; Barrier Sync Primitives Against Hung Simulations (Clause 11)</h4>
+    <p><code class="font-mono">uvm_barrier</code> stalls parallel threads cleanly until $N$ participants arrive, <code class="font-mono">uvm_event#(T)</code> broadcasts typed data payloads across components without hard-coupled TLM wires, and <code class="font-mono">uvm_heartbeat</code> aborts deadlocked buses automatically before wasting hours of compute farm license time!</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

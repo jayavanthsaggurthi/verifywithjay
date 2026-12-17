@@ -12,6 +12,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://verifywithjay.in/digital/digital_unit_0/digital_u0_s1.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/digital/digital_unit_0/digital_u0_s2.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/digital/digital_unit_0/digital_u0_s3.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://verifywithjay.in/digital/digital_unit_1/digital_u1_s1.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -217,6 +232,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://verifywithjay.in/digital/digital_unit_5/digital_u5_s9.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://verifywithjay.in/digital/digital_unit_6/digital_u6_s1.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -233,6 +253,11 @@
   </url>
   <url>
     <loc>https://verifywithjay.in/digital/digital_unit_6/digital_u6_s4.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/digital/digital_unit_6/digital_u6_s5.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -392,6 +417,21 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://verifywithjay.in/verilog/v_unit_9/v_u9_s1.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/verilog/v_unit_9/v_u9_s2.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/verilog/v_unit_9/v_u9_s3.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://verifywithjay.in/verilog/v_unit_8/v_u8_s1.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -473,6 +513,11 @@
   </url>
   <url>
     <loc>https://verifywithjay.in/systemverilog/sv_unit_15/sv_u15_s1.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/systemverilog/sv_unit_17/sv_u17_s1.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -748,6 +793,11 @@
   </url>
   <url>
     <loc>https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s2.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://verifywithjay.in/uvm/uvm_unit_18/uvm_u18_s3.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

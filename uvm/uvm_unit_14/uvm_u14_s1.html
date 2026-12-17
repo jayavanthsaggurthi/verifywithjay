@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, IEEE 1800.2 Policy Classes (Clause 16), Clause 16: Policy Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -157,7 +157,14 @@
   IEEE Std 1800.2 reworked <code>uvm_packer</code> internals and stream bit ordering compared to Accellera UVM 1.2. While round-trip <code>pack()</code> followed by <code>unpack()</code> within the same standard version is guaranteed consistent, testbenches relying on exact legacy bit positions should use <code>uvm_compat_packer</code> from <code>uvm_compat_pkg</code>.
 </div></div><div class="uvm-subtopic-block" id="c16-copier"><h4 class="uvm-subtopic-title"><span class="uvm-subtopic-num">16.4</span><span>Copier Policy (uvm_copier) &amp; Recorder Integration</span></h4><p>Newly formalized as a first-class policy in IEEE Std 1800.2, <strong><code>uvm_copier</code></strong> governs <code>uvm_object::copy()</code> and <code>do_copy()</code> recursion. Through <code>copy_object()</code> and <code>object_copied()</code>, it tracks source-to-destination object mappings across a deep copy graph so shared sub-objects preserve aliasing cleanly and cyclic object graphs never trigger stack-overflow infinite recursion. Rounding out the five policy subclasses under <code>uvm_policy</code> is <code>uvm_recorder</code> (detailed in Clause 7), which shares the exact same extension and cycle-protection infrastructure.</p></div>
     </div>
+  
+<div data-vwj-enriched="uvm_u14_s1">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Policy Classes (<code class="font-mono">uvm_comparer</code>, <code class="font-mono">uvm_packer</code>, <code class="font-mono">uvm_printer</code>) Deep Architecture</h4>
+    <p>Rather than hardcoding table columns or byte-endian serialization inside every sequence item, IEEE 1800.2 passes reusable <strong>Policy objects</strong> (<code class="font-mono">uvm_table_printer</code>, <code class="font-mono">uvm_comparer</code> with custom <code class="font-mono">sev</code>/<code class="font-mono">show_max</code>, <code class="font-mono">uvm_packer</code> with <code class="font-mono">big_endian</code>)—separating <em>what data fields exist</em> from <em>how they print/pack/compare</em>.</p>
   </div>
+</div>
+</div>
 </section>
       </div>
 

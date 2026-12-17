@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, UVM Overview, Base Classes & Reporting, 1.2 Base Classes, Object Services & Policy Classes, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -153,18 +153,18 @@
     <span class="text-xs font-mono font-semibold text-rose-300">packet_item.sv — Explicit do_copy &amp; convert2string</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> eth_pkt <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_sequence_item</span>;
-  <span class="kw">rand</span> <span class="kw">bit</span> [<span <span class="kw">class</span>="num">7</span>:<span <span class="kw">class</span>="num">0</span>]  da, sa;
-  <span class="kw">rand</span> <span class="kw">bit</span> [<span <span class="kw">class</span>="num">7</span>:<span <span class="kw">class</span>="num">0</span>]  payload[];
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_object_utils</span></span>(eth_pkt) <span class="cmt">// Lightweight factory registration without heavy field macros</span>
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> eth_pkt <span class="kw">extends</span> <span class="typ">uvm_sequence_item</span>;
+  <span class="kw">rand</span> <span class="kw">bit</span> [<span class="num">7</span>:<span class="num">0</span>]  da, sa;
+  <span class="kw">rand</span> <span class="kw">bit</span> [<span class="num">7</span>:<span class="num">0</span>]  payload[];
+  <span class="sys">`<span class="typ">uvm_object_utils</span></span>(eth_pkt) <span class="cmt">// Lightweight factory registration without heavy field macros</span>
 
   <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name = "eth_pkt");
     <span class="kw">super</span>.<span class="kw">new</span>(name);
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> do_copy(<span <span class="kw">class</span>="typ">uvm_object</span> rhs);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> do_copy(<span class="typ">uvm_object</span> rhs);
     eth_pkt rhs_;
-    <span class="kw">if</span> (!<span <span class="kw">class</span>="sys">$cast</span>(rhs_, rhs)) <span <span class="kw">class</span>="sys">`uvm_fatal</span>("CAST", "Type mismatch in do_copy")
+    <span class="kw">if</span> (!<span class="sys">$cast</span>(rhs_, rhs)) <span class="sys">`uvm_fatal</span>("CAST", "Type mismatch in do_copy")
     <span class="kw">super</span>.do_copy(rhs);
     <span class="kw">this</span>.da = rhs_.da;
     <span class="kw">this</span>.sa = rhs_.sa;
@@ -172,7 +172,7 @@
   <span class="kw">endfunction</span>
 
   <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">string</span> convert2string();
-    <span class="kw">return</span> <span <span class="kw">class</span>="sys">$sformatf</span>("DA=%02h SA=%02h len=%0d", da, sa, payload.size());
+    <span class="kw">return</span> <span class="sys">$sformatf</span>("DA=%02h SA=%02h len=%0d", da, sa, payload.size());
   <span class="kw">endfunction</span>
 <span class="kw">endclass</span></code></pre>
 </div>
@@ -181,7 +181,15 @@
 </div>
           
     </div>
+  
+<div data-vwj-enriched="uvm_u1_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Why <code class="font-mono">uvm_field_*</code> Macros Hurt Performance &amp; What Experts Write Instead</h4>
+    <p>The UVM Base Class Library derives <code class="font-mono">uvm_sequence_item &rarr; uvm_transaction &rarr; uvm_object &rarr; uvm_report_object &rarr; uvm_void</code>. While <code class="font-mono">`uvm_field_int</code> looks convenient, it expands into hundreds of lines of heavy reflection/unpacking boilerplate on every single packet.</p>
+     <p><strong>Production DV Rule:</strong> Register lightweight types with <code class="font-mono">`uvm_object_utils(T)</code> and override <code class="font-mono">do_copy()</code>, <code class="font-mono">do_compare()</code>, <code class="font-mono">do_print()</code>, and <code class="font-mono">convert2string()</code> manually (~3x–10x faster in long regression runs!). Never forget calling <code class="font-mono">super.do_copy(rhs)</code> and <code class="font-mono">$cast(rhs_, rhs)</code> inside custom hooks.</p>
   </div>
+</div>
+</div>
   
 </section>
       </div>

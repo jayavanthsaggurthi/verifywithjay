@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "UVM Architecture",
   "keywords": "UVM Architecture, Modeling Data Items & Reusable Components, 5.2 Creating Drivers, Sequencers & Pin-Level Connections, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -133,7 +133,15 @@
 
       <!-- Theory Content -->
       <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
-        <div class="kc-box"><strong>Beginner Architecture Intuition — Why UVM Uses a Pull Handshake:</strong> A naive testbench might push transactions into the driver continuously, overflowing queues whenever the DUT stalls (e.g., AXI wait states or APB <code>PREADY = 0</code>). UVM flips control so the <strong>Driver pulls</strong> only when its physical bus pins are free: the sequence enters <code>start_item()</code> and blocks safely inside <code>wait_for_grant()</code> until the driver calls <code>seq_item_port.get_next_item(req)</code>. Only <em>after</em> arbitration wins does the sequence call <code>pre_do()</code>, randomize right on time ("just-in-time randomization"), call <code>mid_do()</code> via <code>finish_item()</code>, and wait until the driver finishes driving waveforms and acknowledges with <code>item_done()</code>! Explore all 22 steps in the interactive UVM Handshake Animator below.</div>
+        <div class="kc-box"><strong>Beginner Architecture Intuition — Why UVM Uses a Pull Handshake:</strong> A naive testbench might push transactions into the driver continuously, overflowing queues whenever the DUT stalls (e.g., AXI wait states or APB <code>PREADY = 0</code>). UVM flips control so the <strong>Driver pulls</strong> only when its physical bus pins are free: the sequence enters <code>start_item()</code> and blocks safely inside <code>wait_for_grant()</code> until the driver calls <code>seq_item_port.get_next_item(req)</code>. Only <em>after</em> arbitration wins does the sequence call <code>pre_do()</code>, randomize right on time ("just-in-time randomization"), call <code>mid_do()</code> via <code>finish_item()</code>, and wait until the driver finishes driving waveforms and acknowledges with <code>item_done()</code>! Explore all 22 steps in the interactive UVM Handshake Animator below.
+<div data-vwj-enriched="uvm_u5_s2">
+<div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-xl p-5 mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <h4 class="font-bold text-rose-900 dark:text-rose-200">Active vs. Passive Agents &amp; Why Monitors Never Depend on Drivers</h4>
+    <p>Think of horizontal &amp; vertical reuse: when verifying an isolated SPI IP, your agent runs <strong><code class="font-mono">UVM_ACTIVE</code></strong> (Instantiates <code class="font-mono">sqr + drv + mon</code> to stimulate DUT). When that same SPI IP integrates into a full SoC controlled by a real ARM Cortex CPU, flipping <code class="font-mono">is_active = UVM_PASSIVE</code> turns OFF <code class="font-mono">drv + sqr</code> while keeping <code class="font-mono">mon</code> + coverage + SVA running identically!</p>
+     <p><strong>Golden Independence Law:</strong> The <code class="font-mono">monitor</code> must observe ONLY actual physical interface pins—never peek inside the <code class="font-mono">driver</code>! Otherwise passive mode breaks completely AND driver bugs become invisible.</p>
+  </div>
+</div>
+</div>
 <section class="unit-container pt-2 pb-6 unit-single-col">
   <div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-4">
     <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -152,21 +160,21 @@
     <span class="text-xs font-mono font-semibold text-rose-300">apb_driver.sv — Standard Pull-Mode UVM Driver</span>
     <button type="button" class="copy-code-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 transition">Copy Code</button>
   </div>
-  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_driver <span class="kw">extends</span> <span <span class="kw">class</span>="typ">uvm_driver</span> #(apb_seq_item);
-  <span <span class="kw">class</span>="sys">`<span <span class="kw">class</span>="typ">uvm_component_utils</span></span>(apb_driver)
+  <pre class="sv-code bg-slate-900 text-slate-100 p-4 rounded-b-xl overflow-x-auto border border-slate-800" style="margin-top:0"><code><span class="kw">class</span> apb_driver <span class="kw">extends</span> <span class="typ">uvm_driver</span> #(apb_seq_item);
+  <span class="sys">`<span class="typ">uvm_component_utils</span></span>(apb_driver)
   <span class="kw">virtual</span> apb_if vif;
 
-  <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name, <span <span class="kw">class</span>="typ">uvm_component</span> parent);
+  <span class="kw">function</span> <span class="kw">new</span>(<span class="kw">string</span> name, <span class="typ">uvm_component</span> parent);
     <span class="kw">super</span>.<span class="kw">new</span>(name, parent);
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">function</span> <span class="kw">void</span> build_phase(<span class="typ">uvm_phase</span> phase);
     <span class="kw">super</span>.build_phase(phase);
-    <span class="kw">if</span> (!<span <span class="kw">class</span>="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::get(<span class="kw">this</span>, "", "vif", vif))
-      <span <span class="kw">class</span>="sys">`uvm_fatal</span>("NO_VIF", "apb_driver requires <span class="kw">virtual</span> <span class="kw">interface</span> apb_if")
+    <span class="kw">if</span> (!<span class="typ">uvm_config_db</span>#(<span class="kw">virtual</span> apb_if)::get(<span class="kw">this</span>, "", "vif", vif))
+      <span class="sys">`uvm_fatal</span>("NO_VIF", "apb_driver requires <span class="kw">virtual</span> <span class="kw">interface</span> apb_if")
   <span class="kw">endfunction</span>
 
-  <span class="kw">virtual</span> <span class="kw">task</span> run_phase(<span <span class="kw">class</span>="typ">uvm_phase</span> phase);
+  <span class="kw">virtual</span> <span class="kw">task</span> run_phase(<span class="typ">uvm_phase</span> phase);
     <span class="kw">forever</span> <span class="kw">begin</span>
       seq_item_port.get_next_item(req);
       drive_transfer(req);

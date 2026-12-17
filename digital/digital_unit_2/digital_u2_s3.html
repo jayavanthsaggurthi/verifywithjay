@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Boolean Algebra, Karnaugh Maps & Universal Realizations, 3. Universal Gate & 2:1 Multiplexer Realizations, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -225,6 +225,7 @@
 <p>Swap the data inputs of MUX 2 so it selects $\overline{B}$ when $A = 0$ and $B$ when $A = 1$:</p>
 <div class="de-formula-block">$$Y=\overline{AB}+AB= A \odot B$$</div>
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p022_1.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
+<div data-vwj-enriched="digital_u2_s3"><div class="de-callout" style="margin-top:16px"><h4>How K-Maps Actually Work (Gray-Code Adjacency Secret)</h4><p>A Karnaugh Map reorders binary rows into <strong>Gray Code</strong> (<code class="de-code-chip">00 &rarr; 01 &rarr; 11 &rarr; 10</code>) so any two touching cells—including wrap-around edges—differ in <strong>exactly 1 variable</strong>. Grouping $2^k$ touching <code class="de-code-chip">1</code>-cells applies $X + \overline{X} = 1$ repeatedly to eliminate $k$ variables simultaneously. <strong>Don't-Care (<code class="de-code-chip">X</code>) cells</strong> act as wildcards: treat them as <code class="de-code-chip">1</code> <em>only</em> when they enlarge a group to reduce gate fan-in, never create extra prime implicants just to cover an <code class="de-code-chip">X</code>.</p></div></div>
       </div>
 
       <!-- Navigation -->

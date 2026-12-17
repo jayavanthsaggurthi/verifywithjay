@@ -47,8 +47,8 @@
       "url": "https://verifywithjay.in/assets/logo.png"
     }
   },
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "articleSection": "Digital Electronics",
   "keywords": "Digital Electronics, Finite State Machines (FSMs), 1. Moore vs. Mealy Machine Architecture, ASIC, Verification, VLSI",
   "inLanguage": "en-US",
@@ -145,6 +145,7 @@
 <figure class="de-diagram-card"><img class="de-diagram-img" src="../../assets/de_diagrams/fig_p078_0.png" alt="Digital Electronics schematic diagram" loading="lazy"></figure>
 <h4 class="de-subsec-heading">Comprehensive Comparison Table</h4>
 <div class="de-table-wrap"><table class="de-pdf-table"><thead><tr><th><strong>Metric / Property</strong></th><th><strong>Moore Machine</strong></th><th><strong>Mealy Machine</strong></th></tr></thead><tbody><tr><td><strong>Output Function</strong></td><td>$Z= G(Q)$ — depends only on state</td><td>$Z= G(Q, X)$ — depends on state AND input</td></tr><tr><td><strong>Output Timing /</strong><br><strong>Latency</strong></td><td>Strictly synchronous; reacts <strong>1 clock cycle later</strong><br>(after next clock edge updates $Q$)</td><td>Asynchronous to input changes; reacts <strong>immediately (0</strong><br><strong>cycles)</strong> in same clock cycle</td></tr><tr><td><strong>Number of States</strong><br><strong>(Same Task)</strong></td><td>Usually requires <strong>more states</strong> (at least 1 extra final<br>state to hold output <code class="de-code-chip">1</code>)</td><td>Usually requires <strong>fewer states</strong> ($k$ bits $\approx k$ states for $k$-bit<br>sequence)</td></tr><tr><td><strong>Glitch Susceptibility</strong></td><td><strong>Glitch-free</strong> across input transitions (inputs isolated<br>behind FFs)</td><td><strong>Susceptible to input glitches</strong> propagating straight to $Z$</td></tr><tr><td><strong>SoC / Bus Timing</strong><br><strong>Impact</strong></td><td>Zero input-to-output combinational loop; safe for<br>inter-IP interfaces (AXI <code class="de-code-chip">valid</code>/<code class="de-code-chip">ready</code>)</td><td>Shorter path if unregistered, but creates <strong>combinational</strong><br><strong>paths</strong> across modules that threaten timing closure</td></tr><tr><td><strong>State Diagram</strong><br><strong>Notation</strong></td><td>Output written <strong>inside</strong> the state circle: <code class="de-code-chip">S_k / Z</code></td><td>Output written <strong>on the transition arc</strong>: <code class="de-code-chip">X / Z</code></td></tr></tbody></table></div>
+<div data-vwj-enriched="digital_u6_s1"><div class="de-callout" style="margin-top:16px"><h4>Moore vs. Mealy Timing Difference (1-Cycle Response vs. Registered Safety)</h4><p>A <strong>Mealy</strong> FSM ($Output = f(State, Input)$) responds within the <em>same</em> clock cycle an input changes—great for fast zero-latency handshakes, but risks combinational glitches if inputs bounce or create long feed-through paths across chip boundaries. A <strong>Moore</strong> FSM ($Output = f(State)$) updates outputs cleanly only at clock edges, giving glitch-free output waveforms at the cost of 1 cycle latency.</p></div></div>
       </div>
 
       <!-- Navigation -->

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.1 Safe Reset Synchronizer Bridge &amp; Clean Edge Detectors (IEEE 1364 RTL) | verifywithjay</title>
+  <meta name="description" content="Why asynchronous reset release breaks timing closure across flip-flops, and how to synthesize an industry-standard Asynchronous Assert / Synchronous Deassert reset bridge plus single-cycle pulse detectors.">
+  <meta name="keywords" content="Verilog HDL, Industry RTL Capstone: Reset Bridges, UART &amp; Async CDC FIFO, 9.1 Safe Reset Synchronizer Bridge &amp; Clean Edge Detectors (IEEE 1364 RTL), ASIC, Verification, VLSI, Digital Electronics, Verilog, SystemVerilog, UVM">
+  <meta name="author" content="Saggurthi Jayavanth">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://verifywithjay.in/verilog/v_unit_9/v_u9_s1.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+    <meta property="og:title" content="9.1 Safe Reset Synchronizer Bridge &amp; Clean Edge Detectors (IEEE 1364 RTL) | verifywithjay">
+    <meta property="og:description" content="Why asynchronous reset release breaks timing closure across flip-flops, and how to synthesize an industry-standard Asynchronous Assert / Synchronous Deassert reset bridge plus single-cycle pulse detectors.">
+    <meta property="og:url" content="https://verifywithjay.in/verilog/v_unit_9/v_u9_s1.html">
+    <meta property="og:site_name" content="verifywithjay">
+    <meta property="article:section" content="Verilog HDL">
+    <meta property="article:tag" content="Industry RTL Capstone: Reset Bridges, UART & Async CDC FIFO">
+    <meta property="article:tag" content="Intermediate">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.1 Safe Reset Synchronizer Bridge &amp; Clean Edge Detectors (IEEE 1364 RTL) | verifywithjay">
+    <meta name="twitter:description" content="Why asynchronous reset release breaks timing closure across flip-flops, and how to synthesize an industry-standard Asynchronous Assert / Synchronous Deassert reset bridge plus single-cycle pulse detectors.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "9.1 Safe Reset Synchronizer Bridge & Clean Edge Detectors (IEEE 1364 RTL)",
+  "description": "Why asynchronous reset release breaks timing closure across flip-flops, and how to synthesize an industry-standard Asynchronous Assert / Synchronous Deassert reset bridge plus single-cycle pulse detectors.",
+  "url": "https://verifywithjay.in/verilog/v_unit_9/v_u9_s1.html",
+  "author": {
+    "@type": "Person",
+    "name": "Saggurthi Jayavanth",
+    "url": "https://www.linkedin.com/in/jayavanth-saggurthi-846558218/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "verifywithjay",
+    "url": "https://verifywithjay.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://verifywithjay.in/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "articleSection": "Verilog HDL",
+  "keywords": "Verilog HDL, Industry RTL Capstone: Reset Bridges, UART & Async CDC FIFO, 9.1 Safe Reset Synchronizer Bridge & Clean Edge Detectors (IEEE 1364 RTL), ASIC, Verification, VLSI",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Verilog HDL - verifywithjay",
+    "description": "IEEE Std 1364 Synthesizable RTL & Verification Mastery (Units 1–8): Theory, 4-Style Circuits Library, AMBA APB3 & Top 30 Interview Q&As",
+    "provider": {
+      "@type": "Organization",
+      "name": "verifywithjay",
+      "url": "https://verifywithjay.in"
+    }
+  }
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="../../css/guide-utils.css">
+  <link rel="stylesheet" href="../../css/simulators.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../js/config.js" as="script">
+  <link rel="preload" href="../../js/sanitize.js" as="script">
+  <style>
+    @media (max-width: 767px) {
+      main.main-content.vwj-static-main { padding: 14px 10px !important; }
+      article.content-reader-full.vwj-static-article { padding: 18px 14px !important; }
+    }
+  </style>
+</head>
+<body data-track="verilog">
+  <!-- Progress indicator for SPA loading -->
+  <div class="topbar-progress-bar" id="topbar-progress" style="width:0%;position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4F46E5,#38BDF8,#10B981,#F59E0B);z-index:9999;transition:width 0.3s ease;"></div>
+
+  <!-- Silicon Circuit Canvas Background -->
+  <canvas id="vlsi-canvas" class="vwj-cursor-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="main-content vwj-static-main" style="padding:32px 38px;min-height:100vh;position:relative;z-index:1;">
+    <article class="content-reader-full vwj-static-article fade-in" data-track="verilog" style="max-width:1440px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;box-shadow:var(--shadow-sm);">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" style="margin-bottom:24px;font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="https://verifywithjay.in/" style="color:var(--text-muted);text-decoration:none;">verifywithjay</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Verilog HDL</a>
+        <span>/</span>
+        <a href="https://verifywithjay.in/#syllabus/verilog" style="color:var(--text-muted);text-decoration:none;">Industry RTL Capstone: Reset Bridges, UART &amp; Async CDC FIFO</a>
+        <span>/</span>
+        <span style="color:var(--text-primary);font-weight:600;">9.1 Safe Reset Synchronizer Bridge &amp; Clean Edge Detectors (IEEE 1364 RTL)</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header style="margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:99px;font-size:0.75rem;font-weight:700;color:#059669;">
+          Unit 9
+        </div>
+        <h1 style="font-size:2.25rem;font-weight:800;color:var(--text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.02em;">
+          9.1 Safe Reset Synchronizer Bridge &amp; Clean Edge Detectors (IEEE 1364 RTL)
+        </h1>
+        <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.6;max-width:none;">
+          Why asynchronous reset release breaks timing closure across flip-flops, and how to synthesize an industry-standard Asynchronous Assert / Synchronous Deassert reset bridge plus single-cycle pulse detectors.
+        </p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
+          <span>📚 <strong>Track:</strong> Verilog HDL</span>
+          <span>📖 <strong>Unit:</strong> Industry RTL Capstone: Reset Bridges, UART &amp; Async CDC FIFO</span>
+          <span>📊 <strong>Level:</strong> Intermediate</span>
+        </div>
+      </header>
+
+      <!-- Theory Content -->
+      <div class="theory-body" style="font-size:1rem;line-height:1.85;color:var(--text-secondary);">
+        <section class="unit-container scroll-mt-24 pt-2 pb-10 space-y-6 unit-single-col">
+<div class="guide-main-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+  <div class="border-l-4 border-emerald-500 pl-4 py-1">
+    <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Unit 9 · Industry RTL Capstone</div>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">9.1 Reset Synchronizer Bridge &amp; Glitch-Free Edge Detectors</h2>
+  </div>
+  <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-4 space-y-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+    <p><strong>First-Principles Problem:</strong> Suppose an external pushbutton or power-management IC pulls <code class="font-mono">ext_rst_n</code> low asynchronously. Going <em>into</em> reset (<code class="font-mono">ext_rst_n: 1 &rarr; 0</code>) needs no clock—it forces every flip-flop to known state immediately. But <strong>releasing</strong> reset (<code class="font-mono">0 &rarr; 1</code>) near a rising clock edge violates reset <strong>Recovery / Removal timing</strong>: some flip-flops wake up in Cycle $N$ while others wake up in Cycle $N+1$, scrambling FSM states!</p>
+    <p><strong>Standard Solution — Async Assert / Sync Deassert Bridge:</strong> Feed <code class="font-mono">ext_rst_n</code> into the async clear pins of two cascaded flip-flops whose $D$ input is tied to <code class="font-mono">1'b1</code>. Reset entry is instant (asynchronous), while release waits cleanly for two rising clock edges (<code class="font-mono">sync_rst_n</code>), guaranteed synchronous to <code class="font-mono">clk</code>!</p>
+  </div>
+  <pre class="bg-slate-950 text-slate-100 rounded-xl p-4 overflow-x-auto text-xs font-mono leading-relaxed"><code>`timescale 1ns/1ps
+module reset_sync_bridge (
+  input  wire clk,
+  input  wire ext_rst_n,   // Asynchronous active-low external reset
+  output wire sync_rst_n   // Async-assert, sync-deassert core reset
+);
+  reg rff1, rff2;
+
+  always @(posedge clk or negedge ext_rst_n) begin
+    if (!ext_rst_n) begin
+      rff1 <= 1'b0;
+      rff2 <= 1'b0;
+    end else begin
+      rff1 <= 1'b1;
+      rff2 <= rff1;
+    end
+  end
+
+  assign sync_rst_n = rff2;
+endmodule
+
+module edge_detector (
+  input  wire clk,
+  input  wire rst_n,
+  input  wire sig_in,
+  output wire rise_pulse,
+  output wire fall_pulse
+);
+  reg sig_d1, sig_d2, sig_prev;
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      sig_d1 <= 1'b0; sig_d2 <= 1'b0; sig_prev <= 1'b0;
+    end else begin
+      sig_d1   <= sig_in; // 2-FF sync before edge comparison!
+      sig_d2   <= sig_d1;
+      sig_prev <= sig_d2;
+    end
+  end
+  assign rise_pulse =  sig_d2 & ~sig_prev;
+  assign fall_pulse = ~sig_d2 &  sig_prev;
+endmodule</code></pre>
+  <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-200">
+    <strong>Verification Corner:</strong> Notice <code class="font-mono">edge_detector</code> synchronizes <code class="font-mono">sig_in</code> with two flip-flops (<em>first</em> <code class="font-mono">sig_d1</code>, <code class="font-mono">sig_d2</code>) before computing <code class="font-mono">sig_d2 &amp; ~sig_prev</code>. Comparing unsynchronized <code class="font-mono">sig_in</code> against a registered delay invites metastability bugs whenever <code class="font-mono">sig_in</code> changes close to <code class="font-mono">posedge clk</code>.
+  </div>
+</div>
+</section>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="lesson-nav" style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <a href="https://verifywithjay.in/#syllabus/verilog" class="topbar-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          ← Back to Verilog HDL Syllabus
+        </a>
+        <a href="https://verifywithjay.in/" class="topbar-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;">
+          View All Courses →
+        </a>
+      </nav>
+    </article>
+
+    <!-- Footer CTA -->
+    <footer style="margin-top:40px;text-align:center;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);">
+      <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:16px;">Want interactive simulators, quiz arena, and progress tracking?</p>
+      <a href="https://verifywithjay.in/" class="topbar-btn primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;font-size:0.9rem;text-decoration:none;">
+        Open Full Platform
+      </a>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/sanitize.js"></script>
+  <script src="../../js/canvas-bg.js"></script>
+  <script src="../../js/simulators.js"></script>
+  <script src="../../js/circuit-simulators.js"></script>
+
+  <script>
+    // Initialize KaTeX & static page interactive controls
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.querySelector('.theory-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\( ', right: ' \\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
+      }
+
+      if (window.vwjInitSimulators) {
+        window.vwjInitSimulators(document.querySelector('article.content-reader-full') || document);
+      }
+
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextAns = btn.nextElementSibling;
+          if (nextAns && nextAns.classList.contains('answer-body')) {
+            const wasHidden = nextAns.classList.contains('hidden');
+            nextAns.classList.toggle('hidden');
+            btn.textContent = wasHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾';
+          }
+        });
+      });
+
+      document.querySelectorAll('.toggle-unit-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sidebar = btn.closest('.knowledge-check-sidebar');
+          if (!sidebar) return;
+          const bodies = sidebar.querySelectorAll('.answer-body');
+          const rBtns = sidebar.querySelectorAll('.reveal-btn');
+          const anyHidden = Array.from(bodies).some(b => b.classList.contains('hidden'));
+          bodies.forEach(b => b.classList.toggle('hidden', !anyHidden));
+          rBtns.forEach(b => { b.textContent = anyHidden ? 'Hide Answer ▴' : 'Reveal Answer ▾'; });
+          btn.textContent = anyHidden ? 'Hide All' : 'Show All';
+        });
+      });
+
+      document.querySelectorAll('.code-tabs-wrapper').forEach(wrap => {
+        const btns = wrap.querySelectorAll('.style-tab-btn');
+        const panels = wrap.querySelectorAll('.tab-panel, .code-tab-panel');
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab') || btn.getAttribute('data-tab-target');
+            btns.forEach(b => {
+              b.classList.remove('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active', 'bg-white', 'dark:bg-slate-900', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (targetTab) {
+              panels.forEach(p => {
+                const pKey = p.getAttribute('data-panel') || p.getAttribute('data-tab-panel');
+                const isMatch = (pKey === targetTab) || (p.id === targetTab);
+                p.classList.toggle('hidden', !isMatch);
+                p.classList.toggle('active', isMatch);
+              });
+            } else {
+              panels.forEach((p, pi) => {
+                p.classList.toggle('hidden', pi !== i);
+                p.classList.toggle('active', pi === i);
+              });
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn, .copy-active-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrapper = btn.closest('.code-tabs-wrapper');
+          const pre = (wrapper && (wrapper.querySelector('.tab-panel:not(.hidden) pre') || wrapper.querySelector('pre'))) || (btn.parentElement && btn.parentElement.nextElementSibling);
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        });
+      });
+
+      // Initialize canvas background
+      if (window.VLSICanvasBackground) {
+        window.vlsiBg = new window.VLSICanvasBackground('vlsi-canvas');
+      }
+
+      // Initialize circuit simulators
+      document.querySelectorAll('[data-circuit-sim]').forEach(el => {
+        const type = el.dataset.circuitSim || 'halfAdder';
+        if (window.initCircuitSimulator) {
+          window.initCircuitSimulator(el.id, type);
+        }
+      });
+
+      // Initialize waveform simulators
+      document.querySelectorAll('[data-waveform-sim]').forEach(el => {
+        try {
+          const signals = JSON.parse(el.dataset.waveformSim || '[]');
+          if (window.initWaveformSimulator) {
+            window.initWaveformSimulator(el.id, signals);
+          }
+        } catch (e) {
+          console.warn('Failed to init waveform sim:', e);
+        }
+      });
+
+      // Initialize truth tables
+      document.querySelectorAll('[data-truth-table]').forEach(el => {
+        const gateType = el.dataset.truthTable;
+        const numInputs = parseInt(el.dataset.inputs || '2', 10);
+        if (window.TruthTableGenerator) {
+          el.innerHTML = window.TruthTableGenerator.renderHTML(gateType, numInputs);
+        }
+      });
+
+      // Animate progress bar
+      const progressBar = document.getElementById('topbar-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        setTimeout(() => progressBar.style.opacity = '0', 500);
+      }
+    });
+  </script>
+</body>
+</html>

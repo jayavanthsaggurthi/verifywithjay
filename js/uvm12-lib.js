@@ -124,21 +124,21 @@
   const PRESETS = {
     custom_blank: {
       id: 'custom_blank',
-      mode: 'verilog',
-      label: 'Blank (Write Your Own)',
+      mode: 'sv',
+      label: 'Blank (design.sv + testbench.sv)',
       tbFiles: [
         {
-          name: 'tb_top.v',
+          name: 'testbench.sv',
           content: `\`timescale 1ns/1ps
-module tb_top;
-  reg a, b;
-  wire y;
+module testbench;
+  logic a, b;
+  logic y;
 
-  my_design dut (.a(a), .b(b), .y(y));
+  design_dut dut (.a(a), .b(b), .y(y));
 
   initial begin
     $dumpfile("dump.vcd");
-    $dumpvars(0, tb_top);
+    $dumpvars(0, testbench);
     a = 0; b = 0;
     #10 a = 1; b = 0;
     #10 a = 0; b = 1;
@@ -151,12 +151,12 @@ endmodule`
       ],
       dutFiles: [
         {
-          name: 'my_design.v',
+          name: 'design.sv',
           content: `\`timescale 1ns/1ps
-module my_design (
-  input  wire a,
-  input  wire b,
-  output wire y
+module design_dut (
+  input  logic a,
+  input  logic b,
+  output logic y
 );
   assign y = a ^ b;
 endmodule`
@@ -618,6 +618,73 @@ module apb_reg_slave (
     end
   end
 endmodule`
+        }
+      ]
+    },
+
+    vhdl_counter: {
+      id: 'vhdl_counter',
+      mode: 'vhdl',
+      label: 'VHDL: 4-Bit Counter (GHDL)',
+      tbFiles: [
+        {
+          name: 'testbench.vhd',
+          content: `library ieee;
+use ieee.std_logic_1164.all;
+
+entity testbench is
+end entity;
+
+architecture sim of testbench is
+  signal clk   : std_logic := '0';
+  signal rst_n : std_logic := '0';
+  signal count : std_logic_vector(3 downto 0);
+begin
+  clk <= not clk after 5 ns;
+
+  dut: entity work.design_cnt
+    port map (clk => clk, rst_n => rst_n, count => count);
+
+  process
+  begin
+    rst_n <= '0';
+    wait for 12 ns;
+    rst_n <= '1';
+    wait for 50 ns;
+    report "VHDL Counter simulation completed";
+    std.env.finish;
+  end process;
+end architecture;`
+        }
+      ],
+      dutFiles: [
+        {
+          name: 'design.vhd',
+          content: `library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity design_cnt is
+  port (
+    clk   : in  std_logic;
+    rst_n : in  std_logic;
+    count : out std_logic_vector(3 downto 0)
+  );
+end entity;
+
+architecture rtl of design_cnt is
+  signal r_cnt : unsigned(3 downto 0) := (others => '0');
+begin
+  process(clk, rst_n)
+  begin
+    if rst_n = '0' then
+      r_cnt <= (others => '0');
+    elsif rising_edge(clk) then
+      r_cnt <= r_cnt + 1;
+    end if;
+  end process;
+  count <= std_logic_vector(r_cnt);
+end architecture;`
         }
       ]
     }

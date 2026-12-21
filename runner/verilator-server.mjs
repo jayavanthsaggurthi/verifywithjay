@@ -1,20 +1,24 @@
 /**
- * VerifyWithJay VeriLab — Sandboxed Verilator 5.x + UVM 1.2 Simulation Runner
- * Executes real Verilator C++ compilation & simulation (via native Linux or WSL on Windows)
+ * VerifyWithJay VeriLab — Multi-Toolchain Real EDA Simulation Server
+ * Supports Verilator 5.x (SV + UVM 1.2), Icarus Verilog (iverilog/vvp), and GHDL (VHDL)
+ * Executes real compilers/simulators in isolated per-job temporary workspaces with hard timeouts.
  */
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.VERILAB_PORT || 8787);
-const HOST = '127.0.0.1';
+const HOST = process.env.VERILAB_HOST || '127.0.0.1';
 const USE_WSL = process.platform === 'win32';
 const MAX_BODY_BYTES = 512 * 1024;
-const SIM_TIMEOUT_MS = 90000;
+const MAX_FILES = 30;
+const STD_TIMEOUT_MS = Number(process.env.VERILAB_TIMEOUT_MS || 35000);
+const UVM_TIMEOUT_MS = Number(process.env.VERILAB_UVM_TIMEOUT_MS || 45000);
+const RUN_TIMEOUT_MS = 12000;
 
 const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:4173',
@@ -41,17 +45,67 @@ function toWslPath(winPath) {
   return `/mnt/${m[1].toLowerCase()}/${m[2].replace(/\\/g, '/')}`;
 }
 
-function runCmd(cmd, args, opts = {}) {
+function runShell(bashScript, timeoutMs) {
+  const cmd = USE_WSL ? 'wsl' : 'sh';
+  const args = USE_WSL ? ['bash', '-s'] : ['-s'];
   return new Promise((resolve) => {
-    execFile(cmd, args, { timeout: SIM_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024, ...opts }, (err, stdout, stderr) => {
+    const child = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+    const outChunks = [];
+    const errChunks = [];
+    let killed = false;
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      killed = true;
+      try { child.kill('SIGKILL'); } catch {}
+    }, timeoutMs);
+
+    child.stdout.on('data', (d) => outChunks.push(d));
+    child.stderr.on('data', (d) => errChunks.push(d));
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      if (settled) return;
+      settled = true;
       resolve({
-        code: err ? (typeof err.code === 'number' ? err.code : 1) : 0,
-        stdout: String(stdout || ''),
-        stderr: String(stderr || ''),
-        killed: Boolean(err && err.killed)
+        code: 1,
+        stdout: Buffer.concat(outChunks).toString('utf8'),
+        stderr: String(err && err.message ? err.message : err),
+        killed
       });
     });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (settled) return;
+      settled = true;
+      resolve({
+        code: typeof code === 'number' ? code : 1,
+        stdout: Buffer.concat(outChunks).toString('utf8'),
+        stderr: Buffer.concat(errChunks).toString('utf8'),
+        killed
+      });
+    });
+
+    child.stdin.end(`${bashScript}\n`);
   });
+}
+
+function shQuote(s) {
+  return `'${String(s).replace(/'/g, "'\\''")}'`;
+}
+
+function sanitizeFlags(flagStr) {
+  const raw = String(flagStr || '').trim();
+  if (!raw) return { ok: true, flags: [] };
+  if (/[;|&$`><\n\r\\'"*?~{}()\[\]]/.test(raw)) {
+    return { ok: false, error: 'Unsupported shell character in compiler/run options.' };
+  }
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  for (const tok of tokens) {
+    if (!/^[-+][a-zA-Z0-9_.:=/-]+$/.test(tok)) {
+      return { ok: false, error: `Invalid option token "${tok}". Only flags starting with - or + are permitted.` };
+    }
+  }
+  return { ok: true, flags: tokens };
 }
 
 function stripComments(src) {
@@ -67,6 +121,15 @@ function findTopModule(tbFiles, dutFiles = []) {
   return 'tb_top';
 }
 
+function findTopVhdlEntity(tbFiles, dutFiles = []) {
+  for (const f of [...tbFiles, ...dutFiles]) {
+    const clean = String(f.content || '').replace(/--.*$/gm, '');
+    const m = clean.match(/\bentity\s+([a-zA-Z_]\w*)\s+is\b/i);
+    if (m) return m[1];
+  }
+  return 'tb_top';
+}
+
 function fileSortRank(f, topMod) {
   const name = String(f.name || '').toLowerCase();
   const clean = stripComments(f.content);
@@ -77,109 +140,331 @@ function fileSortRank(f, topMod) {
   return 3;
 }
 
-async function runWithVerilator(payload) {
-  const mode = String(payload.mode || 'verilog');
-  const tbFiles = Array.isArray(payload.tbFiles) ? payload.tbFiles : [];
-  const dutFiles = Array.isArray(payload.dutFiles) ? payload.dutFiles : [];
-  const rawAll = [...dutFiles, ...tbFiles];
-  if (!rawAll.length) return { ok: false, logs: [{ type: 'err', text: 'No source files submitted.' }] };
+function cleanVerilatorCompileText(raw, isError) {
+  const lines = raw.split(/\r?\n/).filter((l) => l.trim());
+  if (isError) {
+    return lines.filter((l) => !/^(make:|g\+\+|python3 .*verilator_includer|rm )/.test(l)).join('\n');
+  }
+  const interesting = lines.filter((l) => /^%(?:Warning|Error)|^- (?:V e r i|Verilator:)/.test(l));
+  return interesting.join('\n');
+}
 
-  const topMod = findTopModule(tbFiles, dutFiles);
-  const allFiles = [...rawAll].sort((a, b) => fileSortRank(a, topMod) - fileSortRank(b, topMod));
-  const hasDumpfile = allFiles.some((f) => /\$dumpfile\b/.test(stripComments(f.content)));
+function toTypedLogs(text, kind) {
+  if (!text || !text.trim()) return [];
+  return text.split(/\r?\n/).filter((l) => l.trim()).map((line) => {
+    const isSummaryZero = /UVM Report Summary/i.test(line) && /UVM_ERROR\s*:\s*0\b.*UVM_FATAL\s*:\s*0\b/.test(line);
+    if (isSummaryZero) return { type: 'pass', text: line };
+    if (/^%Error|\bUVM_ERROR\b|\bUVM_FATAL\b|\berror:/i.test(line)) return { type: 'err', text: line };
+    if (/^%Warning|\bUVM_WARNING\b|\bwarning:/i.test(line)) return { type: 'warn', text: line };
+    return { type: kind === 'compile' ? 'info' : 'info', text: line };
+  });
+}
 
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vwj-verilator-'));
+// Detect installed EDA tools once on boot
+let TOOLS = { verilator: false, iverilog: false, vvp: false, ghdl: false, versions: {} };
+async function detectTools() {
+  const probe = await runShell(
+    'export PATH="$PATH:/usr/local/bin:/usr/bin"\nfor cmd in verilator iverilog vvp ghdl; do if command -v "$cmd" >/dev/null 2>&1; then echo "FOUND:$cmd:$($cmd --version 2>/dev/null | head -n 1)"; fi; done',
+    12000
+  );
+  const next = { verilator: false, iverilog: false, vvp: false, ghdl: false, versions: {} };
+  for (const line of probe.stdout.split(/\r?\n/)) {
+    const m = line.match(/^FOUND:([^:]+):(.*)$/);
+    if (m) {
+      next[m[1]] = true;
+      next.versions[m[1]] = m[2].trim();
+    }
+  }
+  TOOLS = next;
+  return next;
+}
+
+function normalizePayload(payload) {
+  let files = [];
+  if (Array.isArray(payload.files) && payload.files.length) {
+    files = payload.files.map((f) => ({
+      name: String(f.name || 'file.sv'),
+      content: String(f.content || ''),
+      role: f.role === 'design' || f.role === 'dut' ? 'design' : 'testbench'
+    }));
+  } else {
+    const dut = Array.isArray(payload.dutFiles) ? payload.dutFiles : [];
+    const tb = Array.isArray(payload.tbFiles) ? payload.tbFiles : [];
+    files = [
+      ...dut.map((f) => ({ name: String(f.name || 'design.sv'), content: String(f.content || ''), role: 'design' })),
+      ...tb.map((f) => ({ name: String(f.name || 'testbench.sv'), content: String(f.content || ''), role: 'testbench' }))
+    ];
+  }
+
+  let language = String(payload.language || payload.mode || 'sv').toLowerCase();
+  if (language === 'systemverilog') language = 'sv';
+  if (language === 'uvm') language = 'uvm12';
+
+  const simulator = String(payload.simulator || 'auto').toLowerCase();
+  const enableWaveform = payload.enableWaveform !== false;
+  const compileOptions = String(payload.compileOptions || '');
+  const runOptions = String(payload.runOptions || '');
+
+  return { files, language, simulator, enableWaveform, compileOptions, runOptions };
+}
+
+async function runSimulationJob(payload) {
+  const { files, language, simulator, enableWaveform, compileOptions, runOptions } = normalizePayload(payload);
+
+  if (!files.length) {
+    return { ok: false, status: 'compile_error', compileLog: 'No source files provided.', simLog: '', vcd: null, logs: [{ type: 'err', text: 'No source files provided.' }] };
+  }
+  if (files.length > MAX_FILES) {
+    return { ok: false, status: 'compile_error', compileLog: `Too many files (max ${MAX_FILES}).`, simLog: '', vcd: null, logs: [{ type: 'err', text: `Too many files (max ${MAX_FILES}).` }] };
+  }
+
+  const cFlagsCheck = sanitizeFlags(compileOptions);
+  if (!cFlagsCheck.ok) {
+    return { ok: false, status: 'compile_error', compileLog: cFlagsCheck.error, simLog: '', vcd: null, logs: [{ type: 'err', text: cFlagsCheck.error }] };
+  }
+  const rFlagsCheck = sanitizeFlags(runOptions);
+  if (!rFlagsCheck.ok) {
+    return { ok: false, status: 'compile_error', compileLog: rFlagsCheck.error, simLog: '', vcd: null, logs: [{ type: 'err', text: rFlagsCheck.error }] };
+  }
+
+  // Choose concrete toolchain strictly based on available tools & request
+  let chosenSim = simulator;
+  if (chosenSim === 'auto') {
+    if (language === 'vhdl') chosenSim = 'ghdl';
+    else if (language === 'uvm12') chosenSim = 'verilator';
+    else if (language === 'verilog' && TOOLS.iverilog && TOOLS.vvp) chosenSim = 'iverilog';
+    else if (TOOLS.verilator) chosenSim = 'verilator';
+    else if (TOOLS.iverilog && TOOLS.vvp) chosenSim = 'iverilog';
+    else chosenSim = 'verilator';
+  }
+
+  if (chosenSim === 'iverilog' && (!TOOLS.iverilog || !TOOLS.vvp)) {
+    const msg = 'Icarus Verilog (iverilog/vvp) is not installed on this runner host. Select Verilator 5.x or deploy with runner/Dockerfile.';
+    return { ok: false, status: 'compile_error', simulatorUsed: 'iverilog', compileLog: msg, simLog: '', vcd: null, logs: [{ type: 'err', text: msg }] };
+  }
+  if (chosenSim === 'ghdl' && !TOOLS.ghdl) {
+    const msg = 'GHDL is not installed on this runner host. Deploy with runner/Dockerfile for VHDL simulation.';
+    return { ok: false, status: 'compile_error', simulatorUsed: 'ghdl', compileLog: msg, simLog: '', vcd: null, logs: [{ type: 'err', text: msg }] };
+  }
+  if ((chosenSim === 'verilator' || chosenSim === 'verilator_lint') && !TOOLS.verilator) {
+    const msg = 'Verilator is not installed on this runner host.';
+    return { ok: false, status: 'compile_error', simulatorUsed: chosenSim, compileLog: msg, simLog: '', vcd: null, logs: [{ type: 'err', text: msg }] };
+  }
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vwj-sim-'));
   const objTag = `vwj-obj-${path.basename(tmpDir)}`;
   const linuxObjDir = USE_WSL ? `/tmp/${objTag}` : path.join(tmpDir, 'obj');
 
   try {
+    const seenNames = new Set();
+    const cleanFiles = [];
+    for (const f of files) {
+      const safeName = path.basename(f.name).replace(/[^a-zA-Z0-9_.-]/g, '');
+      if (!/\.(v|vh|sv|svh|pkg|vhd|vhdl)$/i.test(safeName)) {
+        const msg = `Disallowed file extension: ${safeName}`;
+        return { ok: false, status: 'compile_error', compileLog: msg, simLog: '', vcd: null, logs: [{ type: 'err', text: msg }] };
+      }
+      if (seenNames.has(safeName)) {
+        const msg = `Duplicate filename across panes: ${safeName}`;
+        return { ok: false, status: 'compile_error', compileLog: msg, simLog: '', vcd: null, logs: [{ type: 'err', text: msg }] };
+      }
+      seenNames.add(safeName);
+      cleanFiles.push({ ...f, name: safeName });
+    }
+
+    const tbList = cleanFiles.filter((f) => f.role === 'testbench');
+    const dutList = cleanFiles.filter((f) => f.role !== 'testbench');
+    const topMod = language === 'vhdl' ? findTopVhdlEntity(tbList, dutList) : findTopModule(tbList, dutList);
+    const orderedFiles = language === 'vhdl'
+      ? [...dutList, ...tbList]
+      : [...cleanFiles].sort((a, b) => fileSortRank(a, topMod) - fileSortRank(b, topMod));
+
+    const hasDumpfile = orderedFiles.some((f) => /\$dumpfile\b/.test(stripComments(f.content)));
     const srcPaths = [];
     let injectedDump = false;
 
-    for (const f of allFiles) {
-      const safeName = path.basename(String(f.name || 'file.sv')).replace(/[^a-zA-Z0-9_.-]/g, '');
-      if (!/\.(v|vh|sv|svh|pkg)$/i.test(safeName)) {
-        return { ok: false, logs: [{ type: 'err', text: `Disallowed file extension: ${safeName}` }] };
-      }
-      const fp = path.join(tmpDir, safeName);
-      // Force $dumpfile target to local wave.vcd cleanly inside sandbox
-      let patchedContent = String(f.content || '').replace(/\$dumpfile\s*\(\s*"[^"]*"\s*\)/g, '$dumpfile("wave.vcd")');
-
-      if (!hasDumpfile && !injectedDump) {
+    for (const f of orderedFiles) {
+      const fp = path.join(tmpDir, f.name);
+      let patched = f.content.replace(/\$dumpfile\s*\(\s*"[^"]*"\s*\)/g, '$dumpfile("wave.vcd")');
+      if (language !== 'vhdl' && enableWaveform && !hasDumpfile && !injectedDump) {
         const modRe = new RegExp(`\\bmodule\\s+(?:automatic\\s+|static\\s+)?${topMod}\\b`);
-        if (modRe.test(stripComments(patchedContent)) && /\bendmodule\b/.test(patchedContent)) {
+        if (modRe.test(stripComments(patched)) && /\bendmodule\b/.test(patched)) {
           const autoTrace = `\n  initial begin\n    $dumpfile("wave.vcd");\n    $dumpvars(0, ${topMod});\n  end\nendmodule`;
-          patchedContent = patchedContent.replace(/\bendmodule\b(?![\s\S]*\bendmodule\b)/, autoTrace);
+          patched = patched.replace(/\bendmodule\b(?![\s\S]*\bendmodule\b)/, autoTrace);
           injectedDump = true;
         }
       }
-
-      await fs.writeFile(fp, patchedContent, 'utf8');
+      if (!patched.endsWith('\n')) patched += '\n';
+      await fs.writeFile(fp, patched, 'utf8');
       srcPaths.push(fp);
     }
 
-    const uvmDir = path.join(__dirname, 'uvm12_pkg');
-    const execSources = [];
-
-    if (mode === 'uvm12') {
-      execSources.push(path.join(uvmDir, 'uvm_pkg.sv'));
-    }
-    execSources.push(...srcPaths);
-
     const wslTmp = USE_WSL ? toWslPath(tmpDir) : tmpDir;
-    const wslObj = linuxObjDir;
+    const wslSrcs = USE_WSL ? srcPaths.map(toWslPath) : srcPaths;
+    const uvmDir = path.join(__dirname, 'uvm12_pkg');
     const wslUvm = USE_WSL ? toWslPath(uvmDir) : uvmDir;
-    const wslSrcs = USE_WSL ? execSources.map(toWslPath) : execSources;
 
-    const vArgs = [
-      '--binary',
-      '-j', '0',
-      '-CFLAGS', '-O0',
-      '--timing',
-      '--trace',
-      '-Wno-fatal',
-      '-Wno-DECLFILENAME',
-      '-Mdir', wslObj,
-      '-o', 'sim',
-      '--top-module', topMod
+    let compileRes;
+    let simRes = { code: 0, stdout: '', stderr: '', killed: false };
+    let compileLog = '';
+    let simLog = '';
+
+    if (chosenSim === 'iverilog') {
+      const stdFlag = language === 'sv' ? '-g2012' : '-g2005';
+      const vvpOut = path.join(tmpDir, 'sim.vvp');
+      const wslVvp = USE_WSL ? toWslPath(vvpOut) : vvpOut;
+      const args = [stdFlag, '-Wall', ...cFlagsCheck.flags, '-o', wslVvp, ...wslSrcs].map(shQuote).join(' ');
+      compileRes = await runShell(`cd ${shQuote(wslTmp)} && iverilog ${args}`, STD_TIMEOUT_MS);
+      compileLog = (compileRes.stdout + '\n' + compileRes.stderr).trim();
+      if (compileRes.killed) {
+        return { ok: false, status: 'timeout', simulatorUsed: 'iverilog', topModule: topMod, compileLog: 'Compilation timed out.', simLog: '', vcd: null, logs: [{ type: 'err', text: 'Compilation timed out.' }] };
+      }
+      if (compileRes.code !== 0) {
+        return { ok: false, status: 'compile_error', simulatorUsed: 'iverilog', topModule: topMod, compileLog, simLog: '', vcd: null, logs: toTypedLogs(compileLog, 'compile') };
+      }
+      const rArgs = rFlagsCheck.flags.map(shQuote).join(' ');
+      simRes = await runShell(`cd ${shQuote(wslTmp)} && vvp ${shQuote(wslVvp)} ${rArgs}`, RUN_TIMEOUT_MS);
+      simLog = (simRes.stdout + '\n' + simRes.stderr).trim();
+    } else if (chosenSim === 'ghdl') {
+      const cArgs = cFlagsCheck.flags.map(shQuote).join(' ');
+      const fileArgs = wslSrcs.map(shQuote).join(' ');
+      compileRes = await runShell(`cd ${shQuote(wslTmp)} && ghdl -a ${cArgs} ${fileArgs} && ghdl -e ${cArgs} ${shQuote(topMod)}`, STD_TIMEOUT_MS);
+      compileLog = (compileRes.stdout + '\n' + compileRes.stderr).trim();
+      if (compileRes.killed) {
+        return { ok: false, status: 'timeout', simulatorUsed: 'ghdl', topModule: topMod, compileLog: 'GHDL compilation timed out.', simLog: '', vcd: null, logs: [{ type: 'err', text: 'GHDL compilation timed out.' }] };
+      }
+      if (compileRes.code !== 0) {
+        return { ok: false, status: 'compile_error', simulatorUsed: 'ghdl', topModule: topMod, compileLog, simLog: '', vcd: null, logs: toTypedLogs(compileLog, 'compile') };
+      }
+      const vcdOpt = enableWaveform ? '--vcd=wave.vcd' : '';
+      const rArgs = rFlagsCheck.flags.map(shQuote).join(' ');
+      simRes = await runShell(`cd ${shQuote(wslTmp)} && ghdl -r ${shQuote(topMod)} ${vcdOpt} --stop-time=500ns ${rArgs}`, RUN_TIMEOUT_MS);
+      simLog = (simRes.stdout + '\n' + simRes.stderr).trim();
+    } else {
+      // Verilator (--binary or --lint-only)
+      const isLint = chosenSim === 'verilator_lint';
+      const execSrcs = language === 'uvm12' ? [path.join(uvmDir, 'uvm_pkg.sv'), ...srcPaths] : srcPaths;
+      const wslExecSrcs = USE_WSL ? execSrcs.map(toWslPath) : execSrcs;
+
+      const vArgs = isLint
+        ? ['--lint-only', '-Wno-DECLFILENAME', ...cFlagsCheck.flags]
+        : [
+            '--binary', '-j', '0', '-CFLAGS', '-O0',
+            '--timing', '--trace', '-Wno-fatal', '-Wno-DECLFILENAME',
+            '-Mdir', linuxObjDir, '-o', 'sim', '--top-module', topMod,
+            ...cFlagsCheck.flags
+          ];
+
+      if (language === 'uvm12') {
+        vArgs.push(`+incdir+${wslUvm}`);
+      }
+      vArgs.push(...wslExecSrcs);
+
+      const quotedVArgs = vArgs.map(shQuote).join(' ');
+      const timeoutMs = language === 'uvm12' ? UVM_TIMEOUT_MS : STD_TIMEOUT_MS;
+      const buildScript = isLint
+        ? `cd ${shQuote(wslTmp)} && verilator ${quotedVArgs}`
+        : `cd ${shQuote(wslTmp)} && verilator ${quotedVArgs}`;
+
+      compileRes = await runShell(buildScript, timeoutMs);
+      if (compileRes.killed) {
+        await runShell(`rm -rf ${shQuote(linuxObjDir)}`, 3000);
+        return { ok: false, status: 'timeout', simulatorUsed: chosenSim, topModule: topMod, compileLog: 'Verilator compilation timed out.', simLog: '', vcd: null, logs: [{ type: 'err', text: 'Verilator compilation timed out.' }] };
+      }
+
+      compileLog = cleanVerilatorCompileText(compileRes.stdout + '\n' + compileRes.stderr, compileRes.code !== 0);
+      if (compileRes.code !== 0) {
+        await runShell(`rm -rf ${shQuote(linuxObjDir)}`, 3000);
+        const escTmp = (USE_WSL ? wslTmp : tmpDir).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const cleanedErr = (compileLog || 'Verilator compilation failed.').replace(new RegExp(escTmp + '[\\\\/]', 'g'), '');
+        return {
+          ok: false,
+          status: 'compile_error',
+          simulatorUsed: chosenSim,
+          topModule: topMod,
+          compileLog: cleanedErr,
+          simLog: '',
+          vcd: null,
+          logs: toTypedLogs(cleanedErr, 'compile')
+        };
+      }
+
+      if (isLint) {
+        return {
+          ok: true,
+          status: 'success',
+          simulatorUsed: 'verilator_lint',
+          topModule: topMod,
+          compileLog: compileLog || 'Lint check passed with 0 errors.',
+          simLog: 'Lint-only mode selected (simulation skipped).',
+          vcd: null,
+          logs: [
+            ...toTypedLogs(compileLog, 'compile'),
+            { type: 'pass', text: '[Verilator Lint] Completed with 0 errors.' }
+          ]
+        };
+      }
+
+      const rArgs = rFlagsCheck.flags.map(shQuote).join(' ');
+      simRes = await runShell(`trap 'rm -rf ${shQuote(linuxObjDir)}' EXIT; cd ${shQuote(wslTmp)} && ${shQuote(`${linuxObjDir}/sim`)} ${rArgs}`, RUN_TIMEOUT_MS);
+      simLog = (simRes.stdout + '\n' + simRes.stderr).trim();
+    }
+
+    if (simRes.killed) {
+      return {
+        ok: false,
+        status: 'timeout',
+        simulatorUsed: chosenSim,
+        topModule: topMod,
+        compileLog,
+        simLog: (simLog ? simLog + '\n' : '') + `Simulation timed out after ${Math.round(RUN_TIMEOUT_MS / 1000)}s (check for infinite loop or missing $finish).`,
+        vcd: null,
+        logs: [
+          ...toTypedLogs(compileLog, 'compile'),
+          ...toTypedLogs(simLog, 'sim'),
+          { type: 'err', text: `Simulation timed out after ${Math.round(RUN_TIMEOUT_MS / 1000)}s.` }
+        ]
+      };
+    }
+
+    let vcdText = null;
+    if (enableWaveform) {
+      try {
+        vcdText = await fs.readFile(path.join(tmpDir, 'wave.vcd'), 'utf8');
+      } catch {
+        vcdText = null;
+      }
+    }
+
+    const stripHostTmp = (txt) => {
+      const escTmp = (USE_WSL ? wslTmp : tmpDir).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return String(txt || '').replace(new RegExp(escTmp + '[\\\\/]', 'g'), '');
+    };
+    compileLog = stripHostTmp(compileLog);
+    simLog = stripHostTmp(simLog);
+
+    const uvmErrMatch = simLog.match(/UVM_ERROR\s*:\s*(\d+)/);
+    const uvmFatalMatch = simLog.match(/UVM_FATAL\s*:\s*(\d+)/);
+    const hasUvmErr = (uvmErrMatch && Number(uvmErrMatch[1]) > 0) || (uvmFatalMatch && Number(uvmFatalMatch[1]) > 0);
+    const runtimeFailed = simRes.code !== 0 || hasUvmErr || /^%Error/m.test(simLog);
+
+    const status = runtimeFailed ? 'runtime_error' : 'success';
+    const combinedLogs = [
+      ...toTypedLogs(compileLog, 'compile'),
+      ...toTypedLogs(simLog, 'sim')
     ];
-    if (mode === 'uvm12') {
-      vArgs.push(`+incdir+${wslUvm}`);
-    }
-    vArgs.push(...wslSrcs);
 
-    const quotedArgs = vArgs.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(' ');
-    const bashScript = `trap 'rm -rf "${wslObj}"' EXIT; cd "${wslTmp}" && verilator ${quotedArgs} && "${wslObj}/sim"`;
-
-    const compileCmd = USE_WSL
-      ? ['wsl', ['bash', '-lc', bashScript]]
-      : ['sh', ['-c', bashScript]];
-
-    const res = await runCmd(compileCmd[0], compileCmd[1]);
-    const rawLines = (res.stdout + '\n' + res.stderr).split(/\r?\n/).filter((l) => l.trim());
-    const logs = rawLines.map((line) => {
-      const isSummary = /UVM Report Summary/i.test(line);
-      const hasZeroSummaryErr = isSummary && /UVM_ERROR\s*:\s*0\b.*UVM_FATAL\s*:\s*0\b/.test(line);
-      const isErr = !hasZeroSummaryErr && (/^%Error|\bUVM_ERROR\b|\bUVM_FATAL\b/i.test(line));
-      const isWarn = !isErr && !isSummary && (/^%Warning|\bUVM_WARNING\b/i.test(line));
-      return { type: isErr ? 'err' : (isWarn ? 'warn' : 'info'), text: line };
-    });
-
-    if (res.killed) {
-      logs.push({ type: 'err', text: `Simulation timed out after ${Math.round(SIM_TIMEOUT_MS / 1000)}s.` });
-      return { ok: false, topModule: topMod, logs };
-    }
-
-    if (res.code !== 0) {
-      return { ok: false, topModule: topMod, logs };
-    }
-
-    let vcdText = '';
-    try {
-      vcdText = await fs.readFile(path.join(tmpDir, 'wave.vcd'), 'utf8');
-    } catch {}
-
-    return { ok: true, topModule: topMod, logs, vcdText };
+    return {
+      ok: !runtimeFailed,
+      status,
+      simulatorUsed: chosenSim,
+      topModule: topMod,
+      compileLog: compileLog || `Compiled cleanly with ${chosenSim}.`,
+      simLog,
+      vcd: vcdText,
+      vcdText,
+      logs: combinedLogs
+    };
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }
@@ -191,36 +476,47 @@ const server = http.createServer((req, res) => {
 
   if (req.method === 'GET' && req.url === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ ok: true, engine: 'verilator', uvm: '1.2' }));
+    res.end(JSON.stringify({ ok: true, engine: 'verilator', engines: TOOLS, uvm: '1.2' }));
     return;
   }
 
   if (req.method === 'POST' && req.url === '/api/simulate') {
     const chunks = [];
     let bytes = 0;
+    let aborted = false;
     req.on('data', (c) => {
+      if (aborted) return;
       bytes += c.length;
-      if (bytes > MAX_BODY_BYTES) { res.writeHead(413); res.end('Payload too large'); req.destroy(); return; }
+      if (bytes > MAX_BODY_BYTES) {
+        aborted = true;
+        res.writeHead(413, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, status: 'compile_error', compileLog: 'Payload exceeds 512 KB limit.', error: 'Payload too large' }));
+        req.destroy();
+        return;
+      }
       chunks.push(c);
     });
     req.on('end', async () => {
+      if (aborted) return;
       try {
         const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-        const out = await runWithVerilator(body);
+        const out = await runSimulationJob(body);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(out));
       } catch (err) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: false, error: err && err.message ? err.message : 'Bad request' }));
+        res.end(JSON.stringify({ ok: false, status: 'compile_error', error: err && err.message ? err.message : 'Bad request' }));
       }
     });
     return;
   }
 
-  res.writeHead(404);
-  res.end('Not Found');
+  res.writeHead(404, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ ok: false, error: 'Not Found' }));
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`VeriLab Verilator 5.x + UVM 1.2 Runner listening on http://${HOST}:${PORT}`);
+detectTools().then(() => {
+  server.listen(PORT, HOST, () => {
+    console.log(`VeriLab EDA Server listening on http://${HOST}:${PORT} | tools:`, JSON.stringify(TOOLS));
+  });
 });

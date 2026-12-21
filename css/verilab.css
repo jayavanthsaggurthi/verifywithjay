@@ -1,13 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   VERILAB — ADJUSTABLE TB (LEFT) | DUT (RIGHT) + LOG (BOTTOM) + WAVEFORM POPUP
-   Full Light & Dark Theme Support · Responsive Desktop/Tablet/Mobile
-═══════════════════════════════════════════════════════════════════════════ */
+   VERILAB — Modern Card-Based Online HDL IDE (EDAPlayground Architecture)
+   Clean Light & Dark Theme · Collapsible Config Cards · Multi-File Split · VCD
+   ═══════════════════════════════════════════════════════════════════════════ */
 .verilab-shell {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  max-width: 1680px;
+  max-width: 1720px;
   margin: 0 auto;
 }
 
@@ -16,19 +16,20 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  background: var(--bg-card);
+  gap: 10px 14px;
+  background: var(--bg-card-solid, #FFFFFF);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 12px 16px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 16px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow-xs);
 }
 
 body.dark-theme .verilab-toolbar,
 body.dark-theme .verilab-pane,
-body.dark-theme .verilab-log-pane {
-  background: #121721 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+body.dark-theme .verilab-log-pane,
+body.dark-theme .verilab-cfg-card {
+  background: #0F141E !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
   color: #F8FAFC !important;
 }
 
@@ -43,9 +44,9 @@ body.dark-theme .verilab-log-pane {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: #2563EB;
   background: rgba(37, 99, 235, 0.1);
   border: 1px solid rgba(37, 99, 235, 0.25);
@@ -59,6 +60,60 @@ body.dark-theme .verilab-logo-badge {
   border-color: rgba(96, 165, 250, 0.32);
 }
 
+.verilab-proj-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.verilab-proj-title {
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.verilab-code-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+body.dark-theme .verilab-code-pill {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.verilab-unsaved-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F59E0B;
+}
+
+.verilab-access-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #F1F5F9;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+body.dark-theme .verilab-access-pill {
+  background: #1E293B;
+  color: #CBD5E1;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
 .verilab-uvm-badge {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
@@ -70,12 +125,6 @@ body.dark-theme .verilab-logo-badge {
   border: 1px solid rgba(225, 29, 72, 0.25);
 }
 
-body.dark-theme .verilab-uvm-badge {
-  background: rgba(244, 63, 94, 0.16);
-  color: #FDA4AF;
-  border-color: rgba(251, 113, 133, 0.35);
-}
-
 .verilab-controls-row {
   display: flex;
   align-items: center;
@@ -83,120 +132,227 @@ body.dark-theme .verilab-uvm-badge {
   gap: 8px;
 }
 
-.verilab-select {
-  height: 35px;
+/* Status Pill & Spinner */
+.verilab-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--text-secondary);
+}
+
+.verilab-status-badge.busy { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
+.verilab-status-badge.pass { background: #ECFDF5; color: #047857; border-color: #6EE7B7; }
+.verilab-status-badge.err  { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; }
+.verilab-status-badge.warn { background: #FFFBEB; color: #B45309; border-color: #FCD34D; }
+
+body.dark-theme .verilab-status-badge { background: #1E293B; color: #CBD5E1; border-color: rgba(255, 255, 255, 0.14); }
+body.dark-theme .verilab-status-badge.busy { background: rgba(37, 99, 235, 0.2); color: #93C5FD; }
+body.dark-theme .verilab-status-badge.pass { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+body.dark-theme .verilab-status-badge.err  { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+body.dark-theme .verilab-status-badge.warn { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+
+@keyframes vwjSpin { to { transform: rotate(360deg); } }
+.verilab-spin {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: vwjSpin 0.75s linear infinite;
+}
+
+.verilab-readonly-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E3A8A;
+  font-size: 0.82rem;
+}
+
+body.dark-theme .verilab-readonly-banner {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(96, 165, 250, 0.32);
+  color: #DBEAFE;
+}
+
+/* Main Grid: Optional Left Config Cards + Split Editors/Log */
+.verilab-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.verilab-workspace-grid.with-config {
+  grid-template-columns: 270px minmax(0, 1fr);
+}
+
+.verilab-config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verilab-cfg-card {
+  background: var(--bg-card-solid, #FFFFFF);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+}
+
+.verilab-cfg-head {
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.verilab-cfg-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.verilab-health-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+.verilab-health-pill.online  { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+.verilab-health-pill.offline { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+body.dark-theme .verilab-health-pill.online  { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.3); }
+body.dark-theme .verilab-health-pill.offline { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.3); }
+
+.verilab-select,
+.verilab-input {
+  height: 34px;
   padding: 0 10px;
   border-radius: 9px;
   border: 1px solid var(--border-mid, #CBD5E1);
   background: #F8FAFC;
   color: #0F172A;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 500;
   font-family: 'Roboto', system-ui, sans-serif;
   outline: none;
+}
+
+.verilab-select.full,
+.verilab-input,
+.verilab-mini-btn.full {
+  width: 100%;
+}
+
+.verilab-select { cursor: pointer; font-weight: 600; }
+
+body.dark-theme .verilab-select,
+body.dark-theme .verilab-input {
+  background: #1B2332;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.verilab-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
-body.dark-theme .verilab-select {
-  background: #0B0E14;
-  color: #F1F5F9;
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
+/* Action Buttons */
 .verilab-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  height: 35px;
-  padding: 0 13px;
+  height: 34px;
+  padding: 0 12px;
   border-radius: 9px;
   border: 1px solid var(--border-mid, #CBD5E1);
-  background: #FFFFFF;
-  color: #1E293B;
+  background: var(--bg-card-solid, #FFFFFF);
+  color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
-  white-space: nowrap;
+  transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
+  font-family: 'Roboto', system-ui, sans-serif;
 }
 
-.verilab-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
+.verilab-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #60A5FA; }
+.verilab-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.verilab-btn.active-toggle { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
+.verilab-btn.run { background: linear-gradient(135deg, #059669 0%, #10B981 100%); color: #FFFFFF; border-color: #059669; }
+.verilab-btn.stop { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+.verilab-btn.accent { background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%); color: #FFFFFF; border-color: #2563EB; }
 
-.verilab-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+body.dark-theme .verilab-btn { background: #1B2332; color: #F1F5F9; border-color: rgba(255, 255, 255, 0.15); }
+body.dark-theme .verilab-btn.active-toggle { background: rgba(37, 99, 235, 0.2); color: #93C5FD; border-color: rgba(96, 165, 250, 0.4); }
+body.dark-theme .verilab-btn.stop { background: rgba(220, 38, 38, 0.2); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.35); }
 
-.verilab-btn.run {
-  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
-  color: #FFFFFF;
-  border-color: #059669;
-  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
-}
-
-.verilab-btn.stop {
-  background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
-  color: #FFFFFF;
-  border-color: #DC2626;
-}
-
-.verilab-btn.accent {
-  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
-  color: #FFFFFF;
-  border-color: #2563EB;
-}
-
-body.dark-theme .verilab-btn:not(.run):not(.stop):not(.accent) {
-  background: #1E293B;
-  color: #F1F5F9;
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-/* Split Workspace: Left TB | Divider | Right DUT */
 .verilab-split-wrap {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 520px;
+  min-width: 0;
 }
 
 .verilab-editors-row {
   display: flex;
   align-items: stretch;
   width: 100%;
-  min-height: 410px;
-  height: 450px;
+  height: 460px;
+  min-height: 290px;
+  max-height: 75vh;
   gap: 0;
 }
 
 .verilab-pane {
   display: flex;
   flex-direction: column;
-  min-width: 240px;
-  min-height: 240px;
-  background: var(--bg-card);
+  background: var(--bg-card-solid, #FFFFFF);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  min-width: 220px;
+  box-shadow: var(--shadow-xs);
 }
 
-.verilab-tb-pane {
-  width: 50%;
-  flex: 0 0 auto;
-}
-
-.verilab-dut-pane {
-  flex: 1 1 0;
-}
+.verilab-tb-pane { width: 50%; flex: 0 0 auto; }
+.verilab-dut-pane { flex: 1 1 0; }
 
 .verilab-h-splitter {
-  width: 12px;
-  flex: 0 0 12px;
+  width: 10px;
+  flex: 0 0 10px;
   cursor: col-resize;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -204,23 +360,19 @@ body.dark-theme .verilab-btn:not(.run):not(.stop):not(.accent) {
   touch-action: none;
 }
 
-.verilab-h-splitter::before {
+.verilab-h-splitter::after {
   content: '';
-  width: 4px;
-  height: 52px;
-  border-radius: 999px;
-  background: #CBD5E1;
-  transition: background 0.15s ease, height 0.15s ease;
+  width: 3px;
+  height: 42px;
+  border-radius: 99px;
+  background: var(--border-mid, #CBD5E1);
 }
 
-.verilab-h-splitter:hover::before,
-.verilab-h-splitter.dragging::before {
-  background: #3B82F6;
-  height: 80px;
-}
+.verilab-h-splitter:hover::after,
+.verilab-h-splitter.dragging::after { background: #2563EB; }
 
 .verilab-v-splitter {
-  height: 12px;
+  height: 10px;
   width: 100%;
   cursor: row-resize;
   display: flex;
@@ -230,123 +382,96 @@ body.dark-theme .verilab-btn:not(.run):not(.stop):not(.accent) {
   touch-action: none;
 }
 
-.verilab-v-splitter::before {
+.verilab-v-splitter::after {
   content: '';
-  height: 4px;
-  width: 72px;
-  border-radius: 999px;
-  background: #CBD5E1;
-  transition: background 0.15s ease, width 0.15s ease;
+  width: 56px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--border-mid, #CBD5E1);
 }
 
-.verilab-v-splitter:hover::before,
-.verilab-v-splitter.dragging::before {
-  background: #3B82F6;
-  width: 110px;
-}
-
-body.dark-theme .verilab-h-splitter::before,
-body.dark-theme .verilab-v-splitter::before {
-  background: rgba(148, 163, 184, 0.35);
-}
+.verilab-v-splitter:hover::after,
+.verilab-v-splitter.dragging::after { background: #2563EB; }
 
 .verilab-pane-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   background: rgba(248, 250, 252, 0.85);
 }
 
 body.dark-theme .verilab-pane-header {
-  background: #0B0E14;
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: #141B29;
+  border-bottom-color: rgba(255, 255, 255, 0.09);
 }
 
 .verilab-pane-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .verilab-pane-tag {
-  font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
+  font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 6px;
+  text-transform: uppercase;
 }
-
-.verilab-pane-tag.tb {
-  background: rgba(124, 58, 237, 0.12);
-  color: #6D28D9;
-}
-
-.verilab-pane-tag.dut {
-  background: rgba(37, 99, 235, 0.12);
-  color: #1D4ED8;
-}
-
-body.dark-theme .verilab-pane-tag.tb {
-  background: rgba(139, 92, 246, 0.22);
-  color: #DDD6FE;
-}
-
-body.dark-theme .verilab-pane-tag.dut {
-  background: rgba(59, 130, 246, 0.22);
-  color: #BFDBFE;
-}
+.verilab-pane-tag.tb  { background: rgba(124, 58, 237, 0.14); color: #6D28D9; }
+.verilab-pane-tag.dut { background: rgba(37, 99, 235, 0.14); color: #1D4ED8; }
+body.dark-theme .verilab-pane-tag.tb  { background: rgba(139, 92, 246, 0.22); color: #DDD6FE; }
+body.dark-theme .verilab-pane-tag.dut { background: rgba(59, 130, 246, 0.22); color: #BFDBFE; }
 
 .verilab-pane-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .verilab-mini-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 4px 8px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: 7px;
   border: 1px solid var(--border-mid, #CBD5E1);
-  background: #FFFFFF;
-  color: #1E293B;
+  background: var(--bg-card-solid, #FFFFFF);
+  color: var(--text-secondary);
   font-size: 0.71rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.verilab-mini-btn:hover {
-  border-color: #3B82F6;
-  color: #2563EB;
-}
+.verilab-mini-btn:hover:not(:disabled) { border-color: #3B82F6; color: #2563EB; }
+.verilab-mini-btn.active { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
+.verilab-mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+body.dark-theme .verilab-mini-btn { background: #1B2332; color: #E2E8F0; border-color: rgba(255, 255, 255, 0.14); }
+body.dark-theme .verilab-mini-btn.active { background: rgba(37, 99, 235, 0.22); color: #93C5FD; border-color: #60A5FA; }
 
-body.dark-theme .verilab-mini-btn {
-  background: #1E293B;
-  color: #E2E8F0;
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
+/* Multi-File Tabs */
 .verilab-tabs-bar {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 10px;
+  padding: 6px 10px 0;
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
-  background: rgba(241, 245, 249, 0.7);
+  background: rgba(241, 245, 249, 0.55);
 }
 
 body.dark-theme .verilab-tabs-bar {
-  background: #0F141D;
+  background: #0B0E14;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -354,75 +479,63 @@ body.dark-theme .verilab-tabs-bar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 9px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
+  padding: 5px 10px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .verilab-file-tab.active {
-  background: #FFFFFF;
+  background: var(--bg-card-solid, #FFFFFF);
   color: #2563EB;
-  border-color: #BFDBFE;
-  box-shadow: var(--shadow-xs);
+  border-color: var(--border);
+  margin-bottom: -1px;
 }
 
 body.dark-theme .verilab-file-tab.active {
-  background: #1E293B;
+  background: #141B29;
   color: #60A5FA;
-  border-color: rgba(96, 165, 250, 0.4);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-.verilab-tab-close {
-  font-size: 0.85rem;
-  line-height: 1;
-  opacity: 0.65;
-  padding: 0 2px;
-  border-radius: 4px;
-}
+.verilab-tab-close { font-size: 0.85rem; line-height: 1; opacity: 0.65; }
+.verilab-tab-close:hover { opacity: 1; color: #EF4444; }
 
-.verilab-tab-close:hover {
-  opacity: 1;
-  color: #EF4444;
-}
-
+/* Code Editor + Exact Line-Aligned Gutter */
 .verilab-editor-wrap {
   position: relative;
   flex: 1 1 auto;
   display: flex;
-  min-height: 0;
   overflow: hidden;
-  background: #FFFFFF;
-}
-
-body.dark-theme .verilab-editor-wrap {
-  background: #0B0E14;
+  min-height: 0;
 }
 
 .verilab-gutter {
   width: 44px;
   flex: 0 0 44px;
-  padding: 12px 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  line-height: 1.55;
+  padding: 12px 8px 12px 0;
+  box-sizing: border-box;
   text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 21px;
   color: #94A3B8;
-  background: #F8FAFC;
+  background: rgba(248, 250, 252, 0.75);
   border-right: 1px solid var(--border);
-  overflow: hidden;
   user-select: none;
+  overflow: hidden;
   white-space: pre;
 }
 
 body.dark-theme .verilab-gutter {
-  background: #0F141D;
+  background: #0B0E14;
   color: #64748B;
   border-right-color: rgba(255, 255, 255, 0.08);
 }
@@ -431,42 +544,86 @@ body.dark-theme .verilab-gutter {
   flex: 1 1 auto;
   width: 100%;
   height: 100%;
-  border: 0;
-  outline: none;
+  box-sizing: border-box;
   resize: none;
+  border: none;
+  outline: none;
   padding: 12px 14px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 21px;
   tab-size: 2;
-  background: transparent;
+  background: #FFFFFF;
   color: #0F172A;
-  white-space: pre;
   overflow: auto;
+  white-space: pre;
 }
 
 body.dark-theme .verilab-textarea {
+  background: #0F141E;
   color: #E2E8F0;
 }
 
-/* Bottom Adjustable Log Dialog Box */
+/* Bottom Tabbed Output Log */
 .verilab-log-pane {
   display: flex;
   flex-direction: column;
-  height: 210px;
+  height: 220px;
   min-height: 120px;
   max-height: 480px;
-  background: var(--bg-card);
+  background: var(--bg-card-solid, #FFFFFF);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
+}
+
+.verilab-log-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verilab-log-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.verilab-log-tab.active {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+}
+
+body.dark-theme .verilab-log-tab.active {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.verilab-err-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #DC2626;
+  color: #FFFFFF;
 }
 
 .verilab-log-body {
   flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 12px 14px;
+  overflow: auto;
+  padding: 10px 14px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.77rem;
   line-height: 1.6;
@@ -479,35 +636,31 @@ body.dark-theme .verilab-textarea {
   word-break: break-word;
   margin-bottom: 2px;
 }
-
 .verilab-log-line.info { color: #93C5FD; }
 .verilab-log-line.pass { color: #6EE7B7; font-weight: 700; }
 .verilab-log-line.warn { color: #FCD34D; }
 .verilab-log-line.err  { color: #FCA5A5; font-weight: 700; }
 
-/* ══ WAVEFORM VIEWER POPUP MODAL (ABOVE CURRENT PAGE) ══ */
+/* Modals (Waveform, Share/Save, My Projects, UVM Lib) */
 .verilab-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2500;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.68);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
 }
+.verilab-modal-backdrop.open { display: flex; }
 
-.verilab-modal-backdrop.open {
-  display: flex;
-}
-
-.verilab-wave-modal {
-  width: min(1320px, 100%);
-  height: min(86vh, 780px);
-  background: #FFFFFF;
-  color: #0F172A;
-  border: 1px solid #CBD5E1;
+.verilab-wave-modal,
+.verilab-uvm-modal,
+.verilab-share-modal {
+  background: var(--bg-card-solid, #FFFFFF);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   display: flex;
@@ -515,10 +668,16 @@ body.dark-theme .verilab-textarea {
   overflow: hidden;
 }
 
-body.dark-theme .verilab-wave-modal {
-  background: #0F141D;
+.verilab-wave-modal { width: min(1320px, 100%); height: min(86vh, 780px); }
+.verilab-uvm-modal  { width: min(1000px, 100%); max-height: 85vh; }
+.verilab-share-modal { width: min(560px, 100%); max-height: 90vh; }
+
+body.dark-theme .verilab-wave-modal,
+body.dark-theme .verilab-uvm-modal,
+body.dark-theme .verilab-share-modal {
+  background: #0F141E;
   color: #F8FAFC;
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .verilab-wave-head {
@@ -531,10 +690,9 @@ body.dark-theme .verilab-wave-modal {
   border-bottom: 1px solid var(--border);
   background: rgba(248, 250, 252, 0.9);
 }
-
 body.dark-theme .verilab-wave-head {
-  background: #121721;
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  background: #141B29;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 .verilab-wave-tools {
@@ -549,27 +707,20 @@ body.dark-theme .verilab-wave-head {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 34px;
-  padding: 0 12px;
+  height: 32px;
+  padding: 0 11px;
   border-radius: 9px;
   border: 1px solid rgba(220, 38, 38, 0.35);
   background: rgba(239, 68, 68, 0.1);
   color: #DC2626;
-  font-weight: 800;
-  font-size: 0.8rem;
+  font-weight: 700;
+  font-size: 0.78rem;
   cursor: pointer;
 }
+.verilab-close-x:hover { background: #DC2626; color: #FFFFFF; }
+body.dark-theme .verilab-close-x { color: #FCA5A5; background: rgba(239, 68, 68, 0.18); }
 
-.verilab-close-x:hover {
-  background: #DC2626;
-  color: #FFFFFF;
-}
-
-body.dark-theme .verilab-close-x {
-  color: #FCA5A5;
-  background: rgba(239, 68, 68, 0.18);
-}
-
+/* Waveform 1:1 Signal-Row Alignment */
 .verilab-wave-body {
   flex: 1 1 auto;
   display: flex;
@@ -590,11 +741,7 @@ body.dark-theme .verilab-close-x {
   left: 0;
   z-index: 2;
 }
-
-body.dark-theme .verilab-sig-list {
-  background: #121721;
-  border-right-color: rgba(255, 255, 255, 0.1);
-}
+body.dark-theme .verilab-sig-list { background: #121721; border-right-color: rgba(255, 255, 255, 0.1); }
 
 .verilab-sig-row {
   box-sizing: border-box;
@@ -629,11 +776,7 @@ body.dark-theme .verilab-sig-list {
   padding: 2px 6px;
   border-radius: 5px;
 }
-
-body.dark-theme .verilab-sig-val {
-  color: #6EE7B7;
-  background: rgba(16, 185, 129, 0.16);
-}
+body.dark-theme .verilab-sig-val { color: #6EE7B7; background: rgba(16, 185, 129, 0.16); }
 
 .verilab-canvas-scroll {
   flex: 1 1 auto;
@@ -644,27 +787,46 @@ body.dark-theme .verilab-sig-val {
   cursor: crosshair;
 }
 
-.verilab-uvm-modal {
-  width: min(1000px, 100%);
-  max-height: 85vh;
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+/* Share Modal & Projects Cards */
+.verilab-share-body {
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  gap: 12px;
+  overflow-y: auto;
 }
 
-body.dark-theme .verilab-uvm-modal {
-  background: #121721;
-  border-color: rgba(255, 255, 255, 0.16);
+.verilab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.verilab-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.verilab-code-status { font-size: 0.74rem; font-weight: 600; min-height: 18px; color: var(--text-muted); }
+.verilab-code-status.ok { color: #059669; }
+.verilab-code-status.err { color: #DC2626; }
+.verilab-code-status.warn { color: #D97706; }
+
+.verilab-share-feedback { font-size: 0.78rem; font-weight: 600; min-height: 18px; }
+.verilab-share-feedback.ok { color: #059669; }
+.verilab-share-feedback.err { color: #DC2626; }
+
+.verilab-share-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
 }
 
 .verilab-uvm-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 12px;
   padding: 16px;
   overflow-y: auto;
@@ -674,32 +836,37 @@ body.dark-theme .verilab-uvm-modal {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
-  background: var(--bg-card);
+  background: var(--bg-page);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+body.dark-theme .verilab-uvm-item { background: #0B0E14; border-color: rgba(255, 255, 255, 0.1); }
 
-body.dark-theme .verilab-uvm-item {
-  background: #0B0E14;
-  border-color: rgba(255, 255, 255, 0.12);
+/* Access Denied Card */
+.verilab-access-denied-card {
+  max-width: 520px;
+  margin: 48px auto;
+  text-align: center;
+  padding: 36px 28px;
+  border-radius: 18px;
+  background: var(--bg-card-solid, #FFFFFF);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+body.dark-theme .verilab-access-denied-card { background: #0F141E; border-color: rgba(255, 255, 255, 0.12); }
+.verilab-denied-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.verilab-access-denied-card h2 { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+.verilab-access-denied-card p { font-size: 0.88rem; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+
+@media (max-width: 1024px) {
+  .verilab-workspace-grid.with-config { grid-template-columns: 1fr; }
+  .verilab-config-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 }
 
 @media (max-width: 900px) {
-  .verilab-editors-row {
-    flex-direction: column;
-    height: auto;
-  }
-  .verilab-tb-pane,
-  .verilab-dut-pane {
-    width: 100% !important;
-    height: 300px;
-  }
-  .verilab-h-splitter {
-    display: none;
-  }
-  .verilab-sig-list {
-    width: 165px;
-    flex: 0 0 165px;
-  }
+  .verilab-editors-row { flex-direction: column; height: auto; }
+  .verilab-tb-pane, .verilab-dut-pane { width: 100% !important; height: 300px; }
+  .verilab-h-splitter { display: none; }
+  .verilab-sig-list { width: 190px; flex: 0 0 190px; }
 }

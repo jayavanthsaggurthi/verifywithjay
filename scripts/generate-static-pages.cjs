@@ -466,7 +466,7 @@ function generateSitemap(curriculum) {
   });
 
   // Static pages
-  ['privacy-policy.html', 'terms-and-conditions.html', 'gvim-commands.html', 'linux-commands.html', 'git-commands.html'].forEach(page => {
+  ['privacy-policy.html', 'cookie-policy.html', 'terms-and-conditions.html', 'gvim-commands.html', 'linux-commands.html', 'git-commands.html'].forEach(page => {
     urls.push({
       url: `${SITE_URL}/${page}`,
       changefreq: 'monthly',

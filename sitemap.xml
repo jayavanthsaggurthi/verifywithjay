@@ -807,6 +807,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://verifywithjay.in/cookie-policy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://verifywithjay.in/terms-and-conditions.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

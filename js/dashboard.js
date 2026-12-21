@@ -133,9 +133,13 @@ class Dashboard {
       this._renderOverviewTracks();
     }
 
-    // Deep linking via hash
+    // Deep linking via query param (?code=...) or hash (#verilab, #verilab?code=..., #verilab/<code>)
+    const searchParams = new URLSearchParams(window.location.search || '');
+    const queryCode = searchParams.get('code') || searchParams.get('verilab');
     const hash = window.location.hash;
-    if (hash) {
+    if (queryCode) {
+      this.openVeriLab(queryCode.trim());
+    } else if (hash) {
       if (hash.startsWith('#syllabus/')) {
         this.openSyllabus(hash.replace('#syllabus/', ''));
       } else if (hash.startsWith('#interview')) {
@@ -143,7 +147,10 @@ class Dashboard {
       } else if (hash.startsWith('#quiz')) {
         this.openQuizArena();
       } else if (hash.startsWith('#verilab')) {
-        this.openVeriLab();
+        let code = null;
+        if (hash.includes('?code=')) code = new URLSearchParams(hash.split('?')[1]).get('code');
+        else if (hash.startsWith('#verilab/')) code = hash.slice('#verilab/'.length).split('?')[0];
+        this.openVeriLab(code ? code.trim() : null);
       } else if (hash.startsWith('#learn/')) {
         const parts = hash.split('/');
         if (parts[1] && parts[2]) {
@@ -786,6 +793,13 @@ class Dashboard {
           this._hydrateSupabaseUser(session.user, `Supabase (${prov})`);
           if (wasLoggedOut) {
             this.showToast(`Welcome, ${this.state.user.name}!`, 'success');
+          }
+          if (window.verilab && typeof window.verilab.onAuthChanged === 'function') {
+            window.verilab.onAuthChanged();
+          }
+        } else if (event === 'SIGNED_OUT') {
+          if (window.verilab && typeof window.verilab.onAuthChanged === 'function') {
+            window.verilab.onAuthChanged();
           }
         }
       });
@@ -2437,10 +2451,11 @@ class Dashboard {
     });
   }
 
-  openVeriLab() {
+  openVeriLab(projectCode = null) {
     const host = document.getElementById('view-verilab');
     if (!host) {
-      window.location.href = (window.VWJ_BASE_PREFIX || '') + 'index.html#verilab';
+      const suffix = projectCode ? `?code=${encodeURIComponent(projectCode)}#verilab` : '#verilab';
+      window.location.href = (window.VWJ_BASE_PREFIX || '') + `index.html${suffix}`;
       return;
     }
     this._requestQuizExit(() => {
@@ -2448,10 +2463,14 @@ class Dashboard {
       this._activeTimerCfg = null;
       this.state.view = 'verilab';
       this.state.trackId = null;
-      if (window.location.hash !== '#verilab') window.location.hash = '#verilab';
+      const targetHash = projectCode ? `#verilab?code=${encodeURIComponent(projectCode)}` : '#verilab';
+      if (window.location.hash !== targetHash) window.location.hash = targetHash;
 
       this._transitionToView('view-verilab', () => {
-        if (window.verilab) window.verilab.mount(host);
+        if (window.verilab) {
+          window.verilab.mount(host);
+          if (projectCode) window.verilab.loadProjectByCode(projectCode);
+        }
         this._renderSidebarNav();
       });
     }, 'Are you sure you want to leave the active quiz and open VeriLab?');

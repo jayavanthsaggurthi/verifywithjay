@@ -5806,3 +5806,463 @@ body.dark-theme .vwj-quick-quiz-pill {
 
 
 
+
+/* ═══════════════════════════════════════════════════════════════
+   VERIFYWITHJAY v6 — CLEAN DASHBOARD UI/UX POLISH & COOKIE CONSENT
+   Calm visual hierarchy, crisp hairline borders, balanced grids,
+   smooth flat elevation (no blurry 3D tilt), full Light & Dark parity
+   ═══════════════════════════════════════════════════════════════ */
+#view-overview {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+/* Crisp Minimalist Topbar & Sidebar */
+.topbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+body.dark-theme .topbar {
+  background: rgba(11, 14, 20, 0.88) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.dark-theme .sidebar {
+  border-right-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Clean Hairline Section Headers */
+.overview-section-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.overview-section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+}
+
+/* Remove Busy 3D Perspective Tilt -> Crisp Subtle Elevation */
+.track-card,
+.vwj-roadmap-step,
+.vwj-practice-card,
+.workflow-tool-card,
+.vwj-fun-card,
+.vertical-topic-box {
+  transform-style: flat;
+  border-radius: 16px !important;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s var(--ease), box-shadow 0.2s var(--ease), border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.track-card.vwj-tilting,
+.vwj-roadmap-step.vwj-tilting,
+.vwj-practice-card.vwj-tilting,
+.workflow-tool-card.vwj-tilting,
+.vwj-fun-card.vwj-tilting {
+  transform: translateY(-2px);
+}
+
+.track-card:hover,
+.vwj-roadmap-step:hover,
+.vwj-practice-card:hover,
+.workflow-tool-card:hover,
+.vwj-fun-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.09);
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+.track-card::after,
+.vwj-roadmap-step::after,
+.vwj-practice-card::after,
+.workflow-tool-card::after,
+.vwj-fun-card::after,
+.vertical-topic-box::after {
+  background: radial-gradient(
+    380px circle at var(--vwj-mx, 50%) var(--vwj-my, 50%),
+    rgba(37, 99, 235, 0.055),
+    transparent 60%
+  );
+}
+
+body.dark-theme .track-card,
+body.dark-theme .vwj-roadmap-step,
+body.dark-theme .vwj-practice-card,
+body.dark-theme .workflow-tool-card,
+body.dark-theme .vwj-fun-card {
+  background: #0F141E !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-theme .track-card:hover,
+body.dark-theme .vwj-roadmap-step:hover,
+body.dark-theme .vwj-practice-card:hover,
+body.dark-theme .workflow-tool-card:hover,
+body.dark-theme .vwj-fun-card:hover {
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* VeriLab Practice Icon + Hover Accent */
+.vwj-practice-icon.verilab {
+  background: #EFF6FF;
+  color: #2563EB;
+  border: 1px solid #BFDBFE;
+}
+
+body.dark-theme .vwj-practice-icon.verilab {
+  background: rgba(37, 99, 235, 0.16);
+  color: #60A5FA;
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.vwj-practice-card.verilab-accent:hover {
+  border-color: #60A5FA;
+}
+
+/* Balanced Grid Symmetry */
+.vwj-fun-bento {
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.vwj-roadmap-shell {
+  margin-bottom: 34px;
+}
+
+.vwj-roadmap-grid {
+  gap: 16px;
+}
+
+.tracks-grid {
+  gap: 18px;
+}
+
+.vwj-practice-bento,
+.workflow-tools-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1120px) {
+  .vwj-practice-bento,
+  .workflow-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .vwj-practice-bento,
+  .workflow-tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Clean Minimal Footer */
+.portal-footer-card {
+  background: var(--bg-card-solid);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 16px 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  margin-top: 12px;
+}
+
+.portal-footer-nav {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  justify-content: center;
+  gap: 10px 22px;
+}
+
+body.dark-theme .portal-footer-card {
+  background: #0F141E;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* ── Cookie Consent Banner & Preferences Modal ── */
+.vwj-cookie-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2600;
+  width: min(460px, calc(100vw - 32px));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+}
+
+.vwj-cookie-banner.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+body.dark-theme .vwj-cookie-banner {
+  background: rgba(15, 20, 30, 0.96);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 44px -8px rgba(0, 0, 0, 0.55);
+}
+
+.vwj-cookie-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.vwj-cookie-desc {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.vwj-cookie-link {
+  color: #2563EB;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.dark-theme .vwj-cookie-link {
+  color: #60A5FA;
+}
+
+.vwj-cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.vwj-cookie-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.vwj-cookie-btn:hover { transform: translateY(-1px); }
+
+.vwj-cookie-btn.primary {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+.vwj-cookie-btn.primary:hover { background: #1D4ED8; }
+
+.vwj-cookie-btn.secondary {
+  background: #F1F5F9;
+  color: #0F172A;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.vwj-cookie-btn.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-mid);
+}
+
+body.dark-theme .vwj-cookie-btn.secondary {
+  background: #1E293B;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.dark-theme .vwj-cookie-btn.ghost {
+  color: #CBD5E1;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.vwj-cookie-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2650;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.vwj-cookie-modal-backdrop.open { display: flex; }
+
+.vwj-cookie-modal {
+  width: min(520px, 100%);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+body.dark-theme .vwj-cookie-modal {
+  background: #0F141E;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.vwj-cookie-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vwj-cookie-modal-head h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.vwj-cookie-modal-head p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.vwj-cookie-close {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.vwj-cookie-modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vwj-cookie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+}
+
+body.dark-theme .vwj-cookie-row {
+  background: #0B0E14;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.vwj-cookie-row-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.vwj-cookie-row-desc {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.vwj-cookie-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+
+body.dark-theme .vwj-cookie-tag {
+  color: #6EE7B7;
+}
+
+.vwj-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.vwj-switch input { opacity: 0; width: 0; height: 0; }
+
+.vwj-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #CBD5E1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.vwj-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: transform 0.2s ease;
+}
+
+.vwj-switch input:checked + .vwj-slider { background: #2563EB; }
+.vwj-switch input:checked + .vwj-slider::before { transform: translateX(18px); }
+.vwj-switch input:disabled + .vwj-slider { opacity: 0.65; cursor: not-allowed; }
+
+.vwj-cookie-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 540px) {
+  .vwj-cookie-banner {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}

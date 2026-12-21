@@ -731,7 +731,7 @@
   function parseSingleOrBlock(tokens, state) {
     const t = tokens[state.i];
     if (!t) return [];
-    if (['begin', 'if', 'for', 'repeat', 'while', 'forever', 'case', 'casex', 'casez', '#', '@', 'wait'].includes(t.v)) {
+    if (['begin', 'if', 'for', 'repeat', 'while', 'forever', 'case', 'casex', 'casez', 'do', '#', '@', 'wait'].includes(t.v)) {
       const subState = { i: state.i };
       const all = parseOneStmt(tokens, subState);
       state.i = subState.i;
@@ -798,6 +798,39 @@
       state.i++;
       const body = parseSingleOrBlock(tokens, state);
       return { kind: 'forever', body };
+    }
+    if (startTok.v === 'case' || startTok.v === 'casex' || startTok.v === 'casez') {
+      const ctype = startTok.v;
+      state.i++;
+      const expr = readParenGroup(tokens, state);
+      const arms = [];
+      let defArm = null;
+      while (state.i < tokens.length && tokens[state.i].v !== 'endcase') {
+        if (tokens[state.i].v === 'default') {
+          state.i++;
+          if (tokens[state.i]?.v === ':') state.i++;
+          defArm = parseSingleOrBlock(tokens, state);
+        } else {
+          const matchExpr = [];
+          while (state.i < tokens.length && tokens[state.i].v !== ':') matchExpr.push(tokens[state.i++]);
+          if (tokens[state.i]?.v === ':') state.i++;
+          const body = parseSingleOrBlock(tokens, state);
+          arms.push({ matchExpr, body });
+        }
+      }
+      if (tokens[state.i]?.v === 'endcase') state.i++;
+      return { kind: 'case', ctype, expr, arms, defArm };
+    }
+    if (startTok.v === 'do') {
+      state.i++;
+      const body = parseSingleOrBlock(tokens, state);
+      let expr = [];
+      if (tokens[state.i]?.v === 'while') {
+        state.i++;
+        expr = readParenGroup(tokens, state);
+      }
+      if (tokens[state.i]?.v === ';') state.i++;
+      return { kind: 'do_while', expr, body };
     }
     if (startTok.v === 'wait') {
       state.i++;
@@ -1151,22 +1184,26 @@
         continue;
       }
 
-      // Check module or interface instantiation: <modType> [instName] (...) ;
-      if (t.t === 'id' && tokens[state.i + 1]?.t === 'id') {
+      // Check module or interface instantiation: <modType> [#(...)] [instName] (...) ;
+      if (t.t === 'id' && (tokens[state.i + 1]?.t === 'id' || tokens[state.i + 1]?.v === '#')) {
+        const saveI = state.i;
         const modType = t.v;
         state.i++;
         if (tokens[state.i]?.v === '#') {
           state.i++;
           readParenGroup(tokens, state);
         }
-        const instName = tokens[state.i]?.v || `u_${mod.instances.length}`;
-        if (tokens[state.i]?.t === 'id') state.i++;
-        if (tokens[state.i]?.v === '(') {
-          const conToks = readParenGroup(tokens, state);
-          if (tokens[state.i]?.v === ';') state.i++;
-          mod.instances.push({ modType, instName, conToks });
-          continue;
+        if (tokens[state.i]?.t === 'id') {
+          const instName = tokens[state.i].v;
+          state.i++;
+          if (tokens[state.i]?.v === '(') {
+            const conToks = readParenGroup(tokens, state);
+            if (tokens[state.i]?.v === ';') state.i++;
+            mod.instances.push({ modType, instName, conToks });
+            continue;
+          }
         }
+        state.i = saveI;
       }
 
       state.i++;
@@ -1404,6 +1441,11 @@
       this.topModule = topMod.name;
       this.portBindings = new Map(); // sigPath -> [{ targetScope, targetPort, dir }]
       this._instantiateModule(topMod, topMod.name, interfaces);
+
+      // Propagate t=0 initialized parent signals (e.g. reg sin = 1;) onto child ports before cycle 0
+      for (const srcPath of this.portBindings.keys()) {
+        this.propagatePorts(srcPath);
+      }
 
       // Initial continuous assign evaluation
       this.evalAllAssigns();

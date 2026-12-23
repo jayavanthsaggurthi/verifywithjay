@@ -1,0 +1,36 @@
+name: Update Daily VLSI News Feed
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-official-vlsi-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch official VLSI & EDA RSS news
+        run: node scripts/fetch-vlsi-news.mjs
+
+      - name: Commit and push updated news JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/daily-vlsi-news.json
+          if git diff --cached --quiet; then
+            echo "No news updates to commit."
+          else
+            git commit -m "chore: update daily official VLSI news feed"
+            git push
+          fi

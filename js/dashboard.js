@@ -1558,6 +1558,9 @@ class Dashboard {
       this._transitionToView('view-overview', () => {
         this._renderSidebarNav();
         this._renderOverviewTracks();
+        if (window.vwjMotion && typeof window.vwjMotion.undockBrand === 'function') {
+          setTimeout(() => window.vwjMotion.undockBrand(), 50);
+        }
       });
     }, 'Are you sure you want to leave the quiz and return to Dashboard?');
   }
@@ -1752,7 +1755,7 @@ class Dashboard {
                 aria-expanded="${isSubjOpen}"
                 onclick="window.dash.toggleSubject('${track.id}')">
           <div class="subject-btn-inner" style="display:flex;align-items:center;gap:10px;overflow:hidden">
-            <span class="subject-emoji-badge" style="background:${track.colorLight};border-color:${track.colorBorder};color:${track.color}" aria-hidden="true">${subjEmoji}</span>
+            <span class="subject-emoji-badge" style="--subj-accent:${track.color};--subj-bg:${track.colorLight};--subj-bd:${track.colorBorder}" aria-hidden="true">${subjEmoji}</span>
             <span class="subject-label" style="font-weight:700;font-size:0.83rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
               ${track.title}
             </span>
@@ -2468,6 +2471,9 @@ class Dashboard {
     this.state.quizAnswers = {};
     this.state.quizScore = 0;
     this.state.quizQuestionIndex = 0;
+    this.state.rapidState = null;
+    this.state.tripleState = null;
+    this._timerPaused = false;
     this._getActiveSubjectQuestions(true);
 
     this._transitionToView('view-quiz', () => {
@@ -3126,69 +3132,16 @@ class Dashboard {
   }
 
   _renderFunLabCards() {
-    const host = document.getElementById('overview-fun-lab');
-    if (!host) return;
-    const st = this._getFunLabStore();
-    const list = this._getBugScenarios();
-    const curBug = list[Number(st.bugIdx || 0) % list.length];
-    const stats = this._getOverallStats();
-    const pct = stats.pct || 0;
-    const rankTitle = pct === 0
-      ? 'Freshman Wave Watcher 👀'
-      : pct < 25
-      ? 'Clock-Edge Detective ⚡'
-      : pct < 60
-      ? 'Assertion Sorcerer 🧙‍♂️'
-      : pct < 90
-      ? 'UVM Factory Commander 🛡️'
-      : 'Golden Tapeout Legend 🚀';
-    const nextLesson = this._getNextRecommendedLesson();
-    const coffeeMood = st.coffees >= 5
-      ? 'Overclocked RTL Mode (PLL Locked at 4GHz)'
-      : st.coffees >= 3
-      ? 'Zero-Wait PREADY Focus Activated'
-      : 'Warming up waveform viewers';
-
-    host.innerHTML = `
-      <div class="vwj-fun-card bug-lab">
-        <div class="vwj-fun-head">
-          <span class="vwj-fun-badge" style="background:rgba(225,29,72,0.12);color:#E11D48;border:1px solid rgba(225,29,72,0.28)">
-            <span class="vwj-pulse-dot"></span> ${this._esc(curBug.tag)}
-          </span>
-          <span class="vwj-fun-counter" title="Bugs squished in your session">🐞 ${st.bugs} Squished</span>
-        </div>
-        <h3 class="vwj-fun-title">Silicon Sanity &amp; Bug Comedy Console</h3>
-        <p class="vwj-fun-quote">“${this._esc(curBug.msg)}”</p>
-        <div class="vwj-fun-actions">
-          <button type="button" class="vwj-fun-btn secondary" onclick="window.dash.rollBugScenario()">🎲 Roll Next Bug</button>
-          <button type="button" class="vwj-fun-btn primary" onclick="window.dash.squishBug()">🔨 Squish Bug</button>
-        </div>
-      </div>
-
-      <div class="vwj-fun-card rank-lab">
-        <div class="vwj-fun-head">
-          <span class="vwj-fun-badge" style="background:rgba(37,99,235,0.12);color:#2563EB;border:1px solid rgba(37,99,235,0.28)">
-            ⚡ ENGINEER RANK · ${pct}%
-          </span>
-          <span class="vwj-fun-counter">☕ ${st.coffees} Espressos</span>
-        </div>
-        <h3 class="vwj-fun-title">${rankTitle}</h3>
-        <p class="vwj-fun-quote">${stats.completed} / ${stats.total} lessons verified · ${this._esc(coffeeMood)}</p>
-        <div class="vwj-fun-actions">
-          <button type="button" class="vwj-fun-btn secondary" onclick="window.dash.brewTapeoutCoffee()">☕ Brew Espresso</button>
-          ${nextLesson ? `
-          <button type="button" class="vwj-fun-btn primary" onclick="window.dash.openSubtopic('${nextLesson.track.id}', '${nextLesson.topic.id}', '${nextLesson.subtopic.id}')">
-            Continue: ${this._esc(nextLesson.subtopic.title.slice(0, 26))}${nextLesson.subtopic.title.length > 26 ? '…' : ''} →
-          </button>` : ''}
-        </div>
-      </div>
-    `;
+    if (window.vwjCarousel && typeof window.vwjCarousel.mount === 'function') {
+      if (!this._carouselMounted) {
+        this._carouselMounted = true;
+        window.vwjCarousel.mount();
+      }
+    }
   }
 
   _renderOverviewShowcase() {
     this._renderFunLabCards();
-    const roadmapEl = document.getElementById('overview-roadmap');
-    const tracks = this.curriculum.tracks || [];
 
     const totalQuizQs = Object.values(this.quizBank || {}).reduce(
       (acc, subj) => acc + (subj.topics || []).reduce((sAcc, top) => sAcc + (top.questions ? top.questions.length : 0), 0),
@@ -3209,39 +3162,6 @@ class Dashboard {
     if (intCountEl && totalInterviewQs > 0) {
       intCountEl.textContent = `${totalInterviewQs} Q&As · ${interviewGroups} Topics`;
     }
-
-    if (roadmapEl) {
-      roadmapEl.innerHTML = `
-      <div class="overview-section-header">
-        <div class="overview-section-label">Guided Path · From Scratch to Advanced</div>
-        <span class="overview-section-hint">Follow Stages 01 → 04 sequentially or jump directly into any domain</span>
-      </div>
-      <div class="vwj-roadmap-grid">
-        ${tracks.map((t, idx) => {
-          const meta = this._getTrackMeta(t.id);
-          const tp = this._getTrackProgress(t.id);
-          return `
-          <button type="button" class="vwj-roadmap-step" onclick="window.dash.openSyllabus('${t.id}')">
-            <div class="vwj-step-top">
-              <span class="vwj-step-num" style="color:${t.color};background:${t.colorLight};border-color:${t.colorBorder}">
-                0${idx + 1}
-              </span>
-              <span class="vwj-step-level">${meta.level}</span>
-            </div>
-            <h3 class="vwj-step-title">${this._esc(t.title)}</h3>
-            <div class="vwj-step-meta">${(t.topics || []).length} Units · ${tp.total} Lessons</div>
-            <div class="vwj-step-skills">
-              ${meta.skills.map(s => `<span class="vwj-skill-chip">${this._esc(s)}</span>`).join('')}
-            </div>
-            <div class="vwj-step-footer">
-              <div class="vwj-step-bar"><div class="vwj-step-bar-fill" style="width:${tp.pct}%;background:${t.color}"></div></div>
-              <span style="color:${t.color}">${tp.pct}%</span>
-            </div>
-          </button>`;
-        }).join('')}
-      </div>
-      `;
-    }
   }
 
   /* ═══════════════ OVERVIEW & SEARCH ═══════════════ */
@@ -3256,17 +3176,17 @@ class Dashboard {
       const sylHref = (window.VWJ_BASE_PREFIX || '') + 'index.html#syllabus/' + track.id;
       const ctaText = prog.completed > 0 ? 'Continue Track →' : 'Open Syllabus →';
       return `
-      <div role="button" tabindex="0" class="track-card vwj-track-card"
+      <div role="button" tabindex="0" class="track-card vwj-track-card vwj-reveal-card"
            onclick="window.dash.openSyllabus('${track.id}')"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.dash.openSyllabus('${track.id}')}">
-        <div class="track-card-accent-line" style="background:${track.color}"></div>
+        <div class="track-card-accent-line" style="background:var(--brand-primary)"></div>
         <div class="track-card-header">
           <div style="display:flex;align-items:center;gap:12px">
-            <div class="track-card-icon" style="background:${track.colorLight};border:1.5px solid ${track.colorBorder};color:${track.color}">
+            <div class="track-card-icon" style="--subj-accent:${track.color};--subj-bg:${track.colorLight};--subj-bd:${track.colorBorder}">
               ${meta.icon}
             </div>
             <div>
-              <div class="vwj-track-stage" style="color:${track.color}">${meta.stage}</div>
+              <div class="vwj-track-stage">${meta.stage}</div>
               <h3 class="track-card-title" style="margin-bottom:0">${track.title}</h3>
             </div>
           </div>
@@ -3280,7 +3200,7 @@ class Dashboard {
           ${meta.skills.map(s => `<span class="vwj-track-chip">${this._esc(s)}</span>`).join('')}
         </div>
         <div class="track-progress-bar" aria-label="${this._esc(track.title)} progress ${prog.pct}%">
-          <div class="track-progress-fill" style="width:${prog.pct}%;background:${track.color}"></div>
+          <div class="track-progress-fill" style="width:${prog.pct}%;background:var(--brand-primary)"></div>
         </div>
         <div class="track-card-cta">
           <span class="track-progress-text">${prog.completed} / ${prog.total} completed (${prog.pct}%)</span>
@@ -3288,12 +3208,16 @@ class Dashboard {
             <button type="button" class="vwj-quick-quiz-pill" onclick="window.dash.launchTrackQuiz('${track.id}', event)" title="Jump straight into ${this._esc(track.title)} quiz">
               ⚡ Quick Quiz
             </button>
-            <a href="${sylHref}" class="vwj-track-cta-link" style="color:${track.color}" onclick="event.preventDefault(); event.stopPropagation(); window.dash.openSyllabus('${track.id}')">${ctaText}</a>
+            <a href="${sylHref}" class="vwj-track-cta-link" onclick="event.preventDefault(); event.stopPropagation(); window.dash.openSyllabus('${track.id}')">${ctaText}</a>
           </div>
         </div>
       </div>
       `;
     }).join('');
+
+    if (window.vwjMotion && typeof window.vwjMotion.initSubjectReveal === 'function') {
+      window.vwjMotion.initSubjectReveal();
+    }
   }
 
   _esc(str) {
@@ -3823,7 +3747,8 @@ window.addEventListener('DOMContentLoaded', () => {
     const subj = this.state.rapidSubject || 'verilog';
     const rState = this.state.rapidState;
 
-    if (!rState) {
+    if (!rState || !Array.isArray(rState.qs) || rState.qs.length === 0) {
+      this.state.rapidState = null;
       this._clearQuizTimer();
       this._activeTimerCfg = null;
       box.innerHTML = `
@@ -3850,7 +3775,7 @@ window.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    if (rState.done) {
+    if (rState && rState.done && Array.isArray(rState.qs) && rState.qs.length > 0 && rState.idx >= rState.qs.length) {
       this._clearQuizTimer();
       this._activeTimerCfg = null;
       let score = 0;
@@ -3968,13 +3893,53 @@ window.addEventListener('DOMContentLoaded', () => {
     }, 'Are you sure you want to quit Rapid Round? Your progress will be discarded.');
   };
 
+  P._getRapidPool = function (subj) {
+    if (window.RAPID_ROUND_BANK && Array.isArray(window.RAPID_ROUND_BANK[subj]) && window.RAPID_ROUND_BANK[subj].length > 0) {
+      return window.RAPID_ROUND_BANK[subj];
+    }
+    const qb = this.quizBank || window.QUIZ_BANK || {};
+    const subjData = qb[subj];
+    const pool = [];
+    if (subjData && Array.isArray(subjData.topics)) {
+      subjData.topics.forEach(t => {
+        (t.questions || []).forEach(q => {
+          pool.push(Object.assign({}, q, { topic: q.topic || t.title || subj }));
+        });
+      });
+    }
+    if (pool.length === 0) {
+      Object.entries(qb).forEach(([k, s]) => {
+        (s.topics || []).forEach(t => {
+          (t.questions || []).forEach(q => {
+            pool.push(Object.assign({}, q, { topic: q.topic || t.title || k }));
+          });
+        });
+      });
+    }
+    return pool;
+  };
+
   P.startRapidRound = function (subj) {
     this._clearQuizTimer();
     this._activeTimerCfg = null;
+    this._timerPaused = false;
     this.state.rapidSubject = subj;
-    const pool = (window.RAPID_ROUND_BANK && window.RAPID_ROUND_BANK[subj]) || [];
+    const pool = this._getRapidPool(subj);
     const picked = this._sampleRapidProgressive(pool, 15);
-    this.state.rapidState = { qs: picked, idx: 0, answers: {}, done: picked.length === 0, _timerQIdx: -1, remSecs: 45 };
+    if (!Array.isArray(picked) || picked.length === 0) {
+      this.state.rapidState = null;
+      this.showToast('Questions for Rapid Round are unavailable for this subject.', 'error');
+      this._renderRapidRound();
+      return;
+    }
+    this.state.rapidState = {
+      qs: picked,
+      idx: 0,
+      answers: {},
+      done: false,
+      _timerQIdx: -1,
+      remSecs: 45
+    };
     this._renderRapidRound();
   };
 

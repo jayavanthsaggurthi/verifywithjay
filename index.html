@@ -179,14 +179,14 @@
     <!-- ══ VIEW 1: OVERVIEW DASHBOARD ══ -->
     <div id="view-overview" class="fade-in">
 
-      <!-- Liquid-Fill Entrance Wordmark Stage (Docks smoothly to top-left on scroll or topic click) -->
-      <section id="vwj-hero-stage" class="vwj-hero-stage" aria-label="VerifyWithJay Entrance">
+      <!-- Top-of-Page Interactive Water-Filling Brand Header (Visible at top & when scrolled back to top) -->
+      <section id="vwj-hero-stage" class="vwj-hero-stage" aria-label="VerifyWithJay Brand Header">
         <div id="vwj-hero-wordmark" class="vwj-hero-wordmark">
-          <svg class="vwj-water-svg" viewBox="0 0 600 96" role="img" aria-label="verifywithjay">
+          <svg class="vwj-water-svg" viewBox="0 0 640 104" role="img" aria-label="VerifyWithJay">
             <defs>
               <linearGradient id="vwj-water-grad-back" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72"/>
-                <stop offset="55%" stop-color="#60A5FA" stop-opacity="0.78"/>
+                <stop offset="55%" stop-color="#60A5FA" stop-opacity="0.80"/>
                 <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.72"/>
               </linearGradient>
               <linearGradient id="vwj-water-grad-front" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -195,35 +195,37 @@
                 <stop offset="100%" stop-color="#0D9488" stop-opacity="0.96"/>
               </linearGradient>
               <clipPath id="vwj-wordmark-clip">
-                <text x="50%" y="66" text-anchor="middle"
-                      font-family="'Outfit', 'Inter', system-ui, sans-serif"
-                      font-weight="800" font-size="68" letter-spacing="-2.5">verifywithjay</text>
+                <text x="50%" y="72" text-anchor="middle"
+                      font-family="'Outfit', 'IBM Plex Sans', system-ui, sans-serif"
+                      font-weight="800" font-size="70" letter-spacing="-2">VerifyWithJay</text>
               </clipPath>
             </defs>
-            <text x="50%" y="66" text-anchor="middle"
+            <text x="50%" y="72" text-anchor="middle"
                   class="vwj-wordmark-outline"
-                  font-family="'Outfit', 'Inter', system-ui, sans-serif"
-                  font-weight="800" font-size="68" letter-spacing="-2.5">verifywithjay</text>
+                  font-family="'Outfit', 'IBM Plex Sans', system-ui, sans-serif"
+                  font-weight="800" font-size="70" letter-spacing="-2">VerifyWithJay</text>
             <g clip-path="url(#vwj-wordmark-clip)">
-              <g id="vwj-water-wave-group">
-                <path id="vwj-water-wave-back"
-                      fill="url(#vwj-water-grad-back)"
-                      d="M -600 18 Q -525 4 -450 18 T -300 18 T -150 18 T 0 18 T 150 18 T 300 18 T 450 18 T 600 18 L 600 130 L -600 130 Z"/>
-                <path id="vwj-water-wave-front"
-                      fill="url(#vwj-water-grad-front)"
-                      d="M -600 22 Q -525 38 -450 22 T -300 22 T -150 22 T 0 22 T 150 22 T 300 22 T 450 22 T 600 22 L 600 130 L -600 130 Z"/>
+              <g id="vwj-water-tilt-group">
+                <g id="vwj-water-wave-group">
+                  <path id="vwj-water-wave-back"
+                        fill="url(#vwj-water-grad-back)"
+                        d="M -680 18 Q -595 2 -510 18 T -340 18 T -170 18 T 0 18 T 170 18 T 340 18 T 510 18 T 680 18 L 680 150 L -680 150 Z"/>
+                  <path id="vwj-water-wave-front"
+                        fill="url(#vwj-water-grad-front)"
+                        d="M -680 24 Q -595 42 -510 24 T -340 24 T -170 24 T 0 24 T 170 24 T 340 24 T 510 24 T 680 24 L 680 150 L -680 150 Z"/>
+                </g>
               </g>
             </g>
           </svg>
         </div>
-        <div class="vwj-hero-sub">Scroll down or pick any verification track below</div>
+        <div class="vwj-hero-meta-row">
+          <span class="vwj-hero-sub">ASIC Design &amp; Verification Academy</span>
+          <button type="button" id="vwj-gyro-btn" class="vwj-gyro-btn" style="display:none">Enable Motion Tilt</button>
+        </div>
       </section>
 
-      <!-- Playful Interactive DV Lab Console & Rank Cards -->
-      <section id="overview-fun-lab" class="vwj-fun-bento" aria-label="Interactive Verification Lab"></section>
-
-      <!-- 4-Stage Guided Progression: Scratch to Advanced -->
-      <section id="overview-roadmap" class="vwj-roadmap-shell" aria-label="Learning Progression"></section>
+      <!-- Single Full-Width Horizontal Interactive Carousel (100 VLSI Jokes, Practical Bugs & Daily Official News) -->
+      <section id="vwj-vlsi-carousel-section" class="vwj-carousel-section" aria-label="VLSI Jokes, Practical Bugs, and Daily News"></section>
 
       <!-- Core Verification Subjects Grid -->
       <div class="overview-section-header">
@@ -719,6 +721,8 @@
 <script src="js/curriculum-data.js"></script>
 <script src="js/interview-prep.js"></script>
 <script src="js/quiz-bank.js"></script>
+<script src="js/vlsi-feed-data.js"></script>
+<script src="js/vlsi-carousel.js"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/dashboard.js"></script>
 

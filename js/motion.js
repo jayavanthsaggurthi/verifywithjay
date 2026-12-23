@@ -1,8 +1,9 @@
 /**
- * VerifyWithJay — Motion Engine (GSAP + ScrollTrigger + Lenis + Anime.js)
+ * VerifyWithJay — Motion Engine (GSAP + ScrollTrigger + Lenis + Anime.js + IntersectionObserver)
  * 1. Smooth inertial scrolling via Lenis synced with GSAP ticker
- * 2. Hero Water-Filling & Liquid Wave Wordmark ("verifywithjay") -> docks smoothly to top-left on scroll or topic click
- * 3. Smooth scroll-triggered Dashboard section & card entrance animations
+ * 2. Top-of-Page Interactive Water-Filling Brand Header ("VerifyWithJay") with desktop cursor tracking & mobile gyroscope tilt + iOS permission fallback
+ * 3. Bidirectional top brand dock/undock on scroll down vs scroll back to top
+ * 4. Vertical Subject Cards IntersectionObserver fade-reveal
  */
 (function () {
   'use strict';
@@ -14,7 +15,8 @@
       this.docking = false;
       this._waveAnim = null;
       this._fillAnim = null;
-      this._scrollInit = false;
+      this._revealObserver = null;
+      this._tilt = { targetAngle: 0, angle: 0, targetShiftX: 0, shiftX: 0, targetShiftY: 0, shiftY: 0, gyroActive: false };
       this._reduced = typeof window !== 'undefined'
         && window.matchMedia
         && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,8 +26,9 @@
       this._markLenisPrevent();
       this._initLenis();
       this._initHeroWater();
-      this._initScrollReveals();
+      this._initLiquidSensors();
       this._bindDockTriggers();
+      this.initSubjectReveal();
     }
 
     _markLenisPrevent() {
@@ -43,30 +46,28 @@
       });
     }
 
+    _getScrollTop() {
+      return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+    }
+
+    _isOverviewActive() {
+      const ov = document.getElementById('view-overview');
+      return Boolean(ov && getComputedStyle(ov).display !== 'none');
+    }
+
     _initLenis() {
       if (this._reduced || typeof window.Lenis !== 'function') return;
       try {
-        const scroller = document.querySelector('.main-content');
-        const opts = {
-          duration: 1.08,
+        this.lenis = new window.Lenis({
+          duration: 1.0,
           smoothWheel: true,
           wheelMultiplier: 0.95,
-          touchMultiplier: 1.2
-        };
-        if (scroller) {
-          opts.wrapper = scroller;
-          opts.content = scroller;
-          opts.eventsTarget = scroller;
-        }
-        this.lenis = new window.Lenis(opts);
+          touchMultiplier: 1.1
+        });
 
-        this.lenis.on('scroll', (e) => {
+        this.lenis.on('scroll', () => {
           if (window.ScrollTrigger) window.ScrollTrigger.update();
-          const scrollerTop = scroller ? scroller.scrollTop : 0;
-          const y = Math.max(scrollerTop, (e && typeof e.scroll === 'number') ? e.scroll : 0, window.scrollY || 0);
-          if (!this.docked && y > 24) {
-            this.dockBrand();
-          }
+          this._syncHeaderOnScroll();
         });
 
         if (window.gsap) {
@@ -92,202 +93,240 @@
       const waveFront = document.getElementById('vwj-water-wave-front');
       if (!stage) return;
 
-      // Skip Hero splash if deep-linking directly into a sub-view
       const h = window.location.hash || '';
       const q = window.location.search || '';
       const hasDeepView = Boolean(q.includes('code=') || (h && h !== '#overview' && h !== '#'));
       if (hasDeepView || this._reduced) {
-        stage.style.display = 'none';
-        if (topBrand) topBrand.style.opacity = '1';
-        this.docked = true;
+        if (hasDeepView) stage.style.display = 'none';
+        if (topBrand) topBrand.style.opacity = hasDeepView ? '1' : '0';
+        this.docked = hasDeepView;
+        if (waveGroup) waveGroup.setAttribute('transform', 'translate(0, -4)');
         return;
       }
 
       if (topBrand) topBrand.style.opacity = '0';
 
-      // Anime.js v5 liquid wave surface undulation + rising water fill
       const animeApi = window.anime && typeof window.anime.animate === 'function' ? window.anime : null;
       if (animeApi && waveFront && waveBack && waveGroup) {
-        // Horizontal continuous wave motion (back & front wave crests)
         this._waveAnim = animeApi.animate(waveFront, {
-          translateX: [0, -140],
+          translateX: [0, -170],
           duration: 2100,
           loop: true,
           ease: 'linear'
         });
         animeApi.animate(waveBack, {
-          translateX: [-140, 0],
+          translateX: [-170, 0],
           duration: 2900,
           loop: true,
           ease: 'linear'
         });
 
-        // Water fills bottom-up inside SVG text mask (y=96 -> y=10)
         this._fillAnim = animeApi.animate(waveGroup, {
-          translateY: [78, -6],
-          duration: 2600,
+          translateY: [80, -4],
+          duration: 2400,
           ease: 'inOut(2)',
           onComplete: () => {
-            // Subtle breathing bob at top edge once filled
-            if (!this.docked) {
-              animeApi.animate(waveGroup, {
-                translateY: [-6, -1, -6],
-                duration: 2400,
-                loop: true,
-                ease: 'inOut(2)'
-              });
-            }
+            animeApi.animate(waveGroup, {
+              translateY: [-4, 2, -4],
+              duration: 2400,
+              loop: true,
+              ease: 'inOut(2)'
+            });
           }
         });
       } else if (waveGroup) {
-        waveGroup.setAttribute('transform', 'translate(0, -6)');
+        waveGroup.setAttribute('transform', 'translate(0, -4)');
+      }
+    }
+
+    _initLiquidSensors() {
+      const tiltGroup = document.getElementById('vwj-water-tilt-group');
+      const gyroBtn = document.getElementById('vwj-gyro-btn');
+      if (!tiltGroup || this._reduced) return;
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      // Desktop cursor tracking (mousemove tilt & water level shift)
+      window.addEventListener('mousemove', (e) => {
+        if (this.docked || this._tilt.gyroActive) return;
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 800;
+        const nx = (e.clientX / w - 0.5) * 2;
+        const ny = (e.clientY / h - 0.5) * 2;
+        this._tilt.targetAngle = clamp(nx * 9.5, -10, 10);
+        this._tilt.targetShiftX = clamp(nx * 18, -20, 20);
+        this._tilt.targetShiftY = clamp(ny * 9, -10, 10);
+      }, { passive: true });
+
+      const attachGyro = () => {
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.gamma == null && e.beta == null) return;
+          this._tilt.gyroActive = true;
+          const gamma = clamp(Number(e.gamma || 0), -45, 45);
+          const beta = clamp(Number(e.beta || 35) - 35, -35, 35);
+          this._tilt.targetAngle = clamp(gamma * 0.34, -12, 12);
+          this._tilt.targetShiftX = clamp(gamma * 0.55, -24, 24);
+          this._tilt.targetShiftY = clamp(beta * 0.28, -11, 11);
+        }, { passive: true });
+      };
+
+      // Mobile gyroscope handling + iOS 13+ Safari explicit permission button
+      const isTouchDevice = Boolean(
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        ('ontouchstart' in window && window.innerWidth <= 1024)
+      );
+      const hasIOSPerm = isTouchDevice
+        && typeof window.DeviceOrientationEvent !== 'undefined'
+        && typeof window.DeviceOrientationEvent.requestPermission === 'function';
+
+      if (hasIOSPerm && gyroBtn) {
+        gyroBtn.style.display = 'inline-flex';
+        gyroBtn.addEventListener('click', async () => {
+          try {
+            const state = await window.DeviceOrientationEvent.requestPermission();
+            if (state === 'granted') {
+              attachGyro();
+              gyroBtn.textContent = 'Motion Tilt Active';
+              gyroBtn.disabled = true;
+              setTimeout(() => { gyroBtn.style.display = 'none'; }, 1600);
+            } else {
+              gyroBtn.style.display = 'none';
+            }
+          } catch {
+            gyroBtn.style.display = 'none';
+          }
+        });
+      } else if (typeof window.DeviceOrientationEvent !== 'undefined') {
+        attachGyro();
       }
 
-      // Gentle entrance of hero subtitle/hint via GSAP
-      if (window.gsap && document.querySelector('.vwj-hero-sub')) {
-        window.gsap.fromTo('.vwj-hero-sub',
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.75, delay: 0.25, ease: 'power2.out' }
+      // Smooth 60fps liquid interpolation loop with graceful idle breathing wave
+      let t = 0;
+      const tickTilt = () => {
+        t += 0.03;
+        const idleAngle = Math.sin(t) * 1.4;
+        const targetA = this._tilt.targetAngle + idleAngle * 0.35;
+        this._tilt.angle += (targetA - this._tilt.angle) * 0.09;
+        this._tilt.shiftX += (this._tilt.targetShiftX - this._tilt.shiftX) * 0.09;
+        this._tilt.shiftY += (this._tilt.targetShiftY - this._tilt.shiftY) * 0.09;
+
+        tiltGroup.setAttribute(
+          'transform',
+          `translate(${this._tilt.shiftX.toFixed(2)}, ${this._tilt.shiftY.toFixed(2)}) rotate(${this._tilt.angle.toFixed(2)} 320 56)`
         );
+      };
+
+      if (window.gsap && window.gsap.ticker) {
+        window.gsap.ticker.add(tickTilt);
+      } else {
+        const loop = () => { tickTilt(); requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      }
+    }
+
+    _syncHeaderOnScroll() {
+      if (!this._isOverviewActive()) return;
+      const y = this._getScrollTop();
+      if (y > 68 && !this.docked) {
+        this.dockBrand();
+      } else if (y <= 40 && this.docked) {
+        this.undockBrand();
       }
     }
 
     _bindDockTriggers() {
-      const scroller = document.querySelector('.main-content');
-      const checkScrollDock = () => {
-        if (this.docked) return;
-        const y = Math.max(scroller ? scroller.scrollTop : 0, window.scrollY || 0);
-        if (y > 24) this.dockBrand();
-      };
-
-      window.addEventListener('scroll', checkScrollDock, { passive: true });
-      if (scroller) {
-        scroller.addEventListener('scroll', checkScrollDock, { passive: true });
-        scroller.addEventListener('wheel', (e) => {
-          if (!this.docked && e && e.deltaY > 8) {
-            this.dockBrand();
-          }
-        }, { passive: true });
-      }
-
-      // Clicking any topic card, roadmap card, practice card, or sidebar item docks smoothly
-      document.addEventListener('click', (e) => {
-        if (this.docked) return;
-        const target = e.target.closest && e.target.closest(
-          '.track-card, .vwj-roadmap-step, .vwj-practice-card, .workflow-tool-card, .sidebar-nav-item, .sidebar-subject-btn, .sidebar-topic-btn, .sidebar-subtopic-link, .vwj-fun-btn.primary'
-        );
-        if (target) {
-          this.dockBrand();
-        }
-      }, true);
+      const onScroll = () => this._syncHeaderOnScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
 
     dockBrand() {
-      if (this.docked || this.docking) return;
+      if (this.docked) return;
       this.docked = true;
-      this.docking = true;
+      this.docking = false;
 
       const stage = document.getElementById('vwj-hero-stage');
-      const heroLogo = document.getElementById('vwj-hero-wordmark');
       const topBrand = document.getElementById('topbar-brand-anchor');
-
-      if (!stage || !heroLogo || !topBrand || stage.style.display === 'none' || this._reduced || !window.gsap) {
-        if (stage) stage.style.display = 'none';
-        if (topBrand) topBrand.style.opacity = '1';
-        this.docking = false;
-        return;
-      }
-
-      const heroRect = heroLogo.getBoundingClientRect();
-      const topRect = topBrand.getBoundingClientRect();
-      if (!heroRect.width || !topRect.width) {
-        stage.style.display = 'none';
-        topBrand.style.opacity = '1';
-        this.docking = false;
-        return;
-      }
-
-      const dx = (topRect.left + topRect.width / 2) - (heroRect.left + heroRect.width / 2);
-      const dy = (topRect.top + topRect.height / 2) - (heroRect.top + heroRect.height / 2);
-      const scale = Math.max(0.32, Math.min(0.65, topRect.width / heroRect.width));
-
-      const gsap = window.gsap;
-      const tl = gsap.timeline({
-        onComplete: () => {
+      if (stage) stage.classList.add('is-docked');
+      if (topBrand) {
+        if (window.gsap && !this._reduced) {
+          window.gsap.killTweensOf(topBrand);
+          window.gsap.to(topBrand, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+        } else {
           topBrand.style.opacity = '1';
-          stage.style.display = 'none';
-          this.docking = false;
-          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
         }
-      });
-
-      tl.to('.vwj-hero-sub', { opacity: 0, y: -8, duration: 0.22, ease: 'power2.in' }, 0)
-        .to(heroLogo, {
-          x: dx,
-          y: dy,
-          scale,
-          duration: 0.65,
-          ease: 'power3.inOut'
-        }, 0.04)
-        .to(topBrand, { opacity: 1, duration: 0.22, ease: 'power1.out' }, 0.48)
-        .to(heroLogo, { opacity: 0, duration: 0.18 }, 0.52)
-        .to(stage, { height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: 0, duration: 0.42, ease: 'power2.inOut' }, 0.28);
+      }
     }
 
-    _initScrollReveals() {
-      if (this._reduced || !window.gsap || this._scrollInit) return;
-      this._scrollInit = true;
-      const gsap = window.gsap;
-      if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+    undockBrand() {
+      if (!this.docked) return;
+      if (!this._isOverviewActive()) return;
+      this.docked = false;
+      this.docking = false;
 
-      const animeApi = window.anime && typeof window.anime.animate === 'function' ? window.anime : null;
-      if (animeApi) {
-        animeApi.animate('.vwj-fun-card, .vwj-roadmap-step', {
-          opacity: [0, 1],
-          translateY: [16, 0],
-          delay: animeApi.stagger ? animeApi.stagger(55) : 0,
-          duration: 550,
-          ease: 'out(3)'
-        });
+      const stage = document.getElementById('vwj-hero-stage');
+      const topBrand = document.getElementById('topbar-brand-anchor');
+      if (stage) {
+        stage.style.display = 'flex';
+        stage.classList.remove('is-docked');
+      }
+      if (topBrand) {
+        if (window.gsap && !this._reduced) {
+          window.gsap.killTweensOf(topBrand);
+          window.gsap.to(topBrand, { opacity: 0, duration: 0.20, ease: 'power1.out' });
+        } else {
+          topBrand.style.opacity = '0';
+        }
+      }
+    }
+
+    initSubjectReveal() {
+      const cards = document.querySelectorAll('#tracks-grid .track-card');
+      if (!cards.length) return;
+
+      if (this._revealObserver) {
+        this._revealObserver.disconnect();
+        this._revealObserver = null;
       }
 
-      if (window.ScrollTrigger) {
-        const scroller = document.querySelector('.main-content');
-        document.querySelectorAll('#tracks-grid, .vwj-practice-bento, .workflow-tools-grid').forEach((grid) => {
-          const cards = grid.children;
-          if (!cards || !cards.length) return;
-          const stCfg = {
-            trigger: grid,
-            start: 'top 92%',
-            once: true
-          };
-          if (scroller) stCfg.scroller = scroller;
-          gsap.fromTo(cards,
-            { y: 18, opacity: 0.92 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.55,
-              stagger: 0.07,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: stCfg
-            }
-          );
-        });
+      if (this._reduced || typeof window.IntersectionObserver !== 'function') {
+        cards.forEach((c) => c.classList.add('is-visible'));
+        return;
       }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        threshold: 0.1,
+        rootMargin: '0px 0px -24px 0px'
+      });
+
+      this._revealObserver = observer;
+      cards.forEach((card, idx) => {
+        card.classList.add('vwj-reveal-card');
+        card.style.transitionDelay = `${Math.min(idx * 55, 180)}ms`;
+        observer.observe(card);
+      });
     }
 
     scrollToTop() {
-      const scroller = document.querySelector('.main-content');
       if (this.lenis) this.lenis.scrollTo(0, { immediate: false });
-      else if (scroller && typeof scroller.scrollTo === 'function') scroller.scrollTo({ top: 0, behavior: 'smooth' });
       else window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
   window.vwjMotion = new VWJMotionController();
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => window.vwjMotion.init(), 60);
-  });
+  const bootMotion = () => {
+    setTimeout(() => window.vwjMotion.init(), 40);
+  };
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', bootMotion);
+  } else {
+    bootMotion();
+  }
 })();

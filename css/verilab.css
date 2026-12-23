@@ -17,7 +17,9 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 14px;
-  background: var(--bg-card-solid, #FFFFFF);
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 10px 16px;
@@ -28,9 +30,9 @@ body.dark-theme .verilab-toolbar,
 body.dark-theme .verilab-pane,
 body.dark-theme .verilab-log-pane,
 body.dark-theme .verilab-cfg-card {
-  background: #0F141E !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  color: #F8FAFC !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  color: #FFFFFF !important;
 }
 
 .verilab-title-group {

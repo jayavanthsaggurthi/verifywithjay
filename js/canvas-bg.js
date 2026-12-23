@@ -46,12 +46,12 @@ class VLSICanvasBackground {
       minWidth: 200.0,
       scale: 1.0,
       scaleMobile: 1.0,
-      color: dark ? 0x38bdf8 : 0x3b82f6,
-      backgroundColor: dark ? 0x0a0d12 : 0xf8fafc,
+      color: dark ? 0x38bdf8 : 0x2563eb,
+      backgroundColor: dark ? 0x0b111c : 0xf4f7fb,
       backgroundAlpha: 0.0,
-      points: 9.0,
-      maxDistance: 21.0,
-      spacing: 19.0,
+      points: 8.0,
+      maxDistance: 20.0,
+      spacing: 20.0,
       showDots: false
     };
   }

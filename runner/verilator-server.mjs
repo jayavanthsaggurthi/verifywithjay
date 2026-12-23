@@ -11,7 +11,7 @@ import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = Number(process.env.VERILAB_PORT || 8787);
+const PORT = Number(process.env.VERILAB_PORT || process.env.PORT || 8787);
 const HOST = process.env.VERILAB_HOST || '127.0.0.1';
 const USE_WSL = process.platform === 'win32';
 const MAX_BODY_BYTES = 512 * 1024;
@@ -26,7 +26,8 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:5173',
   'http://localhost:5173',
   'https://verifywithjay.in',
-  'https://www.verifywithjay.in'
+  'https://www.verifywithjay.in',
+  'https://jayavanthsaggurthi.github.io'
 ]);
 
 function setCors(req, res) {

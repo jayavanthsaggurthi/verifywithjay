@@ -1472,6 +1472,9 @@ class Dashboard {
     const isDark = document.body.classList.contains('dark-theme');
     localStorage.setItem('vwj_theme', isDark ? 'dark' : 'light');
     this._updateThemeUI();
+    if (window.vlsiBg && typeof window.vlsiBg.refreshTheme === 'function') {
+      window.vlsiBg.refreshTheme();
+    }
     this.showToast(`Switched to ${isDark ? 'Dark Mode' : 'Light Mode'}`);
   }
 
@@ -1498,10 +1501,17 @@ class Dashboard {
     if (mainEl && typeof mainEl.scrollTo === 'function') {
       mainEl.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.vwjMotion && typeof window.vwjMotion.scrollToTop === 'function') {
+      window.vwjMotion.scrollToTop();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   _transitionToView(targetViewId, renderFn) {
+    if (targetViewId !== 'view-overview' && window.vwjMotion && typeof window.vwjMotion.dockBrand === 'function') {
+      window.vwjMotion.dockBrand();
+    }
     const viewIds = ['view-overview', 'view-syllabus', 'view-learn', 'view-interview', 'view-quiz', 'view-verilab'];
     const targetEl = document.getElementById(targetViewId);
     const prefersReduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1720,21 +1730,30 @@ class Dashboard {
     if (navQuiz) navQuiz.classList.toggle('active', this.state.view === 'quiz');
     if (navVerilab) navVerilab.classList.toggle('active', this.state.view === 'verilab');
 
+    const subjectEmojis = {
+      digital: '⚡',
+      verilog: '🔌',
+      systemverilog: '⚙️',
+      uvm: '🛡️'
+    };
+
     container.innerHTML = this.curriculum.tracks.map(track => {
       const isSubjOpen = this.state.openSubjects.has(track.id);
       const prog = this._getTrackProgress(track.id);
       const base = window.VWJ_BASE_PREFIX || '';
       const sylHref = base + 'index.html#syllabus/' + track.id;
+      const subjEmoji = subjectEmojis[track.id] || '📘';
 
       return `
       <div class="sidebar-subject-group" style="margin-bottom:8px">
         <!-- Level 1: Subject Button -->
         <button type="button" class="sidebar-subject-btn ${isSubjOpen ? 'expanded' : ''}"
+                title="${track.title}"
                 aria-expanded="${isSubjOpen}"
                 onclick="window.dash.toggleSubject('${track.id}')">
-          <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
-            <span style="width:9px;height:9px;border-radius:50%;background:${track.color};flex-shrink:0"></span>
-            <span style="font-weight:700;font-size:0.83rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+          <div class="subject-btn-inner" style="display:flex;align-items:center;gap:10px;overflow:hidden">
+            <span class="subject-emoji-badge" style="background:${track.colorLight};border-color:${track.colorBorder};color:${track.color}" aria-hidden="true">${subjEmoji}</span>
+            <span class="subject-label" style="font-weight:700;font-size:0.83rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
               ${track.title}
             </span>
           </div>
@@ -1794,6 +1813,12 @@ class Dashboard {
   }
 
   toggleSubject(trackId) {
+    const layout = document.getElementById('dashboard-layout') || document.querySelector('.dashboard-layout');
+    if (layout && layout.classList.contains('sidebar-collapsed')) {
+      this.state.openSubjects.add(trackId);
+      this.openSyllabus(trackId);
+      return;
+    }
     if (this.state.openSubjects.has(trackId)) {
       this.state.openSubjects.delete(trackId);
     } else {

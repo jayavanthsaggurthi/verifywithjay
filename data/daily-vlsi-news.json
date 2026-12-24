@@ -1,13 +1,53 @@
 {
-  "updatedAt": "2026-12-23T16:40:23.160Z",
+  "updatedAt": "2026-12-24T12:58:34.712Z",
   "sources": [
     "EE Times",
+    "Semiconductor Engineering",
     "RISC-V International",
     "IEEE Spectrum Semiconductors",
-    "Arm Newsroom",
-    "Siemens EDA Verification Horizons"
+    "Arm Newsroom"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Spain’s Tech Investment Chief Outlines a Photonics Strategy",
+      "summary": "SETT general director Javier Ponce outlined Spain’s semiconductor strategy, emphasizing integrating its photonics capabilities with microelectronics, advanced packaging, and quantum markets ahead of European Chips Act 2…",
+      "publishedAt": "2026-12-24T12:05:53.000Z",
+      "url": "https://www.eetimes.com/spains-tech-investment-chief-outlines-a-photonics-strategy/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Microchip PIC32CM PL10 MCU Wins Two Honors at the 2026 EE Awards Asia",
+      "summary": "Microchip Technology Inc.’s PIC32CM PL10 microcontroller (MCU) recently received two product awards at the 2026 EE Awards Asia, winning “Best MCU/Driver IC of the Year” in both the Taiwan and Asia categories The post Mi…",
+      "publishedAt": "2026-12-24T09:00:00.000Z",
+      "url": "https://www.eetimes.com/microchip-pic32cm-pl10-mcu-wins-two-honors-at-the-2026-ee-awards-asia/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Siemens Targets Chipmakers’ Homegrown Verification Burden with Breker Deal",
+      "summary": "As SoC interactions overwhelm internal test infrastructure, Siemens sees an opportunity to turn specialist expertise into reusable verification products. The post Siemens Targets Chipmakers’ Homegrown Verification Burde…",
+      "publishedAt": "2026-12-23T23:00:00.000Z",
+      "url": "https://www.eetimes.com/siemens-targets-chipmakers-homegrown-verification-burden-with-breker-deal/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "ADEPT FV in the AI Era: Who Checks the Proof Statement?",
+      "summary": "AI can now write properties, models and proof scripts. A holistic formal flow has to say where the engineer’s judgement still decides. The post ADEPT FV in the AI Era: Who Checks the Proof Statement? appeared first on S…",
+      "publishedAt": "2026-12-23T16:04:32.000Z",
+      "url": "https://semiengineering.com/adept-fv-in-the-ai-era-who-checks-the-proof-statement/"
+    },
     {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
@@ -29,6 +69,36 @@
       "url": "https://www.eetimes.com/canada-fabric-funding-pushes-projects-from-prototype-to-production/"
     },
     {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Monotonic Machine Learning For Semiconductor Mask Synthesis",
+      "summary": "Accelerating inverse lithography and curvilinear retargeting at advanced nodes. The post Monotonic Machine Learning For Semiconductor Mask Synthesis appeared first on Semiconductor Engineering .",
+      "publishedAt": "2026-12-23T08:01:51.000Z",
+      "url": "https://semiengineering.com/monotonic-machine-learning-for-semiconductor-mask-synthesis/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Chip Industry Technical Paper Roundup: Dec. 23",
+      "summary": "Ultra-low-voltage CMOS for AI inference; M3D perovskite optoelectronics; yield-aware hybrid bonded chiplets; agentic AI for fab root cause analysis; LLM-assisted formal verification; low-crosstalk optical multiplexers;…",
+      "publishedAt": "2026-12-23T08:01:46.000Z",
+      "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-23-2/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Blog Review: Dec. 23",
+      "summary": "Curvilinear mask checks; die-to-die connectivity; AI agent autonomy; open chiplets; post-quantum migration; standards. The post Blog Review: Dec. 23 appeared first on Semiconductor Engineering .",
+      "publishedAt": "2026-12-23T08:01:00.000Z",
+      "url": "https://semiengineering.com/blog-review-dec-23-2/"
+    },
+    {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -39,36 +109,6 @@
       "url": "https://www.eetimes.com/four-giants-and-a-wedding/"
     },
     {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Vicfuse at electronica 2026: Powering the Future of Circuit Protection",
-      "summary": "Explore Vicfuse’s certified circuit protection solutions for reliable, low-power electronics at electronica 2026—partner with us today. The post Vicfuse at electronica 2026: Powering the Future of Circuit Protection app…",
-      "publishedAt": "2026-12-22T20:02:17.000Z",
-      "url": "https://www.eetimes.com/vicfuse-at-electronica-2026-powering-the-future-of-circuit-protection/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Solving Supply Chain Challenges",
-      "summary": "Learn how Fusion Worldwide helps OEMs, EMS providers, and distributors reduce supply chain risk, manage inventory, and maintain continuity. The post Solving Supply Chain Challenges appeared first on EE Times .",
-      "publishedAt": "2026-12-22T19:52:24.000Z",
-      "url": "https://www.eetimes.com/solving-supply-chain-challenges/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Wolfspeed at Electronica 2026: Powering the Future of AI Data Centers and Grid Infrastructure",
-      "summary": "Explore how Wolfspeed’s silicon carbide innovations aim to boost AI data centers and grid infrastructure efficiency—watch the discussion. The post Wolfspeed at Electronica 2026: Powering the Future of AI Data Centers an…",
-      "publishedAt": "2026-12-22T19:41:22.000Z",
-      "url": "https://www.eetimes.com/wolfspeed-at-electronica-2026-powering-the-future-of-ai-data-centers-and-grid-infrastructure/"
-    },
-    {
       "id": "news-aHR0cHM6Ly9yaX",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -77,6 +117,26 @@
       "summary": "The post From RISC-V Advocate to RISC-V Ambassador: Guodong Xu Looks Back on 2026 appeared first on RISC-V International .",
       "publishedAt": "2026-12-22T10:48:59.000Z",
       "url": "https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Monotonic Machine Learning Improves Full-Chip Inverse Lithography",
+      "summary": "Replace rule tables for better wafer uniformity. The post Monotonic Machine Learning Improves Full-Chip Inverse Lithography appeared first on Semiconductor Engineering .",
+      "publishedAt": "2026-12-22T08:08:11.000Z",
+      "url": "https://semiengineering.com/monotonic-machine-learning-improves-full-chip-inverse-lithography/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "2026 In Review: Faster Design, Harder To Trust",
+      "summary": "Multiphysics and AI-powered tools made it easier to design and build chips, but it required more formal verification and a deeper focus on security. The post 2026 In Review: Faster Design, Harder To Trust appeared first…",
+      "publishedAt": "2026-12-22T08:05:24.000Z",
+      "url": "https://semiengineering.com/2026-in-review-faster-design-harder-to-trust/"
     },
     {
       "id": "news-aHR0cHM6Ly9zcG",
@@ -127,66 +187,6 @@
       "summary": "Today’s chips are getting congested. So why not flip the wafer over and double the available area? This week at the IEEE International Electron Devices Meeting in San Francisco, researchers discussed early research that…",
       "publishedAt": "2026-12-17T19:26:05.000Z",
       "url": "https://spectrum.ieee.org/backside-power-delivery-2678700890"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9uZX",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Arm Newsroom",
-      "title": "Chip design is the foundation of sovereign AI",
-      "summary": "Building domestic chip design capability gives local AI companies more say over the silicon they rely on and greater options for working with trusted partners. The post Chip design is the foundation of sovereign AI appe…",
-      "publishedAt": "2026-12-17T16:00:00.000Z",
-      "url": "https://newsroom.arm.com/blog/sovereign-ai-chip-design"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zcG",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "IEEE Spectrum Semiconductors",
-      "title": "Could Hardwired Hardware Pause Frontier AI Development?",
-      "summary": "In 2023, an open letter calling for a six-month halt to training the most powerful AI models was published. It was signed by thousands of people, including Turing Award winner Yoshua Bengio and Apple co-founder Steve Wo…",
-      "publishedAt": "2026-12-17T14:00:01.000Z",
-      "url": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9ibG",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Siemens EDA Verification Horizons",
-      "title": "The Evolution of Functional Verification: Why Standards Matter More Than Ever",
-      "summary": "Explore Accellera at VLSID 2026 and the role of industry collaboration and standards in advancing semiconductor design, verification, and innovation.",
-      "publishedAt": "2026-12-16T17:00:01.000Z",
-      "url": "https://blogs.sw.siemens.com/verificationhorizons/2026/12/16/the-evolution-of-functional-verification-why-standards-matter-more-than-ever/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9ibG",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Siemens EDA Verification Horizons",
-      "title": "Strengthening DFT reliability through RTL-based CDC and metastability analysis using Questa CDC",
-      "summary": "Integrating DFT logic such as MBIST, MBISR, and scan networks introduces additional clock domains, control signals, and operating modes that can create new clock domain crossing (CDC) and metastability challenges.",
-      "publishedAt": "2026-12-14T17:28:31.000Z",
-      "url": "https://blogs.sw.siemens.com/verificationhorizons/2026/12/14/strengthening-dft-reliability-through-rtl-based-cdc-and-metastability-analysis-using-questa-cdc/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9uZX",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Arm Newsroom",
-      "title": "NeurIPS 2026: How Arm is addressing the practical challenges of AI innovation and deployment",
-      "summary": "From reducing memory demands in image generation to running an 11-billion-parameter model on a smartphone and improving robotic decision-making, Arm's contributions at NeurIPS 2026 highlight new approaches to making AI…",
-      "publishedAt": "2026-12-14T13:56:47.000Z",
-      "url": "https://newsroom.arm.com/blog/neurips-2026-arm-research-ai-development-deployment"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9yaX",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "RISC-V International",
-      "title": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
-      "summary": "ISO/IEC JTC 1 has ratified the RISC-V Instruction Set Manual Volumes I and II as ISO/IEC 26791-1 and ISO/IEC 26791-2. Discover why this represents a defining milestone in the evolution of open computing. The post RISC-V…",
-      "publishedAt": "2026-12-11T13:03:43.000Z",
-      "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/"
     }
   ]
 }

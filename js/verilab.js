@@ -6,17 +6,17 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'vwj_verilab_workspace_v3';
+  const STORAGE_KEY = 'vwj_verilab_workspace_v4';
 
   const STATUS_META = {
-    idle: { label: 'Idle', cls: 'idle' },
+    idle: { label: '', cls: 'idle' },
     compiling: { label: 'Compiling...', cls: 'busy' },
     simulating: { label: 'Simulating...', cls: 'busy' },
     success: { label: 'Passed', cls: 'pass' },
-    compile_error: { label: 'Compile Error', cls: 'err' },
-    runtime_error: { label: 'Runtime Error', cls: 'err' },
+    compile_error: { label: 'Error', cls: 'err' },
+    runtime_error: { label: 'Error', cls: 'err' },
     timeout: { label: 'Timeout', cls: 'err' },
-    offline: { label: 'Server Offline', cls: 'warn' }
+    offline: { label: 'Offline', cls: 'warn' }
   };
 
   const ACCESS_LABELS = {
@@ -121,8 +121,12 @@
       this.activeDutIdx = 0;
       this.lastFocusedSide = 'tb';
       this.tbWidthPct = 50;
-      this.logHeightPx = 220;
+      this.logHeightPx = 215;
+      this.bottomTab = 'log'; // 'log' | 'share'
       this.logTab = 'all'; // 'all' | 'compile' | 'sim'
+      this.showConfigPanel = true;
+      this._accOpen = { lang: true, sim: false, examples: true, notes: false };
+      this._keepAliveTimer = null;
 
       this.running = false;
       this.simStatus = 'idle';
@@ -252,20 +256,20 @@
       if (this.backendHealth.online) {
         const list = Object.entries(this.backendHealth.engines || {}).filter(([, v]) => v).map(([k]) => k).join(', ') || 'verilator';
         el.className = 'verilab-health-pill online';
-        el.textContent = `Server Online (${list})`;
+        el.textContent = `Ready (${list})`;
       } else {
         el.className = 'verilab-health-pill offline';
-        el.textContent = 'Backend Server Offline';
+        el.textContent = 'Reconnecting...';
       }
     }
 
     _loadWorkspace() {
       const presets = this._getPresets();
-      const def = presets.custom_blank || Object.values(presets)[0] || {
+      const def = presets.custom_blank || {
         mode: 'sv',
         id: 'custom_blank',
-        tbFiles: [{ name: 'testbench.sv', content: '`timescale 1ns/1ps\nmodule testbench;\nendmodule\n' }],
-        dutFiles: [{ name: 'design.sv', content: '`timescale 1ns/1ps\nmodule design_dut;\nendmodule\n' }]
+        tbFiles: [{ name: 'testbench.sv', content: '// Code your testbench here\n// or browse Examples\n' }],
+        dutFiles: [{ name: 'design.sv', content: '// Code your design here\n' }]
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -281,13 +285,41 @@
             this.tbFiles = parsed.tbFiles;
             this.dutFiles = parsed.dutFiles;
             this.tbWidthPct = Math.min(75, Math.max(25, Number(parsed.tbWidthPct) || 50));
-            this.logHeightPx = Math.min(460, Math.max(130, Number(parsed.logHeightPx) || 220));
+            this.logHeightPx = Math.min(440, Math.max(130, Number(parsed.logHeightPx) || 215));
             if (parsed.projectMeta) this.projectMeta = { ...this._defaultProjectMeta(), ...parsed.projectMeta };
             return;
           }
         }
       } catch {}
       this.applyPreset(def.id, false);
+    }
+
+    newProject() {
+      if (this.unsavedChanges && !window.confirm('Start a new blank playground? Unsaved edits will be cleared.')) {
+        return;
+      }
+      this.stopSimulation(false);
+      this.mode = 'sv';
+      this.simulator = 'auto';
+      this.compileOptions = '';
+      this.runOptions = '';
+      this.enableWaveform = true;
+      this.presetId = 'custom_blank';
+      this.tbFiles = [{ name: 'testbench.sv', content: '// Code your testbench here\n// or browse Examples\n' }];
+      this.dutFiles = [{ name: 'design.sv', content: '// Code your design here\n' }];
+      this.activeTbIdx = 0;
+      this.activeDutIdx = 0;
+      this.projectMeta = this._defaultProjectMeta();
+      this.unsavedChanges = false;
+      this.lastWaveData = null;
+      this.simStatus = 'idle';
+      this.compileLogs = [];
+      this.simLogs = [];
+      this.logs = [];
+      this.bottomTab = 'log';
+      if (window.location.hash && window.location.hash !== '#verilab') window.location.hash = '#verilab';
+      this._saveLocalDraft(false);
+      this.render();
     }
 
     applyPreset(presetId, reRender = true) {
@@ -327,11 +359,18 @@
     mount(containerEl) {
       this._container = containerEl || document.getElementById(this.hostId);
       if (!this._container) return;
-      if (!this.logs.length) {
-        this.logs = [{ type: 'info', text: `VeriLab ready (${this._modeLabel(this.mode)}). Click Run to compile & simulate on backend.` }];
-      }
       this.render();
       this.checkBackendHealth(true);
+      this._startKeepAlive();
+    }
+
+    _startKeepAlive() {
+      if (this._keepAliveTimer) return;
+      this._keepAliveTimer = setInterval(() => {
+        if (document.body.classList.contains('verilab-active') && !document.hidden) {
+          this.checkBackendHealth(false);
+        }
+      }, 240000);
     }
 
     onAuthChanged() {
@@ -441,118 +480,142 @@
 
       root.innerHTML = `
       <div class="verilab-shell fade-in">
-        <!-- Modern Top Action Bar -->
+        <!-- Fixed Minimal Top Action Bar (EDAPlayground Reference) -->
         <div class="verilab-toolbar">
-          <div class="verilab-title-group">
-            <button type="button" class="verilab-btn ${this.showConfigPanel ? 'active-toggle' : ''}" id="verilab-config-toggle" title="Toggle Language, Simulator & Options">
-              <span>&#9881;</span> Config
-            </button>
-            <div class="verilab-proj-badge-wrap">
-              <span class="verilab-proj-title">${this._esc(this.projectMeta.title || 'Untitled Playground')}</span>
-              ${this.projectMeta.uniqueCode ? `<span class="verilab-code-pill">${this._esc(this.projectMeta.uniqueCode)}</span>` : ''}
-              <span id="verilab-unsaved-dot" class="verilab-unsaved-dot" style="display:${this.unsavedChanges ? 'inline-block' : 'none'}" title="Unsaved changes"></span>
-              <span class="verilab-access-pill">${this._esc(ACCESS_LABELS[this.projectMeta.accessLevel] || 'Private')}</span>
-            </div>
-          </div>
-
           <div class="verilab-controls-row">
-            <span class="verilab-status-badge ${stMeta.cls}" id="verilab-status-pill">
-              ${stMeta.cls === 'busy' ? '<span class="verilab-spin"></span>' : ''}${this._esc(stMeta.label)}
-            </span>
+            <button type="button" class="verilab-btn" id="verilab-new-btn" title="New blank playground">New</button>
             <button type="button" class="verilab-btn run" id="verilab-run-btn" ${this.running ? 'disabled' : ''}>
               ${this.running ? '<span class="verilab-spin"></span> Running' : '&#9654; Run'}
             </button>
-            <button type="button" class="verilab-btn stop" id="verilab-stop-btn" ${!this.running ? 'disabled' : ''}>&#9632; Stop</button>
-            ${!readOnly ? `<button type="button" class="verilab-btn" id="verilab-save-btn">Save</button>` : ''}
-            ${this.projectMeta.isRemote ? `<button type="button" class="verilab-btn accent" id="verilab-fork-btn">Fork / Copy</button>` : ''}
+            ${this.running ? `<button type="button" class="verilab-btn stop" id="verilab-stop-btn">&#9632; Stop</button>` : ''}
+            ${!readOnly ? `
+              <button type="button" class="verilab-btn" id="verilab-save-btn">
+                Save<span id="verilab-unsaved-dot" class="verilab-unsaved-dot" style="display:${this.unsavedChanges ? 'inline-block' : 'none'}"></span>
+              </button>` : ''}
+            ${this.projectMeta.isRemote ? `<button type="button" class="verilab-btn accent" id="verilab-fork-btn">Fork</button>` : ''}
             <button type="button" class="verilab-btn" id="verilab-share-btn">Share</button>
-            <button type="button" class="verilab-btn" id="verilab-projects-btn">My Projects</button>
-            <button type="button" class="verilab-btn" id="verilab-zip-btn" title="Download all files as .zip">.ZIP</button>
+            ${this.projectMeta.uniqueCode ? `<span class="verilab-code-pill">${this._esc(this.projectMeta.uniqueCode)}</span>` : ''}
+            ${stMeta.label ? `
+              <span class="verilab-status-badge ${stMeta.cls}" id="verilab-status-pill">
+                ${stMeta.cls === 'busy' ? '<span class="verilab-spin"></span>' : ''}${this._esc(stMeta.label)}
+              </span>` : '<span id="verilab-status-pill" style="display:none"></span>'}
+          </div>
+
+          <div class="verilab-controls-row">
+            <button type="button" class="verilab-btn" id="verilab-projects-btn">Projects</button>
+            <button type="button" class="verilab-btn" id="verilab-zip-btn" title="Download files (.zip)">.ZIP</button>
+            <button type="button" class="verilab-btn ${this.showConfigPanel ? 'active-toggle' : ''}" id="verilab-config-toggle" title="Toggle left panel">&#9776;</button>
           </div>
         </div>
 
         ${readOnly ? `
           <div class="verilab-readonly-banner">
-            <span><strong>View &amp; Run Only:</strong> You can edit temporarily in-memory and run simulations, or click <strong>Fork / Copy</strong> to save your own copy.</span>
-            <button type="button" class="verilab-mini-btn" id="verilab-banner-fork-btn" style="border-color:#2563EB;color:#2563EB">Fork / Save a Copy</button>
+            <span><strong>View &amp; Run Only</strong> — Fork to save your own copy.</span>
+            <button type="button" class="verilab-mini-btn" id="verilab-banner-fork-btn" style="border-color:#2563EB;color:#2563EB">Fork / Copy</button>
           </div>
         ` : ''}
 
-        <!-- Main Workspace Body: Collapsible Config Cards + Split Editors + Tabbed Log -->
+        <!-- Main Workspace Body: Single Vertical-Only Left Panel + Split Editors + Bottom Log/Share Drawer -->
         <div class="verilab-workspace-grid ${this.showConfigPanel ? 'with-config' : ''}">
           ${this.showConfigPanel ? `
-          <aside class="verilab-config-panel" aria-label="Simulation Configuration">
-            <!-- Card 1: Language & Libraries -->
-            <div class="verilab-cfg-card">
-              <div class="verilab-cfg-head">Languages &amp; Libraries</div>
-              <label class="verilab-cfg-label" for="verilab-mode-select">Language Standard</label>
-              <select id="verilab-mode-select" class="verilab-select full">
-                <option value="sv" ${this.mode === 'sv' ? 'selected' : ''}>SystemVerilog / Verilog</option>
-                <option value="verilog" ${this.mode === 'verilog' ? 'selected' : ''}>Verilog (IEEE 1364)</option>
-                <option value="uvm12" ${this.mode === 'uvm12' ? 'selected' : ''}>UVM 1.2 + SystemVerilog</option>
-                <option value="vhdl" ${this.mode === 'vhdl' ? 'selected' : ''}>VHDL (IEEE 1076)</option>
-              </select>
-              <button type="button" class="verilab-mini-btn full" id="verilab-uvm-btn" style="margin-top:8px">Browse Internal UVM 1.2 Docs</button>
-            </div>
-
-            <!-- Card 2: Tools & Simulators -->
-            <div class="verilab-cfg-card">
-              <div class="verilab-cfg-head">Tools &amp; Simulators</div>
-              <div id="verilab-backend-badge" class="verilab-health-pill ${this.backendHealth.online ? 'online' : 'offline'}">
-                ${this.backendHealth.online
-                  ? `Server Online (${Object.entries(this.backendHealth.engines || {}).filter(([, v]) => v).map(([k]) => k).join(', ') || 'verilator'})`
-                  : (this.backendHealth.checked ? 'Backend Server Offline' : 'Checking server...')}
+          <aside class="verilab-config-panel" id="verilab-config-panel" data-lenis-prevent aria-label="Simulation Sidebar">
+            <!-- Accordion 1: Languages & Libraries -->
+            <div class="verilab-accordion ${this._accOpen.lang ? 'open' : ''}">
+              <button type="button" class="verilab-acc-head" data-acc="lang">
+                <span>Languages &amp; Libraries</span>
+                <span class="verilab-acc-caret">${this._accOpen.lang ? '&#9662;' : '&#9656;'}</span>
+              </button>
+              <div class="verilab-acc-body">
+                <label class="verilab-cfg-label" for="verilab-mode-select">Testbench + Design</label>
+                <select id="verilab-mode-select" class="verilab-select full">
+                  <option value="sv" ${this.mode === 'sv' ? 'selected' : ''}>SystemVerilog / Verilog</option>
+                  <option value="verilog" ${this.mode === 'verilog' ? 'selected' : ''}>Verilog (IEEE 1364)</option>
+                  <option value="uvm12" ${this.mode === 'uvm12' ? 'selected' : ''}>UVM 1.2 + SystemVerilog</option>
+                  <option value="vhdl" ${this.mode === 'vhdl' ? 'selected' : ''}>VHDL (IEEE 1076)</option>
+                </select>
+                <button type="button" class="verilab-mini-btn full" id="verilab-uvm-btn" style="margin-top:8px">UVM 1.2 Library</button>
               </div>
-              <label class="verilab-cfg-label" for="verilab-sim-select" style="margin-top:8px">Simulator Toolchain</label>
-              <select id="verilab-sim-select" class="verilab-select full">
-                <option value="auto" ${this.simulator === 'auto' ? 'selected' : ''}>Auto (Best Available)</option>
-                <option value="verilator" ${this.simulator === 'verilator' ? 'selected' : ''}>Verilator 5.x (--binary)</option>
-                <option value="verilator_lint" ${this.simulator === 'verilator_lint' ? 'selected' : ''}>Verilator Lint (--lint-only)</option>
-                <option value="iverilog" ${this.simulator === 'iverilog' ? 'selected' : ''}>Icarus Verilog (iverilog)${this.backendHealth.checked && !this.backendHealth.engines?.iverilog ? ' [Missing]' : ''}</option>
-                <option value="ghdl" ${this.simulator === 'ghdl' ? 'selected' : ''}>GHDL (VHDL)${this.backendHealth.checked && !this.backendHealth.engines?.ghdl ? ' [Missing]' : ''}</option>
-              </select>
-              <label class="verilab-cfg-label" for="verilab-compile-opts" style="margin-top:8px">Compile Options</label>
-              <input type="text" id="verilab-compile-opts" class="verilab-input" value="${this._esc(this.compileOptions)}" placeholder="e.g. -Wall -Wno-UNUSED">
-              <label class="verilab-cfg-label" for="verilab-run-opts" style="margin-top:8px">Run Options</label>
-              <input type="text" id="verilab-run-opts" class="verilab-input" value="${this._esc(this.runOptions)}" placeholder="e.g. +UVM_VERBOSITY=UVM_HIGH">
-              <label class="verilab-check-row" style="margin-top:10px">
-                <input type="checkbox" id="verilab-wave-enable" ${this.enableWaveform ? 'checked' : ''}>
-                <span>Generate &amp; open Waveform (.vcd)</span>
-              </label>
             </div>
 
-            <!-- Card 3: Examples -->
-            <div class="verilab-cfg-card">
-              <div class="verilab-cfg-head">Examples &amp; Starters</div>
-              <select id="verilab-preset-select" class="verilab-select full" aria-label="Examples">
-                <option value="" ${!this.presetId ? 'selected' : ''}>Custom / Loaded Project</option>
-                ${Object.values(presets).map((p) => `<option value="${this._esc(p.id)}" ${this.presetId === p.id ? 'selected' : ''}>${this._esc(p.label)}</option>`).join('')}
-              </select>
+            <!-- Accordion 2: Tools & Simulators -->
+            <div class="verilab-accordion ${this._accOpen.sim ? 'open' : ''}">
+              <button type="button" class="verilab-acc-head" data-acc="sim">
+                <span>Tools &amp; Simulators</span>
+                <span class="verilab-acc-caret">${this._accOpen.sim ? '&#9662;' : '&#9656;'}</span>
+              </button>
+              <div class="verilab-acc-body">
+                <div id="verilab-backend-badge" class="verilab-health-pill ${this.backendHealth.online ? 'online' : 'offline'}">
+                  ${this.backendHealth.online
+                    ? `Ready (${Object.entries(this.backendHealth.engines || {}).filter(([, v]) => v).map(([k]) => k).join(', ') || 'verilator'})`
+                    : 'Reconnecting...'}
+                </div>
+                <label class="verilab-cfg-label" for="verilab-sim-select" style="margin-top:8px">Simulator</label>
+                <select id="verilab-sim-select" class="verilab-select full">
+                  <option value="auto" ${this.simulator === 'auto' ? 'selected' : ''}>Auto (Best Available)</option>
+                  <option value="verilator" ${this.simulator === 'verilator' ? 'selected' : ''}>Verilator 5.x</option>
+                  <option value="verilator_lint" ${this.simulator === 'verilator_lint' ? 'selected' : ''}>Verilator Lint</option>
+                  <option value="iverilog" ${this.simulator === 'iverilog' ? 'selected' : ''}>Icarus Verilog</option>
+                  <option value="ghdl" ${this.simulator === 'ghdl' ? 'selected' : ''}>GHDL (VHDL)</option>
+                </select>
+                <label class="verilab-cfg-label" for="verilab-compile-opts" style="margin-top:8px">Compile Options</label>
+                <input type="text" id="verilab-compile-opts" class="verilab-input" value="${this._esc(this.compileOptions)}" placeholder="-Wall -Wno-UNUSED">
+                <label class="verilab-cfg-label" for="verilab-run-opts" style="margin-top:8px">Run Options</label>
+                <input type="text" id="verilab-run-opts" class="verilab-input" value="${this._esc(this.runOptions)}" placeholder="+UVM_VERBOSITY=UVM_MEDIUM">
+                <label class="verilab-check-row" style="margin-top:10px">
+                  <input type="checkbox" id="verilab-wave-enable" ${this.enableWaveform ? 'checked' : ''}>
+                  <span>Open Waveform after run</span>
+                </label>
+              </div>
             </div>
 
-            <!-- Card 4: Project Info -->
-            <div class="verilab-cfg-card">
-              <div class="verilab-cfg-head">Project Notes</div>
-              <label class="verilab-cfg-label" for="verilab-inline-title">Title</label>
-              <input type="text" id="verilab-inline-title" class="verilab-input" value="${this._esc(this.projectMeta.title)}" maxlength="120" placeholder="Project title">
-              <label class="verilab-cfg-label" for="verilab-inline-desc" style="margin-top:8px">Description</label>
-              <textarea id="verilab-inline-desc" class="verilab-input" rows="2" style="height:auto;padding:7px 9px;resize:vertical" placeholder="Brief notes about this testbench...">${this._esc(this.projectMeta.description)}</textarea>
+            <!-- Accordion 3: Examples & Starters -->
+            <div class="verilab-accordion ${this._accOpen.examples ? 'open' : ''}">
+              <button type="button" class="verilab-acc-head" data-acc="examples">
+                <span>Examples &amp; Starters</span>
+                <span class="verilab-acc-caret">${this._accOpen.examples ? '&#9662;' : '&#9656;'}</span>
+              </button>
+              <div class="verilab-acc-body">
+                <div class="verilab-example-list">
+                  ${Object.values(presets).map((p) => `
+                    <button type="button" class="verilab-example-link ${this.presetId === p.id ? 'active' : ''}" data-preset-id="${this._esc(p.id)}">
+                      ${this._esc(p.label)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion 4: Project Notes -->
+            <div class="verilab-accordion ${this._accOpen.notes ? 'open' : ''}">
+              <button type="button" class="verilab-acc-head" data-acc="notes">
+                <span>Project Notes</span>
+                <span class="verilab-acc-caret">${this._accOpen.notes ? '&#9662;' : '&#9656;'}</span>
+              </button>
+              <div class="verilab-acc-body">
+                <label class="verilab-cfg-label" for="verilab-inline-title">Title</label>
+                <input type="text" id="verilab-inline-title" class="verilab-input" value="${this._esc(this.projectMeta.title)}" maxlength="120" placeholder="Playground title">
+                <label class="verilab-cfg-label" for="verilab-inline-desc" style="margin-top:8px">Notes</label>
+                <textarea id="verilab-inline-desc" class="verilab-input" rows="3" style="height:auto;padding:7px 9px;resize:vertical" placeholder="Notes...">${this._esc(this.projectMeta.description)}</textarea>
+              </div>
             </div>
           </aside>
           ` : ''}
 
-          <!-- Editors & Logs Column -->
+          <!-- Editors & Bottom Log/Share Drawer -->
           <div class="verilab-split-wrap" id="verilab-split-wrap">
             <div class="verilab-editors-row" id="verilab-editors-row">
               <!-- Left: Testbench -->
               <section class="verilab-pane verilab-tb-pane" id="verilab-tb-pane" style="width:${this.tbWidthPct}%">
-                <div class="verilab-pane-header">
-                  <div class="verilab-pane-title">
-                    <span class="verilab-pane-tag tb">Testbench</span>
+                <div class="verilab-tabs-bar" id="tb-tabs-bar">
+                  <div class="verilab-tabs-left">
+                    ${this.tbFiles.map((f, i) => `
+                      <button type="button" class="verilab-file-tab ${i === this.activeTbIdx ? 'active' : ''}" data-side="tb" data-idx="${i}" title="Double-click to rename">
+                        <span>${this._esc(f.name)}</span>
+                        ${this.tbFiles.length > 1 ? `<span class="verilab-tab-close" data-del-side="tb" data-del-idx="${i}">&times;</span>` : ''}
+                      </button>`).join('')}
+                    <button type="button" class="verilab-plus-btn" id="tb-add-btn" title="Add Testbench file">+</button>
                   </div>
                   <div class="verilab-pane-actions">
-                    <button type="button" class="verilab-mini-btn" id="tb-add-btn" title="Add new file">+ File</button>
-                    <button type="button" class="verilab-mini-btn" id="tb-rename-btn" title="Rename active file">Rename</button>
                     <label class="verilab-mini-btn" title="Upload .sv / .v / .svh / .vhd" style="cursor:pointer">
                       Upload
                       <input type="file" id="tb-upload-input" multiple accept=".v,.vh,.sv,.svh,.pkg,.vhd,.vhdl" style="display:none">
@@ -560,16 +623,9 @@
                     <button type="button" class="verilab-mini-btn" id="tb-copy-btn">Copy</button>
                   </div>
                 </div>
-                <div class="verilab-tabs-bar" id="tb-tabs-bar">
-                  ${this.tbFiles.map((f, i) => `
-                    <button type="button" class="verilab-file-tab ${i === this.activeTbIdx ? 'active' : ''}" data-side="tb" data-idx="${i}" title="Double-click to rename">
-                      <span>${this._esc(f.name)}</span>
-                      ${this.tbFiles.length > 1 ? `<span class="verilab-tab-close" data-del-side="tb" data-del-idx="${i}">&times;</span>` : ''}
-                    </button>`).join('')}
-                </div>
                 <div class="verilab-editor-wrap">
                   <div class="verilab-gutter" id="tb-gutter"></div>
-                  <textarea class="verilab-textarea" id="tb-editor" spellcheck="false" aria-label="Testbench">${this._esc(activeTb.content)}</textarea>
+                  <textarea class="verilab-textarea" id="tb-editor" data-lenis-prevent spellcheck="false" aria-label="Testbench">${this._esc(activeTb.content)}</textarea>
                 </div>
               </section>
 
@@ -577,13 +633,16 @@
 
               <!-- Right: Design -->
               <section class="verilab-pane verilab-dut-pane" id="verilab-dut-pane">
-                <div class="verilab-pane-header">
-                  <div class="verilab-pane-title">
-                    <span class="verilab-pane-tag dut">Design</span>
+                <div class="verilab-tabs-bar" id="dut-tabs-bar">
+                  <div class="verilab-tabs-left">
+                    ${this.dutFiles.map((f, i) => `
+                      <button type="button" class="verilab-file-tab ${i === this.activeDutIdx ? 'active' : ''}" data-side="dut" data-idx="${i}" title="Double-click to rename">
+                        <span>${this._esc(f.name)}</span>
+                        ${this.dutFiles.length > 1 ? `<span class="verilab-tab-close" data-del-side="dut" data-del-idx="${i}">&times;</span>` : ''}
+                      </button>`).join('')}
+                    <button type="button" class="verilab-plus-btn" id="dut-add-btn" title="Add Design file">+</button>
                   </div>
                   <div class="verilab-pane-actions">
-                    <button type="button" class="verilab-mini-btn" id="dut-add-btn" title="Add new file">+ File</button>
-                    <button type="button" class="verilab-mini-btn" id="dut-rename-btn" title="Rename active file">Rename</button>
                     <label class="verilab-mini-btn" title="Upload .sv / .v / .vhd" style="cursor:pointer">
                       Upload
                       <input type="file" id="dut-upload-input" multiple accept=".v,.vh,.sv,.svh,.pkg,.vhd,.vhdl" style="display:none">
@@ -591,43 +650,78 @@
                     <button type="button" class="verilab-mini-btn" id="dut-copy-btn">Copy</button>
                   </div>
                 </div>
-                <div class="verilab-tabs-bar" id="dut-tabs-bar">
-                  ${this.dutFiles.map((f, i) => `
-                    <button type="button" class="verilab-file-tab ${i === this.activeDutIdx ? 'active' : ''}" data-side="dut" data-idx="${i}" title="Double-click to rename">
-                      <span>${this._esc(f.name)}</span>
-                      ${this.dutFiles.length > 1 ? `<span class="verilab-tab-close" data-del-side="dut" data-del-idx="${i}">&times;</span>` : ''}
-                    </button>`).join('')}
-                </div>
                 <div class="verilab-editor-wrap">
                   <div class="verilab-gutter" id="dut-gutter"></div>
-                  <textarea class="verilab-textarea" id="dut-editor" spellcheck="false" aria-label="Design">${this._esc(activeDut.content)}</textarea>
+                  <textarea class="verilab-textarea" id="dut-editor" data-lenis-prevent spellcheck="false" aria-label="Design">${this._esc(activeDut.content)}</textarea>
                 </div>
               </section>
             </div>
 
-            <div class="verilab-v-splitter" id="verilab-v-splitter" title="Drag to resize output log"></div>
+            <div class="verilab-v-splitter" id="verilab-v-splitter" title="Drag to resize bottom panel"></div>
 
-            <!-- Bottom Tabbed Output Log -->
+            <!-- Bottom Drawer: Clean Log & Share Tabs -->
             <section class="verilab-log-pane" id="verilab-log-pane" style="height:${this.logHeightPx}px">
               <div class="verilab-pane-header">
                 <div class="verilab-log-tabs">
-                  <button type="button" class="verilab-log-tab ${this.logTab === 'all' ? 'active' : ''}" data-log-tab="all">All Logs</button>
-                  <button type="button" class="verilab-log-tab ${this.logTab === 'compile' ? 'active' : ''}" data-log-tab="compile">
-                    Compile Log ${compErrCount ? `<span class="verilab-err-count">${compErrCount}</span>` : ''}
+                  <button type="button" class="verilab-log-tab ${this.bottomTab === 'log' ? 'active' : ''}" data-bottom-tab="log">
+                    Log ${compErrCount ? `<span class="verilab-err-count">${compErrCount}</span>` : ''}
                   </button>
-                  <button type="button" class="verilab-log-tab ${this.logTab === 'sim' ? 'active' : ''}" data-log-tab="sim">Simulation Output</button>
+                  <button type="button" class="verilab-log-tab ${this.bottomTab === 'share' ? 'active' : ''}" data-bottom-tab="share">Share</button>
+                  ${this.bottomTab === 'log' ? `
+                    <span class="verilab-tab-sep"></span>
+                    <button type="button" class="verilab-mini-btn ${this.logTab === 'all' ? 'active' : ''}" data-log-tab="all">All</button>
+                    <button type="button" class="verilab-mini-btn ${this.logTab === 'compile' ? 'active' : ''}" data-log-tab="compile">Compile</button>
+                    <button type="button" class="verilab-mini-btn ${this.logTab === 'sim' ? 'active' : ''}" data-log-tab="sim">Sim</button>
+                  ` : ''}
                 </div>
                 <div class="verilab-pane-actions">
-                  <button type="button" class="verilab-mini-btn" id="verilab-open-wave-btn" ${this.lastWaveData ? '' : 'disabled'}>Waveform</button>
-                  <button type="button" class="verilab-mini-btn" id="verilab-dl-vcd-btn" ${this.lastWaveData ? '' : 'disabled'}>.VCD</button>
-                  <button type="button" class="verilab-mini-btn" id="verilab-clear-log-btn">Clear</button>
+                  ${this.bottomTab === 'log' ? `
+                    <button type="button" class="verilab-mini-btn" id="verilab-open-wave-btn" ${this.lastWaveData ? '' : 'disabled'}>Waveform</button>
+                    <button type="button" class="verilab-mini-btn" id="verilab-dl-vcd-btn" ${this.lastWaveData ? '' : 'disabled'}>.VCD</button>
+                    <button type="button" class="verilab-mini-btn" id="verilab-clear-log-btn">Clear</button>
+                  ` : ''}
                 </div>
               </div>
-              <div class="verilab-log-body" id="verilab-log-body">
-                ${displayedLogs.length
-                  ? displayedLogs.map((l) => `<div class="verilab-log-line ${this._esc(l.type)}">${this._esc(l.text)}</div>`).join('')
-                  : '<div class="verilab-log-line info" style="opacity:0.6">No log entries in this view yet.</div>'}
-              </div>
+
+              ${this.bottomTab === 'log' ? `
+                <div class="verilab-log-body" id="verilab-log-body" data-lenis-prevent>
+                  ${displayedLogs.length
+                    ? displayedLogs.map((l) => `<div class="verilab-log-line ${this._esc(l.type)}">${this._renderLogLineHtml(l.text)}</div>`).join('')
+                    : '<div class="verilab-log-line info" style="opacity:0.65">Ready. Write HDL code and click Run.</div>'}
+                </div>
+              ` : `
+                <div class="verilab-share-tab-body" data-lenis-prevent>
+                  <div class="verilab-share-inline-row">
+                    <input type="text" id="share-title-input" class="verilab-input" style="min-width:220px;flex:1" value="${this._esc(this.projectMeta.title === 'Untitled Playground' ? '' : this.projectMeta.title)}" maxlength="120" placeholder="Add a title to help you find your playground">
+                    <select id="share-access-select" class="verilab-select">
+                      <option value="public_view" ${this.projectMeta.accessLevel === 'public_view' ? 'selected' : ''}>Public (anyone with link can view)</option>
+                      <option value="unlisted_view" ${this.projectMeta.accessLevel === 'unlisted_view' ? 'selected' : ''}>Link · View &amp; Run Only</option>
+                      <option value="unlisted_edit" ${this.projectMeta.accessLevel === 'unlisted_edit' ? 'selected' : ''}>Link · Can Edit</option>
+                      <option value="restricted" ${this.projectMeta.accessLevel === 'restricted' ? 'selected' : ''}>Specific Emails</option>
+                      <option value="private" ${this.projectMeta.accessLevel === 'private' ? 'selected' : ''}>Only Me</option>
+                    </select>
+                    <div style="display:inline-flex;gap:6px;align-items:center">
+                      <input type="text" id="share-code-input" class="verilab-input" style="width:140px;font-family:'JetBrains Mono',monospace" value="${this._esc(this.projectMeta.uniqueCode || '')}" placeholder="url-code">
+                      <button type="button" class="verilab-mini-btn" id="share-gen-code-btn">Auto</button>
+                    </div>
+                    <button type="button" class="verilab-btn accent" id="share-cloud-save-btn">Save</button>
+                  </div>
+                  <div class="verilab-share-inline-row" id="share-emails-wrap" style="display:${this.projectMeta.accessLevel === 'restricted' ? 'flex' : 'none'}">
+                    <input type="text" id="share-emails-input" class="verilab-input" style="width:100%" value="${this._esc((this.projectMeta.allowedEmails || []).join(', '))}" placeholder="Allowed collaborator emails (comma-separated)">
+                  </div>
+                  <textarea id="share-desc-input" class="verilab-input" rows="2" style="width:100%;height:auto;padding:7px 9px;resize:vertical" placeholder="A short description will be helpful for you to remember your playground's details">${this._esc(this.projectMeta.description)}</textarea>
+                  <div class="verilab-share-inline-row" style="justify-content:space-between">
+                    <div style="display:${this.projectMeta.uniqueCode ? 'flex' : 'none'};gap:8px;align-items:center;flex:1" id="share-link-box">
+                      <input type="text" id="share-url-readonly" class="verilab-input" style="flex:1;max-width:440px" readonly value="${this._esc(this._buildShareUrl(this.projectMeta.uniqueCode))}">
+                      <button type="button" class="verilab-mini-btn" id="share-copy-url-btn">Copy Link</button>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center">
+                      <span id="share-code-status" class="verilab-code-status"></span>
+                      <span id="share-save-feedback" class="verilab-share-feedback"></span>
+                    </div>
+                  </div>
+                </div>
+              `}
             </section>
           </div>
         </div>
@@ -659,62 +753,6 @@
             <div class="verilab-canvas-scroll" id="verilab-canvas-scroll">
               <canvas id="verilab-wave-canvas"></canvas>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Save & Share Access Control Modal -->
-      <div class="verilab-modal-backdrop" id="verilab-share-backdrop" role="dialog" aria-modal="true" aria-label="Save and Share Project">
-        <div class="verilab-share-modal" onclick="event.stopPropagation()">
-          <div class="verilab-wave-head">
-            <div class="verilab-title-group">
-              <span class="verilab-logo-badge">Save &amp; Share Project</span>
-            </div>
-            <button type="button" class="verilab-close-x" id="verilab-share-close-btn">&times; Close</button>
-          </div>
-          <div class="verilab-share-body">
-            <div class="verilab-field">
-              <label>Project Title</label>
-              <input type="text" id="share-title-input" class="verilab-input" value="${this._esc(this.projectMeta.title)}" maxlength="120" placeholder="e.g. APB3 Slave Verification">
-            </div>
-            <div class="verilab-field">
-              <label>Unique URL Code / Slug</label>
-              <div style="display:flex;gap:8px">
-                <input type="text" id="share-code-input" class="verilab-input" value="${this._esc(this.projectMeta.uniqueCode || '')}" placeholder="e.g. apb-reg-tb or v7x9k2" style="font-family:'JetBrains Mono',monospace">
-                <button type="button" class="verilab-mini-btn" id="share-gen-code-btn">Auto</button>
-              </div>
-              <div id="share-code-status" class="verilab-code-status"></div>
-            </div>
-            <div class="verilab-field">
-              <label>Access Control</label>
-              <select id="share-access-select" class="verilab-select full">
-                <option value="private" ${this.projectMeta.accessLevel === 'private' ? 'selected' : ''}>Private (Only me)</option>
-                <option value="unlisted_view" ${this.projectMeta.accessLevel === 'unlisted_view' ? 'selected' : ''}>Anyone with Link (View &amp; Run Only)</option>
-                <option value="unlisted_edit" ${this.projectMeta.accessLevel === 'unlisted_edit' ? 'selected' : ''}>Anyone with Link (Can Edit)</option>
-                <option value="restricted" ${this.projectMeta.accessLevel === 'restricted' ? 'selected' : ''}>Specific People (Email Whitelist)</option>
-                <option value="public_view" ${this.projectMeta.accessLevel === 'public_view' ? 'selected' : ''}>Public Gallery (View, Run &amp; Fork)</option>
-              </select>
-            </div>
-            <div class="verilab-field" id="share-emails-wrap" style="display:${this.projectMeta.accessLevel === 'restricted' ? 'flex' : 'none'}">
-              <label>Allowed Collaborator Emails (comma-separated)</label>
-              <input type="text" id="share-emails-input" class="verilab-input" value="${this._esc((this.projectMeta.allowedEmails || []).join(', '))}" placeholder="alice@company.com, bob@company.com">
-            </div>
-            <div class="verilab-field">
-              <label>Description (optional)</label>
-              <textarea id="share-desc-input" class="verilab-input" rows="2" style="height:auto;padding:7px 9px">${this._esc(this.projectMeta.description)}</textarea>
-            </div>
-            <div class="verilab-field" id="share-link-box" style="display:${this.projectMeta.uniqueCode ? 'flex' : 'none'}">
-              <label>Shareable Link</label>
-              <div style="display:flex;gap:8px">
-                <input type="text" id="share-url-readonly" class="verilab-input" readonly value="${this._esc(this._buildShareUrl(this.projectMeta.uniqueCode))}">
-                <button type="button" class="verilab-mini-btn" id="share-copy-url-btn">Copy Link</button>
-              </div>
-            </div>
-            <div id="share-save-feedback" class="verilab-share-feedback"></div>
-          </div>
-          <div class="verilab-share-foot">
-            <button type="button" class="verilab-btn" id="share-local-save-btn">Save Browser Draft</button>
-            <button type="button" class="verilab-btn run" id="share-cloud-save-btn">Save to Cloud</button>
           </div>
         </div>
       </div>
@@ -820,6 +858,52 @@
       if (el) el.scrollTop = el.scrollHeight;
     }
 
+    _renderLogLineHtml(line) {
+      const text = String(line || '');
+      const re = /([a-zA-Z0-9_.-]+\.(?:sv|v|svh|vh|pkg|vhd|vhdl)):(\d+)/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        out += this._esc(text.slice(last, m.index));
+        out += `<button type="button" class="verilab-err-jump" data-jump-file="${this._esc(m[1])}" data-jump-line="${this._esc(m[2])}" title="Jump to ${this._esc(m[1])}:${this._esc(m[2])}">${this._esc(m[0])}</button>`;
+        last = re.lastIndex;
+      }
+      out += this._esc(text.slice(last));
+      return out;
+    }
+
+    jumpToLine(fileName, lineNum) {
+      const line = Math.max(1, parseInt(lineNum, 10) || 1);
+      let side = null;
+      let idx = this.tbFiles.findIndex((f) => f.name.toLowerCase() === String(fileName).toLowerCase());
+      if (idx >= 0) {
+        side = 'tb';
+        this.activeTbIdx = idx;
+      } else {
+        idx = this.dutFiles.findIndex((f) => f.name.toLowerCase() === String(fileName).toLowerCase());
+        if (idx >= 0) {
+          side = 'dut';
+          this.activeDutIdx = idx;
+        }
+      }
+      if (!side) return;
+      this.render();
+      const edId = side === 'tb' ? 'tb-editor' : 'dut-editor';
+      const guId = side === 'tb' ? 'tb-gutter' : 'dut-gutter';
+      const ed = document.getElementById(edId);
+      if (!ed) return;
+      const lines = (ed.value || '').split('\n');
+      const targetIdx = Math.min(lines.length - 1, line - 1);
+      let startPos = 0;
+      for (let i = 0; i < targetIdx; i++) startPos += lines[i].length + 1;
+      const endPos = startPos + (lines[targetIdx] ? lines[targetIdx].length : 0);
+      ed.focus();
+      ed.setSelectionRange(startPos, endPos);
+      ed.scrollTop = Math.max(0, (targetIdx - 3) * 21);
+      this._syncGutter(edId, guId);
+    }
+
     _appendLog(type, text, channel = 'all') {
       const entry = { type, text };
       this.logs.push(entry);
@@ -827,15 +911,17 @@
       else if (channel === 'sim') this.simLogs.push(entry);
 
       const shouldShow =
-        this.logTab === 'all' ||
-        (this.logTab === 'compile' && channel === 'compile') ||
-        (this.logTab === 'sim' && channel === 'sim');
+        this.bottomTab === 'log' && (
+          this.logTab === 'all' ||
+          (this.logTab === 'compile' && channel === 'compile') ||
+          (this.logTab === 'sim' && channel === 'sim')
+        );
 
       const body = document.getElementById('verilab-log-body');
       if (body && shouldShow) {
         const div = document.createElement('div');
         div.className = `verilab-log-line ${type}`;
-        div.textContent = text;
+        div.innerHTML = this._renderLogLineHtml(text);
         body.appendChild(div);
         body.scrollTop = body.scrollHeight;
       }
@@ -847,11 +933,35 @@
         this.render();
       });
 
+      this._container.querySelectorAll('.verilab-acc-head').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-acc');
+          if (!key) return;
+          this._accOpen[key] = !this._accOpen[key];
+          this.render();
+        });
+      });
+
+      this._container.querySelectorAll('.verilab-example-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-preset-id');
+          if (pid) this.applyPreset(pid, true);
+        });
+      });
+
+      document.getElementById('verilab-log-body')?.addEventListener('click', (e) => {
+        const jmp = e.target && e.target.closest && e.target.closest('.verilab-err-jump');
+        if (jmp) {
+          this.jumpToLine(jmp.getAttribute('data-jump-file'), jmp.getAttribute('data-jump-line'));
+        }
+      });
+
+      document.getElementById('verilab-new-btn')?.addEventListener('click', () => this.newProject());
+
       document.getElementById('verilab-mode-select')?.addEventListener('change', (e) => {
         this.mode = e.target.value;
         if (this.mode === 'vhdl') this.simulator = 'ghdl';
         this._markDirty();
-        this._appendLog('info', `[Config] Language set to ${this._modeLabel(this.mode)}.`);
       });
 
       document.getElementById('verilab-sim-select')?.addEventListener('change', (e) => {
@@ -874,14 +984,8 @@
         this._markDirty();
       });
 
-      document.getElementById('verilab-preset-select')?.addEventListener('change', (e) => {
-        if (e.target.value) this.applyPreset(e.target.value, true);
-      });
-
       document.getElementById('verilab-inline-title')?.addEventListener('input', (e) => {
         this.projectMeta.title = e.target.value;
-        const badgeTitle = document.querySelector('.verilab-proj-title');
-        if (badgeTitle) badgeTitle.textContent = e.target.value || 'Untitled Playground';
         this._markDirty();
       });
 
@@ -969,9 +1073,22 @@
       document.getElementById('verilab-projects-btn')?.addEventListener('click', () => this.openProjectsDrawer('mine'));
       document.getElementById('verilab-zip-btn')?.addEventListener('click', () => this.downloadZip());
 
-      // Log tabs
-      this._container.querySelectorAll('.verilab-log-tab').forEach((btn) => {
+      // Bottom drawer tabs (Log | Share + Log sub-tabs)
+      this._container.querySelectorAll('[data-bottom-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          this.bottomTab = btn.getAttribute('data-bottom-tab') || 'log';
+          this.render();
+          if (this.bottomTab === 'share') {
+            const codeInp = document.getElementById('share-code-input');
+            if (codeInp && !codeInp.value) codeInp.value = randomShortCode();
+            if (codeInp && codeInp.value) this._checkCodeAvailability(codeInp.value);
+          }
+        });
+      });
+
+      this._container.querySelectorAll('[data-log-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.bottomTab = 'log';
           this.logTab = btn.getAttribute('data-log-tab') || 'all';
           this.render();
         });
@@ -1272,19 +1389,21 @@
     }
 
     openShareModal() {
-      const bd = document.getElementById('verilab-share-backdrop');
-      if (!bd) return;
-      if (!this.projectMeta.uniqueCode) {
-        const autoEl = document.getElementById('share-code-input');
-        if (autoEl && !autoEl.value) autoEl.value = randomShortCode();
-      }
-      bd.classList.add('open');
+      this.bottomTab = 'share';
+      this.render();
+      const titleEl = document.getElementById('share-title-input');
       const codeInput = document.getElementById('share-code-input');
+      if (codeInput && !codeInput.value) codeInput.value = randomShortCode();
       if (codeInput && codeInput.value) this._checkCodeAvailability(codeInput.value);
+      if (titleEl) titleEl.focus();
     }
 
     closeShareModal() {
-      document.getElementById('verilab-share-backdrop')?.classList.remove('open');
+      // Bottom Share tab stays non-modal; switching back to Log closes Share panel
+      if (this.bottomTab === 'share') {
+        this.bottomTab = 'log';
+        this.render();
+      }
     }
 
     _bindShareModalEvents() {
@@ -1712,24 +1831,24 @@
       this.compileLogs = [];
       this.simLogs = [];
       this.lastWaveData = null;
+      this.bottomTab = 'log';
 
       const simApiUrl = this._getSimApiUrl();
       if (!simApiUrl || typeof fetch !== 'function') {
         this.simStatus = 'offline';
-        this._appendLog('err', '[Backend Required] Real simulation server URL is not configured for this origin.');
-        this._appendLog('info', 'Run the EDA server locally with "npm run verilab:server" or deploy runner/Dockerfile and set VWJ_CONFIG.SIM_API_URL.');
+        this._appendLog('err', 'Simulation endpoint is not reachable from this host yet. Start local runner ("npm run verilab:server") or configure VWJ_CONFIG.SIM_API_URL.');
         this._updateRunButtons();
         return;
       }
 
       this.running = true;
       this.simStatus = 'compiling';
-      this._appendLog('info', `Submitting ${files.length} file(s) to real EDA server (${this._modeLabel(this.mode)}, simulator=${this.simulator})...`, 'compile');
+      this._appendLog('info', `Compiling ${files.length} file(s) (${this._modeLabel(this.mode)})...`, 'compile');
       this._updateRunButtons();
 
       try {
         this._runAbort = new AbortController();
-        const res = await fetch(simApiUrl, {
+        const postJob = () => fetch(simApiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: this._runAbort.signal,
@@ -1742,6 +1861,20 @@
             enableWaveform: this.enableWaveform
           })
         });
+
+        let res = null;
+        try {
+          res = await postJob();
+        } catch (firstErr) {
+          if (firstErr && firstErr.name === 'AbortError') throw firstErr;
+          // Silent retry once after 900ms in case of container wake-up or transient hiccup
+          await new Promise((r) => setTimeout(r, 900));
+          res = await postJob();
+        }
+        if (res && (res.status === 502 || res.status === 503 || res.status === 504)) {
+          await new Promise((r) => setTimeout(r, 900));
+          res = await postJob();
+        }
 
         const data = await res.json().catch(() => null);
         if (!this.running) return;
@@ -1809,9 +1942,9 @@
         this._runAbort = null;
         this.simStatus = 'offline';
         this.backendHealth.online = false;
-        this._appendLog('err', `[Server Offline] Could not reach ${simApiUrl}. Start the backend runner ("npm run verilab:server") to compile and simulate.`);
+        this._appendLog('err', `Simulation server temporarily unreachable (${simApiUrl}). Automatic retry failed — please try again.`);
         this.render();
-        window.dash?.showToast?.('VeriLab backend server is offline.', 'error');
+        window.dash?.showToast?.('Could not reach simulation server.', 'error');
       }
     }
 
@@ -1843,8 +1976,20 @@
       if (vcdBtn) vcdBtn.disabled = !this.lastWaveData;
       if (pill) {
         const meta = STATUS_META[this.simStatus] || STATUS_META.idle;
-        pill.className = `verilab-status-badge ${meta.cls}`;
-        pill.innerHTML = `${meta.cls === 'busy' ? '<span class="verilab-spin"></span>' : ''}${this._esc(meta.label)}`;
+        if (!meta.label) {
+          pill.style.display = 'none';
+          pill.textContent = '';
+        } else {
+          pill.style.display = 'inline-flex';
+          pill.className = `verilab-status-badge ${meta.cls}`;
+          pill.textContent = '';
+          if (meta.cls === 'busy') {
+            const sp = document.createElement('span');
+            sp.className = 'verilab-spin';
+            pill.appendChild(sp);
+          }
+          pill.appendChild(document.createTextNode(meta.label));
+        }
       }
     }
 

@@ -146,6 +146,8 @@ html, body {
   max-width: 100%;
   overflow-x: clip;
   overflow-y: auto;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
   height: auto;
 }
 
@@ -662,6 +664,37 @@ body.dark-theme .interview-answer-box pre {
   height: auto;
   padding: 28px 32px;
   scroll-behavior: auto;
+  will-change: transform;
+}
+
+/* VeriLab Fixed Chrome Lock (Outer shell stays stationary; only editors/logs/sidebar scroll internally) */
+body.verilab-active,
+html:has(body.verilab-active) {
+  overflow: hidden !important;
+  height: 100dvh;
+}
+
+body.verilab-active .dashboard-layout {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.verilab-active .main-content {
+  height: calc(100vh - var(--topbar-h));
+  height: calc(100dvh - var(--topbar-h));
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+body.verilab-active #view-verilab {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 /* ═══════════════════════════════════════════════

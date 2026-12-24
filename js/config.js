@@ -29,8 +29,9 @@
       'sb_publishable_KbqOPt3okmoQ_kjiMIZVCw_uqzdA6vh',
     ),
 
-    // API Base URL (optional — leave empty for same-origin or static GitHub Pages)
+    // API Base URL & VeriLab Runner URL (configured per environment)
     API_BASE_URL: getSetting('VITE_API_BASE_URL', ''),
+    SIM_API_URL: getSetting('VITE_SIM_API_URL', ''),
 
     // Feature Flags
     ENABLE_AUTH: getSetting('VITE_ENABLE_AUTH', 'true') === 'true',

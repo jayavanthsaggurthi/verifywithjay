@@ -28,6 +28,7 @@
       this._initHeroWater();
       this._initLiquidSensors();
       this._bindDockTriggers();
+      this._initSpringOverscroll();
       this.initSubjectReveal();
     }
 
@@ -312,6 +313,90 @@
         card.style.transitionDelay = `${Math.min(idx * 55, 180)}ms`;
         observer.observe(card);
       });
+    }
+
+    resetSpring() {
+      const mainEl = document.querySelector('.main-content');
+      if (mainEl) {
+        mainEl.style.transition = '';
+        mainEl.style.transform = '';
+      }
+    }
+
+    _initSpringOverscroll() {
+      if (this._reduced) return;
+      const mainEl = document.querySelector('.main-content');
+      if (!mainEl) return;
+
+      let pullY = 0;
+      let snapTimer = null;
+      let touchStartY = 0;
+      let touchActive = false;
+
+      const applySpring = (offset) => {
+        if (document.body.classList.contains('verilab-active')) return;
+        mainEl.style.transition = 'none';
+        mainEl.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      };
+
+      const releaseSpring = () => {
+        pullY = 0;
+        if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
+        mainEl.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)';
+        mainEl.style.transform = 'translate3d(0, 0, 0)';
+      };
+
+      const damped = (raw) => {
+        const sign = raw >= 0 ? 1 : -1;
+        return sign * 48 * (1 - Math.exp(-Math.abs(raw) / 145));
+      };
+
+      window.addEventListener('wheel', (e) => {
+        if (document.body.classList.contains('verilab-active')) return;
+        const target = e.target;
+        if (target && target.closest && target.closest('.sidebar, .verilab-modal-backdrop, [data-lenis-prevent]')) return;
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = this._getScrollTop();
+        const atTop = y <= 1 && e.deltaY < 0;
+        const atBottom = maxScroll > 4 && y >= maxScroll - 2 && e.deltaY > 0;
+
+        if (atTop || atBottom) {
+          pullY = Math.max(-160, Math.min(160, pullY - e.deltaY * 0.42));
+          applySpring(damped(pullY));
+          if (snapTimer) clearTimeout(snapTimer);
+          snapTimer = setTimeout(releaseSpring, 120);
+        } else if (pullY !== 0) {
+          releaseSpring();
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', (e) => {
+        if (document.body.classList.contains('verilab-active')) return;
+        if (e.touches && e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+          touchActive = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!touchActive || document.body.classList.contains('verilab-active') || !e.touches || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - touchStartY;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = this._getScrollTop();
+        const pullingTop = y <= 1 && dy > 0;
+        const pullingBottom = maxScroll > 4 && y >= maxScroll - 2 && dy < 0;
+        if (pullingTop || pullingBottom) {
+          pullY = Math.max(-180, Math.min(180, dy * 0.55));
+          applySpring(damped(pullY));
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        if (!touchActive) return;
+        touchActive = false;
+        if (pullY !== 0) releaseSpring();
+      }, { passive: true });
     }
 
     scrollToTop() {

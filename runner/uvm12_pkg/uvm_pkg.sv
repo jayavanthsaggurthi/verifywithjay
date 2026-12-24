@@ -311,6 +311,10 @@ package uvm_pkg;
     endfunction
   endclass
 
+  function automatic string get_full_name();
+    return "reporter";
+  endfunction
+
   task automatic run_test(string test_name = "");
     uvm_phase phase = new();
     uvm_component root_test = null;

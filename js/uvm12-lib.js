@@ -125,41 +125,17 @@
     custom_blank: {
       id: 'custom_blank',
       mode: 'sv',
-      label: 'Blank (design.sv + testbench.sv)',
+      label: 'Blank (New)',
       tbFiles: [
         {
           name: 'testbench.sv',
-          content: `\`timescale 1ns/1ps
-module testbench;
-  logic a, b;
-  logic y;
-
-  design_dut dut (.a(a), .b(b), .y(y));
-
-  initial begin
-    $dumpfile("dump.vcd");
-    $dumpvars(0, testbench);
-    a = 0; b = 0;
-    #10 a = 1; b = 0;
-    #10 a = 0; b = 1;
-    #10 a = 1; b = 1;
-    #10 $display("a=%b b=%b y=%b", a, b, y);
-    $finish;
-  end
-endmodule`
+          content: '// Code your testbench here\n// or browse Examples\n'
         }
       ],
       dutFiles: [
         {
           name: 'design.sv',
-          content: `\`timescale 1ns/1ps
-module design_dut (
-  input  logic a,
-  input  logic b,
-  output logic y
-);
-  assign y = a ^ b;
-endmodule`
+          content: '// Code your design here\n'
         }
       ]
     },

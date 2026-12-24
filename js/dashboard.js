@@ -1509,6 +1509,10 @@ class Dashboard {
   }
 
   _transitionToView(targetViewId, renderFn) {
+    document.body.classList.toggle('verilab-active', targetViewId === 'view-verilab');
+    if (targetViewId === 'view-verilab' && window.vwjMotion && typeof window.vwjMotion.resetSpring === 'function') {
+      window.vwjMotion.resetSpring();
+    }
     if (targetViewId !== 'view-overview' && window.vwjMotion && typeof window.vwjMotion.dockBrand === 'function') {
       window.vwjMotion.dockBrand();
     }

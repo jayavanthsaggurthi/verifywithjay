@@ -30,13 +30,19 @@ const ALLOWED_ORIGINS = new Set([
   'https://jayavanthsaggurthi.github.io'
 ]);
 
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin);
+}
+
 function setCors(req, res) {
   const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
+  if (isAllowedOrigin(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 }
 
@@ -281,6 +287,7 @@ async function runSimulationJob(payload) {
       : [...cleanFiles].sort((a, b) => fileSortRank(a, topMod) - fileSortRank(b, topMod));
 
     const hasDumpfile = orderedFiles.some((f) => /\$dumpfile\b/.test(stripComments(f.content)));
+    const usesUvm = language === 'uvm12' || orderedFiles.some((f) => /\bimport\s+uvm_pkg::\*|`include\s+"uvm_macros\.svh"/.test(stripComments(f.content)));
     const srcPaths = [];
     let injectedDump = false;
 
@@ -302,7 +309,7 @@ async function runSimulationJob(payload) {
 
     const wslTmp = USE_WSL ? toWslPath(tmpDir) : tmpDir;
     const wslSrcs = USE_WSL ? srcPaths.map(toWslPath) : srcPaths;
-    const uvmDir = path.join(__dirname, 'uvm12_pkg');
+    const uvmDir = process.env.UVM_HOME && !USE_WSL ? process.env.UVM_HOME : path.join(__dirname, 'uvm12_pkg');
     const wslUvm = USE_WSL ? toWslPath(uvmDir) : uvmDir;
 
     let compileRes;
@@ -344,7 +351,7 @@ async function runSimulationJob(payload) {
     } else {
       // Verilator (--binary or --lint-only)
       const isLint = chosenSim === 'verilator_lint';
-      const execSrcs = language === 'uvm12' ? [path.join(uvmDir, 'uvm_pkg.sv'), ...srcPaths] : srcPaths;
+      const execSrcs = usesUvm ? [path.join(uvmDir, 'uvm_pkg.sv'), ...srcPaths] : srcPaths;
       const wslExecSrcs = USE_WSL ? execSrcs.map(toWslPath) : execSrcs;
 
       const vArgs = isLint
@@ -356,13 +363,13 @@ async function runSimulationJob(payload) {
             ...cFlagsCheck.flags
           ];
 
-      if (language === 'uvm12') {
+      if (usesUvm) {
         vArgs.push(`+incdir+${wslUvm}`);
       }
       vArgs.push(...wslExecSrcs);
 
       const quotedVArgs = vArgs.map(shQuote).join(' ');
-      const timeoutMs = language === 'uvm12' ? UVM_TIMEOUT_MS : STD_TIMEOUT_MS;
+      const timeoutMs = usesUvm ? UVM_TIMEOUT_MS : STD_TIMEOUT_MS;
       const buildScript = isLint
         ? `cd ${shQuote(wslTmp)} && verilator ${quotedVArgs}`
         : `cd ${shQuote(wslTmp)} && verilator ${quotedVArgs}`;
@@ -475,9 +482,10 @@ const server = http.createServer((req, res) => {
   setCors(req, res);
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
 
-  if (req.method === 'GET' && req.url === '/api/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ ok: true, engine: 'verilator', engines: TOOLS, uvm: '1.2' }));
+  if ((req.method === 'GET' || req.method === 'HEAD') && (req.url === '/api/health' || req.url === '/')) {
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    if (req.method === 'HEAD') { res.end(); return; }
+    res.end(JSON.stringify({ ok: true, status: 'ready', uptimeSec: Math.round(process.uptime()), engine: 'verilator', engines: TOOLS, uvm: '1.2' }));
     return;
   }
 

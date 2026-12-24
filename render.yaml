@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: verifywithjay-verilab-runner
+    runtime: docker
+    plan: free
+    rootDir: runner
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: VERILAB_BUILD_JOBS
+        value: "1"
+      - key: VERILAB_TIMEOUT_MS
+        value: "60000"
+      - key: VERILAB_UVM_TIMEOUT_MS
+        value: "90000"

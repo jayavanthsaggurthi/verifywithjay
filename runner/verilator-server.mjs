@@ -19,6 +19,7 @@ const MAX_FILES = 30;
 const STD_TIMEOUT_MS = Number(process.env.VERILAB_TIMEOUT_MS || 35000);
 const UVM_TIMEOUT_MS = Number(process.env.VERILAB_UVM_TIMEOUT_MS || 45000);
 const RUN_TIMEOUT_MS = 12000;
+const BUILD_JOBS = /^[0-8]$/.test(String(process.env.VERILAB_BUILD_JOBS || '')) ? String(process.env.VERILAB_BUILD_JOBS) : '0';
 
 const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:4173',
@@ -357,7 +358,7 @@ async function runSimulationJob(payload) {
       const vArgs = isLint
         ? ['--lint-only', '-Wno-DECLFILENAME', ...cFlagsCheck.flags]
         : [
-            '--binary', '-j', '0', '-CFLAGS', '-O0',
+            '--binary', '-j', BUILD_JOBS, '-CFLAGS', '-O0',
             '--timing', '--trace', '-Wno-fatal', '-Wno-DECLFILENAME',
             '-Mdir', linuxObjDir, '-o', 'sim', '--top-module', topMod,
             ...cFlagsCheck.flags

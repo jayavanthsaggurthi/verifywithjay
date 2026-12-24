@@ -11,6 +11,6 @@ services:
       - key: VERILAB_BUILD_JOBS
         value: "1"
       - key: VERILAB_TIMEOUT_MS
-        value: "60000"
+        value: "95000"
       - key: VERILAB_UVM_TIMEOUT_MS
-        value: "90000"
+        value: "95000"

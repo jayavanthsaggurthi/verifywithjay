@@ -30,8 +30,8 @@
     ),
 
     // API Base URL & VeriLab Runner URL (configured per environment)
-    API_BASE_URL: getSetting('VITE_API_BASE_URL', ''),
-    SIM_API_URL: getSetting('VITE_SIM_API_URL', ''),
+    API_BASE_URL: getSetting('VITE_API_BASE_URL', 'https://verifywithjay-verilab-runner.onrender.com'),
+    SIM_API_URL: getSetting('VITE_SIM_API_URL', 'https://verifywithjay-verilab-runner.onrender.com'),
 
     // Feature Flags
     ENABLE_AUTH: getSetting('VITE_ENABLE_AUTH', 'true') === 'true',

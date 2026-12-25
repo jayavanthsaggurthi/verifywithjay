@@ -47,7 +47,7 @@
       <div class="vwj-cookie-copy">
         <div class="vwj-cookie-title">Cookies &amp; Local Storage Notice</div>
         <p class="vwj-cookie-desc">
-          verifywithjay uses strictly necessary storage to save your learning progress, theme, authentication session, and VeriLab workspace.
+          verifywithjay uses strictly necessary storage to save your learning progress, theme, and authentication session.
           Optional preference storage remembers UI settings. Read our
           <a href="cookie-policy.html" class="vwj-cookie-link">Cookie Policy</a> and
           <a href="privacy-policy.html" class="vwj-cookie-link">Privacy Policy</a>.
@@ -79,7 +79,7 @@
           <div class="vwj-cookie-row">
             <div>
               <div class="vwj-cookie-row-title">Strictly Necessary Storage <span class="vwj-cookie-tag">Always Active</span></div>
-              <p class="vwj-cookie-row-desc">Required for session authentication, lesson completion progress, VeriLab workspace auto-save, and consent choices.</p>
+              <p class="vwj-cookie-row-desc">Required for session authentication, lesson completion progress, and consent choices.</p>
             </div>
             <label class="vwj-switch" aria-label="Strictly Necessary Storage">
               <input type="checkbox" checked disabled>
@@ -89,7 +89,7 @@
           <div class="vwj-cookie-row">
             <div>
               <div class="vwj-cookie-row-title">Interface &amp; Theme Preferences</div>
-              <p class="vwj-cookie-row-desc">Remembers your preferred Light/Dark theme, VeriLab layout split widths, and quiz settings.</p>
+              <p class="vwj-cookie-row-desc">Remembers your preferred Light/Dark theme and quiz settings.</p>
             </div>
             <label class="vwj-switch" aria-label="Interface Preferences">
               <input type="checkbox" id="vwj-pref-toggle" checked>

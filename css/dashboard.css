@@ -693,45 +693,6 @@ body.dark-theme .interview-answer-box pre {
   transform: translate3d(0, 0, 0);
 }
 
-/* VeriLab Fixed Chrome Lock (Outer shell stays stationary; only editors/logs/sidebar scroll internally) */
-body.verilab-active,
-html:has(body.verilab-active) {
-  overflow: hidden !important;
-  height: 100dvh;
-}
-
-body.verilab-active .dashboard-layout {
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-body.verilab-active .main-content {
-  height: calc(100vh - var(--topbar-h));
-  height: calc(100dvh - var(--topbar-h));
-  min-height: 0;
-  overflow: hidden;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-}
-
-body.verilab-active .main-content-inner {
-  flex: 1 1 auto;
-  min-height: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-body.verilab-active #view-verilab {
-  flex: 1 1 auto;
-  min-height: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
 /* ═══════════════════════════════════════════════
    HERO / WELCOME BANNER (VerifyEd Inspired)
 ═══════════════════════════════════════════════ */
@@ -6095,23 +6056,6 @@ body.dark-theme .vwj-fun-card:hover {
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.48);
 }
 
-/* VeriLab Practice Icon + Hover Accent */
-.vwj-practice-icon.verilab {
-  background: #EFF6FF;
-  color: #2563EB;
-  border: 1px solid #BFDBFE;
-}
-
-body.dark-theme .vwj-practice-icon.verilab {
-  background: rgba(37, 99, 235, 0.16);
-  color: #60A5FA;
-  border-color: rgba(96, 165, 250, 0.32);
-}
-
-.vwj-practice-card.verilab-accent:hover {
-  border-color: #60A5FA;
-}
-
 /* Balanced Grid Symmetry */
 .vwj-fun-bento {
   gap: 16px;
@@ -6152,7 +6096,14 @@ body.dark-theme .vwj-practice-icon.verilab {
   margin-bottom: 14px;
 }
 
-.vwj-practice-bento,
+.vwj-practice-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+  margin-bottom: 34px !important;
+}
+
 .workflow-tools-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

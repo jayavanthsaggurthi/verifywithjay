@@ -49,10 +49,6 @@
     _markLenisPrevent() {
       const selectors = [
         '.sidebar',
-        '.verilab-textarea',
-        '.verilab-log-body',
-        '.verilab-wave-body',
-        '.verilab-uvm-grid',
         '.profile-drawer',
         '.auth-card',
       ];
@@ -472,9 +468,6 @@
       };
 
       const setPullTarget = (nextRaw) => {
-        if (document.body.classList.contains('verilab-active')) {
-          return;
-        }
         if (clearTimer) {
           clearTimeout(clearTimer);
           clearTimer = null;
@@ -539,16 +532,13 @@
         if (!target || !target.closest) {
           return false;
         }
-        if (target.closest('.sidebar, .profile-drawer-backdrop, .auth-modal-backdrop, .verilab-modal-backdrop, [data-lenis-prevent]')) {
+        if (target.closest('.sidebar, .profile-drawer-backdrop, .auth-modal-backdrop, [data-lenis-prevent]')) {
           return true;
         }
         return this._hasScrollableAncestor(target, mainEl || document.body, deltaY);
       };
 
       wheelHost.addEventListener('wheel', (e) => {
-        if (document.body.classList.contains('verilab-active')) {
-          return;
-        }
         if (Math.abs(e.deltaY) < 0.5 || Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) {
           return;
         }
@@ -603,9 +593,6 @@
       }, { passive: true });
 
       wheelHost.addEventListener('touchstart', (e) => {
-        if (document.body.classList.contains('verilab-active')) {
-          return;
-        }
         if (isBlockedTarget(e.target, 0)) {
           touchActive = false;
           return;
@@ -621,7 +608,7 @@
       }, { passive: true });
 
       wheelHost.addEventListener('touchmove', (e) => {
-        if (!touchActive || document.body.classList.contains('verilab-active') || !e.touches || e.touches.length !== 1) {
+        if (!touchActive || !e.touches || e.touches.length !== 1) {
           return;
         }
         const curTouchY = e.touches[0].clientY;

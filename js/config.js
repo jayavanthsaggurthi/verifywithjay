@@ -29,9 +29,8 @@
       'sb_publishable_KbqOPt3okmoQ_kjiMIZVCw_uqzdA6vh',
     ),
 
-    // API Base URL & VeriLab Runner URL (configured per environment)
-    API_BASE_URL: getSetting('VITE_API_BASE_URL', 'https://verifywithjay-verilab-runner.onrender.com'),
-    SIM_API_URL: getSetting('VITE_SIM_API_URL', 'https://verifywithjay-verilab-runner.onrender.com'),
+    // API Base URL (configured per environment)
+    API_BASE_URL: getSetting('VITE_API_BASE_URL', ''),
 
     // Feature Flags
     ENABLE_AUTH: getSetting('VITE_ENABLE_AUTH', 'true') === 'true',

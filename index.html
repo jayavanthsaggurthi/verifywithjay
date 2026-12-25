@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="css/guide-utils.css">
   <link rel="stylesheet" href="css/simulators.css">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="css/verilab.css">
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body class="vwj-app-shell">
@@ -126,13 +125,6 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
         <span class="nav-label">Quiz Arena</span>
-      </button>
-
-      <button class="sidebar-nav-item" id="nav-verilab" title="VeriLab Simulator (IDE)" onclick="window.dash && window.dash.openVeriLab()">
-        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
-        </svg>
-        <span class="nav-label">VeriLab Simulator</span>
       </button>
     </div>
 
@@ -272,20 +264,6 @@
           <p>Curated technical questions covering CDC, FSM design, blocking vs non-blocking race conditions, SystemVerilog CRV/SVA, and UVM factory/RAL architecture.</p>
           <span class="vwj-practice-cta">Open Interview Prep &rarr;</span>
         </button>
-
-        <button type="button" class="vwj-practice-card verilab-accent" onclick="window.dash && window.dash.openVeriLab()">
-          <div class="vwj-practice-top">
-            <span class="vwj-practice-icon verilab">
-              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-              </svg>
-            </span>
-            <span class="vwj-practice-pill">Verilog · SV · UVM 1.2</span>
-          </div>
-          <h3>VeriLab HDL Simulator</h3>
-          <p>Adjustable side-by-side Testbench &amp; DUT editor with file upload, internal UVM 1.2 library database, log console, and interactive VCD waveform viewer.</p>
-          <span class="vwj-practice-cta">Launch VeriLab IDE &rarr;</span>
-        </button>
       </div>
 
       <!-- Workflow and Tools Section -->
@@ -370,9 +348,6 @@
 
     <!-- ══ VIEW 5: QUIZ ARENA VIEW ══ -->
     <div id="view-quiz" style="display:none"></div>
-
-    <!-- ══ VIEW 6: VERILAB HDL / SV / UVM 1.2 SIMULATOR ══ -->
-    <div id="view-verilab" style="display:none"></div>
 
     </div>
   </main>
@@ -734,8 +709,6 @@
 <script src="js/routes.js"></script>
 <script src="js/simulators.js"></script>
 <script src="js/circuit-simulators.js"></script>
-<script src="js/uvm12-lib.js"></script>
-<script src="js/verilab.js"></script>
 <script src="js/curriculum-data.js"></script>
 <script src="js/interview-prep.js"></script>
 <script src="js/quiz-bank.js"></script>

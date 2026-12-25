@@ -50,6 +50,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     iverilog \
     ghdl \
     z3 \
+    ccache \
     g++ \
     make \
     cmake \
@@ -75,6 +76,12 @@ ENV UVM_HOME=/opt/eda_libs/uvm
 ENV SVUNIT_HOME=/opt/eda_libs/svunit
 ENV SVUNIT_INSTALL=/opt/eda_libs/svunit
 ENV VERILATOR_ROOT=/usr/local/share/verilator
+ENV CCACHE_DIR=/opt/eda_libs/.ccache
+ENV CCACHE_MAXSIZE=400M
+ENV CCACHE_NOHASHDIR=1
+ENV CCACHE_SLOPPINESS=time_macros,include_file_mtime,include_file_ctime
+ENV CC="ccache gcc"
+ENV CXX="ccache g++"
 ENV PATH="/usr/local/bin:${PATH}"
 ENV PORT=8787
 ENV VERILAB_HOST=0.0.0.0
@@ -82,7 +89,8 @@ ENV VERILAB_HOST=0.0.0.0
 WORKDIR /app
 COPY . /app/runner
 
-RUN sed -i 's/\r$//' /app/runner/test_toolchains.sh \
+RUN mkdir -p /opt/eda_libs/.ccache \
+    && sed -i 's/\r$//' /app/runner/test_toolchains.sh \
     && chmod +x /app/runner/test_toolchains.sh \
     && chown -R verilab:verilab /app /opt/eda_libs
 

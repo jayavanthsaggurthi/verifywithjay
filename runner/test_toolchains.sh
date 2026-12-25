@@ -147,7 +147,7 @@ EOF
 
 (
   cd "${SV_DIR}"
-  verilator --binary --timing --trace -j 0 -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC \
+  verilator --binary --timing --trace --threads 1 -j 0 -CFLAGS "-O0 -g0 -pipe" -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC \
     -Wno-DECLFILENAME +incdir+"${SV_DIR}" -Mdir obj_sv -o sim --top-module tb_sv \
     bus_if.sv tb_sv.sv
   ./obj_sv/sim | tee run.log
@@ -216,7 +216,7 @@ EOF
 
 (
   cd "${UVM_DIR}"
-  verilator --binary --timing --trace -j 0 -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC \
+  verilator --binary --timing --trace --threads 1 -j 0 -CFLAGS "-O0 -g0 -pipe" -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC \
     -Wno-DECLFILENAME +define+UVM_NO_DPI +incdir+"${UVM_SRC_DIR}" +incdir+"${UVM_DIR}" \
     -Mdir obj_uvm -o sim --top-module tb_uvm \
     "${UVM_SRC_DIR}/uvm_pkg.sv" tb_uvm.sv

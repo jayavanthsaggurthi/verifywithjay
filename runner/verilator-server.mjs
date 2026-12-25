@@ -184,12 +184,13 @@ function detectSvunitUsage(language, enableSvunit, files) {
     || /`include\s+"svunit_defines\.svh"/.test(f.content));
 }
 
-function detectSvUsage(language, files) {
-  if (language === 'sv' || language === 'uvm12' || language === 'svunit') return true;
+function detectVerilatorRequired(language, usesUvm, usesSvunit, files) {
+  if (usesUvm || usesSvunit || language === 'uvm12' || language === 'svunit') return true;
   return files.some((f) => {
-    if (/\.(sv|svh|pkg)$/i.test(f.name)) return true;
     const clean = stripComments(f.content);
-    return /\b(logic|bit|byte|int|shortint|longint|interface|modport|always_ff|always_comb|always_latch|class|endclass|package|endpackage|typedef|enum|struct|rand|randc|constraint|covergroup|property|sequence|assert\s+property)\b/.test(clean);
+    return /\b(class|endclass|interface|endinterface|modport|clocking|endclocking|rand|randc|constraint|covergroup|endgroup|property|endproperty|sequence|endsequence|assert\s+property|assume\s+property|cover\s+property)\b/.test(clean)
+      || /\.randomize\s*\(/.test(clean)
+      || /import\s+"DPI-C"/.test(clean);
   });
 }
 
@@ -213,8 +214,17 @@ function toTypedLogs(text, kind) {
   });
 }
 
+function detectSvUsage(language, files) {
+  if (language === 'sv' || language === 'uvm12' || language === 'svunit') return true;
+  return files.some((f) => {
+    if (/\.(sv|svh|pkg)$/i.test(f.name)) return true;
+    const clean = stripComments(f.content);
+    return /\b(logic|bit|byte|int|shortint|longint|interface|modport|always_ff|always_comb|always_latch|class|endclass|package|endpackage|typedef|enum|struct|rand|randc|constraint|covergroup|property|sequence|assert\s+property)\b/.test(clean);
+  });
+}
+
 // Detect installed EDA tools and pre-installed verification libraries once on boot
-let TOOLS = { verilator: false, iverilog: false, vvp: false, ghdl: false, versions: {} };
+let TOOLS = { verilator: false, iverilog: false, vvp: false, ghdl: false, ccache: false, versions: {} };
 let LIBS = {
   edaLibsDir: EDA_LIBS_DIR,
   uvm: {
@@ -238,7 +248,7 @@ async function detectToolsAndLibs() {
   const localUvmDir = USE_WSL ? toWslPath(path.join(__dirname, 'uvm12_pkg')) : path.join(__dirname, 'uvm12_pkg');
   const probeScript = `
 export PATH="$PATH:/usr/local/bin:/usr/bin"
-for cmd in verilator iverilog vvp ghdl; do
+for cmd in verilator iverilog vvp ghdl ccache; do
   if command -v "$cmd" >/dev/null 2>&1; then
     echo "FOUND:$cmd:$($cmd --version 2>/dev/null | head -n 1)"
   fi
@@ -258,7 +268,7 @@ if [ -d ${shQuote(`${ENV_SVUNIT_HOME}/svunit_base`)} ]; then
 fi
 `;
   const probe = await runShell(probeScript, 12000);
-  const nextTools = { verilator: false, iverilog: false, vvp: false, ghdl: false, versions: {} };
+  const nextTools = { verilator: false, iverilog: false, vvp: false, ghdl: false, ccache: false, versions: {} };
   const nextLibs = {
     edaLibsDir: EDA_LIBS_DIR,
     uvm: {
@@ -402,16 +412,17 @@ async function runSimulationJob(payload) {
   const usesUvm = language !== 'vhdl' && detectUvmUsage(language, cleanFiles);
   const usesSvunit = language !== 'vhdl' && detectSvunitUsage(language, enableSvunit, cleanFiles);
   const usesSv = language !== 'vhdl' && (usesUvm || usesSvunit || detectSvUsage(language, cleanFiles));
+  const needsVerilator = language !== 'vhdl' && detectVerilatorRequired(language, usesUvm, usesSvunit, cleanFiles);
 
-  // Auto-detect concrete toolchain strictly based on language, libraries, and installed tools
+  // Auto-detect concrete toolchain:
+  // - Use ultra-fast Icarus Verilog (-g2005 / -g2012) for standard Verilog & synthesizable SV (~150ms)
+  // - Use Verilator 5.x for OOP, constraints, interfaces, SVA, SVUnit, and UVM
   let chosenSim = simulator;
   if (chosenSim === 'auto') {
     if (language === 'vhdl') chosenSim = 'ghdl';
-    else if (usesUvm || usesSvunit) chosenSim = 'verilator';
-    else if (usesSv && TOOLS.verilator) chosenSim = 'verilator';
-    else if (language === 'verilog' && TOOLS.iverilog && TOOLS.vvp) chosenSim = 'iverilog';
-    else if (TOOLS.verilator) chosenSim = 'verilator';
+    else if (needsVerilator) chosenSim = TOOLS.verilator ? 'verilator' : (TOOLS.iverilog && TOOLS.vvp ? 'iverilog' : 'verilator');
     else if (TOOLS.iverilog && TOOLS.vvp) chosenSim = 'iverilog';
+    else if (TOOLS.verilator) chosenSim = 'verilator';
     else chosenSim = 'verilator';
   }
 
@@ -523,10 +534,12 @@ async function runSimulationJob(payload) {
             '--binary',
             '--timing',
             '--trace',
+            '--threads',
+            '1',
             '-j',
             BUILD_JOBS,
             '-CFLAGS',
-            '-O0',
+            '-O0 -g0 -pipe',
             '-Wno-fatal',
             '-Wno-WIDTHEXPAND',
             '-Wno-WIDTHTRUNC',
@@ -571,7 +584,8 @@ async function runSimulationJob(payload) {
 
       const quotedVArgs = vArgs.map(shQuote).join(' ');
       const timeoutMs = usesUvm ? UVM_TIMEOUT_MS : STD_TIMEOUT_MS;
-      const buildScript = `cd ${shQuote(wslTmp)} && verilator ${quotedVArgs}`;
+      const ccachePrefix = TOOLS.ccache ? 'CC="ccache gcc" CXX="ccache g++" ' : '';
+      const buildScript = `cd ${shQuote(wslTmp)} && ${ccachePrefix}verilator ${quotedVArgs}`;
 
       compileRes = await runShell(buildScript, timeoutMs);
       if (compileRes.killed) {

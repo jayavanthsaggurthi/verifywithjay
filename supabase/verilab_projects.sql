@@ -38,6 +38,10 @@ CREATE TRIGGER trg_verilab_updated_at
 
 ALTER TABLE public.verilab_projects ENABLE ROW LEVEL SECURITY;
 
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE public.verilab_projects TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.verilab_projects TO authenticated;
+
 -- 1. SELECT policy: Owner, Public Gallery, or Restricted Whitelist Email (unlisted links fetched via get_verilab_project_by_code RPC so link codes cannot be enumerated)
 DROP POLICY IF EXISTS "verilab_select_policy" ON public.verilab_projects;
 CREATE POLICY "verilab_select_policy" ON public.verilab_projects

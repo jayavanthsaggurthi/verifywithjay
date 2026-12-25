@@ -7,6 +7,7 @@
   'use strict';
 
   const STORAGE_KEY = 'vwj_verilab_workspace_v4';
+  const LOCAL_PROJECTS_KEY = 'vwj_verilab_saved_projects_v1';
 
   const STATUS_META = {
     idle: { label: '', cls: 'idle' },
@@ -199,11 +200,105 @@
       const sb = this._getSb();
       if (!sb) return null;
       try {
+        const { data: sessData } = await sb.auth.getSession();
+        if (sessData && sessData.session && sessData.session.user) {
+          return sessData.session.user;
+        }
         const { data } = await sb.auth.getUser();
         return (data && data.user) || null;
       } catch {
         return null;
       }
+    }
+
+    _getLocalProjects() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LOCAL_PROJECTS_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    _findLocalProjectByCode(code) {
+      const clean = String(code || '').trim().toLowerCase();
+      if (!clean) return null;
+      return this._getLocalProjects().find((p) => String(p.unique_code || '').toLowerCase() === clean) || null;
+    }
+
+    _saveLocalProjectRecord(record) {
+      const list = this._getLocalProjects();
+      const cleanCode = String(record.unique_code || '').trim().toLowerCase();
+      const now = new Date().toISOString();
+      const idx = list.findIndex((p) =>
+        (record.id && p.id === record.id) || (cleanCode && String(p.unique_code || '').toLowerCase() === cleanCode)
+      );
+      const entry = {
+        id: record.id || (idx >= 0 ? list[idx].id : `local_${cleanCode || Date.now()}`),
+        unique_code: cleanCode,
+        title: record.title || 'Untitled Playground',
+        description: record.description || '',
+        files: record.files || [],
+        config: record.config || {},
+        access_level: record.access_level || 'private',
+        allowed_emails: record.allowed_emails || [],
+        is_local: Boolean(record.is_local),
+        updated_at: now,
+        created_at: (idx >= 0 && list[idx].created_at) || now,
+      };
+      if (idx >= 0) list[idx] = entry;
+      else list.unshift(entry);
+      try {
+        localStorage.setItem(LOCAL_PROJECTS_KEY, JSON.stringify(list.slice(0, 80)));
+      } catch {}
+      return entry;
+    }
+
+    _deleteLocalProjectRecord(idOrCode) {
+      const key = String(idOrCode || '').trim().toLowerCase();
+      const next = this._getLocalProjects().filter((p) =>
+        String(p.id || '').toLowerCase() !== key && String(p.unique_code || '').toLowerCase() !== key
+      );
+      try {
+        localStorage.setItem(LOCAL_PROJECTS_KEY, JSON.stringify(next));
+      } catch {}
+    }
+
+    _applyLoadedProjectRecord(p, metaFlags = {}) {
+      const files = Array.isArray(p.files) ? p.files : [];
+      const tbs = files.filter((f) => f.role === 'testbench').map((f) => ({ name: f.name, content: f.content }));
+      const duts = files.filter((f) => f.role === 'design').map((f) => ({ name: f.name, content: f.content }));
+      this.tbFiles = tbs.length ? tbs : [{ name: 'testbench.sv', content: '' }];
+      this.dutFiles = duts.length ? duts : [{ name: 'design.sv', content: '' }];
+      this.activeTbIdx = 0;
+      this.activeDutIdx = 0;
+
+      const cfg = p.config || {};
+      this.mode = cfg.language || 'sv';
+      this.simulator = cfg.simulator || 'auto';
+      this.compileOptions = cfg.compileOptions || '';
+      this.runOptions = cfg.runOptions || '';
+      this.enableWaveform = cfg.enableWaveform !== false;
+      this.presetId = '';
+
+      this.projectMeta = {
+        id: p.id,
+        ownerId: p.owner_id || null,
+        uniqueCode: p.unique_code,
+        title: p.title,
+        description: p.description || '',
+        accessLevel: p.access_level || 'private',
+        allowedEmails: Array.isArray(p.allowed_emails) ? p.allowed_emails : [],
+        canEdit: metaFlags.canEdit !== undefined ? Boolean(metaFlags.canEdit) : true,
+        isOwner: metaFlags.isOwner !== undefined ? Boolean(metaFlags.isOwner) : true,
+        isRemote: Boolean(metaFlags.isRemote),
+      };
+      this.accessBlocked = null;
+      this.unsavedChanges = false;
+      this.lastWaveData = null;
+      this.simStatus = 'idle';
+      this.logs = [{ type: 'info', text: `Loaded project "${p.title}" (${p.unique_code}).` }];
+      this.render();
     }
 
     _getSimBaseUrl() {
@@ -386,19 +481,28 @@
       if (!cleanCode) return;
       const sb = this._getSb();
       if (!sb) {
+        const localHit = this._findLocalProjectByCode(cleanCode);
+        if (localHit) {
+          this._applyLoadedProjectRecord(localHit, { canEdit: true, isOwner: true, isRemote: false });
+          return;
+        }
         this.accessBlocked = { status: 'error', code: cleanCode, reason: 'Supabase client is unavailable to fetch shared projects.' };
         this.render();
         return;
       }
       try {
         const { data, error } = await sb.rpc('get_verilab_project_by_code', { p_code: cleanCode });
-        if (error) {
-          this.accessBlocked = { status: 'error', code: cleanCode, reason: error.message || 'Could not load project.' };
-          this.render();
-          return;
-        }
-        if (!data || data.status === 'not_found') {
-          this.accessBlocked = { status: 'not_found', code: cleanCode, reason: `No VeriLab project found for code "${cleanCode}".` };
+        if (error || !data || data.status === 'not_found') {
+          const localHit = this._findLocalProjectByCode(cleanCode);
+          if (localHit) {
+            this._applyLoadedProjectRecord(localHit, { canEdit: true, isOwner: true, isRemote: false });
+            return;
+          }
+          if (error) {
+            this.accessBlocked = { status: 'error', code: cleanCode, reason: error.message || 'Could not load project.' };
+          } else {
+            this.accessBlocked = { status: 'not_found', code: cleanCode, reason: `No VeriLab project found for code "${cleanCode}".` };
+          }
           this.render();
           return;
         }
@@ -408,41 +512,17 @@
           return;
         }
         const p = data.project;
-        const files = Array.isArray(p.files) ? p.files : [];
-        const tbs = files.filter((f) => f.role === 'testbench').map((f) => ({ name: f.name, content: f.content }));
-        const duts = files.filter((f) => f.role === 'design').map((f) => ({ name: f.name, content: f.content }));
-        this.tbFiles = tbs.length ? tbs : [{ name: 'testbench.sv', content: '' }];
-        this.dutFiles = duts.length ? duts : [{ name: 'design.sv', content: '' }];
-        this.activeTbIdx = 0;
-        this.activeDutIdx = 0;
-
-        const cfg = p.config || {};
-        this.mode = cfg.language || 'sv';
-        this.simulator = cfg.simulator || 'auto';
-        this.compileOptions = cfg.compileOptions || '';
-        this.runOptions = cfg.runOptions || '';
-        this.enableWaveform = cfg.enableWaveform !== false;
-        this.presetId = '';
-
-        this.projectMeta = {
-          id: p.id,
-          ownerId: p.owner_id,
-          uniqueCode: p.unique_code,
-          title: p.title,
-          description: p.description || '',
-          accessLevel: p.access_level || 'private',
-          allowedEmails: Array.isArray(p.allowed_emails) ? p.allowed_emails : [],
+        this._applyLoadedProjectRecord(p, {
           canEdit: Boolean(data.can_edit),
           isOwner: Boolean(data.is_owner),
-          isRemote: true
-        };
-        this.accessBlocked = null;
-        this.unsavedChanges = false;
-        this.lastWaveData = null;
-        this.simStatus = 'idle';
-        this.logs = [{ type: 'info', text: `Loaded shared project "${p.title}" (${p.unique_code}) · ${ACCESS_LABELS[p.access_level] || p.access_level}.` }];
-        this.render();
+          isRemote: true,
+        });
       } catch (err) {
+        const localHit = this._findLocalProjectByCode(cleanCode);
+        if (localHit) {
+          this._applyLoadedProjectRecord(localHit, { canEdit: true, isOwner: true, isRemote: false });
+          return;
+        }
         this.accessBlocked = { status: 'error', code: cleanCode, reason: err.message || 'Network error loading project.' };
         this.render();
       }
@@ -1476,10 +1556,16 @@
         }
         return;
       }
+      const localConflict = this._findLocalProjectByCode(clean);
       const sb = this._getSb();
       if (!sb) {
-        stEl.className = 'verilab-code-status warn';
-        stEl.textContent = 'Supabase client unavailable for live availability check.';
+        if (localConflict) {
+          stEl.className = 'verilab-code-status err';
+          stEl.textContent = `✕ "${clean}" is already used locally, try another`;
+        } else {
+          stEl.className = 'verilab-code-status ok';
+          stEl.textContent = `✓ "${clean}" is available locally`;
+        }
         return;
       }
       stEl.className = 'verilab-code-status';
@@ -1487,11 +1573,16 @@
       try {
         const { data, error } = await sb.rpc('check_verilab_code_available', { p_code: clean });
         if (error) {
-          stEl.className = 'verilab-code-status warn';
-          stEl.textContent = 'Run supabase/verilab_projects.sql to enable code checks.';
+          if (localConflict) {
+            stEl.className = 'verilab-code-status err';
+            stEl.textContent = `✕ "${clean}" is already used locally, try another`;
+          } else {
+            stEl.className = 'verilab-code-status ok';
+            stEl.textContent = `✓ "${clean}" is available`;
+          }
           return;
         }
-        if (data === true) {
+        if (data === true && !localConflict) {
           stEl.className = 'verilab-code-status ok';
           stEl.textContent = `✓ "${clean}" is available`;
           if (linkBox && urlReadonly) {
@@ -1503,8 +1594,8 @@
           stEl.textContent = `✕ "${clean}" is already in use, try another`;
         }
       } catch {
-        stEl.className = 'verilab-code-status warn';
-        stEl.textContent = 'Availability check timed out.';
+        stEl.className = localConflict ? 'verilab-code-status err' : 'verilab-code-status ok';
+        stEl.textContent = localConflict ? `✕ "${clean}" is already used locally` : `✓ "${clean}" is available locally`;
       }
     }
 
@@ -1522,12 +1613,6 @@
         return;
       }
 
-      const sb = this._getSb();
-      if (!sb) {
-        setFb('err', 'Supabase client not configured.');
-        return;
-      }
-
       const filesPayload = [
         ...this.tbFiles.map((f) => ({ name: f.name, content: f.content, role: 'testbench' })),
         ...this.dutFiles.map((f) => ({ name: f.name, content: f.content, role: 'design' }))
@@ -1539,6 +1624,44 @@
         runOptions: this.runOptions,
         enableWaveform: this.enableWaveform
       };
+
+      const finishLocalSave = (noticeMsg) => {
+        const localSaved = this._saveLocalProjectRecord({
+          id: (this.projectMeta.id && String(this.projectMeta.id).startsWith('local_')) ? this.projectMeta.id : `local_${cleanCode}`,
+          unique_code: cleanCode,
+          title: fields.title,
+          description: fields.description || '',
+          files: filesPayload,
+          config: configPayload,
+          access_level: fields.accessLevel || 'private',
+          allowed_emails: fields.allowedEmails || [],
+          is_local: true,
+        });
+        this.projectMeta = {
+          id: localSaved.id,
+          ownerId: null,
+          uniqueCode: localSaved.unique_code,
+          title: localSaved.title,
+          description: localSaved.description || '',
+          accessLevel: localSaved.access_level,
+          allowedEmails: localSaved.allowed_emails || [],
+          canEdit: true,
+          isOwner: true,
+          isRemote: false,
+        };
+        this.unsavedChanges = false;
+        this._saveLocalDraft(false);
+        window.location.hash = `#verilab?code=${encodeURIComponent(localSaved.unique_code)}`;
+        setFb('ok', noticeMsg || `Saved "${localSaved.title}" (${localSaved.unique_code}) to My Projects!`);
+        window.dash?.showToast?.(`Saved "${localSaved.title}" to My Projects!`, 'success');
+        if (!fromModal) this.render();
+      };
+
+      const sb = this._getSb();
+      if (!sb) {
+        finishLocalSave(`Saved "${fields.title}" locally in My Projects.`);
+        return;
+      }
 
       // Collaborator saving an unlisted_edit link
       if (this.projectMeta.isRemote && !this.projectMeta.isOwner && this.projectMeta.accessLevel === 'unlisted_edit') {
@@ -1564,8 +1687,7 @@
 
       const user = await this._getAuthUser();
       if (!user) {
-        setFb('err', 'Please sign in with Google, GitHub, or Email to save & share cloud projects.');
-        if (!fromModal && window.dash?.openAuthModal) window.dash.openAuthModal('login');
+        finishLocalSave(`Saved "${fields.title}" locally in My Projects (sign in for cloud sync).`);
         return;
       }
 
@@ -1581,19 +1703,36 @@
       };
 
       let saved;
-      if (this.projectMeta.id && this.projectMeta.isOwner) {
+      const isCloudOwned = Boolean(this.projectMeta.id && this.projectMeta.isOwner && !String(this.projectMeta.id).startsWith('local_'));
+      if (isCloudOwned) {
         const { data, error } = await sb.from('verilab_projects').update(row).eq('id', this.projectMeta.id).select().single();
-        if (error) { setFb('err', error.message || 'Failed to update project.'); return; }
+        if (error) {
+          if (/permission denied|does not exist|row-level security/i.test(error.message || '')) {
+            finishLocalSave(`Saved "${fields.title}" locally in My Projects.`);
+            return;
+          }
+          setFb('err', error.message || 'Failed to update project.');
+          return;
+        }
         saved = data;
       } else {
         const { data, error } = await sb.from('verilab_projects').insert(row).select().single();
         if (error) {
-          setFb('err', /duplicate/i.test(error.message) ? `Unique code "${cleanCode}" is already taken.` : (error.message || 'Cloud save failed. Ensure supabase/verilab_projects.sql has been run.'));
+          if (/duplicate/i.test(error.message || '')) {
+            setFb('err', `Unique code "${cleanCode}" is already taken.`);
+            return;
+          }
+          if (/permission denied|does not exist|row-level security/i.test(error.message || '')) {
+            finishLocalSave(`Saved "${fields.title}" locally in My Projects.`);
+            return;
+          }
+          finishLocalSave(`Saved "${fields.title}" locally in My Projects.`);
           return;
         }
         saved = data;
       }
 
+      this._saveLocalProjectRecord({ ...saved, is_local: false });
       this.projectMeta = {
         id: saved.id,
         ownerId: saved.owner_id,
@@ -1642,28 +1781,35 @@
       if (grid) grid.innerHTML = '<div style="padding:20px;color:var(--text-muted);font-size:0.85rem">Loading projects...</div>';
 
       const sb = this._getSb();
-      if (!sb) {
-        this._projectsCache.items = [];
-        this._projectsCache.error = 'Supabase client not initialized.';
-        this._renderProjectsGrid();
-        return;
-      }
-
       if (this._projectsCache.tab === 'mine') {
-        const user = await this._getAuthUser();
-        if (!user) {
-          this._projectsCache.items = [];
-          this._projectsCache.error = 'Sign in with Google, GitHub, or Email to view your saved cloud projects.';
-          this._renderProjectsGrid();
-          return;
+        const localItems = this._getLocalProjects();
+        let cloudItems = [];
+        let cloudErr = '';
+        if (sb) {
+          const user = await this._getAuthUser();
+          if (user) {
+            const { data, error } = await sb.from('verilab_projects').select('*').eq('owner_id', user.id).order('updated_at', { ascending: false });
+            cloudItems = data || [];
+            cloudErr = error ? error.message : '';
+          }
         }
-        const { data, error } = await sb.from('verilab_projects').select('*').eq('owner_id', user.id).order('updated_at', { ascending: false });
-        this._projectsCache.items = data || [];
-        this._projectsCache.error = error ? error.message : '';
+        const merged = new Map();
+        for (const p of cloudItems) merged.set(String(p.unique_code || p.id).toLowerCase(), p);
+        for (const p of localItems) {
+          const k = String(p.unique_code || p.id).toLowerCase();
+          if (!merged.has(k)) merged.set(k, p);
+        }
+        this._projectsCache.items = Array.from(merged.values());
+        this._projectsCache.error = this._projectsCache.items.length ? '' : cloudErr;
       } else {
-        const { data, error } = await sb.from('verilab_projects').select('*').eq('access_level', 'public_view').order('updated_at', { ascending: false }).limit(40);
-        this._projectsCache.items = data || [];
-        this._projectsCache.error = error ? error.message : '';
+        if (!sb) {
+          this._projectsCache.items = [];
+          this._projectsCache.error = 'Supabase client not initialized.';
+        } else {
+          const { data, error } = await sb.from('verilab_projects').select('*').eq('access_level', 'public_view').order('updated_at', { ascending: false }).limit(40);
+          this._projectsCache.items = data || [];
+          this._projectsCache.error = error ? error.message : '';
+        }
       }
       this._renderProjectsGrid();
     }
@@ -1723,10 +1869,17 @@
         b.addEventListener('click', async () => {
           const id = b.getAttribute('data-proj-del');
           if (!window.confirm('Delete this saved VeriLab project permanently?')) return;
-          const sb = this._getSb();
-          if (!sb) return;
-          const { error } = await sb.from('verilab_projects').delete().eq('id', id);
-          if (error) { window.dash?.showToast?.(error.message, 'error'); return; }
+          this._deleteLocalProjectRecord(id);
+          if (!String(id).startsWith('local_')) {
+            const sb = this._getSb();
+            if (sb) {
+              const { error } = await sb.from('verilab_projects').delete().eq('id', id);
+              if (error && !/permission denied|does not exist/i.test(error.message || '')) {
+                window.dash?.showToast?.(error.message, 'error');
+                return;
+              }
+            }
+          }
           window.dash?.showToast?.('Project deleted.', 'info');
           this._fetchProjectsList();
         });

@@ -982,14 +982,14 @@ class Dashboard {
       banner.style.display = 'block';
       banner.innerHTML = isSmtpDelivered
         ? `<div style="display:flex;align-items:center;gap:10px">
-             <span style="font-size:1.15rem">✅</span>
+             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#15803D" stroke-width="2.2" aria-hidden="true" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
              <div style="line-height:1.4">
                <strong style="color:#15803D;font-size:0.78rem">OTP Sent!</strong>
                <span style="font-size:0.73rem;color:var(--text-secondary)"> Check <strong>${this._esc(contact)}</strong> (valid 5m).</span>
              </div>
            </div>`
         : `<div style="display:flex;align-items:center;gap:8px">
-             <span style="font-size:1.1rem">📩</span>
+             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="2" aria-hidden="true" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
              <span style="font-size:0.73rem;color:var(--text-secondary)">OTP dispatched for <strong>${this._esc(contact)}</strong>. Enter 6-digit code from your email below.</span>
            </div>`;
     }
@@ -1482,7 +1482,11 @@ class Dashboard {
     const isDark = document.body.classList.contains('dark-theme');
     const icon = document.getElementById('theme-icon');
     const text = document.getElementById('theme-text');
-    if (icon) icon.innerText = isDark ? '☀️' : '🌙';
+    if (icon) {
+      icon.innerHTML = isDark
+        ? '<svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>'
+        : '<svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>';
+    }
     if (text) text.innerText = isDark ? 'Light Mode' : 'Dark Mode';
 
     const topIcon = document.getElementById('topbar-theme-icon');
@@ -1497,12 +1501,13 @@ class Dashboard {
 
   /* ═══════════════ NAVIGATION & SIDEBAR (3-TIER ACCORDION) ═══════════════ */
   _scrollMainToTop() {
-    const mainEl = document.querySelector('.main-content');
-    if (mainEl && typeof mainEl.scrollTo === 'function') {
-      mainEl.scrollTo({ top: 0, behavior: 'smooth' });
-    }
     if (window.vwjMotion && typeof window.vwjMotion.scrollToTop === 'function') {
       window.vwjMotion.scrollToTop();
+      return;
+    }
+    const mainEl = document.getElementById('main-content') || document.querySelector('.main-content');
+    if (mainEl && typeof mainEl.scrollTo === 'function') {
+      mainEl.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1737,11 +1742,11 @@ class Dashboard {
     if (navQuiz) navQuiz.classList.toggle('active', this.state.view === 'quiz');
     if (navVerilab) navVerilab.classList.toggle('active', this.state.view === 'verilab');
 
-    const subjectEmojis = {
-      digital: '⚡',
-      verilog: '🔌',
-      systemverilog: '⚙️',
-      uvm: '🛡️'
+    const subjectIcons = {
+      digital: '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>',
+      verilog: '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15h3v-6h4v6h4V7h4v8h3"/></svg>',
+      systemverilog: '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>',
+      uvm: '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>',
     };
 
     container.innerHTML = this.curriculum.tracks.map(track => {
@@ -1749,7 +1754,7 @@ class Dashboard {
       const prog = this._getTrackProgress(track.id);
       const base = window.VWJ_BASE_PREFIX || '';
       const sylHref = base + 'index.html#syllabus/' + track.id;
-      const subjEmoji = subjectEmojis[track.id] || '📘';
+      const subjIcon = subjectIcons[track.id] || subjectIcons.digital;
 
       return `
       <div class="sidebar-subject-group" style="margin-bottom:8px">
@@ -1759,7 +1764,7 @@ class Dashboard {
                 aria-expanded="${isSubjOpen}"
                 onclick="window.dash.toggleSubject('${track.id}')">
           <div class="subject-btn-inner" style="display:flex;align-items:center;gap:10px;overflow:hidden">
-            <span class="subject-emoji-badge" style="--subj-accent:${track.color};--subj-bg:${track.colorLight};--subj-bd:${track.colorBorder}" aria-hidden="true">${subjEmoji}</span>
+            <span class="subject-emoji-badge" style="--subj-accent:${track.color};--subj-bg:${track.colorLight};--subj-bd:${track.colorBorder}" aria-hidden="true">${subjIcon}</span>
             <span class="subject-label" style="font-weight:700;font-size:0.83rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
               ${track.title}
             </span>
@@ -2560,12 +2565,12 @@ class Dashboard {
           <button class="topbar-btn ${this.state.quizCategory === 'rapid' ? 'active-cat' : ''}"
                   style="padding:9px 18px;font-weight:700;border-radius:10px;${this.state.quizCategory === 'rapid' ? 'background:#7C3AED;color:white;border-color:#7C3AED' : ''}"
                   onclick="window.dash.switchQuizCategory('rapid')">
-            ⚡ Rapid Round (15Q · 45s/Q)
+            Rapid Round (15Q · 45s/Q)
           </button>
           <button class="topbar-btn ${this.state.quizCategory === 'triple' ? 'active-cat' : ''}"
                   style="padding:9px 18px;font-weight:700;border-radius:10px;${this.state.quizCategory === 'triple' ? 'background:#059669;color:white;border-color:#059669' : ''}"
                   onclick="window.dash.switchQuizCategory('triple')">
-            🏆 Triple-Round Challenge
+            Triple-Round Challenge
           </button>
         </div>
         <div id="quizSpecialContainer"></div>
@@ -2602,7 +2607,9 @@ class Dashboard {
 
       container.innerHTML = `
       <div class="fade-in quiz-special-card" style="max-width:820px;margin:24px auto;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:34px;box-shadow:var(--shadow-md)">
-        <div style="font-size:2.6rem;margin-bottom:10px">🏆</div>
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:rgba(37,99,235,0.12);color:#2563EB;border:1px solid rgba(37,99,235,0.28);margin-bottom:12px" aria-hidden="true">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
         <h2 style="font-size:1.55rem;font-weight:700;color:var(--text-primary);margin-bottom:6px">Quiz Assessment Completed!</h2>
         <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px">${currentSubjData.title} · ${currentTopic.title}</p>
         
@@ -2666,12 +2673,12 @@ class Dashboard {
         <button class="topbar-btn"
                 style="padding:9px 18px;font-weight:700;border-radius:10px"
                 onclick="window.dash.switchQuizCategory('rapid')">
-          ⚡ Rapid Round (15Q · 45s/Q)
+          Rapid Round (15Q · 45s/Q)
         </button>
         <button class="topbar-btn"
                 style="padding:9px 18px;font-weight:700;border-radius:10px"
                 onclick="window.dash.switchQuizCategory('triple')">
-          🏆 Triple-Round Challenge
+          Triple-Round Challenge
         </button>
       </div>
       <div id="quizSpecialContainer" style="display:none"></div>
@@ -2713,7 +2720,7 @@ class Dashboard {
         <div class="quiz-instant-card" id="quiz-active-card">
           <div class="quiz-instant-top">
             <div class="quiz-instant-brand" id="quiz-instant-topic">
-              <span style="color:#2563EB;font-size:1.1rem">❓</span>
+              <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}${currentQ.diff ? ' · ' + this._esc(currentQ.diff) : ''}</span>
             </div>
             <span class="quiz-instant-badge" id="quiz-instant-badge">1 MARK · Q${this.state.quizQuestionIndex + 1}</span>
@@ -2728,7 +2735,7 @@ class Dashboard {
               ← Previous Question
             </button>
             <button id="quiz-next-btn" class="topbar-btn primary" onclick="window.dash.nextQuizQuestion()">
-              ${this.state.quizQuestionIndex + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score 🏆'}
+              ${this.state.quizQuestionIndex + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score'}
             </button>
           </div>
         </div>
@@ -2750,7 +2757,7 @@ class Dashboard {
             }).join('')}
           </div>
           <button class="topbar-btn primary" style="width:100%;margin-top:14px;justify-content:center;font-weight:700" onclick="window.dash.finishQuizNow()">
-            Submit &amp; View Score 🏆
+            Submit &amp; View Score
           </button>
         </aside>
       </div>
@@ -2801,7 +2808,7 @@ class Dashboard {
     const topicEl = document.getElementById('quiz-instant-topic');
     if (topicEl) {
       topicEl.innerHTML = `
-        <span style="color:#2563EB;font-size:1.1rem">❓</span>
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         <span>${this._esc(currentQ.topic || currentQ.tag || 'Concept Verification')}${currentQ.diff ? ' · ' + this._esc(currentQ.diff) : ''}</span>
       `;
     }
@@ -2825,7 +2832,7 @@ class Dashboard {
     }
     const nextBtn = document.getElementById('quiz-next-btn');
     if (nextBtn) {
-      nextBtn.textContent = qIdx + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score 🏆';
+      nextBtn.textContent = qIdx + 1 < totalQuestions ? 'Next Question →' : 'Finish Quiz & View Score';
     }
 
     const pills = shell.querySelectorAll('#quiz-nav-grid .quiz-qnav-pill');
@@ -3199,7 +3206,7 @@ class Dashboard {
           </div>
         </div>
         <p class="track-card-subtitle">${track.subtitle}</p>
-        ${meta.quip ? `<div class="vwj-track-quip">💬 ${this._esc(meta.quip)}</div>` : ''}
+        ${meta.quip ? `<div class="vwj-track-quip"><span class="vwj-quip-prefix">//</span> ${this._esc(meta.quip)}</div>` : ''}
         <div class="vwj-track-skills-row">
           ${meta.skills.map(s => `<span class="vwj-track-chip">${this._esc(s)}</span>`).join('')}
         </div>
@@ -3210,7 +3217,8 @@ class Dashboard {
           <span class="track-progress-text">${prog.completed} / ${prog.total} completed (${prog.pct}%)</span>
           <div class="vwj-track-card-actions">
             <button type="button" class="vwj-quick-quiz-pill" onclick="window.dash.launchTrackQuiz('${track.id}', event)" title="Jump straight into ${this._esc(track.title)} quiz">
-              ⚡ Quick Quiz
+              <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Quick Quiz
             </button>
             <a href="${sylHref}" class="vwj-track-cta-link" onclick="event.preventDefault(); event.stopPropagation(); window.dash.openSyllabus('${track.id}')">${ctaText}</a>
           </div>
@@ -3403,9 +3411,9 @@ class Dashboard {
               <div class="portal-creator-eyebrow" style="margin-bottom:4px">Platform Creator &amp; Direct Contact</div>
               <div style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:6px">Saggurthi Jayavanth — Design Verification Engineer</div>
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.86rem;color:var(--text-secondary)">
-                <span>📞 <a href="tel:+919014744696" class="portal-contact-link">+91 9014744696</a></span>
+                <span>Phone: <a href="tel:+919014744696" class="portal-contact-link">+91 9014744696</a></span>
                 <span>•</span>
-                <span>✉️ <a href="mailto:verifywithjay@gmail.com" class="portal-email-link">verifywithjay@gmail.com</a></span>
+                <span>Email: <a href="mailto:verifywithjay@gmail.com" class="portal-email-link">verifywithjay@gmail.com</a></span>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:10px">
@@ -3589,10 +3597,10 @@ class Dashboard {
     return `
       <h3>Target VLSI Career Tracks</h3>
       <div class="roadmap-container" style="margin-bottom: 24px;">
-        ${roles.map(role => `
+        ${roles.map((role, idx) => `
           <div class="roadmap-stage">
             <div class="roadmap-stage-header">
-              <div class="roadmap-stage-number" style="background: linear-gradient(135deg, var(--color-vl) 0%, var(--color-sv) 100%);">💼</div>
+              <div class="roadmap-stage-number" style="background: linear-gradient(135deg, var(--color-vl) 0%, var(--color-sv) 100%);">0${idx + 1}</div>
               <div class="roadmap-stage-info">
                 <h3 class="roadmap-stage-title">${role.title}</h3>
                 <p class="roadmap-stage-description">${role.desc}</p>
@@ -3607,10 +3615,10 @@ class Dashboard {
 
       <h3 style="margin-top: 32px;">Major Semiconductor Employers &amp; EDA Leaders</h3>
       <div class="roadmap-container">
-        ${employers.map(emp => `
+        ${employers.map((emp, idx) => `
           <div class="roadmap-stage">
             <div class="roadmap-stage-header">
-              <div class="roadmap-stage-number" style="background: linear-gradient(135deg, var(--accent-gold) 0%, var(--color-uvm) 100%);">🏢</div>
+              <div class="roadmap-stage-number" style="background: linear-gradient(135deg, var(--accent-gold) 0%, var(--color-uvm) 100%);">0${idx + 1}</div>
               <div class="roadmap-stage-info">
                 <h3 class="roadmap-stage-title">${emp.category}</h3>
                 <div class="roadmap-highlights" style="flex-wrap: wrap;">
@@ -3757,7 +3765,7 @@ window.addEventListener('DOMContentLoaded', () => {
       this._activeTimerCfg = null;
       box.innerHTML = `
         <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
-          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">⚡ Rapid Round — 45s Per Question</h2>
+          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">Rapid Round — 45s Per Question</h2>
           <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:18px;line-height:1.6">
             15 dynamically sampled, non-repeating jumbled questions per subject (Basic &rarr; Advanced, focusing on code output in Verilog, SystemVerilog &amp; UVM).
             Each question has a <strong>45-second</strong> timer. Score is revealed upon completion.
@@ -3798,10 +3806,10 @@ window.addEventListener('DOMContentLoaded', () => {
         .sort((a, b) => b[1].wrong - a[1].wrong);
       box.innerHTML = `
         <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px">
-          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:6px;color:var(--text-primary)">⚡ Rapid Round Results (${this._esc(subj.toUpperCase())})</h2>
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:6px;color:var(--text-primary)">Rapid Round Results (${this._esc(subj.toUpperCase())})</h2>
           <p style="font-size:1.25rem;font-weight:800;color:#7C3AED;margin-bottom:16px">Final Score: ${score} / ${rState.qs.length}</p>
           <div style="background:var(--bg-page);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:18px">
-            <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">📊 Topic-Wise Analysis &amp; Improvement Suggestions</h3>
+            <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">Topic-Wise Analysis &amp; Improvement Suggestions</h3>
             ${weak.length === 0
               ? '<p style="color:#16A34A;font-weight:700">Excellent! You scored 100% across all topics in this subject.</p>'
               : weak.map(([topic, st]) => `
@@ -3990,7 +3998,7 @@ window.addEventListener('DOMContentLoaded', () => {
       this._activeTimerCfg = null;
       box.innerHTML = `
         <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-bottom:20px">
-          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">🏆 Triple-Round Challenge (All Subjects Combined)</h2>
+          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">Triple-Round Challenge (All Subjects Combined)</h2>
           <ul style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:18px;padding-left:20px;line-height:1.7">
             <li><strong>Round 1:</strong> 15 Jumbled Questions · 60s/Q · Cut-off: <strong>10 marks</strong></li>
             <li><strong>Round 2:</strong> 12 Jumbled Questions · 45s/Q · Cut-off: <strong>10 marks</strong></li>
@@ -4000,7 +4008,7 @@ window.addEventListener('DOMContentLoaded', () => {
                   onclick="window.dash.startTripleRound()">Start Round 1</button>
         </div>
         <div class="quiz-special-card" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px">
-          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:12px;color:var(--text-primary)">🏅 Challenge Leaderboard (Name &amp; Marks)</h3>
+          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:12px;color:var(--text-primary)">Challenge Leaderboard (Name &amp; Marks)</h3>
           ${lb.length === 0 ? '<p style="color:var(--text-muted);font-size:0.86rem">No attempts recorded yet.</p>' : `
             <table style="width:100%;border-collapse:collapse;font-size:0.88rem">
               <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px">Rank</th><th style="padding:8px">Name</th><th style="padding:8px">Total Marks</th></tr></thead>
@@ -4024,7 +4032,7 @@ window.addEventListener('DOMContentLoaded', () => {
           <p style="font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--text-primary)">Round Score: ${tState.roundScore} / ${cfg.count} (Cut-off: ${cfg.cutoff})</p>
           <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px">Cumulative Challenge Score: <strong>${tState.totalScore}</strong></p>
           <p style="font-weight:700;color:${passed ? '#16A34A' : '#DC2626'};margin-bottom:18px">
-            ${passed ? (hasNext ? '🎉 Qualified for Round ' + (cfg.round + 1) + '!' : '🏆 Congratulations! You cleared all 3 rounds!') : '❌ Did not meet the cut-off. Your progress has been recorded!'}
+            ${passed ? (hasNext ? '✓ Qualified for Round ' + (cfg.round + 1) + '!' : '✓ Congratulations! You cleared all 3 rounds!') : '✕ Did not meet the cut-off. Your progress has been recorded.'}
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             ${hasNext

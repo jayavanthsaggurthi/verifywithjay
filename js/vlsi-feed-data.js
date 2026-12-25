@@ -108,17 +108,16 @@
     ['Practical Bug', 'One-Hot FSM Illegal State Lockup', 'Encoding FSM as one-hot without a recovery `default: state <= IDLE;` traps the controller permanently on single-event upset (SEU) glitches.'],
     ['Practical Bug', 'Posedge Glitch on Async Set/Reset Gate', 'Driving FF async clear from a decoded multi-input expression glitches whenever inputs skew by 1ns; register async reset sources cleanly.'],
     ['Practical Bug', 'AXI Burst 4KB Boundary Crossing', 'Generating randomized INCR bursts without constraining `(addr & 12\'hFFF) + len*size <= 4096` violates AXI4 4KB boundary protocol rules.'],
-    ['Practical Bug', 'Unconnected Port Width Truncation', 'Connecting an 8-bit wire to a 16-bit module input port silently zero-pads upper bits without error—enable `-Wall` / strict lint checks cleanly.']
+    ['Practical Bug', 'Unconnected Port Width Truncation', 'Connecting an 8-bit wire to a 16-bit module input port silently zero-pads upper bits without error—enable `-Wall` / strict lint checks cleanly.'],
   ];
 
   global.VWJ_VLSI_FEED_BASE = RAW_ITEMS.map((entry, idx) => ({
     id: `vlsi-${idx + 1}`,
     category: entry[0],
-    badge: entry[0] === 'VLSI Joke' ? 'VLSI JOKE' : 'PRACTICAL BUG',
+    badge: entry[0] === 'VLSI Joke' ? '#VLSIJoke' : '#PracticalBug',
     title: entry[1],
     summary: entry[2],
-    source: entry[0] === 'VLSI Joke' ? 'VerifyWithJay Humor Desk' : 'VerifyWithJay Debug Lab',
     publishedAt: null,
-    url: null
+    url: null,
   }));
 })(typeof window !== 'undefined' ? window : globalThis);

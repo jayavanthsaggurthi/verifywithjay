@@ -200,9 +200,11 @@ ${JSON.stringify(structuredData, null, 2)}
           ${escapeHtml(subtopic.summary || topic.description || '')}
         </p>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:var(--text-muted);">
-          <span>📚 <strong>Track:</strong> ${escapeHtml(track.title)}</span>
-          <span>📖 <strong>Unit:</strong> ${escapeHtml(topic.title)}</span>
-          <span>📊 <strong>Level:</strong> ${escapeHtml(subtopic.difficulty || 'Intermediate')}</span>
+          <span><strong>Track:</strong> ${escapeHtml(track.title)}</span>
+          <span>&bull;</span>
+          <span><strong>Unit:</strong> ${escapeHtml(topic.title)}</span>
+          <span>&bull;</span>
+          <span><strong>Level:</strong> ${escapeHtml(subtopic.difficulty || 'Intermediate')}</span>
         </div>
       </header>
 

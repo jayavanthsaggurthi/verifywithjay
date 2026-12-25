@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:58:34.712Z",
+  "updatedAt": "2026-12-25T12:51:35.235Z",
   "sources": [
     "EE Times",
     "Semiconductor Engineering",
@@ -8,6 +8,16 @@
     "Arm Newsroom"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "What Do You Want to Build This Holiday?",
+      "summary": "This holiday, hands-on building—from LEGO to Raspberry Pi—keeps AI-era engineering instincts sharp. The post What Do You Want to Build This Holiday? appeared first on EE Times .",
+      "publishedAt": "2026-12-24T17:16:22.000Z",
+      "url": "https://www.eetimes.com/what-do-you-want-to-build-this-holiday/"
+    },
     {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
@@ -97,16 +107,6 @@
       "summary": "Curvilinear mask checks; die-to-die connectivity; AI agent autonomy; open chiplets; post-quantum migration; standards. The post Blog Review: Dec. 23 appeared first on Semiconductor Engineering .",
       "publishedAt": "2026-12-23T08:01:00.000Z",
       "url": "https://semiengineering.com/blog-review-dec-23-2/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Four Giants and a Wedding",
-      "summary": "OpenAI, Anthropic, Synopsys, and Cadence are squeezing AI-EDA startups; defensible data, proofs, and physics may decide winners. The post Four Giants and a Wedding appeared first on EE Times .",
-      "publishedAt": "2026-12-23T01:00:00.000Z",
-      "url": "https://www.eetimes.com/four-giants-and-a-wedding/"
     },
     {
       "id": "news-aHR0cHM6Ly9yaX",

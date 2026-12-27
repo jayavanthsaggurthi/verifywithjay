@@ -1,13 +1,23 @@
 {
-  "updatedAt": "2026-12-26T12:08:36.508Z",
+  "updatedAt": "2026-12-27T12:22:37.533Z",
   "sources": [
+    "IEEE Spectrum Semiconductors",
     "EE Times",
     "Semiconductor Engineering",
     "RISC-V International",
-    "IEEE Spectrum Semiconductors",
     "Arm Newsroom"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly9zcG",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "IEEE Spectrum Semiconductors",
+      "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+      "summary": "In 2027, chipmaker Mythic AI will launch Vanguard , a data-processing device designed for the hefty workloads of large language models. AI accelerators and related hardware abound these days, but Vanguard’s product isn’…",
+      "publishedAt": "2026-12-26T15:00:02.000Z",
+      "url": "https://spectrum.ieee.org/analog-ai-chips"
+    },
     {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
@@ -177,16 +187,6 @@
       "summary": "Supported by growing adoption across silicon vendors, device manufacturers, and developers, the CPU and GPU technologies in CSS for Mobile 2 CPU are enabling faster on-device AI and more immersive mobile gaming experien…",
       "publishedAt": "2026-12-18T09:30:00.000Z",
       "url": "https://newsroom.arm.com/blog/arm-css-for-mobile-2-smartphones-mobile-gaming"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zcG",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "IEEE Spectrum Semiconductors",
-      "title": "The Backside of Future Chips Will Do More Than Deliver Power",
-      "summary": "Today’s chips are getting congested. So why not flip the wafer over and double the available area? This week at the IEEE International Electron Devices Meeting in San Francisco, researchers discussed early research that…",
-      "publishedAt": "2026-12-17T19:26:05.000Z",
-      "url": "https://spectrum.ieee.org/backside-power-delivery-2678700890"
     }
   ]
 }

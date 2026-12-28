@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:22:37.533Z",
+  "updatedAt": "2026-12-28T15:08:38.057Z",
   "sources": [
     "IEEE Spectrum Semiconductors",
     "EE Times",
@@ -8,6 +8,26 @@
     "Arm Newsroom"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly9zcG",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "IEEE Spectrum Semiconductors",
+      "title": "The Top 5 Semiconductor Stories of 2026",
+      "summary": "I saw a lot of presentations on new semiconductor R&D this year . As you might expect, most of them had something to do with AI. As a technology sector, AI makes a lot of demands on semiconductors—more and weirder memor…",
+      "publishedAt": "2026-12-28T14:00:02.000Z",
+      "url": "https://spectrum.ieee.org/top-semiconductor-news-2026"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "From Silicon Fabs to AI Factories: Moore’s Law and the Economics of Capital Replacement",
+      "summary": "Semiconductor manufacturing history offers a framework for understanding hardware replacement cycles, economic depreciation, and capital productivity in AI infrastructure. The post From Silicon Fabs to AI Factories: Moo…",
+      "publishedAt": "2026-12-28T09:15:42.000Z",
+      "url": "https://www.eetimes.com/from-silicon-fabs-to-ai-factories-moores-law-and-the-economics-of-capital-replacement/"
+    },
     {
       "id": "news-aHR0cHM6Ly9zcG",
       "category": "Latest Tech News",
@@ -77,16 +97,6 @@
       "summary": "Ever since Bluetooth® 5.0 introduced the LE 2M PHY, the physical layer rate of Bluetooth Low Energy (Bluetooth® LE) has remained capped at 2 Mbps. After accounting for fixed overhead such as inter-frame space, packet he…",
       "publishedAt": "2026-12-23T15:13:55.000Z",
       "url": "https://www.eetimes.com/breaking-the-2mbps-ceiling-bluetooth-hdt-telink-tl753x-unlock-four-major-scenarios/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Canada’s FABrIC Funding Pushes Projects from Prototype to Production",
-      "summary": "Canadian semiconductor companies are leveraging federal funding to cut power at the edge and expand nanoscale fabrication. The post Canada’s FABrIC Funding Pushes Projects from Prototype to Production appeared first on…",
-      "publishedAt": "2026-12-23T13:00:00.000Z",
-      "url": "https://www.eetimes.com/canada-fabric-funding-pushes-projects-from-prototype-to-production/"
     },
     {
       "id": "news-aHR0cHM6Ly9zZW",
@@ -177,16 +187,6 @@
       "summary": "As AI moves from reasoning to action, Arm’s 2027 AI and technology predictions explore how this shift will reshape computing across cloud, edge, and physical AI, and how security and software will evolve across all thre…",
       "publishedAt": "2026-12-21T14:22:33.000Z",
       "url": "https://newsroom.arm.com/blog/arm-2027-tech-predictions"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9uZX",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Arm Newsroom",
-      "title": "Arm CSS for Mobile 2 delivers advanced AI-powered mobile experiences across the ecosystem",
-      "summary": "Supported by growing adoption across silicon vendors, device manufacturers, and developers, the CPU and GPU technologies in CSS for Mobile 2 CPU are enabling faster on-device AI and more immersive mobile gaming experien…",
-      "publishedAt": "2026-12-18T09:30:00.000Z",
-      "url": "https://newsroom.arm.com/blog/arm-css-for-mobile-2-smartphones-mobile-gaming"
     }
   ]
 }

@@ -1,13 +1,93 @@
 {
-  "updatedAt": "2026-12-28T15:08:38.057Z",
+  "updatedAt": "2026-12-29T14:15:23.205Z",
   "sources": [
-    "IEEE Spectrum Semiconductors",
     "EE Times",
     "Semiconductor Engineering",
+    "IEEE Spectrum Semiconductors",
     "RISC-V International",
     "Arm Newsroom"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "AI Demand Pushes Lead Times for Motion Control Components to 12 Months",
+      "summary": "Chip tool makers wait on encoders and bearings as AI demand outpaces suppliers. The post AI Demand Pushes Lead Times for Motion Control Components to 12 Months appeared first on EE Times .",
+      "publishedAt": "2026-12-29T09:00:00.000Z",
+      "url": "https://www.eetimes.com/ai-demand-pushes-lead-times-for-motion-control-components-to-12-months/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Semiconductor Engineering’s Top Tech Videos",
+      "summary": "Industry experts drill down on the shift to chiplets, new approaches to memory and data movement, and AI’s growing role in design, manufacturing, and test. The post Semiconductor Engineering’s Top Tech Videos appeared f…",
+      "publishedAt": "2026-12-29T08:01:00.000Z",
+      "url": "https://semiengineering.com/top-chip-industry-tech-videos-in-2026/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "AI-Enabled Digital Twin For Atomic Layer Deposition Process Monitoring (Purdue et al.)",
+      "summary": "A new technical paper titled “ALDTwin – A Hybrid Physics-Based and Data-Driven Digital Twin of Atomic Layer Deposition Process for Semiconductor Innovation and Manufacturing” was published by researchers at Purdue Unive…",
+      "publishedAt": "2026-12-28T22:41:38.000Z",
+      "url": "https://semiengineering.com/ai-enabled-digital-twin-for-atomic-layer-deposition-process-monitoring-purdue-et-al/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Improving LLM Serving Performance On Chiplet-Based GPUs (UW-Madison, UC Davis)",
+      "summary": "A new technical paper titled “Characterizing and Optimizing LLM Serving on Chiplet GPUs” was published by researchers at University of Wisconsin–Madison and University of California, Davis. Abstract Excerpt: “In this pa…",
+      "publishedAt": "2026-12-28T22:32:18.000Z",
+      "url": "https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Quantifying Copper Grain Intermixing For Hybrid Bonding Using Image-Based Metrology (Lam Research)",
+      "summary": "A new technical paper titled “Cu–Cu Grain Intermixing Quantification for Hybrid Bonding Applications” was published by researchers at Lam Research. Abstract: “Cu–Cu hybrid bonding at reduced thermal budgets depends crit…",
+      "publishedAt": "2026-12-28T22:22:59.000Z",
+      "url": "https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Detecting Cache Side-Channel Leakage Through Microarchitectural Modeling (UCLA)",
+      "summary": "A new technical paper titled “CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework” was published by researchers at University of California, Los Angeles (UCLA). Abstract Excerpt: “Cache-based s…",
+      "publishedAt": "2026-12-28T22:16:42.000Z",
+      "url": "https://semiengineering.com/detecting-cache-side-channel-leakage-through-microarchitectural-modeling-ucla/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta)",
+      "summary": "A new technical paper titled “Duet: Harmonizing Compute and Memory Demands for LLM Decoding” was published by researchers at Duke University and Meta. Abstract Excerpt: “The autoregressive decoding phase dominates the c…",
+      "publishedAt": "2026-12-28T22:08:54.000Z",
+      "url": "https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "MacDermid Alpha Brings SiC, GaN Packaging Materials to India",
+      "summary": "MacDermid Alpha’s Bengaluru applications lab and localization plans aim to serve demand from EVs, data centers, and renewable energy. The post MacDermid Alpha Brings SiC, GaN Packaging Materials to India appeared first…",
+      "publishedAt": "2026-12-28T16:00:00.000Z",
+      "url": "https://www.eetimes.com/macdermid-alpha-brings-sic-gan-packaging-materials-to-india/"
+    },
     {
       "id": "news-aHR0cHM6Ly9zcG",
       "category": "Latest Tech News",
@@ -69,66 +149,6 @@
       "url": "https://www.eetimes.com/microchip-pic32cm-pl10-mcu-wins-two-honors-at-the-2026-ee-awards-asia/"
     },
     {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Siemens Targets Chipmakers’ Homegrown Verification Burden with Breker Deal",
-      "summary": "As SoC interactions overwhelm internal test infrastructure, Siemens sees an opportunity to turn specialist expertise into reusable verification products. The post Siemens Targets Chipmakers’ Homegrown Verification Burde…",
-      "publishedAt": "2026-12-23T23:00:00.000Z",
-      "url": "https://www.eetimes.com/siemens-targets-chipmakers-homegrown-verification-burden-with-breker-deal/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "ADEPT FV in the AI Era: Who Checks the Proof Statement?",
-      "summary": "AI can now write properties, models and proof scripts. A holistic formal flow has to say where the engineer’s judgement still decides. The post ADEPT FV in the AI Era: Who Checks the Proof Statement? appeared first on S…",
-      "publishedAt": "2026-12-23T16:04:32.000Z",
-      "url": "https://semiengineering.com/adept-fv-in-the-ai-era-who-checks-the-proof-statement/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Breaking the 2Mbps Ceiling: Bluetooth HDT & Telink TL753X Unlock Four Major Scenarios",
-      "summary": "Ever since Bluetooth® 5.0 introduced the LE 2M PHY, the physical layer rate of Bluetooth Low Energy (Bluetooth® LE) has remained capped at 2 Mbps. After accounting for fixed overhead such as inter-frame space, packet he…",
-      "publishedAt": "2026-12-23T15:13:55.000Z",
-      "url": "https://www.eetimes.com/breaking-the-2mbps-ceiling-bluetooth-hdt-telink-tl753x-unlock-four-major-scenarios/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "Monotonic Machine Learning For Semiconductor Mask Synthesis",
-      "summary": "Accelerating inverse lithography and curvilinear retargeting at advanced nodes. The post Monotonic Machine Learning For Semiconductor Mask Synthesis appeared first on Semiconductor Engineering .",
-      "publishedAt": "2026-12-23T08:01:51.000Z",
-      "url": "https://semiengineering.com/monotonic-machine-learning-for-semiconductor-mask-synthesis/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "Chip Industry Technical Paper Roundup: Dec. 23",
-      "summary": "Ultra-low-voltage CMOS for AI inference; M3D perovskite optoelectronics; yield-aware hybrid bonded chiplets; agentic AI for fab root cause analysis; LLM-assisted formal verification; low-crosstalk optical multiplexers;…",
-      "publishedAt": "2026-12-23T08:01:46.000Z",
-      "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-23-2/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "Blog Review: Dec. 23",
-      "summary": "Curvilinear mask checks; die-to-die connectivity; AI agent autonomy; open chiplets; post-quantum migration; standards. The post Blog Review: Dec. 23 appeared first on Semiconductor Engineering .",
-      "publishedAt": "2026-12-23T08:01:00.000Z",
-      "url": "https://semiengineering.com/blog-review-dec-23-2/"
-    },
-    {
       "id": "news-aHR0cHM6Ly9yaX",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -137,26 +157,6 @@
       "summary": "The post From RISC-V Advocate to RISC-V Ambassador: Guodong Xu Looks Back on 2026 appeared first on RISC-V International .",
       "publishedAt": "2026-12-22T10:48:59.000Z",
       "url": "https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "Monotonic Machine Learning Improves Full-Chip Inverse Lithography",
-      "summary": "Replace rule tables for better wafer uniformity. The post Monotonic Machine Learning Improves Full-Chip Inverse Lithography appeared first on Semiconductor Engineering .",
-      "publishedAt": "2026-12-22T08:08:11.000Z",
-      "url": "https://semiengineering.com/monotonic-machine-learning-improves-full-chip-inverse-lithography/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "2026 In Review: Faster Design, Harder To Trust",
-      "summary": "Multiphysics and AI-powered tools made it easier to design and build chips, but it required more formal verification and a deeper focus on security. The post 2026 In Review: Faster Design, Harder To Trust appeared first…",
-      "publishedAt": "2026-12-22T08:05:24.000Z",
-      "url": "https://semiengineering.com/2026-in-review-faster-design-harder-to-trust/"
     },
     {
       "id": "news-aHR0cHM6Ly9zcG",

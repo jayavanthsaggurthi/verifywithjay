@@ -1,13 +1,72 @@
 {
-  "updatedAt": "2026-12-29T14:15:23.205Z",
+  "updatedAt": "2026-12-30T13:25:30.397Z",
   "sources": [
     "EE Times",
     "Semiconductor Engineering",
     "IEEE Spectrum Semiconductors",
-    "RISC-V International",
-    "Arm Newsroom"
+    "RISC-V International"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Barcelona Researchers Press for Sovereign RISC-V Supercomputers",
+      "summary": "BSC researchers push for sovereign European RISC-V supercomputers, unveiling the Sargantana 4.0 processor and a silicon development pipeline. The post Barcelona Researchers Press for Sovereign RISC-V Supercomputers appe…",
+      "publishedAt": "2026-12-30T11:03:30.000Z",
+      "url": "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "What This Year’s Special Reports Say About Where Chips Are Headed",
+      "summary": "Breakthroughs, bottlenecks, and open questions chip engineers will carry into 2027. The post What This Year’s Special Reports Say About Where Chips Are Headed appeared first on Semiconductor Engineering .",
+      "publishedAt": "2026-12-30T08:01:20.000Z",
+      "url": "https://semiengineering.com/what-2026s-special-reports-say-about-where-chips-are-headed/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zcG",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "IEEE Spectrum Semiconductors",
+      "title": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause",
+      "summary": "This article is brought to you by Spotfire . Root-cause analysis (RCA) of a yield excursion costs more the longer the investigation runs. Fabs usually detect an excursion quickly and contain the suspect lots or tools, b…",
+      "publishedAt": "2026-12-29T23:09:36.000Z",
+      "url": "https://spectrum.ieee.org/spotlight-ai-semiconductor-fab-investigations"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Taming the Transients: How to Protect High-Power USB-C Designs from ESD and Surge Damagee",
+      "summary": "Available Now On Demand This on-demand webinar discusses how designs must contend with real-world transient conditions, not just ideal lab conditions. Environmental factors, system layout, speed of switching, power leve…",
+      "publishedAt": "2026-12-29T20:37:53.000Z",
+      "url": "https://www.eetimes.com/taming-the-transients-how-to-protect-high-power-usb-c-designs-from-esd-and-surge-damagee/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Enabling Next-Generation Industrial Robotics",
+      "summary": "This webinar delves into system-level design strategies for modern industrial robotics, emphasizing sensing, motion control, and power management. Participants will gain insights into how advanced current and position s…",
+      "publishedAt": "2026-12-29T20:15:18.000Z",
+      "url": "https://www.eetimes.com/enabling-next-generation-industrial-robotics/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Post-Quantum Deadlines Are Moving Up. How Fast Can Systems Migrate?",
+      "summary": "A Wells Fargo test showed how a certificate change can expose dependencies engineers hadn’t counted on. The post Post-Quantum Deadlines Are Moving Up. How Fast Can Systems Migrate? appeared first on EE Times .",
+      "publishedAt": "2026-12-29T16:00:00.000Z",
+      "url": "https://www.eetimes.com/post-quantum-deadlines-are-moving-up-how-fast-can-systems-migrate/"
+    },
     {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
@@ -69,16 +128,6 @@
       "url": "https://semiengineering.com/detecting-cache-side-channel-leakage-through-microarchitectural-modeling-ucla/"
     },
     {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "Balancing Compute And Memory Demands For Efficient LLM Decoding (Duke, Meta)",
-      "summary": "A new technical paper titled “Duet: Harmonizing Compute and Memory Demands for LLM Decoding” was published by researchers at Duke University and Meta. Abstract Excerpt: “The autoregressive decoding phase dominates the c…",
-      "publishedAt": "2026-12-28T22:08:54.000Z",
-      "url": "https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/"
-    },
-    {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -99,16 +148,6 @@
       "url": "https://spectrum.ieee.org/top-semiconductor-news-2026"
     },
     {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "From Silicon Fabs to AI Factories: Moore’s Law and the Economics of Capital Replacement",
-      "summary": "Semiconductor manufacturing history offers a framework for understanding hardware replacement cycles, economic depreciation, and capital productivity in AI infrastructure. The post From Silicon Fabs to AI Factories: Moo…",
-      "publishedAt": "2026-12-28T09:15:42.000Z",
-      "url": "https://www.eetimes.com/from-silicon-fabs-to-ai-factories-moores-law-and-the-economics-of-capital-replacement/"
-    },
-    {
       "id": "news-aHR0cHM6Ly9zcG",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -117,36 +156,6 @@
       "summary": "In 2027, chipmaker Mythic AI will launch Vanguard , a data-processing device designed for the hefty workloads of large language models. AI accelerators and related hardware abound these days, but Vanguard’s product isn’…",
       "publishedAt": "2026-12-26T15:00:02.000Z",
       "url": "https://spectrum.ieee.org/analog-ai-chips"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "What Do You Want to Build This Holiday?",
-      "summary": "This holiday, hands-on building—from LEGO to Raspberry Pi—keeps AI-era engineering instincts sharp. The post What Do You Want to Build This Holiday? appeared first on EE Times .",
-      "publishedAt": "2026-12-24T17:16:22.000Z",
-      "url": "https://www.eetimes.com/what-do-you-want-to-build-this-holiday/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Spain’s Tech Investment Chief Outlines a Photonics Strategy",
-      "summary": "SETT general director Javier Ponce outlined Spain’s semiconductor strategy, emphasizing integrating its photonics capabilities with microelectronics, advanced packaging, and quantum markets ahead of European Chips Act 2…",
-      "publishedAt": "2026-12-24T12:05:53.000Z",
-      "url": "https://www.eetimes.com/spains-tech-investment-chief-outlines-a-photonics-strategy/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "Microchip PIC32CM PL10 MCU Wins Two Honors at the 2026 EE Awards Asia",
-      "summary": "Microchip Technology Inc.’s PIC32CM PL10 microcontroller (MCU) recently received two product awards at the 2026 EE Awards Asia, winning “Best MCU/Driver IC of the Year” in both the Taiwan and Asia categories The post Mi…",
-      "publishedAt": "2026-12-24T09:00:00.000Z",
-      "url": "https://www.eetimes.com/microchip-pic32cm-pl10-mcu-wins-two-honors-at-the-2026-ee-awards-asia/"
     },
     {
       "id": "news-aHR0cHM6Ly9yaX",
@@ -177,16 +186,6 @@
       "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory maker CXMT. It’s the first consumer electronics device anywher…",
       "publishedAt": "2026-12-21T15:00:02.000Z",
       "url": "https://spectrum.ieee.org/chinese-memory-industry"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9uZX",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Arm Newsroom",
-      "title": "10 Arm AI and technology predictions for 2027 and beyond",
-      "summary": "As AI moves from reasoning to action, Arm’s 2027 AI and technology predictions explore how this shift will reshape computing across cloud, edge, and physical AI, and how security and software will evolve across all thre…",
-      "publishedAt": "2026-12-21T14:22:33.000Z",
-      "url": "https://newsroom.arm.com/blog/arm-2027-tech-predictions"
     }
   ]
 }

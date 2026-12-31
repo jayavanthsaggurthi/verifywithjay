@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:25:30.397Z",
+  "updatedAt": "2026-12-31T13:40:59.513Z",
   "sources": [
     "EE Times",
     "Semiconductor Engineering",
@@ -7,6 +7,46 @@
     "RISC-V International"
   ],
   "items": [
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Teradyne Expands in Bengaluru, Targets India’s Chip Testing and Robotics Growth",
+      "summary": "Teradyne expands Bengaluru test and robotics hubs to tap India’s OSAT, power chip, and advanced packaging growth. The post Teradyne Expands in Bengaluru, Targets India’s Chip Testing and Robotics Growth appeared first o…",
+      "publishedAt": "2026-12-31T09:30:00.000Z",
+      "url": "https://www.eetimes.com/teradyne-expands-in-bengaluru-targets-india-chip-testing-and-robotics-growth/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zZW",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "Semiconductor Engineering",
+      "title": "Chip Industry Two Weeks In Review",
+      "summary": "Google challenges Nvidia; Intel eyes China’s AI chip market; sweeping U.S. export controls unsettle global supply chains; SK hynix ramps HBM4E; silicon photonics gains momentum. The post Chip Industry Two Weeks In Revie…",
+      "publishedAt": "2026-12-31T08:01:40.000Z",
+      "url": "https://semiengineering.com/chip-industry-two-weeks-in-review/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly93d3",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "EE Times",
+      "title": "Can GlobalFoundries Take European-Developed FDX to North America?",
+      "summary": "FDX Fusion could find its first North American markets outside physical AI, while raising new questions about European value capture. The post Can GlobalFoundries Take European-Developed FDX to North America? appeared f…",
+      "publishedAt": "2026-12-30T18:00:00.000Z",
+      "url": "https://www.eetimes.com/can-globalfoundries-take-european-developed-fdx-to-north-america/"
+    },
+    {
+      "id": "news-aHR0cHM6Ly9zcG",
+      "category": "Latest Tech News",
+      "badge": "OFFICIAL NEWS",
+      "source": "IEEE Spectrum Semiconductors",
+      "title": "11 Engineering Milestones to Expect in 2027",
+      "summary": "Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate net energy generation. In Devens, Mass., Commonwealth Fusion Systems plan…",
+      "publishedAt": "2026-12-30T15:00:03.000Z",
+      "url": "https://spectrum.ieee.org/engineering-milestones-in-2027"
+    },
     {
       "id": "news-aHR0cHM6Ly93d3",
       "category": "Latest Tech News",
@@ -68,16 +108,6 @@
       "url": "https://www.eetimes.com/post-quantum-deadlines-are-moving-up-how-fast-can-systems-migrate/"
     },
     {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "AI Demand Pushes Lead Times for Motion Control Components to 12 Months",
-      "summary": "Chip tool makers wait on encoders and bearings as AI demand outpaces suppliers. The post AI Demand Pushes Lead Times for Motion Control Components to 12 Months appeared first on EE Times .",
-      "publishedAt": "2026-12-29T09:00:00.000Z",
-      "url": "https://www.eetimes.com/ai-demand-pushes-lead-times-for-motion-control-components-to-12-months/"
-    },
-    {
       "id": "news-aHR0cHM6Ly9zZW",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -118,26 +148,6 @@
       "url": "https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research/"
     },
     {
-      "id": "news-aHR0cHM6Ly9zZW",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "Semiconductor Engineering",
-      "title": "Detecting Cache Side-Channel Leakage Through Microarchitectural Modeling (UCLA)",
-      "summary": "A new technical paper titled “CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework” was published by researchers at University of California, Los Angeles (UCLA). Abstract Excerpt: “Cache-based s…",
-      "publishedAt": "2026-12-28T22:16:42.000Z",
-      "url": "https://semiengineering.com/detecting-cache-side-channel-leakage-through-microarchitectural-modeling-ucla/"
-    },
-    {
-      "id": "news-aHR0cHM6Ly93d3",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "EE Times",
-      "title": "MacDermid Alpha Brings SiC, GaN Packaging Materials to India",
-      "summary": "MacDermid Alpha’s Bengaluru applications lab and localization plans aim to serve demand from EVs, data centers, and renewable energy. The post MacDermid Alpha Brings SiC, GaN Packaging Materials to India appeared first…",
-      "publishedAt": "2026-12-28T16:00:00.000Z",
-      "url": "https://www.eetimes.com/macdermid-alpha-brings-sic-gan-packaging-materials-to-india/"
-    },
-    {
       "id": "news-aHR0cHM6Ly9zcG",
       "category": "Latest Tech News",
       "badge": "OFFICIAL NEWS",
@@ -176,16 +186,6 @@
       "summary": "IEEE Spectrum has always examined technology’s place in society. We challenge the makers of technology to explain how what they do benefits humanity. We also challenge the makers of technology policy to explain how they…",
       "publishedAt": "2026-12-21T16:00:02.000Z",
       "url": "https://spectrum.ieee.org/top-tech-policy-news-2026"
-    },
-    {
-      "id": "news-aHR0cHM6Ly9zcG",
-      "category": "Latest Tech News",
-      "badge": "OFFICIAL NEWS",
-      "source": "IEEE Spectrum Semiconductors",
-      "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
-      "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory maker CXMT. It’s the first consumer electronics device anywher…",
-      "publishedAt": "2026-12-21T15:00:02.000Z",
-      "url": "https://spectrum.ieee.org/chinese-memory-industry"
     }
   ]
 }
